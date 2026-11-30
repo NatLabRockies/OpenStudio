@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
 
   namespace detail {
     class WaterUseEquipment_Impl;
@@ -54,6 +55,10 @@ namespace epmodel {
 
     double peakFlowRate() const;
     bool setPeakFlowRate(double peakFlowRate);
+
+    boost::optional<Schedule> flowRateFractionSchedule() const;
+    bool setFlowRateFractionSchedule(Schedule& flowRateFractionSchedule);
+    void resetFlowRateFractionSchedule();
 
    protected:
     using ImplType = detail::WaterUseEquipment_Impl;

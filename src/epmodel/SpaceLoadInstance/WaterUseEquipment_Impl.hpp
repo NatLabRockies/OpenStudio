@@ -28,6 +28,10 @@ namespace epmodel {
 
       double peakFlowRate() const;
       bool setPeakFlowRate(double peakFlowRate);
+
+      boost::optional<Schedule> flowRateFractionSchedule() const;
+      bool setFlowRateFractionSchedule(Schedule& flowRateFractionSchedule);
+      void resetFlowRateFractionSchedule();
     };
 
   }  // namespace detail
