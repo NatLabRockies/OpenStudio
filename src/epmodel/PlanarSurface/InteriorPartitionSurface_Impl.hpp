@@ -25,6 +25,7 @@ namespace epmodel {
 
       virtual boost::optional<PlanarSurfaceGroup> planarSurfaceGroup() const override;
       virtual boost::optional<Space> space() const override;
+      bool setSpace(const Space& space);
       virtual bool subtractFromGrossArea() const override;
       bool setVertices(const std::vector<Point3d>& vertices) override;
       double grossArea() const override;

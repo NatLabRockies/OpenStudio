@@ -38,6 +38,10 @@ namespace epmodel {
     return IddObjectType::InternalMass;
   }
 
+  bool InteriorPartitionSurface::setSpace(const Space& space) {
+    return getImpl<detail::InteriorPartitionSurface_Impl>()->setSpace(space);
+  }
+
   bool InteriorPartitionSurface::converttoInternalMass() const {
     return getImpl<detail::InteriorPartitionSurface_Impl>()->converttoInternalMass();
   }
@@ -111,6 +115,13 @@ namespace epmodel {
 
     boost::optional<Space> InteriorPartitionSurface_Impl::space() const {
       return getObject<InteriorPartitionSurface>().getModelObjectTarget<Space>(openstudio::InternalMassFields::SpaceorSpaceListName);
+    }
+
+    bool InteriorPartitionSurface_Impl::setSpace(const Space& space) {
+      if (space.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::InternalMassFields::SpaceorSpaceListName, space.handle());
     }
 
     bool InteriorPartitionSurface_Impl::subtractFromGrossArea() const {
