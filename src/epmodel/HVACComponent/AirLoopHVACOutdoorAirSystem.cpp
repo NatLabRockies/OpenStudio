@@ -124,6 +124,19 @@ namespace epmodel {
     impl->canonicalize(context);
   }
 
+  AirLoopHVACOutdoorAirSystem::AirLoopHVACOutdoorAirSystem(const Model& model, const ControllerOutdoorAir& controller)
+    : AirLoopHVACOutdoorAirSystem(model) {
+    // The Model-only ctor canonicalizes, which creates a default Controller:OutdoorAir. Swap in the given one through the public setter so it
+    // gets the usual validation, then remove the default: it is fresh, so it has no Controller:MechanicalVentilation and only our list
+    // referenced it.
+    auto defaultController = getControllerOutdoorAir();
+    if (!setControllerOutdoorAir(controller)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s Controller:OutdoorAir to " << controller.briefDescription() << ".");
+    }
+    defaultController.remove();
+  }
+
   AirLoopHVACOutdoorAirSystem::AirLoopHVACOutdoorAirSystem(std::shared_ptr<detail::AirLoopHVACOutdoorAirSystem_Impl> impl)
     : HVACComponent(std::move(impl)) {}
 
