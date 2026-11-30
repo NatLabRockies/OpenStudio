@@ -55,6 +55,32 @@ TEST_F(EPModelFixture, EvaporativeCoolerDirectResearchSpecial_DefaultConstructor
   EXPECT_DOUBLE_EQ(28.0, evaporativeCooler.evaporativeOperationMaximumLimitDrybulbTemperature());
 }
 
+TEST_F(EPModelFixture, EvaporativeCoolerDirectResearchSpecial_ScheduleConstructor) {
+  Model model;
+  ScheduleConstant availabilitySchedule(model);
+  ASSERT_TRUE(availabilitySchedule.setValue(1.0));
+  EvaporativeCoolerDirectResearchSpecial evaporativeCooler(model, availabilitySchedule);
+
+  EXPECT_EQ(availabilitySchedule.handle(), evaporativeCooler.availabilitySchedule().handle());
+
+  EXPECT_DOUBLE_EQ(1.0, evaporativeCooler.coolerDesignEffectiveness());
+  ASSERT_TRUE(evaporativeCooler.recirculatingWaterPumpPowerConsumption());
+  EXPECT_DOUBLE_EQ(0.0, evaporativeCooler.recirculatingWaterPumpPowerConsumption().get());
+  EXPECT_FALSE(evaporativeCooler.primaryAirDesignFlowRate());
+  EXPECT_DOUBLE_EQ(0.0, evaporativeCooler.driftLossFraction());
+  EXPECT_DOUBLE_EQ(2.0, evaporativeCooler.blowdownConcentrationRatio());
+  EXPECT_DOUBLE_EQ(0.1, evaporativeCooler.waterPumpPowerSizingFactor());
+  EXPECT_DOUBLE_EQ(16.0, evaporativeCooler.evaporativeOperationMinimumDrybulbTemperature());
+  EXPECT_DOUBLE_EQ(24.0, evaporativeCooler.evaporativeOperationMaximumLimitWetbulbTemperature());
+  EXPECT_DOUBLE_EQ(28.0, evaporativeCooler.evaporativeOperationMaximumLimitDrybulbTemperature());
+
+  Model foreignModel;
+  ScheduleConstant foreignSchedule(foreignModel);
+  const auto coolerCount = model.getConcreteModelObjects<EvaporativeCoolerDirectResearchSpecial>().size();
+  EXPECT_ANY_THROW({ EvaporativeCoolerDirectResearchSpecial rejected(model, foreignSchedule); });
+  EXPECT_EQ(coolerCount, model.getConcreteModelObjects<EvaporativeCoolerDirectResearchSpecial>().size());
+}
+
 TEST_F(EPModelFixture, EvaporativeCoolerDirectResearchSpecial_ScalarAccessors_RoundTrip) {
   Model model;
   EvaporativeCoolerDirectResearchSpecial evaporativeCooler(model);
