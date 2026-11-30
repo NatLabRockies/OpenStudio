@@ -108,10 +108,14 @@ namespace epmodel {
     static boost::optional<Model> load(const openstudio::path& idfPath);
     /** Load Model and WorkflowJSON from files, fails if either the IDF or the workflowJSON cannot be loaded. */
     static boost::optional<Model> load(const openstudio::path& idfPath, const openstudio::path& workflowJSONPath);
+
     Schedule alwaysOnDiscreteSchedule() const;
     std::string alwaysOnDiscreteScheduleName() const;
     Schedule alwaysOnContinuousSchedule() const;
     std::string alwaysOnContinuousScheduleName() const;
+    Schedule alwaysOffDiscreteSchedule() const;
+    std::string alwaysOffDiscreteScheduleName() const;
+
     /** Ensures that the complete built-in EnergyPlus property dataset for a
      *  supported refrigerant is present. An existing FluidProperties:Name is
      *  treated as caller-owned and is not replaced or supplemented. */

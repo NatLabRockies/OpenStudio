@@ -1152,6 +1152,43 @@ namespace epmodel {
     return "Always On Continuous";
   }
 
+  Schedule Model::alwaysOffDiscreteSchedule() const {
+    const auto alwaysOffName = alwaysOffDiscreteScheduleName();
+
+    for (const auto& schedule : getConcreteModelObjects<ScheduleConstant>()) {
+      if (auto candidateName = schedule.name()) {
+        if (openstudio::istringEqual(*candidateName, alwaysOffName) && openstudio::equal<double>(schedule.value(), 0.0)) {
+          if (auto limits = schedule.scheduleTypeLimits()) {
+            if (auto numericType = limits->numericType()) {
+              if (openstudio::istringEqual(*numericType, "Discrete")) {
+                return schedule;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    ScheduleConstant schedule(*this);
+    schedule.setName(alwaysOffName);
+
+    ScheduleTypeLimits limits(*this);
+    limits.setName("OnOff");
+    OS_ASSERT(limits.setNumericType("Discrete"));
+    OS_ASSERT(limits.setUnitType("Availability"));
+    OS_ASSERT(limits.setLowerLimitValue(0.0));
+    OS_ASSERT(limits.setUpperLimitValue(1.0));
+
+    OS_ASSERT(schedule.setScheduleTypeLimits(limits));
+    OS_ASSERT(schedule.setValue(0.0));
+
+    return std::move(schedule);
+  }
+
+  std::string Model::alwaysOffDiscreteScheduleName() const {
+    return "Always Off Discrete";
+  }
+
   // Internal bridge used when wrapping an already-constructed Model_Impl.
   Model::Model(std::shared_ptr<openstudio::epmodel::detail::Model_Impl> impl) : Workspace(std::move(impl)) {}
 
