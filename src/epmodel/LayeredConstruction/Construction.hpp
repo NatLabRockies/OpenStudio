@@ -42,6 +42,13 @@ namespace epmodel {
    public:
     explicit Construction(const Model& model);
 
+    explicit Construction(const std::vector<OpaqueMaterial>& opaqueMaterials);
+
+    explicit Construction(const std::vector<FenestrationMaterial>& fenestrationMaterials);
+
+    // TODO: need to add the ModelPartitionMaterial abstract class
+    // explicit Construction(const ModelPartitionMaterial& modelPartitionMaterial);
+
     virtual ~Construction() override = default;
     Construction(const Construction& other) = default;
     Construction(Construction&& other) = default;
@@ -62,6 +69,9 @@ namespace epmodel {
     friend class openstudio::detail::IdfObject_Impl;
 
     explicit Construction(std::shared_ptr<detail::Construction_Impl> impl);
+
+  private:
+    REGISTER_LOGGER("openstudio.model.Construction");
   };
 
 }  // namespace epmodel
