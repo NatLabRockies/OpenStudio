@@ -105,6 +105,71 @@ TEST_F(EPModelFixture, ZoneHVACPackagedTerminalHeatPump_DefaultConstructor) {
   EXPECT_EQ("", pthp.fanPlacement());
 }
 
+TEST_F(EPModelFixture, ZoneHVACPackagedTerminalHeatPump_ComponentConstructor) {
+  Model model;
+  ScheduleConstant availability(model);
+  ASSERT_TRUE(availability.setValue(1.0));
+
+  {
+    FanConstantVolume fan(model);
+    CoilHeatingDXSingleSpeed heatingCoil(model);
+    CoilCoolingDXSingleSpeed coolingCoil(model);
+    CoilHeatingElectric supplementalHeatingCoil(model);
+    ZoneHVACPackagedTerminalHeatPump pthp(model, availability, fan, heatingCoil, coolingCoil, supplementalHeatingCoil);
+
+    EXPECT_EQ(availability.handle(), pthp.availabilitySchedule().handle());
+    EXPECT_EQ(fan, pthp.supplyAirFan());
+    EXPECT_EQ(heatingCoil, pthp.heatingCoil());
+    EXPECT_EQ(coolingCoil, pthp.coolingCoil());
+    EXPECT_EQ(supplementalHeatingCoil, pthp.supplementalHeatingCoil());
+    // Constant volume fan: must run continuously
+    EXPECT_EQ(model.alwaysOnDiscreteSchedule().handle(), pthp.supplyAirFanOperatingModeSchedule().handle());
+
+    EXPECT_TRUE(pthp.isSupplyAirFlowRateDuringCoolingOperationAutosized());
+    EXPECT_TRUE(pthp.isSupplyAirFlowRateDuringHeatingOperationAutosized());
+    EXPECT_TRUE(pthp.isSupplyAirFlowRateWhenNoCoolingorHeatingisNeededAutosized());
+    EXPECT_TRUE(pthp.isOutdoorAirFlowRateDuringCoolingOperationAutosized());
+    EXPECT_TRUE(pthp.isOutdoorAirFlowRateDuringHeatingOperationAutosized());
+    EXPECT_TRUE(pthp.isOutdoorAirFlowRateWhenNoCoolingorHeatingisNeededAutosized());
+    EXPECT_TRUE(pthp.isMaximumSupplyAirTemperaturefromSupplementalHeaterAutosized());
+    EXPECT_TRUE(pthp.noLoadSupplyAirFlowRateControlSetToLowSpeed());
+    EXPECT_DOUBLE_EQ(1.0, pthp.dXHeatingCoilSizingRatio());
+  }
+
+  {
+    FanOnOff fan(model);
+    CoilHeatingDXSingleSpeed heatingCoil(model);
+    CoilCoolingDXSingleSpeed coolingCoil(model);
+    CoilHeatingElectric supplementalHeatingCoil(model);
+    ZoneHVACPackagedTerminalHeatPump pthp(model, availability, fan, heatingCoil, coolingCoil, supplementalHeatingCoil);
+
+    // Other fans cycle
+    EXPECT_EQ(model.alwaysOffDiscreteSchedule().handle(), pthp.supplyAirFanOperatingModeSchedule().handle());
+  }
+
+  const auto pthpCount = model.getConcreteModelObjects<ZoneHVACPackagedTerminalHeatPump>().size();
+  FanConstantVolume fan(model);
+  CoilHeatingDXSingleSpeed heatingCoil(model);
+  CoilCoolingDXSingleSpeed coolingCoil(model);
+  CoilHeatingElectric supplementalHeatingCoil(model);
+
+  Model foreignModel;
+  ScheduleConstant foreignSchedule(foreignModel);
+  EXPECT_ANY_THROW({ ZoneHVACPackagedTerminalHeatPump rejected(model, foreignSchedule, fan, heatingCoil, coolingCoil, supplementalHeatingCoil); });
+  EXPECT_EQ(pthpCount, model.getConcreteModelObjects<ZoneHVACPackagedTerminalHeatPump>().size());
+
+  // A coil is not a valid supply air fan
+  EXPECT_ANY_THROW(
+    { ZoneHVACPackagedTerminalHeatPump rejected(model, availability, supplementalHeatingCoil, heatingCoil, coolingCoil, supplementalHeatingCoil); });
+  EXPECT_EQ(pthpCount, model.getConcreteModelObjects<ZoneHVACPackagedTerminalHeatPump>().size());
+
+  // Nothing was attached before the rejection, so the caller's components are untouched
+  EXPECT_TRUE(model.getModelObject<FanConstantVolume>(fan.handle()));
+  EXPECT_TRUE(model.getModelObject<CoilHeatingDXSingleSpeed>(heatingCoil.handle()));
+  EXPECT_TRUE(model.getModelObject<CoilCoolingDXSingleSpeed>(coolingCoil.handle()));
+  EXPECT_TRUE(model.getModelObject<CoilHeatingElectric>(supplementalHeatingCoil.handle()));
+}
+
 TEST_F(EPModelFixture, ZoneHVACPackagedTerminalHeatPump_ScalarAccessors_RoundTrip) {
   Model model;
   ZoneHVACPackagedTerminalHeatPump pthp(model);

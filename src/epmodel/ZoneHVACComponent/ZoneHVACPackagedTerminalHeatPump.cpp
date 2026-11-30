@@ -83,6 +83,58 @@ namespace epmodel {
     OS_ASSERT(setSupplyAirFanOperatingModeSchedule(alwaysOn));
   }
 
+  ZoneHVACPackagedTerminalHeatPump::ZoneHVACPackagedTerminalHeatPump(const Model& model, Schedule& availabilitySchedule, HVACComponent& supplyAirFan,
+                                                                     HVACComponent& heatingCoil, HVACComponent& coolingCoil,
+                                                                     HVACComponent& supplementalHeatingCoil)
+    : ZoneHVACComponent(ZoneHVACPackagedTerminalHeatPump::iddObjectType(), model) {
+    OS_ASSERT(getImpl<detail::ZoneHVACPackagedTerminalHeatPump_Impl>());
+
+    if (!setAvailabilitySchedule(availabilitySchedule)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s availability schedule to " << availabilitySchedule.briefDescription() << ".");
+    }
+    if (!setSupplyAirFan(supplyAirFan)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s supply air fan to " << supplyAirFan.briefDescription() << ".");
+    }
+    if (!setHeatingCoil(heatingCoil)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s heating coil to " << heatingCoil.briefDescription() << ".");
+    }
+    if (!setCoolingCoil(coolingCoil)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s cooling coil to " << coolingCoil.briefDescription() << ".");
+    }
+    if (!setSupplementalHeatingCoil(supplementalHeatingCoil)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s supplemental heating coil to " << supplementalHeatingCoil.briefDescription()
+                                     << ".");
+    }
+    // When Blank, E+ defaults to 0 (cycling). If it's a FanConstantVolume though, you must provide an always On or E+ will Fatal.
+    bool ok = true;
+    if (supplyAirFan.iddObject().type() == IddObjectType::Fan_ConstantVolume) {
+      auto alwaysOn = model.alwaysOnDiscreteSchedule();
+      ok = setSupplyAirFanOperatingModeSchedule(alwaysOn);
+      OS_ASSERT(ok);
+    } else {
+      auto alwaysOff = model.alwaysOffDiscreteSchedule();
+      ok = setSupplyAirFanOperatingModeSchedule(alwaysOff);
+      OS_ASSERT(ok);
+    }
+
+    autosizeSupplyAirFlowRateDuringCoolingOperation();
+    autosizeSupplyAirFlowRateDuringHeatingOperation();
+    autosizeOutdoorAirFlowRateDuringCoolingOperation();
+    autosizeOutdoorAirFlowRateDuringHeatingOperation();
+    autosizeMaximumSupplyAirTemperaturefromSupplementalHeater();
+    autosizeSupplyAirFlowRateWhenNoCoolingorHeatingisNeeded();
+    ok = setNoLoadSupplyAirFlowRateControlSetToLowSpeed(true);
+    OS_ASSERT(ok);
+    autosizeOutdoorAirFlowRateWhenNoCoolingorHeatingisNeeded();
+    ok = setDXHeatingCoilSizingRatio(1.0);
+    OS_ASSERT(ok);
+  }
+
   ZoneHVACPackagedTerminalHeatPump::ZoneHVACPackagedTerminalHeatPump(std::shared_ptr<detail::ZoneHVACPackagedTerminalHeatPump_Impl> impl)
     : ZoneHVACComponent(std::move(impl)) {}
 
@@ -1050,8 +1102,8 @@ namespace epmodel {
             auto alwaysOn = model().alwaysOnDiscreteSchedule();
             repaired = setSupplyAirFanOperatingModeSchedule(alwaysOn);
           } else {
-            ScheduleConstant alwaysOff(model());
-            repaired = alwaysOff.setValue(0.0) && setSupplyAirFanOperatingModeSchedule(alwaysOff);
+            auto alwaysOff = model().alwaysOffDiscreteSchedule();
+            repaired = setSupplyAirFanOperatingModeSchedule(alwaysOff);
           }
           if (repaired) {
             detail::addLoadInfo(context, "Attached the canonical fan operating-mode schedule to ZoneHVAC:PackagedTerminalHeatPump '"
