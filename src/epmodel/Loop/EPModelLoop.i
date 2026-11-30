@@ -24,4 +24,10 @@ EPMODELOBJECT_WRAP(Loop, <epmodel/Loop/Loop.hpp>, 0, 0)
 EPMODELOBJECT_WRAP(AirLoopHVAC, <epmodel/Loop/AirLoopHVAC.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(PlantLoop, <epmodel/Loop/PlantLoop.hpp>, 0, 1)
 
+// Free functions adding template HVAC systems, see model/'s ModelHVAC.i. They live here because they return Loop and take ThermalZone (imported from HVACComponent)
+%{
+  #include <epmodel/HVACTemplates.hpp>
+%}
+%include <epmodel/HVACTemplates.hpp>
+
 #endif
