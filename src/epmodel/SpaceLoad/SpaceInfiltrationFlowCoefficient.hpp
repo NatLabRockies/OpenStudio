@@ -7,7 +7,7 @@
 #define EPMODEL_SPACEINFILTRATIONFLOWCOEFFICIENT_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject.hpp"
+#include "SpaceLoad.hpp"
 
 #include <memory>
 
@@ -26,12 +26,12 @@ namespace epmodel {
    * \epobject{group-airflow.html#zoneinfiltrationflowcoefficient,ZoneInfiltration:FlowCoefficient}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceInfiltrationFlowCoefficient</code>. <b>Not yet available:</b> the Model <code>schedule()</code>, <code>setSchedule()</code>, and <code>resetSchedule()</code> methods and space/zone relationship APIs. EPModel exposes flow, pressure, wind, and shelter scalars.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceInfiltrationFlowCoefficient</code>. <b>Not yet available:</b> the Model <code>schedule()</code>, <code>setSchedule()</code>, and <code>resetSchedule()</code> methods. EPModel exposes flow, pressure, wind, and shelter scalars.
    *
    * \par Known limitations
-   * The pressure exponent has EnergyPlus default/reset behavior; relationship assignment remains outside this scalar wrapper.
+   * The pressure exponent has EnergyPlus default/reset behavior. EnergyPlus accepts only a Zone or a Space as the parent, not a ZoneList or SpaceList. See SpaceLoad for parent assignment limitations.
    */
-  class EPMODEL_API SpaceInfiltrationFlowCoefficient : public ModelObject
+  class EPMODEL_API SpaceInfiltrationFlowCoefficient : public SpaceLoad
   {
    public:
     explicit SpaceInfiltrationFlowCoefficient(const Model& model);

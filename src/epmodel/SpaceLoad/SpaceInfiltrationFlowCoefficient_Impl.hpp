@@ -6,7 +6,7 @@
 #ifndef EPMODEL_SPACEINFILTRATIONFLOWCOEFFICIENT_IMPL_HPP
 #define EPMODEL_SPACEINFILTRATIONFLOWCOEFFICIENT_IMPL_HPP
 
-#include "ModelObject_Impl.hpp"
+#include "SpaceLoad_Impl.hpp"
 
 #include <boost/optional.hpp>
 
@@ -17,7 +17,7 @@ namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API SpaceInfiltrationFlowCoefficient_Impl : public ModelObject_Impl
+    class EPMODEL_API SpaceInfiltrationFlowCoefficient_Impl : public SpaceLoad_Impl
     {
      public:
       SpaceInfiltrationFlowCoefficient_Impl(const IdfObject& object, Model_Impl* model, bool keepHandle);
@@ -41,6 +41,9 @@ namespace epmodel {
 
       double shelterFactor() const;
       bool setShelterFactor(double shelterFactor);
+
+     protected:
+      unsigned parentIndex() const override;
 
      private:
       REGISTER_LOGGER("openstudio.epmodel.SpaceInfiltrationFlowCoefficient");

@@ -20,19 +20,19 @@ namespace epmodel {
   namespace detail {
 
     SpaceInfiltrationDesignFlowRate_Impl::SpaceInfiltrationDesignFlowRate_Impl(const IdfObject& object, Model_Impl* model, bool keepHandle)
-      : ModelObject_Impl(object, model, keepHandle) {
+      : SpaceLoad_Impl(object, model, keepHandle) {
       OS_ASSERT(object.iddObject().type() == SpaceInfiltrationDesignFlowRate::iddObjectType());
     }
 
     SpaceInfiltrationDesignFlowRate_Impl::SpaceInfiltrationDesignFlowRate_Impl(const openstudio::detail::WorkspaceObject_Impl& other,
                                                                                Model_Impl* model, bool keepHandle)
-      : ModelObject_Impl(other, model, keepHandle) {
+      : SpaceLoad_Impl(other, model, keepHandle) {
       OS_ASSERT(other.iddObject().type() == SpaceInfiltrationDesignFlowRate::iddObjectType());
     }
 
     SpaceInfiltrationDesignFlowRate_Impl::SpaceInfiltrationDesignFlowRate_Impl(const SpaceInfiltrationDesignFlowRate_Impl& other, Model_Impl* model,
                                                                                bool keepHandle)
-      : ModelObject_Impl(other, model, keepHandle) {}
+      : SpaceLoad_Impl(other, model, keepHandle) {}
 
     std::string SpaceInfiltrationDesignFlowRate_Impl::designFlowRateCalculationMethod() const {
       boost::optional<std::string> value = getString(ZoneInfiltration_DesignFlowRateFields::DesignFlowRateCalculationMethod, true);
@@ -261,16 +261,20 @@ namespace epmodel {
       return setString(ZoneInfiltration_DesignFlowRateFields::DensityBasis, densityBasis);
     }
 
+    unsigned SpaceInfiltrationDesignFlowRate_Impl::parentIndex() const {
+      return ZoneInfiltration_DesignFlowRateFields::ZoneorZoneListorSpaceorSpaceListName;
+    }
+
   }  // namespace detail
 
   SpaceInfiltrationDesignFlowRate::SpaceInfiltrationDesignFlowRate(const Model& model)
-    : ModelObject(SpaceInfiltrationDesignFlowRate::iddObjectType(), model) {
+    : SpaceLoad(SpaceInfiltrationDesignFlowRate::iddObjectType(), model) {
     OS_ASSERT(setDesignFlowRate(0.0));
     OS_ASSERT(setDensityBasis("Outdoor"));
   }
 
   SpaceInfiltrationDesignFlowRate::SpaceInfiltrationDesignFlowRate(std::shared_ptr<detail::SpaceInfiltrationDesignFlowRate_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : SpaceLoad(std::move(impl)) {}
 
   IddObjectType SpaceInfiltrationDesignFlowRate::iddObjectType() {
     return IddObjectType::ZoneInfiltration_DesignFlowRate;

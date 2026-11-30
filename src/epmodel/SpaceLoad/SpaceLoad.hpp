@@ -25,8 +25,10 @@ namespace epmodel {
   /** \brief Base class for an internal gain or airflow load assigned to a space.
    *
    * \par EnergyPlus object
-   * There is no single EnergyPlus object. This class represents the loads whose parent is given by a
-   * <code>Zone or ZoneList or Space or SpaceList Name</code> field, such as <code>ElectricEquipment:Instance</code>.
+   * There is no single EnergyPlus object. This class represents the loads whose parent is a zone or space reference field,
+   * such as <code>Zone or ZoneList or Space or SpaceList Name</code> on <code>ElectricEquipment:Instance</code> and
+   * <code>ZoneInfiltration:DesignFlowRate</code>, or <code>Zone or Space Name</code> on
+   * <code>ZoneInfiltration:EffectiveLeakageArea</code>.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceLoad</code>.
@@ -36,8 +38,8 @@ namespace epmodel {
    * <code>hardSize()</code>, <code>hardApplySchedules()</code>, and <code>isAbsolute()</code>.
    *
    * \par Known limitations
-   * EnergyPlus also accepts a Zone, ZoneList, or SpaceList as the parent. Such parents are preserved, but <code>space()</code>
-   * returns none for them. <code>resetSpace()</code> leaves the required EnergyPlus parent field blank.
+   * Depending on the object, EnergyPlus also accepts a Zone, ZoneList, or SpaceList as the parent. Such parents are preserved,
+   * but <code>space()</code> returns none for them. <code>resetSpace()</code> leaves the required EnergyPlus parent field blank.
    */
   class EPMODEL_API SpaceLoad : public ModelObject
   {

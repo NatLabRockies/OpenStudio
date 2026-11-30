@@ -61,7 +61,7 @@ namespace epmodel {
       const std::string description = iddObject().name() + " '" + nameString() + "'";
       const auto rawName = getString(parentIndex(), false, true).value_or("");
       if (rawName.empty()) {
-        addLoadWarning(context, description + " is not assigned to a Zone, ZoneList, Space, or SpaceList.");
+        addLoadWarning(context, description + " has a blank parent zone or space.");
       } else {
         addLoadWarning(context, "Preserved unresolved parent reference '" + rawName + "' on " + description + ".");
       }

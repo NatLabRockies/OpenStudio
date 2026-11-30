@@ -19,19 +19,19 @@ namespace epmodel {
   namespace detail {
 
     SpaceInfiltrationFlowCoefficient_Impl::SpaceInfiltrationFlowCoefficient_Impl(const IdfObject& object, Model_Impl* model, bool keepHandle)
-      : ModelObject_Impl(object, model, keepHandle) {
+      : SpaceLoad_Impl(object, model, keepHandle) {
       OS_ASSERT(object.iddObject().type() == SpaceInfiltrationFlowCoefficient::iddObjectType());
     }
 
     SpaceInfiltrationFlowCoefficient_Impl::SpaceInfiltrationFlowCoefficient_Impl(const openstudio::detail::WorkspaceObject_Impl& other,
                                                                                  Model_Impl* model, bool keepHandle)
-      : ModelObject_Impl(other, model, keepHandle) {
+      : SpaceLoad_Impl(other, model, keepHandle) {
       OS_ASSERT(other.iddObject().type() == SpaceInfiltrationFlowCoefficient::iddObjectType());
     }
 
     SpaceInfiltrationFlowCoefficient_Impl::SpaceInfiltrationFlowCoefficient_Impl(const SpaceInfiltrationFlowCoefficient_Impl& other,
                                                                                  Model_Impl* model, bool keepHandle)
-      : ModelObject_Impl(other, model, keepHandle) {}
+      : SpaceLoad_Impl(other, model, keepHandle) {}
 
     double SpaceInfiltrationFlowCoefficient_Impl::flowCoefficient() const {
       boost::optional<double> value = getDouble(ZoneInfiltration_FlowCoefficientFields::FlowCoefficient, true);
@@ -107,10 +107,14 @@ namespace epmodel {
       return setDouble(ZoneInfiltration_FlowCoefficientFields::ShelterFactor, shelterFactor);
     }
 
+    unsigned SpaceInfiltrationFlowCoefficient_Impl::parentIndex() const {
+      return ZoneInfiltration_FlowCoefficientFields::ZoneorSpaceName;
+    }
+
   }  // namespace detail
 
   SpaceInfiltrationFlowCoefficient::SpaceInfiltrationFlowCoefficient(const Model& model)
-    : ModelObject(SpaceInfiltrationFlowCoefficient::iddObjectType(), model) {
+    : SpaceLoad(SpaceInfiltrationFlowCoefficient::iddObjectType(), model) {
     OS_ASSERT(setFlowCoefficient(0.2));
     OS_ASSERT(setStackCoefficient(0.2));
     OS_ASSERT(setPressureExponent(0.67));
@@ -119,7 +123,7 @@ namespace epmodel {
   }
 
   SpaceInfiltrationFlowCoefficient::SpaceInfiltrationFlowCoefficient(std::shared_ptr<detail::SpaceInfiltrationFlowCoefficient_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : SpaceLoad(std::move(impl)) {}
 
   IddObjectType SpaceInfiltrationFlowCoefficient::iddObjectType() {
     return IddObjectType::ZoneInfiltration_FlowCoefficient;

@@ -6,7 +6,7 @@
 #ifndef EPMODEL_SPACEINFILTRATIONDESIGNFLOWRATE_IMPL_HPP
 #define EPMODEL_SPACEINFILTRATIONDESIGNFLOWRATE_IMPL_HPP
 
-#include "ModelObject_Impl.hpp"
+#include "SpaceLoad_Impl.hpp"
 
 #include <boost/optional.hpp>
 
@@ -19,7 +19,7 @@ namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API SpaceInfiltrationDesignFlowRate_Impl : public ModelObject_Impl
+    class EPMODEL_API SpaceInfiltrationDesignFlowRate_Impl : public SpaceLoad_Impl
     {
      public:
       SpaceInfiltrationDesignFlowRate_Impl(const IdfObject& object, Model_Impl* model, bool keepHandle);
@@ -66,6 +66,9 @@ namespace epmodel {
 
       std::string densityBasis() const;
       bool setDensityBasis(const std::string& densityBasis);
+
+     protected:
+      unsigned parentIndex() const override;
 
      private:
       REGISTER_LOGGER("openstudio.epmodel.SpaceInfiltrationDesignFlowRate");
