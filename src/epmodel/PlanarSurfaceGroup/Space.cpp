@@ -299,6 +299,11 @@ namespace epmodel {
     getImpl<detail::Space_Impl>()->intersectSurfaces(other);
   }
 
+  std::vector<Surface> Space::findSurfaces(boost::optional<double> minDegreesFromNorth, boost::optional<double> maxDegreesFromNorth,
+                                           boost::optional<double> minDegreesTilt, boost::optional<double> maxDegreesTilt, double tol) const {
+    return getImpl<detail::Space_Impl>()->findSurfaces(minDegreesFromNorth, maxDegreesFromNorth, minDegreesTilt, maxDegreesTilt, tol);
+  }
+
   Polyhedron Space::polyhedron() const {
     return getImpl<detail::Space_Impl>()->polyhedron();
   }
@@ -1068,6 +1073,26 @@ namespace epmodel {
           anyNewSurfaces = true;
         }
       }
+    }
+
+    std::vector<Surface> Space_Impl::findSurfaces(boost::optional<double> minDegreesFromNorth, boost::optional<double> maxDegreesFromNorth,
+                                                  boost::optional<double> minDegreesTilt, boost::optional<double> maxDegreesTilt, double tol) const {
+
+      std::vector<PlanarSurface> planarSurfaces;
+      auto thisSurfaces = this->surfaces();
+      planarSurfaces.reserve(thisSurfaces.size());
+      planarSurfaces.insert(planarSurfaces.end(), std::make_move_iterator(thisSurfaces.begin()), std::make_move_iterator(thisSurfaces.end()));
+
+      planarSurfaces =
+        PlanarSurface::findPlanarSurfaces(planarSurfaces, minDegreesFromNorth, maxDegreesFromNorth, minDegreesTilt, maxDegreesTilt, tol);
+
+      std::vector<Surface> result;
+      result.reserve(planarSurfaces.size());
+      for (const PlanarSurface& planarSurface : planarSurfaces) {
+        result.emplace_back(planarSurface.cast<Surface>());
+      }
+
+      return result;
     }
 
     // E+ Space has no origin or rotation fields — always identity.
