@@ -8,6 +8,8 @@ set(${target_name}_src
   Model_Impl.hpp
   Model.cpp
   TestFailurePoint.hpp
+  ExampleModel.hpp
+  ExampleModel.cpp
   HVACTemplates.hpp
   HVACTemplates.cpp
 
