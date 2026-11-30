@@ -24,7 +24,7 @@ namespace epmodel {
    *
    * \par EnergyPlus object
    * There is no single EnergyPlus object. This class represents the internal-gain <code>*:Instance</code> family, such as
-   * <code>ElectricEquipment:Instance</code>.
+   * \epobject{group-internal-gains-people-lights-other.html#electricequipmentinstance,ElectricEquipment:Instance}.
    *
    * \par Important behavior
    * Loading removes an instance whose definition is blank or cannot be resolved, because it has no usable design level.

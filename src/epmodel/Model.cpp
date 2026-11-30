@@ -691,6 +691,8 @@
 #include "SpaceLoad/OtherEquipment_Impl.hpp"
 #include "SpaceLoad/Lights_Impl.hpp"
 #include "SpaceLoad/People_Impl.hpp"
+#include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
 #include "OpaqueMaterial/StandardOpaqueMaterial_Impl.hpp"
 #include "OpaqueMaterial/AirGap_Impl.hpp"
@@ -1743,6 +1745,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Duct_Loss_Leakage, DuctLossLeakage_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Duct_Loss_MakeupAir, DuctLossMakeupAir_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment, ElectricEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_Definition, ElectricEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_Instance, ElectricEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled, ElectricEquipmentITEAirCooled_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Distribution, ElectricLoadCenterDistribution_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_FunctionOfPower, ElectricLoadCenterInverterFunctionOfPower_Impl);
@@ -2688,6 +2692,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Duct_Loss_Leakage, DuctLossLeakage_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Duct_Loss_MakeupAir, DuctLossMakeupAir_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment, ElectricEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_Definition, ElectricEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_Instance, ElectricEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled, ElectricEquipmentITEAirCooled_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Distribution, ElectricLoadCenterDistribution_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_FunctionOfPower, ElectricLoadCenterInverterFunctionOfPower_Impl);

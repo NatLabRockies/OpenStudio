@@ -81,7 +81,7 @@ namespace epmodel {
     static constexpr double kNoUpper = std::numeric_limits<double>::infinity();
 
     const ScheduleTypeSpec* findScheduleTypeSpec(const std::string& className, const std::string& scheduleDisplayName) {
-      static constexpr std::array<ScheduleTypeSpec, 215> specs{{
+      static constexpr std::array<ScheduleTypeSpec, 216> specs{{
         {"AirLoopHVAC", "Availability Manager Scheduled On", false, true, "Availability", 0.0, 1.0},
         {"AirLoopHVACDedicatedOutdoorAirSystem", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
         {"AirConditionerVariableRefrigerantFlow", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
@@ -93,6 +93,7 @@ namespace epmodel {
         {"ControllerOutdoorAir", "Time of Day Economizer Control", false, true, "Availability", 0.0, 1.0},
         {"ControllerMechanicalVentilation", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
         {"DesignSpecificationOutdoorAir", "Outdoor Air Flow Rate", true, true, "", 0.0, 1.0},
+        {"ElectricEquipmentInstance", "Electric Equipment", true, false, "", 0.0, 1.0},
         {"SwimmingPoolIndoor", "Activity Factor", true, false, "", 0.0, kNoUpper},
         {"SwimmingPoolIndoor", "Make-up Water Supply", true, true, "Temperature", kNoLower, kNoUpper},
         {"SwimmingPoolIndoor", "Cover", true, false, "", 0.0, 1.0},

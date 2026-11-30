@@ -12,6 +12,9 @@
 EPMODELOBJECT_WRAP(SpaceLoadInstance, <epmodel/SpaceLoadInstance/SpaceLoadInstance.hpp>, 0, 0)
 EPMODELOBJECT_WRAP(SpaceLoadDefinition, <epmodel/SpaceLoadDefinition/SpaceLoadDefinition.hpp>, 0, 0)
 
+EPMODELOBJECT_WRAP(ElectricEquipmentDefinition, <epmodel/SpaceLoadDefinition/ElectricEquipmentDefinition.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(ElectricEquipmentInstance, <epmodel/SpaceLoadInstance/ElectricEquipmentInstance.hpp>, 0, 1)
+
 EPMODELOBJECT_WRAP(WaterUseEquipment, <epmodel/SpaceLoadInstance/WaterUseEquipment.hpp>, 0, 1)
 
 #endif

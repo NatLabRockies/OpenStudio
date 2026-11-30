@@ -26,9 +26,9 @@ namespace epmodel {
    *
    * \par EnergyPlus object
    * There is no single EnergyPlus object. This class represents the loads whose parent is a zone or space reference field,
-   * such as <code>Zone or ZoneList or Space or SpaceList Name</code> on <code>ElectricEquipment:Instance</code> and
-   * <code>ZoneInfiltration:DesignFlowRate</code>, or <code>Zone or Space Name</code> on
-   * <code>ZoneInfiltration:EffectiveLeakageArea</code>.
+   * such as <code>Zone or ZoneList or Space or SpaceList Name</code> on \epobject{group-internal-gains-people-lights-other.html#electricequipmentinstance,ElectricEquipment:Instance} and
+   * \epobject{group-airflow.html#zoneinfiltrationdesignflowrate,ZoneInfiltration:DesignFlowRate}, or <code>Zone or Space Name</code> on
+   * \epobject{group-airflow.html#zoneinfiltrationeffectiveleakagearea,ZoneInfiltration:EffectiveLeakageArea}.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceLoad</code>.

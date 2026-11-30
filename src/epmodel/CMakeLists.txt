@@ -2216,10 +2216,16 @@ set(${target_name}_src
   SpaceLoadDefinition/SpaceLoadDefinition.hpp
   SpaceLoadDefinition/SpaceLoadDefinition_Impl.hpp
   SpaceLoadDefinition/SpaceLoadDefinition.cpp
+  SpaceLoadDefinition/ElectricEquipmentDefinition.hpp
+  SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/ElectricEquipmentDefinition.cpp
 
   SpaceLoadInstance/SpaceLoadInstance.hpp
   SpaceLoadInstance/SpaceLoadInstance_Impl.hpp
   SpaceLoadInstance/SpaceLoadInstance.cpp
+  SpaceLoadInstance/ElectricEquipmentInstance.hpp
+  SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/ElectricEquipmentInstance.cpp
   SpaceLoadInstance/WaterUseEquipment.hpp
   SpaceLoadInstance/WaterUseEquipment_Impl.hpp
   SpaceLoadInstance/WaterUseEquipment.cpp
@@ -3163,6 +3169,7 @@ set(${target_name}_test_src
   test/DuctLossLeakage_GTest.cpp
   test/DuctLossMakeupAir_GTest.cpp
   test/ElectricEquipment_GTest.cpp
+  test/ElectricEquipmentInstance_GTest.cpp
   test/ElectricEquipmentITEAirCooled_GTest.cpp
   test/ElectricLoadCenterDistribution_GTest.cpp
   test/ElectricLoadCenterInverterFunctionOfPower_GTest.cpp
