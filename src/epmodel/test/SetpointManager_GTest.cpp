@@ -129,6 +129,31 @@ TEST_F(EPModelFixture, SetpointManagerScheduled_ScheduleAccessors_RoundTrip) {
   EXPECT_EQ("MaximumTemperature", spm.controlVariable());
 }
 
+TEST_F(EPModelFixture, SetpointManagerScheduled_ScheduleConstructors) {
+  Model model;
+  ScheduleCompact compactSchedule(model);
+  ASSERT_TRUE(compactSchedule.setToConstantValue(12.5));
+
+  SetpointManagerScheduled spm(model, compactSchedule);
+  EXPECT_EQ("Temperature", spm.controlVariable());
+  EXPECT_EQ(compactSchedule, spm.schedule());
+
+  SetpointManagerScheduled spmMax(model, "MaximumTemperature", compactSchedule);
+  EXPECT_EQ("MaximumTemperature", spmMax.controlVariable());
+  EXPECT_EQ(compactSchedule, spmMax.schedule());
+
+  const auto spmCount = model.getConcreteModelObjects<SetpointManagerScheduled>().size();
+
+  EXPECT_ANY_THROW({ SetpointManagerScheduled rejected(model, "DefinitelyInvalid", compactSchedule); });
+  EXPECT_EQ(spmCount, model.getConcreteModelObjects<SetpointManagerScheduled>().size());
+
+  Model foreignModel;
+  ScheduleCompact foreignSchedule(foreignModel);
+  EXPECT_ANY_THROW({ SetpointManagerScheduled rejected(model, foreignSchedule); });
+  EXPECT_ANY_THROW({ SetpointManagerScheduled rejected(model, "Temperature", foreignSchedule); });
+  EXPECT_EQ(spmCount, model.getConcreteModelObjects<SetpointManagerScheduled>().size());
+}
+
 TEST_F(EPModelFixture, SetpointManagerScheduled_CanonicalizeReattachesNamedSchedule) {
   Model model;
   ScheduleCompact compactSchedule(model);
