@@ -30,6 +30,22 @@ namespace epmodel {
     impl->canonicalize(context);
   }
 
+  SetpointManagerScheduled::SetpointManagerScheduled(const Model& model, Schedule& setpointSchedule) : SetpointManagerScheduled(model) {
+    if (!setSchedule(setpointSchedule)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << setpointSchedule.briefDescription() << " as " << briefDescription() << "'s temperature setpoint schedule.");
+    }
+  }
+
+  SetpointManagerScheduled::SetpointManagerScheduled(const Model& model, const std::string& controlVariable, Schedule& setpointSchedule)
+    : SetpointManagerScheduled(model) {
+    if (!setControlVariableAndSchedule(controlVariable, setpointSchedule)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s control variable to " << controlVariable << " with setpoint schedule "
+                                     << setpointSchedule.briefDescription() << ".");
+    }
+  }
+
   SetpointManagerScheduled::SetpointManagerScheduled(std::shared_ptr<detail::SetpointManagerScheduled_Impl> impl)
     : SetpointManager(std::move(impl)) {}
 
