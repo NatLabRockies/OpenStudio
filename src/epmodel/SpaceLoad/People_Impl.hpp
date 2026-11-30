@@ -6,7 +6,7 @@
 #ifndef EPMODEL_PEOPLE_IMPL_HPP
 #define EPMODEL_PEOPLE_IMPL_HPP
 
-#include "ModelObject_Impl.hpp"
+#include "SpaceLoad_Impl.hpp"
 
 #include <vector>
 
@@ -15,10 +15,10 @@ namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API People_Impl : public ModelObject_Impl
+    class EPMODEL_API People_Impl : public SpaceLoad_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~People_Impl() override = default;
 
       std::string clothingInsulationCalculationMethod() const;
@@ -37,6 +37,9 @@ namespace epmodel {
 
       bool setMultiplier(double multiplier);
       void resetMultiplier();
+
+     protected:
+      unsigned parentIndex() const override;
     };
 
   }  // namespace detail

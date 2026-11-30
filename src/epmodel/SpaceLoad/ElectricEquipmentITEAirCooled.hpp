@@ -7,7 +7,7 @@
 #define EPMODEL_ELECTRICEQUIPMENTITEAIRCOOLED_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject.hpp"
+#include "SpaceLoad.hpp"
 
 #include <memory>
 
@@ -26,12 +26,13 @@ namespace epmodel {
    * \epobject{group-internal-gains-people-lights-other.html#electricequipmentiteaircooled,ElectricEquipment:ITE:AirCooled}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::ElectricEquipmentITEAirCooled</code>. <b>Not yet available:</b> the Model definition, schedule, and object relationship methods. EPModel exposes the EnergyPlus ITE scalar fields and compatibility multiplier.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::ElectricEquipmentITEAirCooled</code>. <b>Not yet available:</b> the Model definition and schedule methods. EPModel exposes the EnergyPlus ITE scalar fields and compatibility multiplier.
    *
    * \par Known limitations
    * The compatibility multiplier scales the stored design-power fields because EnergyPlus has no dedicated multiplier field.
+   * See SpaceLoad for parent assignment limitations.
    */
-  class EPMODEL_API ElectricEquipmentITEAirCooled : public ModelObject
+  class EPMODEL_API ElectricEquipmentITEAirCooled : public SpaceLoad
   {
    public:
     explicit ElectricEquipmentITEAirCooled(const Model& model);

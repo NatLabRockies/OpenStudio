@@ -21,9 +21,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  OtherEquipment::OtherEquipment(const Model& model) : ModelObject(OtherEquipment::iddObjectType(), model) {}
+  OtherEquipment::OtherEquipment(const Model& model) : SpaceLoad(OtherEquipment::iddObjectType(), model) {}
 
-  OtherEquipment::OtherEquipment(std::shared_ptr<detail::OtherEquipment_Impl> impl) : ModelObject(std::move(impl)) {}
+  OtherEquipment::OtherEquipment(std::shared_ptr<detail::OtherEquipment_Impl> impl) : SpaceLoad(std::move(impl)) {}
 
   IddObjectType OtherEquipment::iddObjectType() {
     return IddObjectType::OtherEquipment;
@@ -383,6 +383,10 @@ namespace epmodel {
 
     std::vector<std::string> OtherEquipment_Impl::fuelTypeValues() const {
       return openstudio::epmodel::OtherEquipment::fuelTypeValues();
+    }
+
+    unsigned OtherEquipment_Impl::parentIndex() const {
+      return openstudio::OtherEquipmentFields::ZoneorZoneListorSpaceorSpaceListName;
     }
 
   }  // namespace detail

@@ -6,17 +6,17 @@
 #ifndef EPMODEL_ELECTRICEQUIPMENTITEAIRCOOLED_IMPL_HPP
 #define EPMODEL_ELECTRICEQUIPMENTITEAIRCOOLED_IMPL_HPP
 
-#include "ModelObject_Impl.hpp"
+#include "SpaceLoad_Impl.hpp"
 
 namespace openstudio {
 namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API ElectricEquipmentITEAirCooled_Impl : public ModelObject_Impl
+    class EPMODEL_API ElectricEquipmentITEAirCooled_Impl : public SpaceLoad_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~ElectricEquipmentITEAirCooled_Impl() override = default;
 
       std::string cPUEndUseSubcategory() const;
@@ -36,6 +36,9 @@ namespace epmodel {
 
       bool setMultiplier(double multiplier);
       void resetMultiplier();
+
+     protected:
+      unsigned parentIndex() const override;
     };
 
   }  // namespace detail

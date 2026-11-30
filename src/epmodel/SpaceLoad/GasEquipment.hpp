@@ -7,7 +7,7 @@
 #define EPMODEL_GASEQUIPMENT_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject.hpp"
+#include "SpaceLoad.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -29,12 +29,13 @@ namespace epmodel {
    * \epobject{group-internal-gains-people-lights-other.html#gasequipment,GasEquipment}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::GasEquipment</code>. <b>Not yet available:</b> the Model definition, schedule, and zone/space relationship methods. EPModel exposes direct design-level and fraction fields plus compatibility multiplier methods.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::GasEquipment</code>. <b>Not yet available:</b> the Model definition and schedule methods. EPModel exposes direct design-level and fraction fields plus compatibility multiplier methods.
    *
    * \par Known limitations
    * The compatibility multiplier scales the stored design-level fields because EnergyPlus has no dedicated multiplier field.
+   * See SpaceLoad for parent assignment limitations.
    */
-  class EPMODEL_API GasEquipment : public ModelObject
+  class EPMODEL_API GasEquipment : public SpaceLoad
   {
    public:
     explicit GasEquipment(const Model& model);

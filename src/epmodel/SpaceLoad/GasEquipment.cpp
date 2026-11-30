@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  GasEquipment::GasEquipment(const Model& model) : ModelObject(GasEquipment::iddObjectType(), model) {}
+  GasEquipment::GasEquipment(const Model& model) : SpaceLoad(GasEquipment::iddObjectType(), model) {}
 
-  GasEquipment::GasEquipment(std::shared_ptr<detail::GasEquipment_Impl> impl) : ModelObject(std::move(impl)) {}
+  GasEquipment::GasEquipment(std::shared_ptr<detail::GasEquipment_Impl> impl) : SpaceLoad(std::move(impl)) {}
 
   IddObjectType GasEquipment::iddObjectType() {
     return IddObjectType::GasEquipment;
@@ -356,6 +356,10 @@ namespace epmodel {
 
     std::vector<std::string> GasEquipment_Impl::designLevelCalculationMethodValues() const {
       return openstudio::epmodel::GasEquipment::designLevelCalculationMethodValues();
+    }
+
+    unsigned GasEquipment_Impl::parentIndex() const {
+      return openstudio::GasEquipmentFields::ZoneorZoneListorSpaceorSpaceListName;
     }
 
   }  // namespace detail

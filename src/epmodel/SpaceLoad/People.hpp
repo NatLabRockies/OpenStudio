@@ -7,7 +7,7 @@
 #define EPMODEL_PEOPLE_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject.hpp"
+#include "SpaceLoad.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -29,12 +29,13 @@ namespace epmodel {
    * \epobject{group-internal-gains-people-lights-other.html#people,People}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::People</code>. <b>Not yet available:</b> the Model schedule, space, and space-type relationship methods. EPModel exposes the scalar comfort/activity fields and compatibility multiplier methods.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::People</code>. <b>Not yet available:</b> the Model schedule methods. EPModel exposes the scalar comfort/activity fields and compatibility multiplier methods.
    *
    * \par Known limitations
    * The compatibility multiplier scales the stored people-count or density fields because EnergyPlus has no dedicated multiplier field.
+   * See SpaceLoad for parent assignment limitations.
    */
-  class EPMODEL_API People : public ModelObject
+  class EPMODEL_API People : public SpaceLoad
   {
    public:
     explicit People(const Model& model);
@@ -48,7 +49,6 @@ namespace epmodel {
     static IddObjectType iddObjectType();
 
     static std::vector<std::string> clothingInsulationCalculationMethodValues();
-
 
     // Clothing insulation calculation method
     std::string clothingInsulationCalculationMethod() const;

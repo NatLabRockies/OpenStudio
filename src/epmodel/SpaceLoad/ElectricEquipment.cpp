@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  ElectricEquipment::ElectricEquipment(const Model& model) : ModelObject(ElectricEquipment::iddObjectType(), model) {}
+  ElectricEquipment::ElectricEquipment(const Model& model) : SpaceLoad(ElectricEquipment::iddObjectType(), model) {}
 
-  ElectricEquipment::ElectricEquipment(std::shared_ptr<detail::ElectricEquipment_Impl> impl) : ModelObject(std::move(impl)) {}
+  ElectricEquipment::ElectricEquipment(std::shared_ptr<detail::ElectricEquipment_Impl> impl) : SpaceLoad(std::move(impl)) {}
 
   IddObjectType ElectricEquipment::iddObjectType() {
     return IddObjectType::ElectricEquipment;
@@ -322,6 +322,10 @@ namespace epmodel {
 
     std::vector<std::string> ElectricEquipment_Impl::designLevelCalculationMethodValues() const {
       return openstudio::epmodel::ElectricEquipment::designLevelCalculationMethodValues();
+    }
+
+    unsigned ElectricEquipment_Impl::parentIndex() const {
+      return openstudio::ElectricEquipmentFields::ZoneorZoneListorSpaceorSpaceListName;
     }
 
   }  // namespace detail

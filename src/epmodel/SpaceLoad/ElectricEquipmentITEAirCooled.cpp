@@ -16,10 +16,10 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricEquipmentITEAirCooled::ElectricEquipmentITEAirCooled(const Model& model)
-    : ModelObject(ElectricEquipmentITEAirCooled::iddObjectType(), model) {}
+    : SpaceLoad(ElectricEquipmentITEAirCooled::iddObjectType(), model) {}
 
   ElectricEquipmentITEAirCooled::ElectricEquipmentITEAirCooled(std::shared_ptr<detail::ElectricEquipmentITEAirCooled_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : SpaceLoad(std::move(impl)) {}
 
   IddObjectType ElectricEquipmentITEAirCooled::iddObjectType() {
     return IddObjectType::ElectricEquipment_ITE_AirCooled;
@@ -174,6 +174,10 @@ namespace epmodel {
 
     void ElectricEquipmentITEAirCooled_Impl::resetMultiplier() {
       // No dedicated translated multiplier field exists on EnergyPlus ElectricEquipment:ITE:AirCooled.
+    }
+
+    unsigned ElectricEquipmentITEAirCooled_Impl::parentIndex() const {
+      return openstudio::ElectricEquipment_ITE_AirCooledFields::ZoneorSpaceName;
     }
 
   }  // namespace detail

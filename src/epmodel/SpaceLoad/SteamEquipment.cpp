@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  SteamEquipment::SteamEquipment(const Model& model) : ModelObject(SteamEquipment::iddObjectType(), model) {}
+  SteamEquipment::SteamEquipment(const Model& model) : SpaceLoad(SteamEquipment::iddObjectType(), model) {}
 
-  SteamEquipment::SteamEquipment(std::shared_ptr<detail::SteamEquipment_Impl> impl) : ModelObject(std::move(impl)) {}
+  SteamEquipment::SteamEquipment(std::shared_ptr<detail::SteamEquipment_Impl> impl) : SpaceLoad(std::move(impl)) {}
 
   IddObjectType SteamEquipment::iddObjectType() {
     return IddObjectType::SteamEquipment;
@@ -322,6 +322,10 @@ namespace epmodel {
 
     std::vector<std::string> SteamEquipment_Impl::designLevelCalculationMethodValues() const {
       return openstudio::epmodel::SteamEquipment::designLevelCalculationMethodValues();
+    }
+
+    unsigned SteamEquipment_Impl::parentIndex() const {
+      return openstudio::SteamEquipmentFields::ZoneorZoneListorSpaceorSpaceListName;
     }
 
   }  // namespace detail

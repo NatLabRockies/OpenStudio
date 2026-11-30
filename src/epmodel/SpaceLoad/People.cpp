@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  People::People(const Model& model) : ModelObject(People::iddObjectType(), model) {}
+  People::People(const Model& model) : SpaceLoad(People::iddObjectType(), model) {}
 
-  People::People(std::shared_ptr<detail::People_Impl> impl) : ModelObject(std::move(impl)) {}
+  People::People(std::shared_ptr<detail::People_Impl> impl) : SpaceLoad(std::move(impl)) {}
 
   IddObjectType People::iddObjectType() {
     return IddObjectType::People;
@@ -164,6 +164,10 @@ namespace epmodel {
 
     std::vector<std::string> People_Impl::clothingInsulationCalculationMethodValues() const {
       return openstudio::epmodel::People::clothingInsulationCalculationMethodValues();
+    }
+
+    unsigned People_Impl::parentIndex() const {
+      return openstudio::PeopleFields::ZoneorZoneListorSpaceorSpaceListName;
     }
 
   }  // namespace detail

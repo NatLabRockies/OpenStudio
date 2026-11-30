@@ -6,7 +6,7 @@
 #ifndef EPMODEL_LIGHTS_IMPL_HPP
 #define EPMODEL_LIGHTS_IMPL_HPP
 
-#include "ModelObject_Impl.hpp"
+#include "SpaceLoad_Impl.hpp"
 
 #include <vector>
 
@@ -15,10 +15,10 @@ namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API Lights_Impl : public ModelObject_Impl
+    class EPMODEL_API Lights_Impl : public SpaceLoad_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~Lights_Impl() override = default;
 
       std::vector<std::string> designLevelCalculationMethodValues() const;
@@ -82,6 +82,9 @@ namespace epmodel {
 
       bool setMultiplier(double multiplier);
       void resetMultiplier();
+
+     protected:
+      unsigned parentIndex() const override;
     };
 
   }  // namespace detail

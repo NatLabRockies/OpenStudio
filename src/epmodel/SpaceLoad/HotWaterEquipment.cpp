@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  HotWaterEquipment::HotWaterEquipment(const Model& model) : ModelObject(HotWaterEquipment::iddObjectType(), model) {}
+  HotWaterEquipment::HotWaterEquipment(const Model& model) : SpaceLoad(HotWaterEquipment::iddObjectType(), model) {}
 
-  HotWaterEquipment::HotWaterEquipment(std::shared_ptr<detail::HotWaterEquipment_Impl> impl) : ModelObject(std::move(impl)) {}
+  HotWaterEquipment::HotWaterEquipment(std::shared_ptr<detail::HotWaterEquipment_Impl> impl) : SpaceLoad(std::move(impl)) {}
 
   IddObjectType HotWaterEquipment::iddObjectType() {
     return IddObjectType::HotWaterEquipment;
@@ -322,6 +322,10 @@ namespace epmodel {
 
     std::vector<std::string> HotWaterEquipment_Impl::designLevelCalculationMethodValues() const {
       return openstudio::epmodel::HotWaterEquipment::designLevelCalculationMethodValues();
+    }
+
+    unsigned HotWaterEquipment_Impl::parentIndex() const {
+      return openstudio::HotWaterEquipmentFields::ZoneorZoneListorSpaceorSpaceListName;
     }
 
   }  // namespace detail

@@ -7,7 +7,7 @@
 #define EPMODEL_OTHEREQUIPMENT_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject.hpp"
+#include "SpaceLoad.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -32,12 +32,13 @@ namespace epmodel {
    * \epobject{group-internal-gains-people-lights-other.html#otherequipment,OtherEquipment}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::OtherEquipment</code>. <b>Not yet available:</b> the Model definition, schedule, and zone/space relationship methods. EPModel exposes direct design-level, fraction, fuel-type, and end-use scalars plus compatibility multiplier methods.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::OtherEquipment</code>. <b>Not yet available:</b> the Model definition and schedule methods. EPModel exposes direct design-level, fraction, fuel-type, and end-use scalars plus compatibility multiplier methods.
    *
    * \par Known limitations
    * The string fuel-type setter preserves the Model special case <code>None</code>; the compatibility multiplier scales stored design-level fields.
+   * See SpaceLoad for parent assignment limitations.
    */
-  class EPMODEL_API OtherEquipment : public ModelObject
+  class EPMODEL_API OtherEquipment : public SpaceLoad
   {
    public:
     explicit OtherEquipment(const Model& model);

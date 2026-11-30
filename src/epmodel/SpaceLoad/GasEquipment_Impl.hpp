@@ -6,7 +6,7 @@
 #ifndef EPMODEL_GASEQUIPMENT_IMPL_HPP
 #define EPMODEL_GASEQUIPMENT_IMPL_HPP
 
-#include "ModelObject_Impl.hpp"
+#include "SpaceLoad_Impl.hpp"
 
 #include <vector>
 
@@ -15,10 +15,10 @@ namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API GasEquipment_Impl : public ModelObject_Impl
+    class EPMODEL_API GasEquipment_Impl : public SpaceLoad_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~GasEquipment_Impl() override = default;
 
       std::string designLevelCalculationMethod() const;
@@ -67,6 +67,9 @@ namespace epmodel {
       void resetMultiplier();
 
       std::vector<std::string> designLevelCalculationMethodValues() const;
+
+     protected:
+      unsigned parentIndex() const override;
     };
 
   }  // namespace detail

@@ -18,9 +18,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  Lights::Lights(const Model& model) : ModelObject(Lights::iddObjectType(), model) {}
+  Lights::Lights(const Model& model) : SpaceLoad(Lights::iddObjectType(), model) {}
 
-  Lights::Lights(std::shared_ptr<detail::Lights_Impl> impl) : ModelObject(std::move(impl)) {}
+  Lights::Lights(std::shared_ptr<detail::Lights_Impl> impl) : SpaceLoad(std::move(impl)) {}
 
   IddObjectType Lights::iddObjectType() {
     return IddObjectType::Lights;
@@ -466,6 +466,10 @@ namespace epmodel {
 
     std::vector<std::string> Lights_Impl::designLevelCalculationMethodValues() const {
       return openstudio::epmodel::Lights::designLevelCalculationMethodValues();
+    }
+
+    unsigned Lights_Impl::parentIndex() const {
+      return openstudio::LightsFields::ZoneorZoneListorSpaceorSpaceListName;
     }
 
   }  // namespace detail
