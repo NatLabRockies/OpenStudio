@@ -6,7 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
-#include "../SpaceLoadInstance/SteamEquipment.hpp"
+#include "../SpaceLoad/SteamEquipment.hpp"
 
 using namespace openstudio::epmodel;
 

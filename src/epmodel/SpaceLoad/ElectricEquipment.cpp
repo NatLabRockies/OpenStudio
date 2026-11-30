@@ -3,8 +3,8 @@
 *  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
-#include "SpaceLoadInstance/ElectricEquipment.hpp"
-#include "SpaceLoadInstance/ElectricEquipment_Impl.hpp"
+#include "SpaceLoad/ElectricEquipment.hpp"
+#include "SpaceLoad/ElectricEquipment_Impl.hpp"
 
 #include "Model.hpp"
 

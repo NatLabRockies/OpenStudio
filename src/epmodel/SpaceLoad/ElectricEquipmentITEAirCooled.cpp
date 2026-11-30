@@ -3,8 +3,8 @@
 *  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
-#include "SpaceLoadInstance/ElectricEquipmentITEAirCooled.hpp"
-#include "SpaceLoadInstance/ElectricEquipmentITEAirCooled_Impl.hpp"
+#include "SpaceLoad/ElectricEquipmentITEAirCooled.hpp"
+#include "SpaceLoad/ElectricEquipmentITEAirCooled_Impl.hpp"
 
 #include "Model.hpp"
 

@@ -3,8 +3,8 @@
 *  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
-#include "SpaceLoadInstance/GasEquipment.hpp"
-#include "SpaceLoadInstance/GasEquipment_Impl.hpp"
+#include "SpaceLoad/GasEquipment.hpp"
+#include "SpaceLoad/GasEquipment_Impl.hpp"
 
 #include "Model.hpp"
 

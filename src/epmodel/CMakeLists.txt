@@ -2188,6 +2188,30 @@ set(${target_name}_src
   SpaceLoad/SpaceInfiltrationFlowCoefficient.hpp
   SpaceLoad/SpaceInfiltrationFlowCoefficient_Impl.hpp
   SpaceLoad/SpaceInfiltrationFlowCoefficient.cpp
+  SpaceLoad/ElectricEquipment.hpp
+  SpaceLoad/ElectricEquipment_Impl.hpp
+  SpaceLoad/ElectricEquipment.cpp
+  SpaceLoad/ElectricEquipmentITEAirCooled.hpp
+  SpaceLoad/ElectricEquipmentITEAirCooled_Impl.hpp
+  SpaceLoad/ElectricEquipmentITEAirCooled.cpp
+  SpaceLoad/GasEquipment.hpp
+  SpaceLoad/GasEquipment_Impl.hpp
+  SpaceLoad/GasEquipment.cpp
+  SpaceLoad/HotWaterEquipment.hpp
+  SpaceLoad/HotWaterEquipment_Impl.hpp
+  SpaceLoad/HotWaterEquipment.cpp
+  SpaceLoad/Lights.hpp
+  SpaceLoad/Lights_Impl.hpp
+  SpaceLoad/Lights.cpp
+  SpaceLoad/OtherEquipment.hpp
+  SpaceLoad/OtherEquipment_Impl.hpp
+  SpaceLoad/OtherEquipment.cpp
+  SpaceLoad/People.hpp
+  SpaceLoad/People_Impl.hpp
+  SpaceLoad/People.cpp
+  SpaceLoad/SteamEquipment.hpp
+  SpaceLoad/SteamEquipment_Impl.hpp
+  SpaceLoad/SteamEquipment.cpp
 
   SpaceLoadDefinition/SpaceLoadDefinition.hpp
   SpaceLoadDefinition/SpaceLoadDefinition_Impl.hpp
@@ -2196,30 +2220,6 @@ set(${target_name}_src
   SpaceLoadInstance/SpaceLoadInstance.hpp
   SpaceLoadInstance/SpaceLoadInstance_Impl.hpp
   SpaceLoadInstance/SpaceLoadInstance.cpp
-  SpaceLoadInstance/ElectricEquipment.hpp
-  SpaceLoadInstance/ElectricEquipment_Impl.hpp
-  SpaceLoadInstance/ElectricEquipment.cpp
-  SpaceLoadInstance/ElectricEquipmentITEAirCooled.hpp
-  SpaceLoadInstance/ElectricEquipmentITEAirCooled_Impl.hpp
-  SpaceLoadInstance/ElectricEquipmentITEAirCooled.cpp
-  SpaceLoadInstance/GasEquipment.hpp
-  SpaceLoadInstance/GasEquipment_Impl.hpp
-  SpaceLoadInstance/GasEquipment.cpp
-  SpaceLoadInstance/HotWaterEquipment.hpp
-  SpaceLoadInstance/HotWaterEquipment_Impl.hpp
-  SpaceLoadInstance/HotWaterEquipment.cpp
-  SpaceLoadInstance/Lights.hpp
-  SpaceLoadInstance/Lights_Impl.hpp
-  SpaceLoadInstance/Lights.cpp
-  SpaceLoadInstance/OtherEquipment.hpp
-  SpaceLoadInstance/OtherEquipment_Impl.hpp
-  SpaceLoadInstance/OtherEquipment.cpp
-  SpaceLoadInstance/People.hpp
-  SpaceLoadInstance/People_Impl.hpp
-  SpaceLoadInstance/People.cpp
-  SpaceLoadInstance/SteamEquipment.hpp
-  SpaceLoadInstance/SteamEquipment_Impl.hpp
-  SpaceLoadInstance/SteamEquipment.cpp
   SpaceLoadInstance/WaterUseEquipment.hpp
   SpaceLoadInstance/WaterUseEquipment_Impl.hpp
   SpaceLoadInstance/WaterUseEquipment.cpp

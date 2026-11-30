@@ -6,7 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
-#include "../SpaceLoadInstance/HotWaterEquipment.hpp"
+#include "../SpaceLoad/HotWaterEquipment.hpp"
 
 using namespace openstudio::epmodel;
 

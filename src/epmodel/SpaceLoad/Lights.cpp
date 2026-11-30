@@ -3,8 +3,8 @@
 *  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
-#include "SpaceLoadInstance/Lights.hpp"
-#include "SpaceLoadInstance/Lights_Impl.hpp"
+#include "SpaceLoad/Lights.hpp"
+#include "SpaceLoad/Lights_Impl.hpp"
 
 #include "Model.hpp"
 

@@ -6,7 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
-#include "../SpaceLoadInstance/GasEquipment.hpp"
+#include "../SpaceLoad/GasEquipment.hpp"
 
 using namespace openstudio::epmodel;
 

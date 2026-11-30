@@ -3,8 +3,8 @@
 *  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
-#include "SpaceLoadInstance/HotWaterEquipment.hpp"
-#include "SpaceLoadInstance/HotWaterEquipment_Impl.hpp"
+#include "SpaceLoad/HotWaterEquipment.hpp"
+#include "SpaceLoad/HotWaterEquipment_Impl.hpp"
 
 #include "Model.hpp"
 

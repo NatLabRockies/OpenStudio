@@ -3,8 +3,8 @@
 *  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
-#include "SpaceLoadInstance/People.hpp"
-#include "SpaceLoadInstance/People_Impl.hpp"
+#include "SpaceLoad/People.hpp"
+#include "SpaceLoad/People_Impl.hpp"
 
 #include "Model.hpp"
 

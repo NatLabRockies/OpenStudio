@@ -3,8 +3,8 @@
 *  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
-#include "SpaceLoadInstance/SteamEquipment.hpp"
-#include "SpaceLoadInstance/SteamEquipment_Impl.hpp"
+#include "SpaceLoad/SteamEquipment.hpp"
+#include "SpaceLoad/SteamEquipment_Impl.hpp"
 
 #include "Model.hpp"
 

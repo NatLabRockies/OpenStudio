@@ -6,7 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
-#include "../SpaceLoadInstance/People.hpp"
+#include "../SpaceLoad/People.hpp"
 #include <utilities/idd/People_FieldEnums.hxx>
 
 using namespace openstudio::epmodel;
