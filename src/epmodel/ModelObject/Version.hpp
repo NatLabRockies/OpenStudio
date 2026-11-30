@@ -36,6 +36,8 @@ namespace epmodel {
   class EPMODEL_API Version : public ModelObject
   {
    public:
+    static constexpr bool is_unique = true;  // This is a Unique ModelObject
+
     explicit Version(const Model& model);
 
     virtual ~Version() override = default;
