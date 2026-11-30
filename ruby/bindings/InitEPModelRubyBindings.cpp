@@ -95,12 +95,12 @@ namespace ruby {
     Init_openstudioepmodelschedulebase();
     rb_provide("openstudioepmodelschedulebase");
     rb_provide("openstudioepmodelschedulebase.so");
-    Init_openstudioepmodelspaceloadinstance();
-    rb_provide("openstudioepmodelspaceloadinstance");
-    rb_provide("openstudioepmodelspaceloadinstance.so");
     Init_openstudioepmodelspaceload();
     rb_provide("openstudioepmodelspaceload");
     rb_provide("openstudioepmodelspaceload.so");
+    Init_openstudioepmodelspaceloadinstance();
+    rb_provide("openstudioepmodelspaceloadinstance");
+    rb_provide("openstudioepmodelspaceloadinstance.so");
     Init_openstudioepmodelopaquematerial();
     rb_provide("openstudioepmodelopaquematerial");
     rb_provide("openstudioepmodelopaquematerial.so");

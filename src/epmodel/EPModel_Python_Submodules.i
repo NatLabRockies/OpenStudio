@@ -13,8 +13,8 @@
     from openstudioepmodelexteriorloadinstance import *
     from openstudioepmodelschedule import *
     from openstudioepmodelschedulebase import *
-    from openstudioepmodelspaceloadinstance import *
     from openstudioepmodelspaceload import *
+    from openstudioepmodelspaceloadinstance import *
     from openstudioepmodelmaterial import *
     from openstudioepmodelfenestrationmaterial import *
     from openstudioepmodelgaslayer import *

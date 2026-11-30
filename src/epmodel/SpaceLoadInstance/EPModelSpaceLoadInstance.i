@@ -7,6 +7,10 @@
 
 %include <epmodel/EPModel_Common_Include.i>
 %import <epmodel/EPModel.i>
+%import <epmodel/SpaceLoad/EPModelSpaceLoad.i>
+
+EPMODELOBJECT_WRAP(SpaceLoadInstance, <epmodel/SpaceLoadInstance/SpaceLoadInstance.hpp>, 0, 0)
+EPMODELOBJECT_WRAP(SpaceLoadDefinition, <epmodel/SpaceLoadDefinition/SpaceLoadDefinition.hpp>, 0, 0)
 
 EPMODELOBJECT_WRAP(ElectricEquipment, <epmodel/SpaceLoadInstance/ElectricEquipment.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(ElectricEquipmentITEAirCooled, <epmodel/SpaceLoadInstance/ElectricEquipmentITEAirCooled.hpp>, 0, 1)

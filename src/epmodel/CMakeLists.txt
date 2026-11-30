@@ -2176,6 +2176,9 @@ set(${target_name}_src
   SizingPeriod/DesignDay_Impl.hpp
   SizingPeriod/DesignDay.cpp
 
+  SpaceLoad/SpaceLoad.hpp
+  SpaceLoad/SpaceLoad_Impl.hpp
+  SpaceLoad/SpaceLoad.cpp
   SpaceLoad/SpaceInfiltrationDesignFlowRate.hpp
   SpaceLoad/SpaceInfiltrationDesignFlowRate_Impl.hpp
   SpaceLoad/SpaceInfiltrationDesignFlowRate.cpp
@@ -2186,6 +2189,13 @@ set(${target_name}_src
   SpaceLoad/SpaceInfiltrationFlowCoefficient_Impl.hpp
   SpaceLoad/SpaceInfiltrationFlowCoefficient.cpp
 
+  SpaceLoadDefinition/SpaceLoadDefinition.hpp
+  SpaceLoadDefinition/SpaceLoadDefinition_Impl.hpp
+  SpaceLoadDefinition/SpaceLoadDefinition.cpp
+
+  SpaceLoadInstance/SpaceLoadInstance.hpp
+  SpaceLoadInstance/SpaceLoadInstance_Impl.hpp
+  SpaceLoadInstance/SpaceLoadInstance.cpp
   SpaceLoadInstance/ElectricEquipment.hpp
   SpaceLoadInstance/ElectricEquipment_Impl.hpp
   SpaceLoadInstance/ElectricEquipment.cpp
