@@ -162,11 +162,11 @@ namespace epmodel {
     }
 
     bool ElectricEquipmentDefinition_Impl::setDesignLevel(double designLevel) {
-      if (designLevel < 0.0) {
+      // The IDD rejects invalid values; write the value first so nothing else changes on failure.
+      if (!setDouble(openstudio::ElectricEquipment_DefinitionFields::DesignLevel, designLevel)) {
         return false;
       }
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::DesignLevelCalculationMethod, "EquipmentLevel"));
-      OS_ASSERT(setDouble(openstudio::ElectricEquipment_DefinitionFields::DesignLevel, designLevel));
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::WattsperFloorArea, ""));
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::WattsperPerson, ""));
       return true;
@@ -180,12 +180,12 @@ namespace epmodel {
     }
 
     bool ElectricEquipmentDefinition_Impl::setWattsperSpaceFloorArea(double wattsperSpaceFloorArea) {
-      if (wattsperSpaceFloorArea < 0.0) {
+      // The IDD rejects invalid values; write the value first so nothing else changes on failure.
+      if (!setDouble(openstudio::ElectricEquipment_DefinitionFields::WattsperFloorArea, wattsperSpaceFloorArea)) {
         return false;
       }
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::DesignLevelCalculationMethod, "Watts/Area"));
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::DesignLevel, ""));
-      OS_ASSERT(setDouble(openstudio::ElectricEquipment_DefinitionFields::WattsperFloorArea, wattsperSpaceFloorArea));
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::WattsperPerson, ""));
       return true;
     }
@@ -198,13 +198,13 @@ namespace epmodel {
     }
 
     bool ElectricEquipmentDefinition_Impl::setWattsperPerson(double wattsperPerson) {
-      if (wattsperPerson < 0.0) {
+      // The IDD rejects invalid values; write the value first so nothing else changes on failure.
+      if (!setDouble(openstudio::ElectricEquipment_DefinitionFields::WattsperPerson, wattsperPerson)) {
         return false;
       }
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::DesignLevelCalculationMethod, "Watts/Person"));
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::DesignLevel, ""));
       OS_ASSERT(setString(openstudio::ElectricEquipment_DefinitionFields::WattsperFloorArea, ""));
-      OS_ASSERT(setDouble(openstudio::ElectricEquipment_DefinitionFields::WattsperPerson, wattsperPerson));
       return true;
     }
 
