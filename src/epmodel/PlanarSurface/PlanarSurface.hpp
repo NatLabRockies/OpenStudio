@@ -140,6 +140,16 @@ namespace epmodel {
     /** @name Queries */
     //@{
 
+    /** Find PlanarSurfaces within angular range, specified in degrees in the site coordinate system, an unset optional means no limit.
+     *  Values for degrees from North are between 0 and 360 and for degrees tilt they are between 0 and 180.
+     *  Note that maxDegreesFromNorth may be less than minDegreesFromNorth,
+     *  e.g. to search between NorthWest and NorthEast set minDegreesFromNorth = 315 and maxDegreesFromNorth = 45.
+     *  The value of maxDegreesTilt must be greater than or equal to minDegreesTilt.  A tolerance of one degree is applied by default. */
+    static std::vector<PlanarSurface> findPlanarSurfaces(const std::vector<PlanarSurface>& planarSurfaces,
+                                                         boost::optional<double> minDegreesFromNorth, boost::optional<double> maxDegreesFromNorth,
+                                                         boost::optional<double> minDegreesTilt, boost::optional<double> maxDegreesTilt,
+                                                         double tol = 1);
+
     /// Computes the surface's gross area (m^2).
     double grossArea() const;
 
