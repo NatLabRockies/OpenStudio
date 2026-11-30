@@ -8,6 +8,8 @@ set(${target_name}_src
   Model_Impl.hpp
   Model.cpp
   TestFailurePoint.hpp
+  HVACTemplates.hpp
+  HVACTemplates.cpp
 
   AirflowNetworkLinkage/AirflowNetworkDistributionLinkage.hpp
   AirflowNetworkLinkage/AirflowNetworkDistributionLinkage_Impl.hpp
