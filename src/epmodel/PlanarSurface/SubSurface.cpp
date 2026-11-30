@@ -4,13 +4,14 @@
 ***********************************************************************************************************************/
 
 #include "PlanarSurface/SubSurface.hpp"
-#include "ConstructionBase/ConstructionBase.hpp"
-#include "ConstructionBase/ConstructionBase_Impl.hpp"
 #include "PlanarSurface/SubSurface_Impl.hpp"
 
 #include "Model.hpp"
+#include "ConstructionBase/ConstructionBase.hpp"
+#include "ConstructionBase/ConstructionBase_Impl.hpp"
 #include "PlanarSurface/Surface.hpp"
 #include "PlanarSurface/Surface_Impl.hpp"
+#include "PlanarSurfaceGroup/PlanarSurfaceGroup.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "ResourceObject/WindowPropertyFrameAndDivider.hpp"
 #include "ResourceObject/WindowPropertyFrameAndDivider_Impl.hpp"
@@ -333,6 +334,10 @@ namespace epmodel {
       }
 
       return result;
+    }
+
+    boost::optional<PlanarSurfaceGroup> SubSurface_Impl::planarSurfaceGroup() const {
+      return boost::optional<PlanarSurfaceGroup>(this->space());
     }
 
     boost::optional<Space> SubSurface_Impl::space() const {

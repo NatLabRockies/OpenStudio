@@ -12,6 +12,7 @@
 
 #include "Model.hpp"
 #include "HVACComponent/ThermalZone.hpp"
+#include "PlanarSurfaceGroup/PlanarSurfaceGroup.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "PlanarSurfaceGroup/Space_Impl.hpp"
 #include "PlanarSurface/SubSurface.hpp"
@@ -401,6 +402,10 @@ namespace epmodel {
 
     void Surface_Impl::autocalculateNumberofVertices() {
       OS_ASSERT(setString(openstudio::BuildingSurface_DetailedFields::NumberofVertices, "Autocalculate"));
+    }
+
+    boost::optional<PlanarSurfaceGroup> Surface_Impl::planarSurfaceGroup() const {
+      return boost::optional<PlanarSurfaceGroup>(this->space());
     }
 
     boost::optional<Space> Surface_Impl::space() const {

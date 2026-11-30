@@ -26,6 +26,7 @@ class Vector3d;
 namespace epmodel {
 
   class ConstructionBase;
+  class PlanarSurfaceGroup;
   class Space;
 
   namespace detail {
@@ -104,6 +105,21 @@ namespace epmodel {
     /** @name Getters */
     //@{
 
+    /** Returns the construction EnergyPlus uses for this surface. That is the construction named on this surface if any, else the one
+     *  assigned by the ConstructionAssignmentSet of its Space, else by the Building's. For a Surface or SubSurface with an adjacent
+     *  surface, both sides are resolved together, as EnergyPlus does: see \ref constructionWithSearchDistance. */
+    boost::optional<ConstructionBase> construction() const;
+
+    /** Returns this surface's own construction along with where it was found: Explicit if named on this surface, Space if assigned by
+     *  its Space's ConstructionAssignmentSet, Building if assigned by the Building's. The adjacent surface, if any, is not considered. */
+    boost::optional<ConstructionWithSearchDistance> constructionWithSearchDistance() const;
+
+    /// Returns true if this surface does not name a construction, i.e. it is assigned by a ConstructionAssignmentSet, if any.
+    bool isConstructionDefaulted() const;
+
+    /// Returns the containing PlanarSurfaceGroup if available.
+    boost::optional<PlanarSurfaceGroup> planarSurfaceGroup() const;
+
     /// Returns the containing Space if available.
     boost::optional<Space> space() const;
 
@@ -116,18 +132,6 @@ namespace epmodel {
 
     /// Sets the vertices.
     bool setVertices(const std::vector<Point3d>& vertices);
-
-    /** Returns the construction EnergyPlus uses for this surface. That is the construction named on this surface if any, else the one
-     *  assigned by the ConstructionAssignmentSet of its Space, else by the Building's. For a Surface or SubSurface with an adjacent
-     *  surface, both sides are resolved together, as EnergyPlus does: see \ref constructionWithSearchDistance. */
-    boost::optional<ConstructionBase> construction() const;
-
-    /** Returns this surface's own construction along with where it was found: Explicit if named on this surface, Space if assigned by
-     *  its Space's ConstructionAssignmentSet, Building if assigned by the Building's. The adjacent surface, if any, is not considered. */
-    boost::optional<ConstructionWithSearchDistance> constructionWithSearchDistance() const;
-
-    /// Returns true if this surface does not name a construction, i.e. it is assigned by a ConstructionAssignmentSet, if any.
-    bool isConstructionDefaulted() const;
 
     bool setConstruction(const ConstructionBase& construction);
     void resetConstruction();

@@ -128,6 +128,10 @@ namespace epmodel {
     return getImpl<detail::PlanarSurface_Impl>()->reverseEqualVertices(other);
   }
 
+  boost::optional<PlanarSurfaceGroup> PlanarSurface::planarSurfaceGroup() const {
+    return getImpl<detail::PlanarSurface_Impl>()->planarSurfaceGroup();
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
