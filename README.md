@@ -7,6 +7,8 @@ The OpenStudio SDK allows building researchers and software developers to quickl
 
 More information and documentation is available at the [OpenStudio website](https://www.openstudio.net/). User support is available via the community moderated question and answer resource [unmethours.com](https://unmethours.com/questions/).
 
+Measures are programs that run with your user's access. Before running a model or measure from someone else, see [SECURITY.md](SECURITY.md).
+
 ## Installation Notes (macOS)
 
 For development builds (artifacts downloaded from GitHub Actions), you may encounter a "Damaged" error or "Unidentified Developer" warning on macOS, especially on Apple Silicon (ARM) machines. This is because these builds are not notarized by Apple.
