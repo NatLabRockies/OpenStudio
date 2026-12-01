@@ -105,7 +105,7 @@ namespace epmodel {
      *    itself) uses the adiabatic surface construction; anything else (Surface, Zone, Space, OtherSideConditionsModel) uses the interior
      *    assignments. Then by Surface Type: Floor, Wall, or Roof and Ceiling for the roof ceiling slot.
      *  - SubSurface: exterior assignments if its base surface's Outside Boundary Condition is Outdoors or OtherSideCoefficients, interior
-     *    assignments otherwise, then by Surface Type. Window uses the fixed window slot.
+     *    assignments otherwise, then by Surface Type.
      *  - InteriorPartitionSurface: the interior partition construction. */
     boost::optional<ConstructionBase> getDefaultConstruction(const PlanarSurface& planarSurface) const;
 

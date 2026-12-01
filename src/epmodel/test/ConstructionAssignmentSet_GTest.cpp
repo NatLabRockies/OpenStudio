@@ -521,12 +521,10 @@ TEST_F(EPModelFixture, ConstructionAssignmentSet_GetDefaultConstruction_SubSurfa
   ASSERT_TRUE(surface.setOutsideBoundaryCondition("Outdoors"));
   ASSERT_TRUE(subSurface.setSurface(surface));
 
-  // Window is kept for backward compatibility and uses the fixed window slot
   for (const std::string type :
-       {"Window", "FixedWindow", "OperableWindow", "Door", "GlassDoor", "Skylight", "TubularDaylightDome", "TubularDaylightDiffuser"}) {
+       {"FixedWindow", "OperableWindow", "Door", "GlassDoor", "OverheadDoor", "Skylight", "TubularDaylightDome", "TubularDaylightDiffuser"}) {
     ASSERT_TRUE(subSurface.setSubSurfaceType(type)) << type;
-    const std::string expectedSlot = (type == "Window") ? "FixedWindow" : type;
-    EXPECT_EQ("Exterior " + expectedSlot, defaultConstructionName(set, subSurface)) << type;
+    EXPECT_EQ("Exterior " + type, defaultConstructionName(set, subSurface)) << type;
   }
 
   // The base surface's Outside Boundary Condition picks exterior or interior, anything but Outdoors and OtherSideCoefficients is interior
@@ -548,6 +546,58 @@ TEST_F(EPModelFixture, ConstructionAssignmentSet_GetDefaultConstruction_SubSurfa
   EXPECT_TRUE(subSurface.handle().isNull());
   EXPECT_TRUE(surface.subSurfaces().empty());
   EXPECT_EQ("Adiabatic", defaultConstructionName(set, surface));
+}
+
+TEST_F(EPModelFixture, ConstructionAssignmentSet_GetDefaultConstruction_InferredSubSurfaceType) {
+  Model model;
+  ConstructionAssignmentSet set(model);
+  ASSERT_TRUE(set.setExteriorSubSurfaceConstructionAssignments(subSurfaceConstructionAssignments(model, "Exterior")));
+
+  // Openings created from vertices get Model's inferred types, so they pick the matching slot
+  Surface roof({{0.0, 10.0, 3.0}, {0.0, 0.0, 3.0}, {10.0, 0.0, 3.0}, {10.0, 10.0, 3.0}}, model);
+  ASSERT_TRUE(roof.setSurfaceType("Roof"));
+  ASSERT_TRUE(roof.setOutsideBoundaryCondition("Outdoors"));
+  SubSurface skylight({{2.0, 4.0, 3.0}, {2.0, 2.0, 3.0}, {4.0, 2.0, 3.0}, {4.0, 4.0, 3.0}}, model);
+  EXPECT_EQ("Skylight", skylight.subSurfaceType());
+  ASSERT_TRUE(skylight.setSurface(roof));
+  EXPECT_EQ("Skylight", skylight.subSurfaceType());
+  EXPECT_TRUE(skylight.isSkylight());
+  EXPECT_EQ("Exterior Skylight", defaultConstructionName(set, skylight));
+
+  // Inferred from the base surface too
+  skylight.assignDefaultSubSurfaceType();
+  EXPECT_EQ("Skylight", skylight.subSurfaceType());
+
+  Surface wall(wallVertices, model);
+  ASSERT_TRUE(wall.setSurfaceType("Wall"));
+  ASSERT_TRUE(wall.setOutsideBoundaryCondition("Outdoors"));
+  SubSurface window(windowVertices, model);
+  EXPECT_EQ("FixedWindow", window.subSurfaceType());
+  ASSERT_TRUE(window.setSurface(wall));
+  EXPECT_EQ("FixedWindow", window.subSurfaceType());
+  EXPECT_FALSE(window.isSkylight());
+  EXPECT_EQ("Exterior FixedWindow", defaultConstructionName(set, window));
+
+  SubSurface door({{6.0, 0.0, 2.0}, {6.0, 0.0, 0.0}, {7.0, 0.0, 0.0}, {7.0, 0.0, 2.0}}, model);
+  ASSERT_TRUE(door.setSurface(wall));
+  door.assignDefaultSubSurfaceType();
+  EXPECT_EQ("Door", door.subSurfaceType());
+  EXPECT_EQ("Exterior Door", defaultConstructionName(set, door));
+
+  // With only the skylight slot set, the skylight still gets it and the window gets nothing
+  ASSERT_TRUE(set.exteriorSubSurfaceConstructionAssignments());
+  auto assignments = set.exteriorSubSurfaceConstructionAssignments().get();
+  assignments.resetFixedWindowConstruction();
+  EXPECT_EQ("Exterior Skylight", defaultConstructionName(set, skylight));
+  EXPECT_FALSE(set.getDefaultConstruction(window));
+
+  // setWindowToWallRatio refuses a wall with a door, and replaces the inferred FixedWindow
+  EXPECT_FALSE(wall.setWindowToWallRatio(0.4));
+  door.remove();
+  auto newWindow_ = wall.setWindowToWallRatio(0.4);
+  ASSERT_TRUE(newWindow_);
+  EXPECT_TRUE(window.handle().isNull());
+  EXPECT_EQ("FixedWindow", newWindow_->subSurfaceType());
 }
 
 TEST_F(EPModelFixture, ConstructionAssignmentSet_GetDefaultConstruction_InteriorPartitionSurface) {

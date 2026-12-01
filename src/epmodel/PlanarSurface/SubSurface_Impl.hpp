@@ -67,6 +67,8 @@ namespace epmodel {
 
       bool isSkylight() const;
 
+      void doCanonicalize(LoadContext& context) override;
+
       boost::optional<Surface> surface() const;
       bool setSurface(const Surface& surface);
 

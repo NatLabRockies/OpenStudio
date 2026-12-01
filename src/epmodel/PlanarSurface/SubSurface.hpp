@@ -30,6 +30,12 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-thermal-zone-description-geometry.html#fenestrationsurfacedetailed,FenestrationSurface:Detailed}
    *
+   * \par Important behavior
+   * The Surface Type field takes the OpenStudio sub-surface types (FixedWindow, OperableWindow, Skylight, Door, GlassDoor,
+   * OverheadDoor, TubularDaylightDome, TubularDaylightDiffuser). The legacy EnergyPlus <code>Window</code> key is only accepted on load,
+   * where it is canonicalized to Skylight if the tilt is below 60 or above 179 degrees and to FixedWindow otherwise; setSubSurfaceType
+   * rejects it. When the type is inferred from the vertices and base surface, the same rules as Model apply.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::SubSurface</code>. <b>Not yet available:</b>
    * Model shading-control and several surface-property/window-geometry relationship methods. EPModel exposes geometry,
@@ -114,7 +120,7 @@ namespace epmodel {
     // Gets the total area of the divider
     double dividerArea() const;
 
-    /** Returns true if this sub-surface is a skylight (type "Window" with tilt < 60deg or > 179deg). */
+    /** Returns true if subSurfaceType() is Skylight. */
     bool isSkylight() const;
 
    protected:

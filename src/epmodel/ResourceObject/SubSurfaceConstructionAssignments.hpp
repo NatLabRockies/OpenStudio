@@ -31,7 +31,8 @@ namespace epmodel {
    * \epobject{group-surface-construction-elements.html#subsurfaceconstructionassignments,SubSurfaceConstructionAssignments}
    *
    * \par Important behavior
-   * EnergyPlus resolves the generic <code>Window</code> sub-surface type through the fixed-window construction.
+   * EnergyPlus resolves the legacy <code>Window</code> sub-surface type through the fixed-window construction. EPModel never stores
+   * Window: on load it is canonicalized to Skylight or FixedWindow by tilt, see SubSurface.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::DefaultSubSurfaceConstructions</code>.

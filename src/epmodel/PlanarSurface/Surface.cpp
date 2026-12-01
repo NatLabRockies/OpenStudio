@@ -492,7 +492,7 @@ namespace epmodel {
 
       // surface cannot have non-window sub surfaces
       for (const SubSurface& subSurface : subSurfaces()) {
-        if (!istringEqual(subSurface.subSurfaceType(), "Window")) {
+        if (!istringEqual(subSurface.subSurfaceType(), "FixedWindow") && !istringEqual(subSurface.subSurfaceType(), "OperableWindow")) {
           return boost::none;
         }
       }
@@ -522,7 +522,7 @@ namespace epmodel {
 
       // everything ok, remove all windows
       for (SubSurface& subSurface : subSurfaces()) {
-        if (istringEqual(subSurface.subSurfaceType(), "Window")) {
+        if (istringEqual(subSurface.subSurfaceType(), "FixedWindow") || istringEqual(subSurface.subSurfaceType(), "OperableWindow")) {
           subSurface.remove();
         }
       }

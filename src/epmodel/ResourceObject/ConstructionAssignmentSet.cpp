@@ -285,7 +285,7 @@ namespace epmodel {
           return boost::none;
         }
         const std::string subSurfaceType = subSurface_->subSurfaceType();
-        if (istringEqual("Window", subSurfaceType) || istringEqual("FixedWindow", subSurfaceType)) {
+        if (istringEqual("FixedWindow", subSurfaceType)) {
           return subSurfaceConstructions_->fixedWindowConstruction();
         }
         if (istringEqual("OperableWindow", subSurfaceType)) {
