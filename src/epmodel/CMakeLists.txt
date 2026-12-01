@@ -2231,6 +2231,9 @@ set(${target_name}_src
   SpaceLoadDefinition/OtherEquipmentDefinition.hpp
   SpaceLoadDefinition/OtherEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/OtherEquipmentDefinition.cpp
+  SpaceLoadDefinition/PeopleDefinition.hpp
+  SpaceLoadDefinition/PeopleDefinition_Impl.hpp
+  SpaceLoadDefinition/PeopleDefinition.cpp
   SpaceLoadDefinition/SteamEquipmentDefinition.hpp
   SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/SteamEquipmentDefinition.cpp
@@ -2253,6 +2256,9 @@ set(${target_name}_src
   SpaceLoadInstance/OtherEquipmentInstance.hpp
   SpaceLoadInstance/OtherEquipmentInstance_Impl.hpp
   SpaceLoadInstance/OtherEquipmentInstance.cpp
+  SpaceLoadInstance/PeopleInstance.hpp
+  SpaceLoadInstance/PeopleInstance_Impl.hpp
+  SpaceLoadInstance/PeopleInstance.cpp
   SpaceLoadInstance/SteamEquipmentInstance.hpp
   SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp
   SpaceLoadInstance/SteamEquipmentInstance.cpp
@@ -3471,6 +3477,7 @@ set(${target_name}_test_src
   test/ParametricRunControl_GTest.cpp
   test/ParametricSetValueForRun_GTest.cpp
   test/People_GTest.cpp
+  test/PeopleInstance_GTest.cpp
   test/PerformancePrecisionTradeoffs_GTest.cpp
   test/PhotovoltaicPerformanceSandia_GTest.cpp
   test/PhotovoltaicPerformanceSimple_GTest.cpp

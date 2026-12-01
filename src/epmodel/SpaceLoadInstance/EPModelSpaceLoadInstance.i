@@ -27,6 +27,9 @@ EPMODELOBJECT_WRAP(LightsInstance, <epmodel/SpaceLoadInstance/LightsInstance.hpp
 EPMODELOBJECT_WRAP(OtherEquipmentDefinition, <epmodel/SpaceLoadDefinition/OtherEquipmentDefinition.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(OtherEquipmentInstance, <epmodel/SpaceLoadInstance/OtherEquipmentInstance.hpp>, 0, 1)
 
+EPMODELOBJECT_WRAP(PeopleDefinition, <epmodel/SpaceLoadDefinition/PeopleDefinition.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(PeopleInstance, <epmodel/SpaceLoadInstance/PeopleInstance.hpp>, 0, 1)
+
 EPMODELOBJECT_WRAP(SteamEquipmentDefinition, <epmodel/SpaceLoadDefinition/SteamEquipmentDefinition.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(SteamEquipmentInstance, <epmodel/SpaceLoadInstance/SteamEquipmentInstance.hpp>, 0, 1)
 
