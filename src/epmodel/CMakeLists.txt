@@ -2222,6 +2222,9 @@ set(${target_name}_src
   SpaceLoadDefinition/HotWaterEquipmentDefinition.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition.cpp
+  SpaceLoadDefinition/SteamEquipmentDefinition.hpp
+  SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/SteamEquipmentDefinition.cpp
 
   SpaceLoadInstance/SpaceLoadInstance.hpp
   SpaceLoadInstance/SpaceLoadInstance_Impl.hpp
@@ -2232,6 +2235,9 @@ set(${target_name}_src
   SpaceLoadInstance/HotWaterEquipmentInstance.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance.cpp
+  SpaceLoadInstance/SteamEquipmentInstance.hpp
+  SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/SteamEquipmentInstance.cpp
   SpaceLoadInstance/WaterUseEquipment.hpp
   SpaceLoadInstance/WaterUseEquipment_Impl.hpp
   SpaceLoadInstance/WaterUseEquipment.cpp
@@ -3614,6 +3620,7 @@ set(${target_name}_test_src
   test/StandardGlazing_GTest.cpp
   test/StandardOpaqueMaterial_GTest.cpp
   test/SteamEquipment_GTest.cpp
+  test/SteamEquipmentInstance_GTest.cpp
   test/SubSurface_GTest.cpp
   test/SubSurfaceConstructionAssignments_GTest.cpp
   test/Surface_GTest.cpp

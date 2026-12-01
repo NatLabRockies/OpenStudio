@@ -693,8 +693,10 @@
 #include "SpaceLoad/People_Impl.hpp"
 #include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
 #include "OpaqueMaterial/StandardOpaqueMaterial_Impl.hpp"
 #include "OpaqueMaterial/AirGap_Impl.hpp"
@@ -2215,6 +2217,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceList, SpaceList_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment_Instance, SteamEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SubSurfaceConstructionAssignments, SubSurfaceConstructionAssignments_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SurfaceConstructionAssignments, SurfaceConstructionAssignments_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SurfaceContaminantSourceAndSink_Generic_BoundaryLayerDiffusion,
@@ -3173,6 +3177,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceList, SpaceList_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment_Instance, SteamEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SubSurfaceConstructionAssignments, SubSurfaceConstructionAssignments_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SurfaceConstructionAssignments, SurfaceConstructionAssignments_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SurfaceContaminantSourceAndSink_Generic_BoundaryLayerDiffusion,
