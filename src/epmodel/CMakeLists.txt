@@ -2219,6 +2219,9 @@ set(${target_name}_src
   SpaceLoadDefinition/ElectricEquipmentDefinition.hpp
   SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/ElectricEquipmentDefinition.cpp
+  SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition.hpp
+  SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition_Impl.hpp
+  SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition.cpp
   SpaceLoadDefinition/GasEquipmentDefinition.hpp
   SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/GasEquipmentDefinition.cpp
@@ -2244,6 +2247,9 @@ set(${target_name}_src
   SpaceLoadInstance/ElectricEquipmentInstance.hpp
   SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp
   SpaceLoadInstance/ElectricEquipmentInstance.cpp
+  SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance.hpp
+  SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance_Impl.hpp
+  SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance.cpp
   SpaceLoadInstance/GasEquipmentInstance.hpp
   SpaceLoadInstance/GasEquipmentInstance_Impl.hpp
   SpaceLoadInstance/GasEquipmentInstance.cpp
@@ -3207,6 +3213,7 @@ set(${target_name}_test_src
   test/ElectricEquipment_GTest.cpp
   test/ElectricEquipmentInstance_GTest.cpp
   test/ElectricEquipmentITEAirCooled_GTest.cpp
+  test/ElectricEquipmentITEAirCooledInstance_GTest.cpp
   test/ElectricLoadCenterDistribution_GTest.cpp
   test/ElectricLoadCenterInverterFunctionOfPower_GTest.cpp
   test/ElectricLoadCenterInverterLookUpTable_GTest.cpp

@@ -692,6 +692,7 @@
 #include "SpaceLoad/Lights_Impl.hpp"
 #include "SpaceLoad/People_Impl.hpp"
 #include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/LightsDefinition_Impl.hpp"
@@ -699,6 +700,7 @@
 #include "SpaceLoadDefinition/PeopleDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance_Impl.hpp"
 #include "SpaceLoadInstance/GasEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/LightsInstance_Impl.hpp"
@@ -1760,6 +1762,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_Definition, ElectricEquipmentDefinition_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_Instance, ElectricEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled, ElectricEquipmentITEAirCooled_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Definition, ElectricEquipmentITEAirCooledDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Instance, ElectricEquipmentITEAirCooledInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Distribution, ElectricLoadCenterDistribution_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_FunctionOfPower, ElectricLoadCenterInverterFunctionOfPower_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_LookUpTable, ElectricLoadCenterInverterLookUpTable_Impl);
@@ -2719,6 +2723,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_Definition, ElectricEquipmentDefinition_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_Instance, ElectricEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled, ElectricEquipmentITEAirCooled_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Definition, ElectricEquipmentITEAirCooledDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Instance, ElectricEquipmentITEAirCooledInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Distribution, ElectricLoadCenterDistribution_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_FunctionOfPower, ElectricLoadCenterInverterFunctionOfPower_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_LookUpTable, ElectricLoadCenterInverterLookUpTable_Impl);

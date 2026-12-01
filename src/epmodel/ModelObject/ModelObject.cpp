@@ -81,7 +81,7 @@ namespace epmodel {
     static constexpr double kNoUpper = std::numeric_limits<double>::infinity();
 
     const ScheduleTypeSpec* findScheduleTypeSpec(const std::string& className, const std::string& scheduleDisplayName) {
-      static constexpr std::array<ScheduleTypeSpec, 228> specs{{
+      static constexpr std::array<ScheduleTypeSpec, 232> specs{{
         {"AirLoopHVAC", "Availability Manager Scheduled On", false, true, "Availability", 0.0, 1.0},
         {"AirLoopHVACDedicatedOutdoorAirSystem", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
         {"AirConditionerVariableRefrigerantFlow", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
@@ -94,6 +94,10 @@ namespace epmodel {
         {"ControllerMechanicalVentilation", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
         {"DesignSpecificationOutdoorAir", "Outdoor Air Flow Rate", true, true, "", 0.0, 1.0},
         {"ElectricEquipmentInstance", "Electric Equipment", true, false, "", 0.0, 1.0},
+        {"ElectricEquipmentITEAirCooledDefinition", "Supply Temperature Difference Schedule", true, true, "Temperature", 0.0, kNoUpper},
+        {"ElectricEquipmentITEAirCooledDefinition", "Return Temperature Difference Schedule", true, true, "Temperature", kNoLower, 0.0},
+        {"ElectricEquipmentITEAirCooledInstance", "Design Power Input", true, false, "", 0.0, 1.0},
+        {"ElectricEquipmentITEAirCooledInstance", "CPU Loading", true, false, "", 0.0, 1.0},
         {"GasEquipmentInstance", "Gas Equipment", true, false, "", 0.0, 1.0},
         {"HotWaterEquipmentInstance", "Hot Water Equipment", true, false, "", 0.0, 1.0},
         {"LightsInstance", "Lighting", true, false, "", 0.0, 1.0},

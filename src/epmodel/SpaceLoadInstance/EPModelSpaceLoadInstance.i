@@ -15,6 +15,9 @@ EPMODELOBJECT_WRAP(SpaceLoadDefinition, <epmodel/SpaceLoadDefinition/SpaceLoadDe
 EPMODELOBJECT_WRAP(ElectricEquipmentDefinition, <epmodel/SpaceLoadDefinition/ElectricEquipmentDefinition.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(ElectricEquipmentInstance, <epmodel/SpaceLoadInstance/ElectricEquipmentInstance.hpp>, 0, 1)
 
+EPMODELOBJECT_WRAP(ElectricEquipmentITEAirCooledDefinition, <epmodel/SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(ElectricEquipmentITEAirCooledInstance, <epmodel/SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance.hpp>, 0, 1)
+
 EPMODELOBJECT_WRAP(GasEquipmentDefinition, <epmodel/SpaceLoadDefinition/GasEquipmentDefinition.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(GasEquipmentInstance, <epmodel/SpaceLoadInstance/GasEquipmentInstance.hpp>, 0, 1)
 
