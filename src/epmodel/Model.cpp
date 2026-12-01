@@ -694,11 +694,13 @@
 #include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/LightsDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/OtherEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/GasEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/LightsInstance_Impl.hpp"
 #include "SpaceLoadInstance/OtherEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
@@ -1975,6 +1977,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::LifeCycleCost_UseAdjustment, LifeCycleCostUseAdjustment_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::LifeCycleCost_UsePriceEscalation, LifeCycleCostUsePriceEscalation_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Lights, Lights_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Lights_Definition, LightsDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Lights_Instance, LightsInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::LoadProfile_Plant, LoadProfilePlant_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Material, StandardOpaqueMaterial_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::MaterialProperty_GlazingSpectralData, MaterialPropertyGlazingSpectralData_Impl);
@@ -2934,6 +2938,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::LifeCycleCost_UseAdjustment, LifeCycleCostUseAdjustment_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::LifeCycleCost_UsePriceEscalation, LifeCycleCostUsePriceEscalation_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Lights, Lights_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Lights_Definition, LightsDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Lights_Instance, LightsInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::LoadProfile_Plant, LoadProfilePlant_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Material, StandardOpaqueMaterial_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::MaterialProperty_GlazingSpectralData, MaterialPropertyGlazingSpectralData_Impl);

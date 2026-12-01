@@ -21,6 +21,9 @@ EPMODELOBJECT_WRAP(GasEquipmentInstance, <epmodel/SpaceLoadInstance/GasEquipment
 EPMODELOBJECT_WRAP(HotWaterEquipmentDefinition, <epmodel/SpaceLoadDefinition/HotWaterEquipmentDefinition.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(HotWaterEquipmentInstance, <epmodel/SpaceLoadInstance/HotWaterEquipmentInstance.hpp>, 0, 1)
 
+EPMODELOBJECT_WRAP(LightsDefinition, <epmodel/SpaceLoadDefinition/LightsDefinition.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(LightsInstance, <epmodel/SpaceLoadInstance/LightsInstance.hpp>, 0, 1)
+
 EPMODELOBJECT_WRAP(OtherEquipmentDefinition, <epmodel/SpaceLoadDefinition/OtherEquipmentDefinition.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(OtherEquipmentInstance, <epmodel/SpaceLoadInstance/OtherEquipmentInstance.hpp>, 0, 1)
 

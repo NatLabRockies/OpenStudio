@@ -2225,6 +2225,9 @@ set(${target_name}_src
   SpaceLoadDefinition/HotWaterEquipmentDefinition.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition.cpp
+  SpaceLoadDefinition/LightsDefinition.hpp
+  SpaceLoadDefinition/LightsDefinition_Impl.hpp
+  SpaceLoadDefinition/LightsDefinition.cpp
   SpaceLoadDefinition/OtherEquipmentDefinition.hpp
   SpaceLoadDefinition/OtherEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/OtherEquipmentDefinition.cpp
@@ -2244,6 +2247,9 @@ set(${target_name}_src
   SpaceLoadInstance/HotWaterEquipmentInstance.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance.cpp
+  SpaceLoadInstance/LightsInstance.hpp
+  SpaceLoadInstance/LightsInstance_Impl.hpp
+  SpaceLoadInstance/LightsInstance.cpp
   SpaceLoadInstance/OtherEquipmentInstance.hpp
   SpaceLoadInstance/OtherEquipmentInstance_Impl.hpp
   SpaceLoadInstance/OtherEquipmentInstance.cpp
@@ -3405,6 +3411,7 @@ set(${target_name}_test_src
   test/LifeCycleCostUseAdjustment_GTest.cpp
   test/LifeCycleCostUsePriceEscalation_GTest.cpp
   test/Lights_GTest.cpp
+  test/LightsInstance_GTest.cpp
   test/LoadProfilePlant_GTest.cpp
   test/MasslessOpaqueMaterial_GTest.cpp
   test/MaterialPropertyGlazingSpectralData_GTest.cpp
