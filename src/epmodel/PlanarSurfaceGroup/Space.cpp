@@ -13,6 +13,14 @@
 #include "PlanarSurface/Surface_Impl.hpp"
 #include "PlanarSurface/SubSurface.hpp"
 #include "PlanarSurface/SubSurface_Impl.hpp"
+#include "ResourceObject/ConstructionAssignmentSet.hpp"
+#include "ResourceObject/ConstructionAssignmentSet_Impl.hpp"
+#include "ConstructionBase/ConstructionBase.hpp"
+#include "ConstructionBase/ConstructionBase_Impl.hpp"
+#include "ParentObject/Building.hpp"
+#include "ParentObject/Building_Impl.hpp"
+#include "PlanarSurface/PlanarSurface.hpp"
+#include "PlanarSurface/PlanarSurface_Impl.hpp"
 #include "ResourceObject/DesignSpecificationOutdoorAir.hpp"
 #include "ResourceObject/DesignSpecificationOutdoorAir_Impl.hpp"
 #include "ModelObject/BuildingStory.hpp"
@@ -239,6 +247,26 @@ namespace epmodel {
 
   bool Space::setDesignSpecificationOutdoorAir(const DesignSpecificationOutdoorAir& designSpecificationOutdoorAir) {
     return getImpl<detail::Space_Impl>()->setDesignSpecificationOutdoorAir(designSpecificationOutdoorAir);
+  }
+
+  boost::optional<ConstructionAssignmentSet> Space::constructionAssignmentSet() const {
+    return getImpl<detail::Space_Impl>()->constructionAssignmentSet();
+  }
+
+  bool Space::setConstructionAssignmentSet(const ConstructionAssignmentSet& constructionAssignmentSet) {
+    return getImpl<detail::Space_Impl>()->setConstructionAssignmentSet(constructionAssignmentSet);
+  }
+
+  void Space::resetConstructionAssignmentSet() {
+    getImpl<detail::Space_Impl>()->resetConstructionAssignmentSet();
+  }
+
+  boost::optional<ConstructionBase> Space::getDefaultConstruction(const PlanarSurface& planarSurface) const {
+    return getImpl<detail::Space_Impl>()->getDefaultConstruction(planarSurface);
+  }
+
+  boost::optional<ConstructionWithSearchDistance> Space::getDefaultConstructionWithSearchDistance(const PlanarSurface& planarSurface) const {
+    return getImpl<detail::Space_Impl>()->getDefaultConstructionWithSearchDistance(planarSurface);
   }
 
   std::vector<Surface> Space::surfaces() const {
@@ -709,6 +737,42 @@ namespace epmodel {
       removeSpaceFromAllListsExcept(thisSpace, targetList.handle());
       syncAllAirLoopCMVEntries(model());
       return true;
+    }
+
+    boost::optional<ConstructionAssignmentSet> Space_Impl::constructionAssignmentSet() const {
+      return getObject<ModelObject>().getModelObjectTarget<ConstructionAssignmentSet>(openstudio::SpaceFields::ConstructionAssignmentSetName);
+    }
+
+    bool Space_Impl::setConstructionAssignmentSet(const ConstructionAssignmentSet& constructionAssignmentSet) {
+      return setPointer(openstudio::SpaceFields::ConstructionAssignmentSetName, constructionAssignmentSet.handle());
+    }
+
+    void Space_Impl::resetConstructionAssignmentSet() {
+      OS_ASSERT(setString(openstudio::SpaceFields::ConstructionAssignmentSetName, ""));
+    }
+
+    boost::optional<ConstructionBase> Space_Impl::getDefaultConstruction(const PlanarSurface& planarSurface) const {
+      if (auto cwsd_ = getDefaultConstructionWithSearchDistance(planarSurface)) {
+        return cwsd_->construction;
+      }
+      return boost::none;
+    }
+
+    // Mirrors EnergyPlus' ConstructionAssignments::constructionWithSearchDistance, past the surface's own construction
+    boost::optional<ConstructionWithSearchDistance> Space_Impl::getDefaultConstructionWithSearchDistance(const PlanarSurface& planarSurface) const {
+      if (auto cas_ = constructionAssignmentSet()) {
+        if (auto construction_ = cas_->getDefaultConstruction(planarSurface)) {
+          return ConstructionWithSearchDistance{SearchDistanceType::Space, *construction_};
+        }
+      }
+      if (auto building_ = model().getOptionalUniqueModelObject<Building>()) {
+        if (auto cas_ = building_->constructionAssignmentSet()) {
+          if (auto construction_ = cas_->getDefaultConstruction(planarSurface)) {
+            return ConstructionWithSearchDistance{SearchDistanceType::Building, *construction_};
+          }
+        }
+      }
+      return boost::none;
     }
 
     Polyhedron Space_Impl::polyhedron() const {

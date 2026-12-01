@@ -6,12 +6,20 @@
 #include "PlanarSurface/PlanarSurface.hpp"
 #include "PlanarSurface/PlanarSurface_Impl.hpp"
 #include "ConstructionBase/ConstructionBase.hpp"
+#include "ConstructionBase/ConstructionBase_Impl.hpp"
 
+#include "LayeredConstruction/LayeredConstruction.hpp"
+#include "LayeredConstruction/LayeredConstruction_Impl.hpp"
 #include "Model.hpp"
 #include "ModelObject.hpp"
 #include "PlanarSurface/SubSurface.hpp"
 #include "PlanarSurface/SubSurface_Impl.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
+#include "PlanarSurfaceGroup/Space_Impl.hpp"
+#include "ParentObject/Building.hpp"
+#include "ParentObject/Building_Impl.hpp"
+#include "ResourceObject/ConstructionAssignmentSet.hpp"
+#include "ResourceObject/ConstructionAssignmentSet_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/core/Logger.hpp>
@@ -26,8 +34,14 @@
 
 #include <boost/math/constants/constants.hpp>
 
+#include <algorithm>
+#include <utility>
+
 namespace openstudio {
 namespace epmodel {
+
+  ConstructionWithSearchDistance::ConstructionWithSearchDistance(SearchDistanceType searchDistance, ConstructionBase construction)
+    : searchDistance(std::move(searchDistance)), construction(std::move(construction)) {}
 
   PlanarSurface::PlanarSurface(IddObjectType type, const Model& model, bool fastName, bool isTransient)
     : ParentObject(type, model, fastName, isTransient) {}
@@ -48,6 +62,14 @@ namespace epmodel {
 
   boost::optional<ConstructionBase> PlanarSurface::construction() const {
     return getImpl<detail::PlanarSurface_Impl>()->construction();
+  }
+
+  boost::optional<ConstructionWithSearchDistance> PlanarSurface::constructionWithSearchDistance() const {
+    return getImpl<detail::PlanarSurface_Impl>()->constructionWithSearchDistance();
+  }
+
+  bool PlanarSurface::isConstructionDefaulted() const {
+    return getImpl<detail::PlanarSurface_Impl>()->isConstructionDefaulted();
   }
 
   bool PlanarSurface::setConstruction(const ConstructionBase& construction) {
@@ -155,6 +177,69 @@ namespace epmodel {
 
       clearCachedVariables();
       return true;
+    }
+
+    boost::optional<ConstructionBase> PlanarSurface_Impl::construction() const {
+      if (auto cwsd_ = constructionWithSearchDistance()) {
+        return cwsd_->construction;
+      }
+      return boost::none;
+    }
+
+    boost::optional<ConstructionWithSearchDistance> PlanarSurface_Impl::defaultConstructionWithSearchDistance() const {
+      const auto planarSurface = getObject<PlanarSurface>();
+      if (auto space_ = space()) {
+        return space_->getDefaultConstructionWithSearchDistance(planarSurface);
+      }
+      if (auto building_ = model().getOptionalUniqueModelObject<Building>()) {
+        if (auto cas_ = building_->constructionAssignmentSet()) {
+          if (auto construction_ = cas_->getDefaultConstruction(planarSurface)) {
+            return ConstructionWithSearchDistance{SearchDistanceType::Building, *construction_};
+          }
+        }
+      }
+      return boost::none;
+    }
+
+    boost::optional<ConstructionBase> PlanarSurface_Impl::resolveAdjacentConstruction(
+      const PlanarSurface& planarSurface, const boost::optional<ConstructionWithSearchDistance>& thisCWSD, const PlanarSurface& adjacentPlanarSurface,
+      const boost::optional<ConstructionWithSearchDistance>& adjacentCWSD) {
+      if (!thisCWSD) {
+        if (!adjacentCWSD) {
+          return boost::none;
+        }
+        // EnergyPlus uses the reverse of the adjacent construction
+        return adjacentCWSD->construction;
+      }
+      if (!adjacentCWSD) {
+        return thisCWSD->construction;
+      }
+
+      const ConstructionBase& thisConstruction = thisCWSD->construction;
+      const ConstructionBase& adjacentConstruction = adjacentCWSD->construction;
+      if (thisConstruction.handle() == adjacentConstruction.handle()) {
+        return thisConstruction;
+      }
+
+      // Different constructions that are already mirror-images of each other: each side keeps its own, regardless of search distance
+      auto thisLayered_ = thisConstruction.optionalCast<LayeredConstruction>();
+      auto adjacentLayered_ = adjacentConstruction.optionalCast<LayeredConstruction>();
+      if (thisLayered_ && adjacentLayered_ && thisLayered_->reverseEqualLayers(*adjacentLayered_)) {
+        return thisConstruction;
+      }
+
+      if (thisCWSD->searchDistance < adjacentCWSD->searchDistance) {
+        return thisConstruction;
+      }
+      if (thisCWSD->searchDistance > adjacentCWSD->searchDistance) {
+        // EnergyPlus uses the reverse of the adjacent construction
+        return adjacentConstruction;
+      }
+
+      LOG(Warn, planarSurface.briefDescription() << " and its adjacent " << adjacentPlanarSurface.briefDescription()
+                                                 << " have different constructions with the same search distance, using '"
+                                                 << thisConstruction.nameString() << "'.");
+      return thisConstruction;
     }
 
     double PlanarSurface_Impl::grossArea() const {

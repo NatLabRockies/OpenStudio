@@ -967,6 +967,9 @@ set(${target_name}_src
   ResourceObject/CoilCoolingDXCurveFitSpeed.hpp
   ResourceObject/CoilCoolingDXCurveFitSpeed_Impl.hpp
   ResourceObject/CoilCoolingDXCurveFitSpeed.cpp
+  ResourceObject/ConstructionAssignmentSet.hpp
+  ResourceObject/ConstructionAssignmentSet_Impl.hpp
+  ResourceObject/ConstructionAssignmentSet.cpp
   ResourceObject/DesignSpecificationOutdoorAir.hpp
   ResourceObject/DesignSpecificationOutdoorAir_Impl.hpp
   ResourceObject/DesignSpecificationOutdoorAir.cpp
@@ -1001,6 +1004,12 @@ set(${target_name}_src
   ResourceObject/SpaceType.hpp
   ResourceObject/SpaceType_Impl.hpp
   ResourceObject/SpaceType.cpp
+  ResourceObject/SubSurfaceConstructionAssignments.hpp
+  ResourceObject/SubSurfaceConstructionAssignments_Impl.hpp
+  ResourceObject/SubSurfaceConstructionAssignments.cpp
+  ResourceObject/SurfaceConstructionAssignments.hpp
+  ResourceObject/SurfaceConstructionAssignments_Impl.hpp
+  ResourceObject/SurfaceConstructionAssignments.cpp
   ResourceObject/SurfacePropertyOtherSideCoefficients.hpp
   ResourceObject/SurfacePropertyOtherSideCoefficients_Impl.hpp
   ResourceObject/SurfacePropertyOtherSideCoefficients.cpp
@@ -3080,6 +3089,7 @@ set(${target_name}_test_src
   test/CondenserLoop_GTest.cpp
   test/Construction_GTest.cpp
   test/ConstructionAirBoundary_GTest.cpp
+  test/ConstructionAssignmentSet_GTest.cpp
   test/ConstructionComplexFenestrationState_GTest.cpp
   test/ConstructionWindowDataFile_GTest.cpp
   test/ConstructionWindowEquivalentLayer_GTest.cpp
@@ -3581,7 +3591,9 @@ set(${target_name}_test_src
   test/StandardOpaqueMaterial_GTest.cpp
   test/SteamEquipment_GTest.cpp
   test/SubSurface_GTest.cpp
+  test/SubSurfaceConstructionAssignments_GTest.cpp
   test/Surface_GTest.cpp
+  test/SurfaceConstructionAssignments_GTest.cpp
   test/SurfaceContaminantSourceAndSinkGenericBoundaryLayerDiffusion_GTest.cpp
   test/SurfaceContaminantSourceAndSinkGenericDepositionVelocitySink_GTest.cpp
   test/SurfaceContaminantSourceAndSinkGenericPressureDriven_GTest.cpp
