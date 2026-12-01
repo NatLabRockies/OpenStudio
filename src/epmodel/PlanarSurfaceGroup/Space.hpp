@@ -28,6 +28,7 @@ namespace epmodel {
   class Model;
   class DesignSpecificationOutdoorAir;
   class PlanarSurface;
+  class SpaceType;
   class Surface;
   class ThermalZone;
 
@@ -41,7 +42,7 @@ namespace epmodel {
    * \epobject{group-thermal-zone-description-geometry.html#space,Space}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::Space</code>. <b>Changed:</b> design-specification outdoor air is routed through <code>Sizing:Zone</code> and <code>DesignSpecification:OutdoorAir:SpaceList</code>, rather than an OS:Space field. EPModel stores ceiling height, volume, and floor area directly on <code>Space</code>. <b>Renamed:</b> <code>defaultConstructionSet()</code>, <code>setDefaultConstructionSet()</code>, and <code>resetDefaultConstructionSet()</code> are <code>constructionAssignmentSet()</code>, <code>setConstructionAssignmentSet()</code>, and <code>resetConstructionAssignmentSet()</code>, matching the EnergyPlus field and the <code>ConstructionAssignmentSet</code> class that replaces <code>DefaultConstructionSet</code>.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::Space</code>. <b>Changed:</b> design-specification outdoor air is routed through <code>Sizing:Zone</code> and <code>DesignSpecification:OutdoorAir:SpaceList</code>, rather than an OS:Space field. EPModel stores ceiling height, volume, and floor area directly on <code>Space</code>. A SpaceType is an EnergyPlus SpaceList: <code>setSpaceType()</code> manages the membership and keeps one SpaceType per space, and also writes the EnergyPlus Space Type reporting tag. <b>Renamed:</b> <code>defaultConstructionSet()</code>, <code>setDefaultConstructionSet()</code>, and <code>resetDefaultConstructionSet()</code> are <code>constructionAssignmentSet()</code>, <code>setConstructionAssignmentSet()</code>, and <code>resetConstructionAssignmentSet()</code>, matching the EnergyPlus field and the <code>ConstructionAssignmentSet</code> class that replaces <code>DefaultConstructionSet</code>.
    *
    * \par Known limitations
    * Surface assignment synchronizes redundant BuildingSurface Zone Name fields. Unzoned-space outdoor-air assignment uses an orphan space-list object.
@@ -85,6 +86,15 @@ namespace epmodel {
 
     boost::optional<BuildingStory> buildingStory() const;
     bool setBuildingStory(BuildingStory& buildingStory);
+
+    /** Returns the SpaceType (a SpaceList that is not a BuildingStory's) listing this space. If several do, prefers the
+     *  one named like the EnergyPlus Space Type tag, otherwise warns and returns the first. */
+    boost::optional<SpaceType> spaceType() const;
+    /** Adds this space to spaceType, removes it (with a warning) from any other SpaceType, and sets the EnergyPlus
+     *  Space Type tag to the name of spaceType. Fails for a BuildingStory's SpaceList. */
+    bool setSpaceType(const SpaceType& spaceType);
+    /** Removes this space from every SpaceType and resets the EnergyPlus Space Type tag. */
+    void resetSpaceType();
 
     boost::optional<ThermalZone> thermalZone() const;
     bool setThermalZone(const ThermalZone& thermalZone);

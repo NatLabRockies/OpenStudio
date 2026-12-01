@@ -23,6 +23,7 @@ namespace epmodel {
 
       bool addSpace(const Space& space);
       std::vector<Space> spaces() const;
+      bool removeSpace(const Space& space);
 
       void doCanonicalize(LoadContext& context) override;
     };

@@ -6,6 +6,8 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
+#include "../ModelObject/BuildingStory.hpp"
+#include "../ModelObject/BuildingStory_Impl.hpp"
 #include "../ModelObject/SpaceList.hpp"
 #include "../ModelObject/SpaceList_Impl.hpp"
 #include "../ModelObject/SpaceType.hpp"
@@ -14,6 +16,7 @@
 #include "../PlanarSurfaceGroup/Space_Impl.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
+#include <utilities/idd/Space_FieldEnums.hxx>
 #include <utilities/idf/IdfFile.hpp>
 #include <utilities/idf/IdfObject.hpp>
 
@@ -59,4 +62,84 @@ TEST_F(EPModelFixture, SpaceType_EverySpaceListIsASpaceType) {
   auto loaded = loadedModel.getConcreteModelObjectByName<SpaceType>("Loaded List");
   ASSERT_TRUE(loaded);
   EXPECT_EQ(1u, loaded->spaces().size());
+}
+
+TEST_F(EPModelFixture, SpaceType_SpaceSetSpaceType) {
+  Model model;
+  Space space(model);
+  SpaceType office(model);
+  ASSERT_TRUE(office.setName("Office"));
+  SpaceType storage(model);
+  ASSERT_TRUE(storage.setName("Storage"));
+
+  EXPECT_FALSE(space.spaceType());
+  EXPECT_EQ("General", space.getString(openstudio::SpaceFields::SpaceType, true).get());
+
+  EXPECT_TRUE(space.setSpaceType(office));
+  ASSERT_TRUE(space.spaceType());
+  EXPECT_EQ(office, space.spaceType().get());
+  EXPECT_EQ("Office", space.getString(openstudio::SpaceFields::SpaceType, true).get());
+  ASSERT_EQ(1u, office.spaces().size());
+
+  // Setting it again doesn't duplicate the entry.
+  EXPECT_TRUE(space.setSpaceType(office));
+  EXPECT_EQ(1u, office.spaces().size());
+
+  // A Space has a single SpaceType: it moves out of the previous one.
+  EXPECT_TRUE(space.setSpaceType(storage));
+  EXPECT_EQ(storage, space.spaceType().get());
+  EXPECT_TRUE(office.spaces().empty());
+  EXPECT_EQ("Storage", space.getString(openstudio::SpaceFields::SpaceType, true).get());
+
+  space.resetSpaceType();
+  EXPECT_FALSE(space.spaceType());
+  EXPECT_TRUE(storage.spaces().empty());
+  EXPECT_EQ("General", space.getString(openstudio::SpaceFields::SpaceType, true).get());
+
+  Model otherModel;
+  SpaceType otherSpaceType(otherModel);
+  EXPECT_FALSE(space.setSpaceType(otherSpaceType));
+}
+
+TEST_F(EPModelFixture, SpaceType_BuildingStoryListsAreNotSpaceTypes) {
+  Model model;
+  Space space(model);
+  BuildingStory story(model);
+  ASSERT_TRUE(space.setBuildingStory(story));
+  EXPECT_FALSE(space.spaceType());
+
+  SpaceType office(model);
+  EXPECT_TRUE(space.setSpaceType(office));
+  EXPECT_EQ(office, space.spaceType().get());
+  // The story keeps the space.
+  ASSERT_TRUE(space.buildingStory());
+  EXPECT_EQ(1u, story.spaces().size());
+
+  auto storyList = story.spaceList().cast<SpaceType>();
+  EXPECT_FALSE(space.setSpaceType(storyList));
+  EXPECT_EQ(office, space.spaceType().get());
+
+  space.resetSpaceType();
+  EXPECT_FALSE(space.spaceType());
+  EXPECT_EQ(1u, story.spaces().size());
+}
+
+TEST_F(EPModelFixture, SpaceType_TagDisambiguatesSeveralSpaceTypes) {
+  Model model;
+  Space space(model);
+  SpaceType office(model);
+  ASSERT_TRUE(office.setName("Office"));
+  SpaceType storage(model);
+  ASSERT_TRUE(storage.setName("Storage"));
+
+  // Raw IDF-like state: listed in both, tagged with the second one.
+  ASSERT_TRUE(office.addSpace(space));
+  ASSERT_TRUE(storage.addSpace(space));
+  ASSERT_TRUE(space.setString(openstudio::SpaceFields::SpaceType, "Storage"));
+  ASSERT_TRUE(space.spaceType());
+  EXPECT_EQ(storage, space.spaceType().get());
+
+  EXPECT_TRUE(office.removeSpace(space));
+  EXPECT_FALSE(office.removeSpace(space));
+  EXPECT_TRUE(office.spaces().empty());
 }
