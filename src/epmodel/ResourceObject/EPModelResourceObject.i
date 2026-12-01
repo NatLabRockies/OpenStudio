@@ -13,7 +13,6 @@
 EPMODELOBJECT_WRAP(DesignSpecificationOutdoorAir, <epmodel/ResourceObject/DesignSpecificationOutdoorAir.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(ScheduleTypeLimits, <epmodel/ResourceObject/ScheduleTypeLimits.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(ScheduleWeek, <epmodel/ResourceObject/ScheduleWeek.hpp>, 0, 1)
-EPMODELOBJECT_WRAP(SpaceType, <epmodel/ResourceObject/SpaceType.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(ShadingControl, <epmodel/ResourceObject/ShadingControl.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(PythonPluginInstance, <epmodel/ResourceObject/PythonPluginInstance.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(PythonPluginSearchPaths, <epmodel/ResourceObject/PythonPluginSearchPaths.hpp>, 1, 1)

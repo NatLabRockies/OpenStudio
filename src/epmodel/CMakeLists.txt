@@ -1001,9 +1001,6 @@ set(${target_name}_src
   ResourceObject/ShadingControl_Impl.hpp
   ResourceObject/ShadingControl.cpp
   ResourceObject/ShadingControl.cpp
-  ResourceObject/SpaceType.hpp
-  ResourceObject/SpaceType_Impl.hpp
-  ResourceObject/SpaceType.cpp
   ResourceObject/SubSurfaceConstructionAssignments.hpp
   ResourceObject/SubSurfaceConstructionAssignments_Impl.hpp
   ResourceObject/SubSurfaceConstructionAssignments.cpp
@@ -3651,7 +3648,6 @@ set(${target_name}_test_src
   test/SpaceInfiltrationDesignFlowRate_GTest.cpp
   test/SpaceInfiltrationEffectiveLeakageArea_GTest.cpp
   test/SpaceInfiltrationFlowCoefficient_GTest.cpp
-  test/SpaceType_GTest.cpp
   test/StandardGlazing_GTest.cpp
   test/StandardOpaqueMaterial_GTest.cpp
   test/SteamEquipment_GTest.cpp

@@ -676,7 +676,6 @@
 #include "ResourceObject/ConstructionAssignmentSet_Impl.hpp"
 #include "ResourceObject/SubSurfaceConstructionAssignments_Impl.hpp"
 #include "ResourceObject/SurfaceConstructionAssignments_Impl.hpp"
-#include "ResourceObject/SpaceType_Impl.hpp"
 #include "ResourceObject/TableIndependentVariable_Impl.hpp"
 #include "scaffolds/DemandManagerLights_Impl.hpp"
 #include "scaffolds/DemandManagerThermostats_Impl.hpp"
