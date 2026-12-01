@@ -2225,6 +2225,9 @@ set(${target_name}_src
   SpaceLoadDefinition/HotWaterEquipmentDefinition.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition.cpp
+  SpaceLoadDefinition/OtherEquipmentDefinition.hpp
+  SpaceLoadDefinition/OtherEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/OtherEquipmentDefinition.cpp
   SpaceLoadDefinition/SteamEquipmentDefinition.hpp
   SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/SteamEquipmentDefinition.cpp
@@ -2241,6 +2244,9 @@ set(${target_name}_src
   SpaceLoadInstance/HotWaterEquipmentInstance.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance.cpp
+  SpaceLoadInstance/OtherEquipmentInstance.hpp
+  SpaceLoadInstance/OtherEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/OtherEquipmentInstance.cpp
   SpaceLoadInstance/SteamEquipmentInstance.hpp
   SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp
   SpaceLoadInstance/SteamEquipmentInstance.cpp
@@ -3419,6 +3425,7 @@ set(${target_name}_test_src
   test/Model_GTest.cpp
   test/Node_GTest.cpp
   test/OtherEquipment_GTest.cpp
+  test/OtherEquipmentInstance_GTest.cpp
   test/OutdoorAirMixer_GTest.cpp
   test/OutputConstructions_GTest.cpp
   test/OutputControlFiles_GTest.cpp

@@ -694,10 +694,12 @@
 #include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/OtherEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/GasEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/OtherEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
 #include "OpaqueMaterial/StandardOpaqueMaterial_Impl.hpp"
@@ -2003,6 +2005,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Node, Node_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::NodeList, NodeList_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OtherEquipment, OtherEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::OtherEquipment_Definition, OtherEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::OtherEquipment_Instance, OtherEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OutdoorAir_Mixer, OutdoorAirMixer_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OutputControl_Files, OutputControlFiles_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OutputControl_IlluminanceMap_Style, OutputControlIlluminanceMapStyle_Impl);
@@ -2960,6 +2964,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Node, Node_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::NodeList, NodeList_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OtherEquipment, OtherEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::OtherEquipment_Definition, OtherEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::OtherEquipment_Instance, OtherEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OutdoorAir_Mixer, OutdoorAirMixer_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OutputControl_Files, OutputControlFiles_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OutputControl_IlluminanceMap_Style, OutputControlIlluminanceMapStyle_Impl);
