@@ -7,6 +7,8 @@
 #include "SpaceLoad_Impl.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "PlanarSurfaceGroup/Space_Impl.hpp"
+#include "ModelObject/SpaceType.hpp"
+#include "ModelObject/SpaceType_Impl.hpp"
 
 #include "Model.hpp"
 
@@ -31,6 +33,18 @@ namespace epmodel {
     getImpl<detail::SpaceLoad_Impl>()->resetSpace();
   }
 
+  boost::optional<SpaceType> SpaceLoad::spaceType() const {
+    return getImpl<detail::SpaceLoad_Impl>()->spaceType();
+  }
+
+  bool SpaceLoad::setSpaceType(const SpaceType& spaceType) {
+    return getImpl<detail::SpaceLoad_Impl>()->setSpaceType(spaceType);
+  }
+
+  void SpaceLoad::resetSpaceType() {
+    getImpl<detail::SpaceLoad_Impl>()->resetSpaceType();
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
@@ -50,6 +64,22 @@ namespace epmodel {
     }
 
     void SpaceLoad_Impl::resetSpace() {
+      OS_ASSERT(setString(parentIndex(), ""));
+    }
+
+    boost::optional<SpaceType> SpaceLoad_Impl::spaceType() const {
+      return getObject<ModelObject>().getModelObjectTarget<SpaceType>(parentIndex());
+    }
+
+    bool SpaceLoad_Impl::setSpaceType(const SpaceType& spaceType) {
+      if (spaceType.model() != model()) {
+        return false;
+      }
+      // The IDD object-list rejects a SpaceList where the parent must be a zone or space.
+      return setPointer(parentIndex(), spaceType.handle());
+    }
+
+    void SpaceLoad_Impl::resetSpaceType() {
       OS_ASSERT(setString(parentIndex(), ""));
     }
 

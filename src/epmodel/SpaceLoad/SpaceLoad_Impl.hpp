@@ -15,6 +15,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Space;
+  class SpaceType;
 
   namespace detail {
 
@@ -29,6 +30,10 @@ namespace epmodel {
       boost::optional<Space> space() const;
       bool setSpace(const Space& space);
       void resetSpace();
+
+      boost::optional<SpaceType> spaceType() const;
+      bool setSpaceType(const SpaceType& spaceType);
+      void resetSpaceType();
 
      protected:
       // Index of the "Zone or ZoneList or Space or SpaceList Name" field, which differs between object types.

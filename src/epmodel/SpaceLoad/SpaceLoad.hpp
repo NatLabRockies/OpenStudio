@@ -17,6 +17,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Space;
+  class SpaceType;
 
   namespace detail {
     class SpaceLoad_Impl;
@@ -34,12 +35,15 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceLoad</code>.
    * <b>Changed:</b> <code>space()</code>, <code>setSpace()</code>, and <code>resetSpace()</code> are declared here instead of on
    * <code>SpaceItem</code>, which has no EPModel counterpart.
-   * <b>Not yet available:</b> <code>spaceType()</code>, <code>setSpaceType()</code>, <code>resetSpaceType()</code>,
-   * <code>hardSize()</code>, <code>hardApplySchedules()</code>, and <code>isAbsolute()</code>.
+   * <b>Changed:</b> EPModel's SpaceType is an EnergyPlus SpaceList, so <code>setSpaceType()</code> applies the load to each
+   * space listed in it. It fails for objects whose parent field only accepts a zone or space, such as
+   * <code>ElectricEquipment:ITE:AirCooled:Instance</code>.
+   * <b>Not yet available:</b> <code>hardSize()</code>, <code>hardApplySchedules()</code>, and <code>isAbsolute()</code>.
    *
    * \par Known limitations
-   * Depending on the object, EnergyPlus also accepts a Zone, ZoneList, or SpaceList as the parent. Such parents are preserved,
-   * but <code>space()</code> returns none for them. <code>resetSpace()</code> leaves the required EnergyPlus parent field blank.
+   * Depending on the object, EnergyPlus also accepts a Zone or ZoneList as the parent. Such parents are preserved, but
+   * <code>space()</code> and <code>spaceType()</code> return none for them. <code>resetSpace()</code> and
+   * <code>resetSpaceType()</code> leave the required EnergyPlus parent field blank.
    */
   class EPMODEL_API SpaceLoad : public ModelObject
   {
@@ -54,6 +58,12 @@ namespace epmodel {
     boost::optional<Space> space() const;
     bool setSpace(const Space& space);
     void resetSpace();
+
+    /** Returns the parent SpaceType (an EnergyPlus SpaceList), if the parent is one. */
+    boost::optional<SpaceType> spaceType() const;
+    /** Replaces the parent with spaceType. Fails if the parent field does not accept a SpaceList. */
+    bool setSpaceType(const SpaceType& spaceType);
+    void resetSpaceType();
 
    protected:
     using ImplType = detail::SpaceLoad_Impl;

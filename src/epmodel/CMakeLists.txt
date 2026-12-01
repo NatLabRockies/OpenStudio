@@ -3652,6 +3652,7 @@ set(${target_name}_test_src
   test/SpaceInfiltrationDesignFlowRate_GTest.cpp
   test/SpaceInfiltrationEffectiveLeakageArea_GTest.cpp
   test/SpaceInfiltrationFlowCoefficient_GTest.cpp
+  test/SpaceLoad_GTest.cpp
   test/StandardGlazing_GTest.cpp
   test/StandardOpaqueMaterial_GTest.cpp
   test/SteamEquipment_GTest.cpp
