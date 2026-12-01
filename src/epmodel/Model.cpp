@@ -262,7 +262,7 @@
 #include "PlanarSurface/InteriorPartitionSurface_Impl.hpp"
 #include "BranchList_Impl.hpp"
 #include "ModelObject/BuildingStory_Impl.hpp"
-#include "ModelObject/SpaceList_Impl.hpp"
+#include "ModelObject/SpaceType_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXMultiSpeed_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXSingleSpeed_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXSingleSpeedThermalStorage_Impl.hpp"
@@ -2233,7 +2233,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentMixer, SpaceHVACZoneEquipmentMixer_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentSplitter, SpaceHVACZoneEquipmentSplitter_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneReturnMixer, SpaceHVACZoneReturnMixer_Impl);
-      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceList, SpaceList_Impl);
+      // SpaceType_Impl derives from SpaceList_Impl: every SpaceList is also a SpaceType.
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceList, SpaceType_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);
@@ -3203,7 +3204,7 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentMixer, SpaceHVACZoneEquipmentMixer_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentSplitter, SpaceHVACZoneEquipmentSplitter_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneReturnMixer, SpaceHVACZoneReturnMixer_Impl);
-      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceList, SpaceList_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceList, SpaceType_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);

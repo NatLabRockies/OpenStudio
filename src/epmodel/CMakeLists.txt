@@ -705,6 +705,9 @@ set(${target_name}_src
   ModelObject/SpaceList.hpp
   ModelObject/SpaceList_Impl.hpp
   ModelObject/SpaceList.cpp
+  ModelObject/SpaceType.hpp
+  ModelObject/SpaceType_Impl.hpp
+  ModelObject/SpaceType.cpp
   ModelObject/SurfaceControlMovableInsulation.hpp
   ModelObject/SurfaceControlMovableInsulation_Impl.hpp
   ModelObject/SurfaceControlMovableInsulation.cpp
@@ -3641,6 +3644,7 @@ set(${target_name}_test_src
   test/SolarCollectorUnglazedTranspired_GTest.cpp
   test/SolarCollectorUnglazedTranspiredMultisystem_GTest.cpp
   test/Space_GTest.cpp
+  test/SpaceType_GTest.cpp
   test/SpaceHVACEquipmentConnections_GTest.cpp
   test/SpaceHVACZoneEquipmentMixer_GTest.cpp
   test/SpaceHVACZoneEquipmentSplitter_GTest.cpp

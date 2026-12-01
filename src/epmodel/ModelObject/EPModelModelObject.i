@@ -21,6 +21,7 @@ EPMODELOBJECT_WRAP(SolarCollectorPerformanceIntegralCollectorStorage, <epmodel/M
 EPMODELOBJECT_WRAP(SolarCollectorPerformancePhotovoltaicThermalBIPVT, <epmodel/ModelObject/SolarCollectorPerformancePhotovoltaicThermalBIPVT.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(SolarCollectorPerformancePhotovoltaicThermalSimple, <epmodel/ModelObject/SolarCollectorPerformancePhotovoltaicThermalSimple.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(SpaceList, <epmodel/ModelObject/SpaceList.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(SpaceType, <epmodel/ModelObject/SpaceType.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(SurfaceControlMovableInsulation, <epmodel/ModelObject/SurfaceControlMovableInsulation.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AirflowNetworkDistributionComponentCoil, <epmodel/ModelObject/AirflowNetworkDistributionComponentCoil.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AirflowNetworkDistributionComponentConstantPressureDrop, <epmodel/ModelObject/AirflowNetworkDistributionComponentConstantPressureDrop.hpp>, 0, 1)
