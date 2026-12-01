@@ -18,6 +18,7 @@ class Transformation;
 namespace epmodel {
 
   class BuildingStory;
+  class ConstructionAssignmentSet;
   class DesignSpecificationOutdoorAir;
   class Space;
   class ThermalZone;
@@ -59,6 +60,13 @@ namespace epmodel {
       void resetThermalZone();
       boost::optional<openstudio::epmodel::DesignSpecificationOutdoorAir> designSpecificationOutdoorAir() const;
       bool setDesignSpecificationOutdoorAir(const openstudio::epmodel::DesignSpecificationOutdoorAir& designSpecificationOutdoorAir);
+
+      boost::optional<ConstructionAssignmentSet> constructionAssignmentSet() const;
+      bool setConstructionAssignmentSet(const ConstructionAssignmentSet& constructionAssignmentSet);
+      void resetConstructionAssignmentSet();
+
+      boost::optional<ConstructionBase> getDefaultConstruction(const PlanarSurface& planarSurface) const;
+      boost::optional<ConstructionWithSearchDistance> getDefaultConstructionWithSearchDistance(const PlanarSurface& planarSurface) const;
 
       void doCanonicalize(LoadContext& context) override;
 

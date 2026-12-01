@@ -28,6 +28,8 @@ namespace epmodel {
       virtual bool setVertices(const std::vector<Point3d>& vertices) override;
 
       boost::optional<ConstructionBase> construction() const override;
+      boost::optional<ConstructionWithSearchDistance> constructionWithSearchDistance() const override;
+      bool isConstructionDefaulted() const override;
       bool setConstruction(const ConstructionBase& construction) override;
       void resetConstruction() override;
 
@@ -64,6 +66,8 @@ namespace epmodel {
       virtual bool subtractFromGrossArea() const override;
 
       bool isSkylight() const;
+
+      void doCanonicalize(LoadContext& context) override;
 
       boost::optional<Surface> surface() const;
       bool setSurface(const Surface& surface);

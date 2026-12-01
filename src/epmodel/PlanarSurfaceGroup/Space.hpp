@@ -22,8 +22,12 @@ class Transformation;
 namespace epmodel {
 
   class BuildingStory;
+  class ConstructionAssignmentSet;
+  class ConstructionBase;
+  struct ConstructionWithSearchDistance;
   class Model;
   class DesignSpecificationOutdoorAir;
+  class PlanarSurface;
   class Surface;
   class ThermalZone;
 
@@ -37,7 +41,7 @@ namespace epmodel {
    * \epobject{group-thermal-zone-description-geometry.html#space,Space}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::Space</code>. <b>Changed:</b> design-specification outdoor air is routed through <code>Sizing:Zone</code> and <code>DesignSpecification:OutdoorAir:SpaceList</code>, rather than an OS:Space field. EPModel stores ceiling height, volume, and floor area directly on <code>Space</code>.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::Space</code>. <b>Changed:</b> design-specification outdoor air is routed through <code>Sizing:Zone</code> and <code>DesignSpecification:OutdoorAir:SpaceList</code>, rather than an OS:Space field. EPModel stores ceiling height, volume, and floor area directly on <code>Space</code>. <b>Renamed:</b> <code>defaultConstructionSet()</code>, <code>setDefaultConstructionSet()</code>, and <code>resetDefaultConstructionSet()</code> are <code>constructionAssignmentSet()</code>, <code>setConstructionAssignmentSet()</code>, and <code>resetConstructionAssignmentSet()</code>, matching the EnergyPlus field and the <code>ConstructionAssignmentSet</code> class that replaces <code>DefaultConstructionSet</code>.
    *
    * \par Known limitations
    * Surface assignment synchronizes redundant BuildingSurface Zone Name fields. Unzoned-space outdoor-air assignment uses an orphan space-list object.
@@ -87,6 +91,19 @@ namespace epmodel {
     void resetThermalZone();
     boost::optional<DesignSpecificationOutdoorAir> designSpecificationOutdoorAir() const;
     bool setDesignSpecificationOutdoorAir(const DesignSpecificationOutdoorAir& designSpecificationOutdoorAir);
+
+    /// Returns the ConstructionAssignmentSet used by this space's surfaces that do not name a construction. It takes precedence over the Building's set.
+    boost::optional<ConstructionAssignmentSet> constructionAssignmentSet() const;
+    bool setConstructionAssignmentSet(const ConstructionAssignmentSet& constructionAssignmentSet);
+    void resetConstructionAssignmentSet();
+
+    /** Returns the construction assigned to planarSurface by this space's ConstructionAssignmentSet, else by the Building's. See
+     *  ConstructionAssignmentSet::getDefaultConstruction. */
+    boost::optional<ConstructionBase> getDefaultConstruction(const PlanarSurface& planarSurface) const;
+
+    /** Same as getDefaultConstruction, along with where it was found: SearchDistanceType::Space if assigned by this space's set,
+     *  SearchDistanceType::Building if by the Building's. */
+    boost::optional<ConstructionWithSearchDistance> getDefaultConstructionWithSearchDistance(const PlanarSurface& planarSurface) const;
 
     /// Returns all \link Surface Surfaces \endlink in this space.
     std::vector<Surface> surfaces() const;

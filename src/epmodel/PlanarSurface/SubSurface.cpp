@@ -41,7 +41,11 @@ namespace epmodel {
   }
 
   std::vector<std::string> SubSurface::validSubSurfaceTypeValues() {
-    return getIddKeyNames(IddFactory::instance().getObject(iddObjectType()).get(), openstudio::FenestrationSurface_DetailedFields::SurfaceType);
+    // Window is the legacy EnergyPlus key, only accepted on load where it is canonicalized
+    auto result =
+      getIddKeyNames(IddFactory::instance().getObject(iddObjectType()).get(), openstudio::FenestrationSurface_DetailedFields::SurfaceType);
+    std::erase_if(result, [](const std::string& key) { return openstudio::istringEqual(key, "Window"); });
+    return result;
   }
 
   std::string SubSurface::subSurfaceType() const {
@@ -191,40 +195,6 @@ namespace epmodel {
 
   namespace detail {
 
-    std::string remap_subSurfaceType(const std::string& subSurfaceType) {
-
-      // openstudio
-      // \key FixedWindow
-      // \key OperableWindow
-      // \key Door
-      // \key GlassDoor
-      // \key OverheadDoor
-      // \key Skylight
-      // \key TubularDaylightDome
-      // \key TubularDaylightDiffuser
-
-      // energyplus
-      // \key Window
-      // \key Door
-      // \key GlassDoor
-      // \key TubularDaylightDome
-      // \key TubularDaylightDiffuser
-
-      constexpr std::array<std::pair<const char*, const char*>, 8> os_to_ep{{
-        {"FixedWindow", "Window"},
-        {"OperableWindow", "Window"},
-        {"Door", "Door"},
-        {"GlassDoor", "GlassDoor"},
-        {"OverheadDoor", "Door"},
-        {"Skylight", "Window"},
-        {"TubularDaylightDome", "TubularDaylightDome"},
-        {"TubularDaylightDiffuser", "TubularDaylightDiffuser"},
-      }};
-      return {std::find_if(os_to_ep.cbegin(), os_to_ep.cend(), [&subSurfaceType](auto pair) {
-                return openstudio::istringEqual(subSurfaceType, pair.first);
-              })->second};
-    }
-
     std::string SubSurface_Impl::subSurfaceType() const {
       auto value = getString(openstudio::FenestrationSurface_DetailedFields::SurfaceType, true);
       OS_ASSERT(value);
@@ -236,6 +206,10 @@ namespace epmodel {
     }
 
     bool SubSurface_Impl::setSubSurfaceType(const std::string& subSurfaceType) {
+      // Window is the legacy EnergyPlus key, only accepted on load where it is canonicalized
+      if (istringEqual("Window", subSurfaceType)) {
+        return false;
+      }
       return setString(openstudio::FenestrationSurface_DetailedFields::SurfaceType, subSurfaceType, true);
     }
 
@@ -259,20 +233,24 @@ namespace epmodel {
     }
 
     boost::optional<ConstructionBase> SubSurface_Impl::construction() const {
-      auto result = getObject<openstudio::epmodel::SubSurface>().getModelObjectTarget<ConstructionBase>(
-        openstudio::FenestrationSurface_DetailedFields::ConstructionName);
-      if (result) {
-        if (auto adjacent = adjacentSubSurface()) {
-          auto adjacentConstruction =
-            adjacent->getImpl<SubSurface_Impl>()->getObject<openstudio::epmodel::SubSurface>().getModelObjectTarget<ConstructionBase>(
-              openstudio::FenestrationSurface_DetailedFields::ConstructionName);
-          if (adjacentConstruction && adjacentConstruction->handle() != result->handle()) {
-            LOG(Warn,
-                "SubSurface '" << nameString() << "' and its adjacent sub surface '" << adjacent->nameString() << "' have different constructions.");
-          }
-        }
+      auto adjacentSubSurface_ = adjacentSubSurface();
+      if (!adjacentSubSurface_) {
+        return PlanarSurface_Impl::construction();
       }
-      return result;
+      return resolveAdjacentConstruction(getObject<PlanarSurface>(), constructionWithSearchDistance(), *adjacentSubSurface_,
+                                         adjacentSubSurface_->constructionWithSearchDistance());
+    }
+
+    boost::optional<ConstructionWithSearchDistance> SubSurface_Impl::constructionWithSearchDistance() const {
+      if (auto construction_ = getObject<openstudio::epmodel::SubSurface>().getModelObjectTarget<ConstructionBase>(
+            openstudio::FenestrationSurface_DetailedFields::ConstructionName)) {
+        return ConstructionWithSearchDistance{SearchDistanceType::Explicit, *construction_};
+      }
+      return defaultConstructionWithSearchDistance();
+    }
+
+    bool SubSurface_Impl::isConstructionDefaulted() const {
+      return isEmpty(openstudio::FenestrationSurface_DetailedFields::ConstructionName);
     }
 
     bool SubSurface_Impl::setConstruction(const ConstructionBase& construction) {
@@ -415,8 +393,7 @@ namespace epmodel {
             // DLM: this surface could have been initialized to FixedWindow and get its construction
             // from the default construction set, this was the source of #1924
             boost::optional<ConstructionBase> construction = this->construction();
-            // NOTE: model/ check starts with !this->isConstructionDefaulted() but we can't default it right now
-            if (construction && construction->isFenestration()) {
+            if (!this->isConstructionDefaulted() && construction && construction->isFenestration()) {
               isGlassDoor = true;
             }
 
@@ -436,7 +413,7 @@ namespace epmodel {
         }
       }
 
-      return remap_subSurfaceType(result);
+      return result;
     }
 
     void SubSurface_Impl::assignDefaultSubSurfaceType() {
@@ -447,9 +424,8 @@ namespace epmodel {
 
     bool SubSurface_Impl::allowWindowPropertyFrameAndDivider() const {
       std::string type = subSurfaceType();
-      // return istringEqual("FixedWindow", type) || istringEqual("OperableWindow", type) || istringEqual("Skylight", type)
-      //        || istringEqual("GlassDoor", type);
-      return istringEqual("Window", type) || istringEqual("GlassDoor", type);
+      return istringEqual("FixedWindow", type) || istringEqual("OperableWindow", type) || istringEqual("Skylight", type)
+             || istringEqual("GlassDoor", type);
     }
 
     boost::optional<WindowPropertyFrameAndDivider> SubSurface_Impl::windowPropertyFrameAndDivider() const {
@@ -582,11 +558,18 @@ namespace epmodel {
     }
 
     bool SubSurface_Impl::isSkylight() const {
-      if (!openstudio::istringEqual(subSurfaceType(), "Window")) {
-        return false;
+      return openstudio::istringEqual(subSurfaceType(), "Skylight");
+    }
+
+    void SubSurface_Impl::doCanonicalize(LoadContext& context) {
+      // Window is the legacy EnergyPlus key. Resolve it by tilt, like defaultSubSurfaceType does for a sub-surface without a base surface
+      auto type_ = getString(openstudio::FenestrationSurface_DetailedFields::SurfaceType);
+      if (type_ && istringEqual("Window", *type_)) {
+        const double degTilt = radToDeg(tilt());
+        const std::string newType = (degTilt < 60.0 || degTilt > 179.0) ? "Skylight" : "FixedWindow";
+        OS_ASSERT(setString(openstudio::FenestrationSurface_DetailedFields::SurfaceType, newType));
+        detail::addLoadInfo(context, "Changed legacy Surface Type 'Window' to '" + newType + "' for SubSurface '" + nameString() + "'.");
       }
-      double degTilt = radToDeg(tilt());
-      return degTilt < 60.0 || degTilt > 179.0;
     }
 
   }  // namespace detail
