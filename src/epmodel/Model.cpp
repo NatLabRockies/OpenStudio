@@ -692,7 +692,9 @@
 #include "SpaceLoad/Lights_Impl.hpp"
 #include "SpaceLoad/People_Impl.hpp"
 #include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
 #include "OpaqueMaterial/StandardOpaqueMaterial_Impl.hpp"
 #include "OpaqueMaterial/AirGap_Impl.hpp"
@@ -1952,6 +1954,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HeatPump_WaterToWater_ParameterEstimation_Cooling, HeatPumpWaterToWaterParameterEstimationCooling_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HeatPump_WaterToWater_ParameterEstimation_Heating, HeatPumpWaterToWaterParameterEstimationHeating_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HotWaterEquipment, HotWaterEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Definition, HotWaterEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Instance, HotWaterEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Electric, HumidifierSteamElectric_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Gas, HumidifierSteamGas_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HybridModel_Zone, HybridModelZone_Impl);
@@ -2903,6 +2907,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::HeatPump_WaterToWater_ParameterEstimation_Heating,
                                 HeatPumpWaterToWaterParameterEstimationHeating_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::HotWaterEquipment, HotWaterEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Definition, HotWaterEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Instance, HotWaterEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Electric, HumidifierSteamElectric_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Gas, HumidifierSteamGas_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::HybridModel_Zone, HybridModelZone_Impl);

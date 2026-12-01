@@ -2219,6 +2219,9 @@ set(${target_name}_src
   SpaceLoadDefinition/ElectricEquipmentDefinition.hpp
   SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/ElectricEquipmentDefinition.cpp
+  SpaceLoadDefinition/HotWaterEquipmentDefinition.hpp
+  SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/HotWaterEquipmentDefinition.cpp
 
   SpaceLoadInstance/SpaceLoadInstance.hpp
   SpaceLoadInstance/SpaceLoadInstance_Impl.hpp
@@ -2226,6 +2229,9 @@ set(${target_name}_src
   SpaceLoadInstance/ElectricEquipmentInstance.hpp
   SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp
   SpaceLoadInstance/ElectricEquipmentInstance.cpp
+  SpaceLoadInstance/HotWaterEquipmentInstance.hpp
+  SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/HotWaterEquipmentInstance.cpp
   SpaceLoadInstance/WaterUseEquipment.hpp
   SpaceLoadInstance/WaterUseEquipment_Impl.hpp
   SpaceLoadInstance/WaterUseEquipment.cpp
@@ -3335,6 +3341,7 @@ set(${target_name}_test_src
   test/HeatPumpWaterToWaterParameterEstimationCooling_GTest.cpp
   test/HeatPumpWaterToWaterParameterEstimationHeating_GTest.cpp
   test/HotWaterEquipment_GTest.cpp
+  test/HotWaterEquipmentInstance_GTest.cpp
   test/HumidifierSteamElectric_GTest.cpp
   test/HumidifierSteamGas_GTest.cpp
   test/HVACSystemRootFindingAlgorithm_GTest.cpp
