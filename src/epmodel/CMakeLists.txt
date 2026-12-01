@@ -2219,6 +2219,9 @@ set(${target_name}_src
   SpaceLoadDefinition/ElectricEquipmentDefinition.hpp
   SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/ElectricEquipmentDefinition.cpp
+  SpaceLoadDefinition/GasEquipmentDefinition.hpp
+  SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/GasEquipmentDefinition.cpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp
   SpaceLoadDefinition/HotWaterEquipmentDefinition.cpp
@@ -2232,6 +2235,9 @@ set(${target_name}_src
   SpaceLoadInstance/ElectricEquipmentInstance.hpp
   SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp
   SpaceLoadInstance/ElectricEquipmentInstance.cpp
+  SpaceLoadInstance/GasEquipmentInstance.hpp
+  SpaceLoadInstance/GasEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/GasEquipmentInstance.cpp
   SpaceLoadInstance/HotWaterEquipmentInstance.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp
   SpaceLoadInstance/HotWaterEquipmentInstance.cpp
@@ -3272,6 +3278,7 @@ set(${target_name}_test_src
   test/FuelFactors_GTest.cpp
   test/Gas_GTest.cpp
   test/GasEquipment_GTest.cpp
+  test/GasEquipmentInstance_GTest.cpp
   test/GasMixture_GTest.cpp
   test/GeneratorCombustionTurbine_GTest.cpp
   test/GeneratorFuelCell_GTest.cpp

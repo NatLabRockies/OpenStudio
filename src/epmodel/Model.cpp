@@ -692,9 +692,11 @@
 #include "SpaceLoad/Lights_Impl.hpp"
 #include "SpaceLoad/People_Impl.hpp"
 #include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp"
 #include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/GasEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
@@ -1848,6 +1850,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Foundation_Kiva_Settings, FoundationKivaSettings_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::FuelFactors, FuelFactors_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::GasEquipment, GasEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::GasEquipment_Definition, GasEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::GasEquipment_Instance, GasEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Generator_CombustionTurbine, GeneratorCombustionTurbine_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Generator_FuelCell, GeneratorFuelCell_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Generator_FuelCell_AirSupply, GeneratorFuelCellAirSupply_Impl);
@@ -2801,6 +2805,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Foundation_Kiva_Settings, FoundationKivaSettings_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::FuelFactors, FuelFactors_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::GasEquipment, GasEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::GasEquipment_Definition, GasEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::GasEquipment_Instance, GasEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Generator_CombustionTurbine, GeneratorCombustionTurbine_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Generator_FuelCell, GeneratorFuelCell_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Generator_FuelCell_AirSupply, GeneratorFuelCellAirSupply_Impl);
