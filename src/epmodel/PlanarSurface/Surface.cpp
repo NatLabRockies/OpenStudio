@@ -1094,8 +1094,9 @@ namespace epmodel {
             otherSubSurface.setConstruction(*c_);
           }
         }
-        otherSubSurface.setSubSurfaceType(subSurface.subSurfaceType());
+        // Set the surface first, so the explicit type is not re-derived by setSurface
         otherSubSurface.setSurface(otherSurface);
+        otherSubSurface.setSubSurfaceType(subSurface.subSurfaceType());
         otherSubSurface.setAdjacentSubSurface(subSurface);
       }
 
