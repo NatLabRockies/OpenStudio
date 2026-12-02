@@ -2547,6 +2547,7 @@ namespace model {
 
     // add door
     SubSurface door(doorPoints, model);
+    door.setName("Space 1 South Door");
     door.setSurface(searchResults[0]);
 
     // add a window to east wall of space2
@@ -2563,6 +2564,7 @@ namespace model {
 
     // add window
     SubSurface window(windowPoints, model);
+    window.setName("Space 2 East Window");
     window.setSurface(searchResults[0]);
 
     // add overhang to the window
@@ -2608,6 +2610,7 @@ namespace model {
       {8, 8, 1},
     };
     InteriorPartitionSurface desk(deskPoints, model);
+    desk.setName("Space 2 Desk");
     desk.setInteriorPartitionSurfaceGroup(deskGroup);
 
     // add a printer to space4
@@ -2754,12 +2757,38 @@ namespace model {
     SetpointManagerMixedAir setpointMMA3(model);
     SetpointManagerMixedAir setpointMMA4(model);
     SetpointManagerSingleZoneReheat setpointMSZR(model);
+    setpointMSZR.setName("Supply Outlet Single Zone Reheat Setpoint Manager");
+    setpointMMA1.setName("Mixed Air Setpoint Manager");
+    setpointMMA2.setName("Cooling Coil Outlet Mixed Air Setpoint Manager");
+    setpointMMA3.setName("Heating Coil Outlet Mixed Air Setpoint Manager");
+    setpointMMA4.setName("Evaporative Cooler Outlet Mixed Air Setpoint Manager");
 
     setpointMSZR.addToNode(supplyOutletNode);
     setpointMMA1.addToNode(mixedAirNode);
     setpointMMA2.addToNode(coolCoilOutletNode);
     setpointMMA3.addToNode(heatingCoilOutletNode);
     setpointMMA4.addToNode(evapOutletNode);
+
+    // Rename NODES
+    const std::string loopName = airLoopHVAC.nameString();
+    airLoopHVAC.supplyInletNode().setName(loopName + " Supply Inlet Node");
+    airLoopHVAC.supplyOutletNode().setName(loopName + " Supply Outlet Node");
+    airLoopHVAC.demandInletNode().setName(loopName + " Demand Inlet Node");
+    airLoopHVAC.demandOutletNode().setName(loopName + " Demand Outlet Node");
+
+    const std::string zoneName = thermalZone.nameString();
+    thermalZone.zoneAirNode().setName(zoneName + " Zone Air Node");
+    thermalZone.returnAirModelObject()->setName(zoneName + " Demand Return Node");
+    // Same names as EPModel: the zone inlet keeps the Demand Branch Node name, the terminal inlet is named after the terminal
+    thermalZone.inletPortList().airLoopHVACModelObject()->setName(zoneName + " Demand Branch Node");
+    airTerminalSingleDuctConstantVolumeNoReheat.inletModelObject()->setName(
+      zoneName + " Demand Branch Node - " + airTerminalSingleDuctConstantVolumeNoReheat.nameString() + " Inlet Node");
+
+    mixedAirNode.setName(loopName + " Mixed Air Node");
+
+    const std::string oaName = outdoorAirSystem.nameString();
+    oaNode.setName(oaName + " Outboard OA Node");
+    outdoorAirSystem.outboardReliefNode()->setName(oaName + " Relief Node");
 
     // add some example variables
     for (const std::string& variableName : thermalZone.outputVariableNames()) {

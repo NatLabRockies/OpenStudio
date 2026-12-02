@@ -355,7 +355,7 @@ namespace epmodel {
     auto space3 = make_space(0.0, 10.0, "Space 3");
     auto space4 = make_space(10.0, 10.0, "Space 4");
 
-    for (auto space : {space1, space2, space3, space4}) { // NOLINT(performance-for-range-copy)
+    for (auto space : {space1, space2, space3, space4}) {  // NOLINT(performance-for-range-copy)
       space.setSpaceType(spaceType);
     }
 
@@ -373,6 +373,7 @@ namespace epmodel {
 
     // add door
     SubSurface door(doorPoints, model);
+    door.setName("Space 1 South Door");
     door.setSurface(searchResults[0]);
 
     // add a window to east wall of space2
@@ -389,6 +390,7 @@ namespace epmodel {
 
     // add window
     SubSurface window(windowPoints, model);
+    window.setName("Space 2 East Window");
     window.setSurface(searchResults[0]);
 
 #if 0
@@ -437,6 +439,7 @@ namespace epmodel {
       {8, 8, 1},
     };
     InteriorPartitionSurface desk(deskPoints, model);
+    desk.setName("Space 2 Desk");
     // desk.setInteriorPartitionSurfaceGroup(deskGroup);
     desk.setSpace(space2);
 
@@ -483,14 +486,12 @@ namespace epmodel {
     // Add an air loop
     ScheduleCompact alwaysOnSchedule(model);
     alwaysOnSchedule.setName("ALWAYS_ON");
-    alwaysOnSchedule.setString(3, "Through: 12/31");
-    alwaysOnSchedule.setString(4, "For: AllDays");
-    alwaysOnSchedule.setString(5, "Until: 24:00");
-    alwaysOnSchedule.setString(6, "1");
+    alwaysOnSchedule.setToConstantValue(1.0);
 
     FanConstantVolume fan(model, alwaysOnSchedule);
     fan.setName("Standard Fan");
     CoilHeatingGas coilHeatingGas(model, alwaysOnSchedule);
+    coilHeatingGas.setName("Coil Heating Gas 1");
 
     CurveBiquadratic coolingCurveFofTemp(model);
     coolingCurveFofTemp.setCoefficient1Constant(0.42415);
@@ -555,8 +556,7 @@ namespace epmodel {
 
     ControllerOutdoorAir controller(model);
 
-    // AirLoopHVACOutdoorAirSystem outdoorAirSystem(model, controller);
-    AirLoopHVACOutdoorAirSystem outdoorAirSystem(model);
+    AirLoopHVACOutdoorAirSystem outdoorAirSystem(model, controller);
 
     AirLoopHVAC airLoopHVAC(model);
 
@@ -587,6 +587,11 @@ namespace epmodel {
     SetpointManagerMixedAir setpointMMA3(model);
     SetpointManagerMixedAir setpointMMA4(model);
     SetpointManagerSingleZoneReheat setpointMSZR(model);
+    setpointMSZR.setName("Supply Outlet Single Zone Reheat Setpoint Manager");
+    setpointMMA1.setName("Mixed Air Setpoint Manager");
+    setpointMMA2.setName("Cooling Coil Outlet Mixed Air Setpoint Manager");
+    setpointMMA3.setName("Heating Coil Outlet Mixed Air Setpoint Manager");
+    setpointMMA4.setName("Evaporative Cooler Outlet Mixed Air Setpoint Manager");
 
     setpointMSZR.addToNode(supplyOutletNode);
     setpointMMA1.addToNode(mixedAirNode);
