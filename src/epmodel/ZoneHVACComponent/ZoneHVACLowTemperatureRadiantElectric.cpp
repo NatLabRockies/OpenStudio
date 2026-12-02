@@ -169,6 +169,7 @@ namespace epmodel {
     resetRadiantSurfaceType();
     autosizeMaximumElectricalPowertoPanel();
     OS_ASSERT(setTemperatureControlType("MeanAirTemperature"));
+    // NOTE: [model-parity-override] Heating Throttling Range: Model 2.0, E+ default 0
     OS_ASSERT(setHeatingThrottlingRange(2.0));
   }
 

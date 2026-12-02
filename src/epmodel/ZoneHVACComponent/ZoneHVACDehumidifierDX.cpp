@@ -64,6 +64,7 @@ namespace epmodel {
     OS_ASSERT(setEnergyFactorCurve(energyFactorCurve));
     OS_ASSERT(setPartLoadFractionCorrelationCurve(partLoadFractionCurve));
     OS_ASSERT(setMinimumDryBulbTemperatureforDehumidifierOperation(10.0));
+    // NOTE: [model-parity-override] Maximum Dry-Bulb Temperature for Dehumidifier Operation: Model 32.0, E+ default 35.0
     OS_ASSERT(setMaximumDryBulbTemperatureforDehumidifierOperation(32.0));
     OS_ASSERT(setOffCycleParasiticElectricLoad(0.0));
   }
@@ -81,6 +82,7 @@ namespace epmodel {
     OS_ASSERT(setEnergyFactorCurve(energyFactorCurve));
     OS_ASSERT(setPartLoadFractionCorrelationCurve(partLoadFractionCurve));
     OS_ASSERT(setMinimumDryBulbTemperatureforDehumidifierOperation(10.0));
+    // NOTE: [model-parity-override] Maximum Dry-Bulb Temperature for Dehumidifier Operation: Model 32.0, E+ default 35.0
     OS_ASSERT(setMaximumDryBulbTemperatureforDehumidifierOperation(32.0));
     OS_ASSERT(setOffCycleParasiticElectricLoad(0.0));
   }

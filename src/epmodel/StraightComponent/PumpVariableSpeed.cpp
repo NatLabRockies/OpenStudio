@@ -33,6 +33,7 @@ namespace epmodel {
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
     impl->canonicalize(context);
 
+    // NOTE: [model-parity-override] Pump Control Type: Model Intermittent, E+ default Continuous
     OS_ASSERT(setPumpControlType("Intermittent"));
     OS_ASSERT(setSkinLossRadiativeFraction(0.5));
     OS_ASSERT(setDesignPowerSizingMethod("PowerPerFlowPerPressure"));

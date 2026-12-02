@@ -32,6 +32,7 @@ namespace epmodel {
     OS_ASSERT(setFreeConvectionCapacity(0.0));
     OS_ASSERT(setBasinHeaterCapacity(0.0));
     OS_ASSERT(setBasinHeaterSetpointTemperature(2.0));
+    // NOTE: [model-parity-override] Evaporation Loss Mode: Model LossFactor, E+ default SaturatedExit
     OS_ASSERT(setEvaporationLossMode("LossFactor"));
     OS_ASSERT(setEvaporationLossFactor(0.2));
     OS_ASSERT(setDriftLossPercent(0.008));
@@ -39,6 +40,7 @@ namespace epmodel {
     OS_ASSERT(setBlowdownConcentrationRatio(3.0));
     OS_ASSERT(setCapacityControl("FanCycling"));
     OS_ASSERT(setNumberofCells(1));
+    // NOTE: [model-parity-override] Cell Control: Model MinimalCell, E+ default MaximalCell
     OS_ASSERT(setCellControl("MinimalCell"));
     OS_ASSERT(setCellMinimumWaterFlowRateFraction(0.33));
     OS_ASSERT(setCellMaximumWaterFlowRateFraction(2.5));

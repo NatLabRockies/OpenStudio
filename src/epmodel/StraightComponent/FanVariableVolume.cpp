@@ -33,12 +33,16 @@ namespace epmodel {
     auto schedule = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(schedule));
     OS_ASSERT(setEndUseSubcategory(""));
+    // NOTE: [model-parity-override] Fan Total Efficiency: Model 0.6045, E+ default 0.7
     OS_ASSERT(setFanTotalEfficiency(0.6045));
     OS_ASSERT(setPressureRise(1017.592));
     autosizeMaximumFlowRate();
+    // NOTE: [model-parity-override] Fan Power Minimum Flow Rate Input Method: Model FixedFlowRate, E+ default Fraction
     OS_ASSERT(setFanPowerMinimumFlowRateInputMethod("FixedFlowRate"));
+    // NOTE: [model-parity-override] Fan Power Minimum Flow Fraction: Model 0.0, E+ default 0.25
     OS_ASSERT(setFanPowerMinimumFlowFraction(0.0));
     OS_ASSERT(setFanPowerMinimumAirFlowRate(0.0));
+    // NOTE: [model-parity-override] Motor Efficiency: Model 0.93, E+ default 0.9
     OS_ASSERT(setMotorEfficiency(0.93));
     OS_ASSERT(setMotorInAirstreamFraction(1.0));
     OS_ASSERT(setFanPowerCoefficient1(0.0407598940));
@@ -55,12 +59,16 @@ namespace epmodel {
     impl->canonicalize(context);
     OS_ASSERT(setAvailabilitySchedule(schedule));
     OS_ASSERT(setEndUseSubcategory(""));
+    // NOTE: [model-parity-override] Fan Total Efficiency: Model 0.6045, E+ default 0.7
     OS_ASSERT(setFanTotalEfficiency(0.6045));
     OS_ASSERT(setPressureRise(1017.592));
     autosizeMaximumFlowRate();
+    // NOTE: [model-parity-override] Fan Power Minimum Flow Rate Input Method: Model FixedFlowRate, E+ default Fraction
     OS_ASSERT(setFanPowerMinimumFlowRateInputMethod("FixedFlowRate"));
+    // NOTE: [model-parity-override] Fan Power Minimum Flow Fraction: Model 0.0, E+ default 0.25
     OS_ASSERT(setFanPowerMinimumFlowFraction(0.0));
     OS_ASSERT(setFanPowerMinimumAirFlowRate(0.0));
+    // NOTE: [model-parity-override] Motor Efficiency: Model 0.93, E+ default 0.9
     OS_ASSERT(setMotorEfficiency(0.93));
     OS_ASSERT(setMotorInAirstreamFraction(1.0));
     OS_ASSERT(setFanPowerCoefficient1(0.0407598940));

@@ -30,16 +30,21 @@ namespace epmodel {
     OS_ASSERT(ok);
     ok = setDesignFlowRate(0.004);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Trench Length in Pipe Axial Direction: Model 75.0, E+ default 50
     ok = setTrenchLengthinPipeAxialDirection(75.0);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Number of Trenches: Model 2, E+ default 1
     ok = setNumberofTrenches(2);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Horizontal Spacing Between Pipes: Model 2.0, E+ default 1.0
     ok = setHorizontalSpacingBetweenPipes(2.0);
     OS_ASSERT(ok);
     ok = setPipeInnerDiameter(0.016);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Pipe Outer Diameter: Model 0.02667, E+ default 0.026
     ok = setPipeOuterDiameter(0.02667);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Burial Depth: Model 1.25, E+ default 1.5
     ok = setBurialDepth(1.25);
     OS_ASSERT(ok);
     ok = setSoilThermalConductivity(1.08);
@@ -58,6 +63,7 @@ namespace epmodel {
     OS_ASSERT(ok);
     ok = setSoilMoistureContentPercentatSaturation(50.0);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Evapotranspiration Ground Cover Parameter: Model 0.408, E+ default 0.4
     ok = setEvapotranspirationGroundCoverParameter(0.408);
     OS_ASSERT(ok);
   }
@@ -73,16 +79,21 @@ namespace epmodel {
     }
     ok = setDesignFlowRate(0.004);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Trench Length in Pipe Axial Direction: Model 75.0, E+ default 50
     ok = setTrenchLengthinPipeAxialDirection(75.0);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Number of Trenches: Model 2, E+ default 1
     ok = setNumberofTrenches(2);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Horizontal Spacing Between Pipes: Model 2.0, E+ default 1.0
     ok = setHorizontalSpacingBetweenPipes(2.0);
     OS_ASSERT(ok);
     ok = setPipeInnerDiameter(0.016);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Pipe Outer Diameter: Model 0.02667, E+ default 0.026
     ok = setPipeOuterDiameter(0.02667);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Burial Depth: Model 1.25, E+ default 1.5
     ok = setBurialDepth(1.25);
     OS_ASSERT(ok);
     ok = setSoilThermalConductivity(1.08);
@@ -101,6 +112,7 @@ namespace epmodel {
     OS_ASSERT(ok);
     ok = setSoilMoistureContentPercentatSaturation(50.0);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Evapotranspiration Ground Cover Parameter: Model 0.408, E+ default 0.4
     ok = setEvapotranspirationGroundCoverParameter(0.408);
     OS_ASSERT(ok);
   }

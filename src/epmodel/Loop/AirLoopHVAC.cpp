@@ -188,6 +188,7 @@ namespace epmodel {
 
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
     impl->canonicalize(context);
+    // NOTE: [model-parity-override] Design Supply Air Flow Rate: Model autosize, E+ default 0
     autosizeDesignSupplyAirFlowRate();
     OS_ASSERT(setDesignReturnAirFlowFractionofSupplyAirFlow(1.0));
     if (dualDuct) {

@@ -30,6 +30,7 @@ namespace epmodel {
     OS_ASSERT(fluid.setFluidName("R744"));
     OS_ASSERT(fluid.setFluidType(fluid.fluidTypeValues().front()));
 
+    // NOTE: [model-parity-override] Receiver Pressure: Model 3500000.0, E+ default 4000000
     OS_ASSERT(setReceiverPressure(3500000.0));
     OS_ASSERT(setSubcoolerEffectiveness(0.4));
     OS_ASSERT(setRefrigerationSystemWorkingFluidType(fluid.fluidName()));

@@ -35,15 +35,19 @@ namespace openstudio {
 namespace epmodel {
 
   WaterHeaterMixed::WaterHeaterMixed(const Model& model) : WaterToWaterComponent(WaterHeaterMixed::iddObjectType(), model) {
+    // NOTE: [model-parity-override] Tank Volume: Model 0.3785, E+ default 0.0
     setTankVolume(0.3785);
+    // NOTE: [model-parity-override] Deadband Temperature Difference: Model 2.0, E+ default 0.0
     setDeadbandTemperatureDifference(2.0);
     setMaximumTemperatureLimit(82.22);
     setHeaterControlType("Cycle");
     setHeaterMaximumCapacity(845000.0);
     setHeaterFuelType(FuelType::Gas);
     setHeaterThermalEfficiency(0.8);
+    // NOTE: [model-parity-override] Off Cycle Parasitic Fuel Consumption Rate: Model 20.0, E+ default 0.0
     setOffCycleParasiticFuelConsumptionRate(20.0);
     setOffCycleParasiticFuelType(FuelType::Gas);
+    // NOTE: [model-parity-override] Off Cycle Parasitic Heat Fraction to Tank: Model 0.8, E+ default 0.0
     setOffCycleParasiticHeatFractiontoTank(0.8);
     setOnCycleParasiticFuelType(FuelType::Gas);
     setOffCycleLossCoefficienttoAmbientTemperature(6.0);

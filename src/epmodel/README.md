@@ -52,6 +52,30 @@ ForwardTranslator writes for the same Model:
 Loading never renames objects. Mention a default name in the class's
 "Important behavior" documentation when it differs from the EnergyPlus type.
 
+### Default values
+
+A new object gets the values Model's constructor sets, so that EPModel and the
+ForwardTranslator write the same IDF. Where such a value differs from the
+EnergyPlus IDD default, the constructor sets it explicitly and tags it, on the
+line above the setter:
+
+```cpp
+// NOTE: [model-parity-override] Cooling Minimum Air Flow Fraction: Model 0.0, E+ default 0.2
+OS_ASSERT(setCoolingMinimumAirFlowFraction(0.0));
+```
+
+The comment names the field and both values, and adds the effect when it is
+not obvious (for example, a limit that only applies once an economizer is
+enabled). Fields set together share one tag. Values that already equal the
+EnergyPlus default, or only differ from it by rounding (such as a unit
+conversion written with fewer digits), are not tagged. `grep -rn "model-parity-override"
+src/epmodel` lists every such difference.
+
+These values only apply to new objects. Loading must not fill a blank field
+with them: a blank field keeps its EnergyPlus meaning, otherwise loading an
+IDF would change its simulation results. When canonicalization fills a blank
+field, it uses the EnergyPlus IDD default.
+
 ## Storage and conversion
 
 `epmodel::Model` derives from `Workspace` and uses the EnergyPlus IDD. It loads

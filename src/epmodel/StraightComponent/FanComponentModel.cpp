@@ -43,6 +43,7 @@ namespace epmodel {
     autosizeMaximumFlowRate();
     autosizeMinimumFlowRate();
     OS_ASSERT(setFanSizingFactor(1.0));
+    // NOTE: [model-parity-override] Motor Fan Pulley Ratio: Model autosize, E+ default 1.0
     autosizeMotorFanPulleyRatio();
     OS_ASSERT(setBeltSizingFactor(1.0));
     OS_ASSERT(setBeltFractionalTorqueTransition(0.167));
@@ -151,6 +152,7 @@ namespace epmodel {
     autosizeMaximumFlowRate();
     autosizeMinimumFlowRate();
     OS_ASSERT(setFanSizingFactor(1.0));
+    // NOTE: [model-parity-override] Motor Fan Pulley Ratio: Model autosize, E+ default 1.0
     autosizeMotorFanPulleyRatio();
     OS_ASSERT(setBeltSizingFactor(1.0));
     OS_ASSERT(setBeltFractionalTorqueTransition(0.167));

@@ -42,6 +42,7 @@ namespace epmodel {
     OS_ASSERT(ok);
     ok = setBlowdownConcentrationRatio(2.0);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Water Pump Power Sizing Factor: Model 0.1, E+ default 90.0
     ok = setWaterPumpPowerSizingFactor(0.1);
     OS_ASSERT(ok);
     ok = setEvaporativeOperationMinimumDrybulbTemperature(16.0);
@@ -71,6 +72,7 @@ namespace epmodel {
     OS_ASSERT(ok);
     ok = setBlowdownConcentrationRatio(2.0);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Water Pump Power Sizing Factor: Model 0.1, E+ default 90.0
     ok = setWaterPumpPowerSizingFactor(0.1);
     OS_ASSERT(ok);
     ok = setEvaporativeOperationMinimumDrybulbTemperature(16.0);

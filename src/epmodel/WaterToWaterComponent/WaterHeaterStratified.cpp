@@ -52,21 +52,25 @@ namespace epmodel {
     OS_ASSERT(ambientSchedule.setValue(22.0));
 
     OS_ASSERT(setHeater1SetpointTemperatureSchedule(heater1Setpoint));
+    // NOTE: [model-parity-override] Heater 1 Deadband Temperature Difference: Model 2.0, E+ default 0.0
     setHeater1DeadbandTemperatureDifference(2.0);
     setHeater1Capacity(4500.0);
     setHeater1Height(1.0);
 
     OS_ASSERT(setHeater2SetpointTemperatureSchedule(heater2Setpoint));
+    // NOTE: [model-parity-override] Heater 2 Deadband Temperature Difference: Model 5.0, E+ default 0.0
     setHeater2DeadbandTemperatureDifference(5.0);
     setHeater2Capacity(4500.0);
     setHeater2Height(0.0);
 
     setHeaterFuelType(FuelType::Electricity);
     setHeaterThermalEfficiency(0.98);
+    // NOTE: [model-parity-override] Off Cycle Parasitic Fuel Consumption Rate: Model 10.0, E+ default 0.0
     setOffCycleParasiticFuelConsumptionRate(10.0);
     setOffCycleParasiticFuelType(FuelType::Electricity);
     setOffCycleParasiticHeatFractiontoTank(0.0);
     setOffCycleParasiticHeight(0.0);
+    // NOTE: [model-parity-override] On Cycle Parasitic Fuel Consumption Rate: Model 10.0, E+ default 0.0
     setOnCycleParasiticFuelConsumptionRate(10.0);
     setOnCycleParasiticFuelType(FuelType::Electricity);
     setOnCycleParasiticHeatFractiontoTank(0.0);
@@ -88,13 +92,17 @@ namespace epmodel {
     autosizeSourceSideDesignFlowRate();
     setIndirectWaterHeatingRecoveryTime(1.5);
     setEndUseSubcategory("General");
+    // NOTE: [model-parity-override] Number of Nodes: Model 6, E+ default 1
     setNumberofNodes(6);
+    // NOTE: [model-parity-override] Additional Destratification Conductivity: Model 0.1, E+ default 0.0
     setAdditionalDestratificationConductivity(0.1);
+    // NOTE: [model-parity-override] Node 1 Additional Loss Coefficient: Model 0.15, E+ default 0.0
     setNode1AdditionalLossCoefficient(0.15);
     setNode2AdditionalLossCoefficient(0.0);
     setNode3AdditionalLossCoefficient(0.0);
     setNode4AdditionalLossCoefficient(0.0);
     setNode5AdditionalLossCoefficient(0.0);
+    // NOTE: [model-parity-override] Node 6 Additional Loss Coefficient: Model 0.1, E+ default 0.0
     setNode6AdditionalLossCoefficient(0.1);
     setNode7AdditionalLossCoefficient(0.0);
     setNode8AdditionalLossCoefficient(0.0);

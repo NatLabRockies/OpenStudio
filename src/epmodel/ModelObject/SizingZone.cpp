@@ -57,7 +57,7 @@ namespace epmodel {
     OS_ASSERT(setHeatingCoilSizingMethod("None"));
     OS_ASSERT(setMaximumHeatingCapacityToCoolingLoadSizingRatio(1.0));
 
-    // Like Model, whose OS:Sizing:Zone default is 0.0. E+ default (and blank): 0.2
+    // NOTE: [model-parity-override] Cooling Minimum Air Flow Fraction: Model 0.0 (OS:Sizing:Zone default), E+ default 0.2
     OS_ASSERT(setCoolingMinimumAirFlowFraction(0.0));
 
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT

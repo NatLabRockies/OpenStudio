@@ -109,6 +109,7 @@ namespace epmodel {
     OS_ASSERT(setEnergyInputRatioFunctionOfFlowFractionCurve(energyInputRatioFofFlow));
     OS_ASSERT(setPartLoadFractionCorrelationCurve(partLoadFraction));
     autosizeEvaporativeCondenserAirFlowRate();
+    // NOTE: [model-parity-override] Evaporative Condenser Pump Rated Power Consumption: Model autosize, E+ default 0.0
     autosizeEvaporativeCondenserPumpRatedPowerConsumption();
     OS_ASSERT(setMinimumOutdoorDryBulbTemperatureforCompressorOperation(-25.0));
     OS_ASSERT(setNominalTimeForCondensateRemovalToBegin(0.0));
@@ -142,6 +143,7 @@ namespace epmodel {
     OS_ASSERT(setEnergyInputRatioFunctionOfFlowFractionCurve(energyInputRatioFofFlow));
     OS_ASSERT(setPartLoadFractionCorrelationCurve(partLoadFraction));
     autosizeEvaporativeCondenserAirFlowRate();
+    // NOTE: [model-parity-override] Evaporative Condenser Pump Rated Power Consumption: Model autosize, E+ default 0.0
     autosizeEvaporativeCondenserPumpRatedPowerConsumption();
     OS_ASSERT(setMinimumOutdoorDryBulbTemperatureforCompressorOperation(-25.0));
     OS_ASSERT(setNominalTimeForCondensateRemovalToBegin(0.0));

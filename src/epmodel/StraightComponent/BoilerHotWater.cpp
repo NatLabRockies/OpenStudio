@@ -25,7 +25,9 @@ namespace epmodel {
 
   BoilerHotWater::BoilerHotWater(const Model& model) : StraightComponent(BoilerHotWater::iddObjectType(), model) {
     OS_ASSERT(setNominalThermalEfficiency(0.8));
+    // NOTE: [model-parity-override] Water Outlet Upper Temperature Limit: Model 99.0, E+ default 99.9
     OS_ASSERT(setWaterOutletUpperTemperatureLimit(99.0));
+    // NOTE: [model-parity-override] Boiler Flow Mode: Model ConstantFlow, E+ default NotModulated
     OS_ASSERT(setBoilerFlowMode("ConstantFlow"));
     OS_ASSERT(setSizingFactor(1.0));
     OS_ASSERT(setEndUseSubcategory("General"));

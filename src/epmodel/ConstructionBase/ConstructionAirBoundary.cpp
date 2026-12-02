@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   ConstructionAirBoundary::ConstructionAirBoundary(const Model& model) : ConstructionBase(ConstructionAirBoundary::iddObjectType(), model) {
+    // NOTE: [model-parity-override] Simple Mixing Air Changes per Hour: Model 0.0, E+ default 0.5
     const bool ok = setSimpleMixingAirChangesPerHour(0.0);
     OS_ASSERT(ok);
   }

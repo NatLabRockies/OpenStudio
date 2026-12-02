@@ -31,7 +31,9 @@ namespace epmodel {
     OS_ASSERT(setMinimumPartLoadRatio(0.15));
     OS_ASSERT(setMaximumPartLoadRatio(1.0));
     OS_ASSERT(setOptimumPartLoadRatio(0.65));
+    // NOTE: [model-parity-override] Design Condenser Inlet Temperature: Model 35.0, E+ default 30.0
     OS_ASSERT(setDesignCondenserInletTemperature(35.0));
+    // NOTE: [model-parity-override] Condenser Inlet Temperature Lower Limit: Model 10.0, E+ default 15.0
     OS_ASSERT(setCondenserInletTemperatureLowerLimit(10.0));
     OS_ASSERT(setChilledWaterOutletTemperatureLowerLimit(5.0));
     autosizeDesignChilledWaterFlowRate();
@@ -39,8 +41,11 @@ namespace epmodel {
     OS_ASSERT(setChillerFlowMode("NotModulated"));
     OS_ASSERT(setGeneratorHeatSourceType("Steam"));
     autosizeDesignGeneratorFluidFlowRate();
+    // NOTE: [model-parity-override] Temperature Lower Limit Generator Inlet: Model 30.0, E+ default 0.0
     OS_ASSERT(setTemperatureLowerLimitGeneratorInlet(30.0));
+    // NOTE: [model-parity-override] Degree of Subcooling in Steam Generator: Model 2.0, E+ default 1.0
     OS_ASSERT(setDegreeofSubcoolinginSteamGenerator(2.0));
+    // NOTE: [model-parity-override] Degree of Subcooling in Steam Condensate Loop: Model 12.0, E+ default 0.0
     OS_ASSERT(setDegreeofSubcoolinginSteamCondensateLoop(12.0));
     OS_ASSERT(setSizingFactor(1.0));
 

@@ -41,6 +41,7 @@ namespace epmodel {
     assertSuccessfulMutation(setAvailabilitySchedule(alwaysOn));
     autosizeMaximumAirFlowRate();
     assertSuccessfulMutation(setZoneMinimumAirFlowInputMethod("Constant"));
+    // NOTE: [model-parity-override] Constant Minimum Air Flow Fraction: Model 0.3, E+ default autosize
     assertSuccessfulMutation(setConstantMinimumAirFlowFraction(0.3));
   }
 
@@ -53,6 +54,7 @@ namespace epmodel {
     }
     autosizeMaximumAirFlowRate();
     assertSuccessfulMutation(setZoneMinimumAirFlowInputMethod("Constant"));
+    // NOTE: [model-parity-override] Constant Minimum Air Flow Fraction: Model 0.3, E+ default autosize
     assertSuccessfulMutation(setConstantMinimumAirFlowFraction(0.3));
   }
 

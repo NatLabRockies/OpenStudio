@@ -32,6 +32,7 @@ namespace epmodel {
     OS_ASSERT(setFanTotalEfficiency(0.60));
     OS_ASSERT(setPressureRise(0.0));
     OS_ASSERT(setEndUseSubcategory("General"));
+    // NOTE: [model-parity-override] System Availability Manager Coupling Mode: Model Decoupled, E+ default Coupled
     OS_ASSERT(setSystemAvailabilityManagerCouplingMode("Decoupled"));
   }
 

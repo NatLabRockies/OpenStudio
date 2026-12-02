@@ -102,6 +102,7 @@ namespace epmodel {
     OS_ASSERT(setOnCycleParasiticElectricLoad(0.0));
     OS_ASSERT(setOffCycleParasiticElectricLoad(0.0));
     OS_ASSERT(setParasiticHeatRejectionLocation("Outdoors"));
+    // NOTE: [model-parity-override] Tank Element Control Logic: Model MutuallyExclusive, E+ default Simultaneous
     OS_ASSERT(setTankElementControlLogic("MutuallyExclusive"));
     OS_ASSERT(setControlSensor1Weight(1.0));
   }

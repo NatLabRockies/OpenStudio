@@ -37,6 +37,7 @@ namespace epmodel {
     OS_ASSERT(setElectricInputtoOutputRatioModifierFunctionofTemperatureCurve(electricInputtoOutputRatioModifierFunctionofTemperatureCurve));
     OS_ASSERT(setElectricInputtoOutputRatioModifierFunctionofPartLoadRatioCurve(electricInputtoOutputRatioModifierFunctionofPartLoadRatioCurve));
     OS_ASSERT(setString(openstudio::HeatPump_PlantLoop_EIR_CoolingFields::CondenserType, "AirSource"));
+    // NOTE: [model-parity-override] Reference Coefficient of Performance: Model 7.5, E+ default 3.0
     OS_ASSERT(setReferenceCoefficientofPerformance(7.5));
     OS_ASSERT(setSizingFactor(1.0));
     OS_ASSERT(setControlType("Load"));
@@ -94,6 +95,7 @@ namespace epmodel {
     OS_ASSERT(setElectricInputtoOutputRatioModifierFunctionofPartLoadRatioCurve(eirFPLR));
 
     OS_ASSERT(setString(openstudio::HeatPump_PlantLoop_EIR_CoolingFields::CondenserType, "AirSource"));
+    // NOTE: [model-parity-override] Reference Coefficient of Performance: Model 7.5, E+ default 3.0
     OS_ASSERT(setReferenceCoefficientofPerformance(7.5));
     OS_ASSERT(setSizingFactor(1.0));
     OS_ASSERT(setControlType("Load"));

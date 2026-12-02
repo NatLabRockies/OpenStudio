@@ -20,7 +20,9 @@ namespace epmodel {
     auto impl = getImpl<detail::SetpointManagerWarmest_Impl>();
     OS_ASSERT(impl);
     OS_ASSERT(setControlVariable("Temperature"));
+    // NOTE: [model-parity-override] Minimum Setpoint Temperature: Model 12.2, E+ default 12.
     OS_ASSERT(setMinimumSetpointTemperature(12.2));
+    // NOTE: [model-parity-override] Maximum Setpoint Temperature: Model 15.6, E+ default 18.
     OS_ASSERT(setMaximumSetpointTemperature(15.6));
     OS_ASSERT(setStrategy("MaximumTemperature"));
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT

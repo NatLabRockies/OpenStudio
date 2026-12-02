@@ -54,15 +54,17 @@ namespace epmodel {
     // impl->autosizeMaximumOutdoorAirFlowRate();
     impl->setEconomizerControlType("NoEconomizer");
     impl->setEconomizerControlActionType("ModulateFlow");
-    // Like Model. IDD default: blank = no limit. E+ applies these high limits whatever the economizer control type, so they only have no effect with NoEconomizer
+    // NOTE: [model-parity-override] Economizer Maximum Limit Dry-Bulb Temperature / Enthalpy: Model 28C / 64000 J/kg, E+ default blank (no limit).
+    // E+ applies these high limits whatever the economizer control type, so they only have no effect with NoEconomizer
     impl->setEconomizerMaximumLimitDryBulbTemperature(28.0);
     impl->setEconomizerMaximumLimitEnthalpy(64000.0);
     // impl->resetEconomizerMaximumLimitDewpointTemperature();
     // impl->resetElectronicEnthalpyLimitCurve()
-    // Like Model. IDD default: blank = no limit, which -100C is functionally equivalent to
+    // NOTE: [model-parity-override] Economizer Minimum Limit Dry-Bulb Temperature: Model -100C, E+ default blank (no limit). Functionally equivalent
     impl->setEconomizerMinimumLimitDryBulbTemperature(-100.0);
     impl->setLockoutType("NoLockout");
-    impl->setMinimumLimitType("FixedMinimum");  // Like Model. IDD default (and blank): ProportionalMinimum
+    // NOTE: [model-parity-override] Minimum Limit Type: Model FixedMinimum, E+ default ProportionalMinimum
+    impl->setMinimumLimitType("FixedMinimum");
     // impl->resetMinimumOutdoorAirSchedule();
     // impl->resetMinimumFractionofOutdoorAirSchedule();
     // impl->resetMaximumFractionofOutdoorAirSchedule();

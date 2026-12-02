@@ -16,7 +16,7 @@ namespace openstudio {
 namespace epmodel {
 
   SizingParameters::SizingParameters(const Model& model) : ModelObject(SizingParameters::iddObjectType(), model) {
-    // Model's defaults, rather than the EnergyPlus IDD defaults of 1.0
+    // NOTE: [model-parity-override] Heating / Cooling Sizing Factor: Model 1.25 / 1.15, E+ default 1.0 / 1.0
     OS_ASSERT(setHeatingSizingFactor(1.25));
     OS_ASSERT(setCoolingSizingFactor(1.15));
   }

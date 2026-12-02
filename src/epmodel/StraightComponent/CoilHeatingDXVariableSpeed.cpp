@@ -31,6 +31,7 @@ namespace epmodel {
     auto availability = model.alwaysOnDiscreteSchedule();
     ok = setAvailabilitySchedule(availability);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Nominal Speed Level: Model 1, E+ default 2
     ok = setNominalSpeedLevel(1);
     OS_ASSERT(ok);
     autosizeRatedHeatingCapacityAtSelectedNominalSpeedLevel();
@@ -50,13 +51,19 @@ namespace epmodel {
     ok = setEnergyPartLoadFractionCurve(partLoadFraction);
     OS_ASSERT(ok);
 
+    // NOTE: [model-parity-override] Minimum Outdoor Dry-Bulb Temperature for Compressor Operation: Model -5.0, E+ default -8.0
     OS_ASSERT(setMinimumOutdoorDryBulbTemperatureforCompressorOperation(-5.0));
     OS_ASSERT(setMaximumOutdoorDryBulbTemperatureforDefrostOperation(5.0));
+    // NOTE: [model-parity-override] Crankcase Heater Capacity: Model 200.0, E+ default 0.0
     OS_ASSERT(setCrankcaseHeaterCapacity(200.0));
     OS_ASSERT(setMaximumOutdoorDryBulbTemperatureforCrankcaseHeaterOperation(10.0));
+    // NOTE: [model-parity-override] Defrost Strategy: Model Resistive, E+ default ReverseCycle
     OS_ASSERT(setDefrostStrategy("Resistive"));
+    // NOTE: [model-parity-override] Defrost Control: Model OnDemand, E+ default Timed
     OS_ASSERT(setDefrostControl("OnDemand"));
+    // NOTE: [model-parity-override] Defrost Time Period Fraction: Model 0.166667, E+ default 0.058333
     OS_ASSERT(setDefrostTimePeriodFraction(0.166667));
+    // NOTE: [model-parity-override] Resistive Defrost Heater Capacity: Model autosize, E+ default 0.0
     autosizeResistiveDefrostHeaterCapacity();
   }
 
