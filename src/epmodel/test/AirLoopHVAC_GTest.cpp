@@ -83,6 +83,8 @@
 #include "../StraightComponent/Node.hpp"
 #include "../StraightComponent/Node_Impl.hpp"
 #include "../HVACComponent/AirLoopHVACOutdoorAirSystem.hpp"
+#include "../StraightComponent/EvaporativeCoolerDirectResearchSpecial.hpp"
+#include "../StraightComponent/EvaporativeCoolerDirectResearchSpecial_Impl.hpp"
 #include "../HVACComponent/ThermalZone.hpp"
 #include "../HVACComponent/ThermalZone_Impl.hpp"
 #include "../WaterToAirComponent/CoilCoolingWater.hpp"
@@ -5811,6 +5813,32 @@ TEST_F(EPModelFixture, AirLoopHVAC_SyncSetpointManagerMixedAirFanNodes_Recognize
   ASSERT_TRUE(setpointManager.fanOutletNode());
   EXPECT_EQ(fanInletObject->cast<Node>(), *setpointManager.fanInletNode());
   EXPECT_EQ(fanOutletObject->cast<Node>(), *setpointManager.fanOutletNode());
+}
+
+TEST_F(EPModelFixture, AirLoopHVAC_SyncSetpointManagerMixedAirFanNodes_OutdoorAirStreamNode) {
+  Model model;
+  AirLoopHVAC airLoop(model);
+  FanVariableVolume fan(model);
+  AirLoopHVACOutdoorAirSystem outdoorAirSystem(model);
+
+  auto supplyInletNode = airLoop.supplyInletNode();
+  ASSERT_TRUE(fan.addToNode(supplyInletNode));
+  ASSERT_TRUE(outdoorAirSystem.addToNode(supplyInletNode));
+
+  // An evaporative cooler on the outdoor air stream: its outlet is not on the supply path, but belongs to the loop
+  auto oaNode = outdoorAirSystem.outdoorAirModelObject()->cast<Node>();
+  EvaporativeCoolerDirectResearchSpecial evaporativeCooler(model);
+  ASSERT_TRUE(evaporativeCooler.addToNode(oaNode));
+  auto evaporativeCoolerOutletNode = evaporativeCooler.outletModelObject()->cast<Node>();
+
+  SetpointManagerMixedAir setpointManager(model);
+  ASSERT_TRUE(setpointManager.addToNode(evaporativeCoolerOutletNode));
+
+  // Like Model: the supply fan's nodes are set too
+  ASSERT_TRUE(setpointManager.fanInletNode());
+  ASSERT_TRUE(setpointManager.fanOutletNode());
+  EXPECT_EQ(fan.inletModelObject()->cast<Node>(), *setpointManager.fanInletNode());
+  EXPECT_EQ(fan.outletModelObject()->cast<Node>(), *setpointManager.fanOutletNode());
 }
 
 TEST_F(EPModelFixture, AirLoopHVAC_AddToNode) {

@@ -7245,6 +7245,15 @@ namespace epmodel {
           supplyNodeHandles.insert(node->handle());
         }
       }
+      // Like Model, which resolves any node of the loop: nodes in the outdoor air system's OA and relief streams (e.g. an evaporative
+      // cooler outlet on the outdoor air stream) are not on the supply path but still belong to this loop
+      if (auto oaSystem = airLoopHVACOutdoorAirSystem()) {
+        for (const auto& object : oaSystem->components()) {
+          if (auto node = object.optionalCast<Node>()) {
+            supplyNodeHandles.insert(node->handle());
+          }
+        }
+      }
 
       for (auto& mixedAirSPM : model().getConcreteModelObjects<openstudio::epmodel::SetpointManagerMixedAir>()) {
         auto setpointNode = mixedAirSPM.setpointNode();
