@@ -124,6 +124,30 @@ TEST_F(EPModelFixture, SpaceType_BuildingStoryListsAreNotSpaceTypes) {
   EXPECT_EQ(1u, story.spaces().size());
 }
 
+TEST_F(EPModelFixture, SpaceType_QueriesDoNotAddBuildingStories) {
+  Model model;
+  Space space(model);
+  BuildingStory story(model);
+  ASSERT_TRUE(space.setBuildingStory(story));
+  ASSERT_EQ(1, model.getConcreteModelObjects<BuildingStory>().size());
+
+  // Filtering the story's SpaceList out of the SpaceTypes must not create transient BuildingStory objects
+  for (int i = 0; i < 3; ++i) {
+    EXPECT_FALSE(space.spaceType());
+  }
+  SpaceType storyList = story.spaceList().cast<SpaceType>();
+  EXPECT_FALSE(space.setSpaceType(storyList));
+  EXPECT_EQ(1, model.getConcreteModelObjects<BuildingStory>().size());
+
+  // Looking up the story reuses the existing one
+  for (int i = 0; i < 3; ++i) {
+    auto found = space.buildingStory();
+    ASSERT_TRUE(found);
+    EXPECT_EQ(story, found.get());
+  }
+  EXPECT_EQ(1, model.getConcreteModelObjects<BuildingStory>().size());
+}
+
 TEST_F(EPModelFixture, SpaceType_TagDisambiguatesSeveralSpaceTypes) {
   Model model;
   Space space(model);

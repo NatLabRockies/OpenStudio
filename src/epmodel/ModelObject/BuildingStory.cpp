@@ -18,6 +18,8 @@
 #include <fmt/format.h>
 
 #include <sstream>
+#include <string>
+#include <string_view>
 
 namespace openstudio {
 namespace epmodel {
@@ -88,18 +90,26 @@ namespace epmodel {
   }
 
   boost::optional<BuildingStory> BuildingStory::fromSpaceList(const SpaceList& spaceList) {
+    if (!detail::BuildingStory_Impl::isBuildingStorySpaceList(spaceList)) {
+      return boost::none;
+    }
+
+    // Reuse the transient BuildingStory already backed by this SpaceList: creating one on every call would accumulate transient objects
+    // in the model (e.g. Space::buildingStory() called repeatedly)
+    for (const auto& existing : spaceList.model().getConcreteModelObjects<BuildingStory>()) {
+      if (existing.getImpl<detail::BuildingStory_Impl>()->spaceListHandle() == spaceList.handle()) {
+        return existing;
+      }
+    }
+
     std::string comment = spaceList.comment();
     // strip "! " prefix if present
     if (comment.size() >= 2 && comment[0] == '!' && comment[1] == ' ') {
       comment = comment.substr(2);
     }
 
-    static constexpr std::string_view prefix = "BuildingStory(";
-    if (comment.substr(0, prefix.size()) != prefix || comment.back() != ')') {
-      return boost::none;
-    }
-
     // extract key=value pairs between "BuildingStory(" and ")"
+    static constexpr std::string_view prefix = "BuildingStory(";
     std::string inner = comment.substr(prefix.size(), comment.size() - prefix.size() - 1);
 
     BuildingStory story(spaceList);
@@ -136,6 +146,20 @@ namespace epmodel {
 
     void BuildingStory_Impl::setSpaceListHandle(const Handle& handle) {
       m_spaceListHandle = handle;
+    }
+
+    const Handle& BuildingStory_Impl::spaceListHandle() const {
+      return m_spaceListHandle;
+    }
+
+    bool BuildingStory_Impl::isBuildingStorySpaceList(const SpaceList& spaceList) {
+      const std::string fullComment = spaceList.comment();
+      std::string_view comment = fullComment;
+      // strip "! " prefix if present
+      if (comment.starts_with("! ")) {
+        comment.remove_prefix(2);
+      }
+      return comment.starts_with("BuildingStory(") && comment.ends_with(')');
     }
 
     void BuildingStory_Impl::updateSpaceListComment() {

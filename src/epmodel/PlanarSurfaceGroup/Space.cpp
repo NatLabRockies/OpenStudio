@@ -689,7 +689,7 @@ namespace epmodel {
       std::vector<SpaceType> result;
       for (const WorkspaceObject& wo : getSources(IddObjectType::SpaceList)) {
         auto spaceType = wo.cast<SpaceType>();
-        if (!BuildingStory::fromSpaceList(spaceType)) {
+        if (!detail::BuildingStory_Impl::isBuildingStorySpaceList(spaceType)) {
           result.push_back(spaceType);
         }
       }
@@ -720,7 +720,7 @@ namespace epmodel {
       if (spaceType.model() != model()) {
         return false;
       }
-      if (BuildingStory::fromSpaceList(spaceType)) {
+      if (detail::BuildingStory_Impl::isBuildingStorySpaceList(spaceType)) {
         LOG(Error,
             "Cannot use the SpaceList '" << spaceType.nameString() << "' of a BuildingStory as the SpaceType of " << briefDescription() << ".");
         return false;
