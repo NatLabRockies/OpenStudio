@@ -410,17 +410,13 @@ TEST_F(SmallOfficeIDFFixture, AirLoopHVAC_IDF_CoilSystemCoolingDX_PublicNavigati
     ASSERT_TRUE(coilSystemFromCoil);
     EXPECT_EQ(coilSystem, *coilSystemFromCoil);
 
-    // This slice does not project imported single-speed adapters until their
-    // lifecycle can follow the same public identity as direct two-speed coils.
+    // Imported single-speed adapters are projected like the ones addToNode creates: traversal reports the coil, not the adapter
     auto airLoop = coilSystem.airLoopHVAC();
     ASSERT_TRUE(airLoop);
-    EXPECT_TRUE(airLoop->supplyComponent(coilSystem.handle()));
-    EXPECT_FALSE(airLoop->supplyComponent(coolingCoil.handle()));
-    EXPECT_FALSE(coolingCoil.airLoopHVAC());
-    EXPECT_FALSE(coolingCoil.removeFromLoop());
-    EXPECT_FALSE(coilSystem.removeFromLoop());
-    EXPECT_TRUE(coilSystem.remove().empty());
-    EXPECT_TRUE(model->getObject(coilSystem.handle()));
+    EXPECT_TRUE(airLoop->supplyComponent(coolingCoil.handle()));
+    EXPECT_FALSE(airLoop->supplyComponent(coilSystem.handle()));
+    ASSERT_TRUE(coolingCoil.airLoopHVAC());
+    EXPECT_EQ(*airLoop, *coolingCoil.airLoopHVAC());
 
     if (!loopToRemove) {
       loopToRemove = *airLoop;
@@ -436,8 +432,7 @@ TEST_F(SmallOfficeIDFFixture, AirLoopHVAC_IDF_CoilSystemCoolingDX_PublicNavigati
   ASSERT_TRUE(removedCoilHandle);
   ASSERT_TRUE(removedSystemHandle);
   EXPECT_FALSE(loopToRemove->remove().empty());
-  // Direct mutation remains unsupported for imported single-speed systems, but
-  // whole-loop teardown removes both persisted records to avoid an orphan coil.
+  // Whole-loop teardown removes both persisted records to avoid an orphan coil.
   EXPECT_FALSE(model->getObject(*removedCoilHandle));
   EXPECT_FALSE(model->getObject(*removedSystemHandle));
 }

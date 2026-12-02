@@ -78,7 +78,7 @@ or preparation does not happen inside `commit()`.
 | PIU, induction, and beams | Series and Parallel PIU, four-pipe induction, cooled beam, and four-pipe beam handle their children and remove atomically | Reload and workflow tests for beams, plus some secondary-port helpers |
 | Direct dual duct | Constant-volume, VAV, and VAV outdoor-air terminals connect two supply decks to one zone and have reload and post-load change evidence; per-deck supply and common return plenums work | SQL or translated outdoor-air conveniences only for a concrete use case |
 | Outdoor and exhaust air | Outdoor and relief paths, dedicated outdoor-air systems, heat recovery, evaporative and desiccant equipment, zone exhaust, and central exhaust | More equipment-order combinations and numerical testing |
-| Air-side coils and heaters | Gas heat, two-speed DX, curve-fit DX, and assisted cooling have tested placements and retain object identity | More equipment families and numerical comparison |
+| Air-side coils and heaters | Gas heat, single-speed DX, two-speed DX, curve-fit DX, and assisted cooling have tested placements and retain object identity | More equipment families and numerical comparison |
 | Packaged systems | Fan coils, unitary systems, VRF, packaged terminals, and water-to-air heat pumps control their internal paths while connecting to loops and zones | Clone and cross-model transfer, missing convenience methods, and numerical VRF testing |
 
 This table describes the cases that have been tested. It is not a claim that
