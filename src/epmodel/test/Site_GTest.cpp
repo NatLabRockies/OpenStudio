@@ -17,6 +17,7 @@ TEST_F(EPModelFixture, Site_DefaultConstructor) {
   Model model;
   auto site = model.getUniqueModelObject<Site>();
   EXPECT_EQ(Site::iddObjectType(), site.iddObject().type());
+  EXPECT_EQ("Site 1", site.nameString());
 }
 
 TEST_F(EPModelFixture, Site_ScalarAccessors_RoundTrip) {

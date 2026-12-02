@@ -11,12 +11,22 @@
 #include "Model.hpp"
 
 #include <utilities/core/Assert.hpp>
+#include <utilities/core/StringHelpers.hpp>
+#include <utilities/idd/IddObject.hpp>
+
+#include <string_view>
 
 namespace openstudio {
 namespace epmodel {
 
   SpaceLoadInstance::SpaceLoadInstance(IddObjectType type, const SpaceLoadDefinition& definition) : SpaceLoad(type, definition.model()) {
     OS_ASSERT(setPointer(getImpl<detail::SpaceLoadInstance_Impl>()->definitionIndex(), definition.handle()));
+    // Name it like Model's instance, without the IDD ":Instance" suffix: "Lights 1" rather than "Lights Instance 1"
+    constexpr std::string_view instanceSuffix = ":Instance";
+    std::string baseName = iddObject().name();
+    OS_ASSERT(baseName.ends_with(instanceSuffix));
+    baseName.resize(baseName.size() - instanceSuffix.size());
+    setName(definition.model().nextName(iddObjectNameToIdfObjectName(baseName), true));
   }
 
   SpaceLoadInstance::SpaceLoadInstance(std::shared_ptr<ImplType> impl)

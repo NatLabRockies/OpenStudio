@@ -21,6 +21,7 @@ TEST_F(EPModelFixture, Building_DefaultConstructor) {
   Model model;
   auto building = model.getUniqueModelObject<Building>();
   EXPECT_EQ(Building::iddObjectType(), building.iddObject().type());
+  EXPECT_EQ("Building 1", building.nameString());
 }
 
 TEST_F(EPModelFixture, Building_ScalarAccessors_RoundTrip) {

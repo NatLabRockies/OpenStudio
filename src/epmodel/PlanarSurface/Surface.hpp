@@ -32,6 +32,9 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-thermal-zone-description-geometry.html#buildingsurfacedetailed,BuildingSurface:Detailed}
    *
+   * \par Important behavior
+   * A new Surface is named "Surface N" like in Model.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::Surface</code>. <b>Not yet available:</b>
    * Model surface-property and AirflowNetwork relationship methods. EPModel exposes vertices,

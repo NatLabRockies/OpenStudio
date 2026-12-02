@@ -29,6 +29,7 @@ namespace epmodel {
    * Every SpaceList in the model is also a SpaceType: both wrappers share the same object, so a SpaceList created
    * through SpaceList, BuildingStory, or loaded from an IDF casts to SpaceType, and getConcreteModelObjects returns the
    * same objects for both types. A load assigned to a SpaceType applies to each space in the list.
+   * A new SpaceType is named "Space Type N" like in Model.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceType</code>.

@@ -37,6 +37,8 @@ namespace openstudio {
 namespace epmodel {
 
   Surface::Surface(const std::vector<Point3d>& vertices, const Model& model) : PlanarSurface(Surface::iddObjectType(), model) {
+    // Name it like Model's Surface instead of the IDD-derived "Building Surface Detailed"
+    setName(model.nextName("Surface", true));
     getImpl<detail::Surface_Impl>()->setVertices(vertices);
   }
 
