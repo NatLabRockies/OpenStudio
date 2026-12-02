@@ -17,7 +17,6 @@
 #include "ModelObject/OutdoorAirMixer_Impl.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "StraightComponent/Node.hpp"
 #include "StraightComponent/StraightComponent.hpp"
 #include "StraightComponent/AirTerminalSingleDuctInletSideMixer.hpp"
@@ -222,8 +221,7 @@ namespace epmodel {
     OS_ASSERT(getImpl<detail::ZoneHVACFourPipeFanCoil_Impl>());
     reserveUniqueFourPipeFanCoilName(*this, model);
 
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
 
     auto capacityMethods = ZoneHVACFourPipeFanCoil::capacityControlMethodValues();

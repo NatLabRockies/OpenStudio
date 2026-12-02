@@ -22,8 +22,8 @@ namespace epmodel {
     : AvailabilityManager(AvailabilityManagerScheduledOn::iddObjectType(), model) {
     auto impl = getImpl<detail::AvailabilityManagerScheduledOn_Impl>();
     OS_ASSERT(impl);
-    ScheduleConstant schedule(model);
-    OS_ASSERT(schedule.setValue(1.0));
+    // Like Model: share the model's always-on schedule rather than creating a new constant schedule for each manager
+    auto schedule = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setSchedule(schedule));
   }
 
