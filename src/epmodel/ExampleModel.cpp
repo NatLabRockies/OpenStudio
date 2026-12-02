@@ -25,6 +25,8 @@
 #include "ModelObject/SiteGroundTemperatureDeep_Impl.hpp"
 #include "ModelObject/SiteWaterMainsTemperature.hpp"
 #include "ModelObject/SiteWaterMainsTemperature_Impl.hpp"
+#include "ModelObject/SizingParameters.hpp"
+#include "ModelObject/SizingParameters_Impl.hpp"
 #include "ModelObject/Timestep.hpp"
 #include "ModelObject/Timestep_Impl.hpp"
 #include "ModelObject/Version.hpp"
@@ -47,6 +49,8 @@
 #include "ResourceObject/ConstructionAssignmentSet_Impl.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
+#include "Schedule/ScheduleRuleset.hpp"
+#include "Schedule/ScheduleRuleset_Impl.hpp"
 #include "StraightComponent/Node.hpp"
 #include "StraightComponent/Node_Impl.hpp"
 
@@ -77,7 +81,6 @@
 #include "ResourceObject/SurfaceConstructionAssignments.hpp"
 #include "Schedule/ScheduleCompact.hpp"
 #include "Schedule/ScheduleRule.hpp"
-#include "Schedule/ScheduleRuleset.hpp"
 #include "ScheduleBase/ScheduleDay.hpp"
 #include "SetpointManager/SetpointManagerMixedAir.hpp"
 #include "SetpointManager/SetpointManagerSingleZoneReheat.hpp"
@@ -157,6 +160,11 @@ namespace epmodel {
 
     // add ShadowCalculation
     auto shadowCalculation = model.getUniqueModelObject<ShadowCalculation>();
+
+    // add SizingParameters: Model's ForwardTranslator always writes it
+    auto sizingParameters = model.getUniqueModelObject<SizingParameters>();
+    sizingParameters.setHeatingSizingFactor(1.25);
+    sizingParameters.setCoolingSizingFactor(1.15);
 
     // add GlobalGeometryRules: Model has none, the ForwardTranslator writes it with the same values
     auto globalGeometryRules = model.getUniqueModelObject<GlobalGeometryRules>();
@@ -634,6 +642,15 @@ namespace epmodel {
     propaneMeter.setReportingFrequency(ReportingFrequency(ReportingFrequency::Hourly).valueName());
     propaneMeter.setInstallLocationType(InstallLocationType(InstallLocationType::Facility));
 #endif
+
+#if 0
+#else
+    // We don't have DefaultScheduleSet, so we need to assign the schedules directly to the loads
+    lights.setSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office Lighting Schedule").get());
+    electricEquipment.setSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office Electric Equipment Schedule").get());
+    printer.setSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office Electric Equipment Schedule").get());
+    people.setNumberofPeopleSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office Number of People Schedule").get());
+#endif
   }
 
   void addExampleSchedules(Model& model) {
@@ -949,6 +966,12 @@ namespace epmodel {
 
 #if 0
     defaultScheduleSet.setInfiltrationSchedule(infiltrationSchedule);
+#else
+    // We don't have DefaultScheduleSet, which gives these their Fractional limits in Model
+    auto fractionalLimits = model.alwaysOnContinuousSchedule().scheduleTypeLimits().get();
+    gasEquipmentSchedule.setScheduleTypeLimits(fractionalLimits);
+    hotWaterEquipmentSchedule.setScheduleTypeLimits(fractionalLimits);
+    infiltrationSchedule.setScheduleTypeLimits(fractionalLimits);
 #endif
 
     ScheduleRuleset coolingSetpointSchedule(model);
