@@ -11,6 +11,8 @@
 namespace openstudio {
 namespace epmodel {
 
+  class Curve;
+
   namespace detail {
 
     class EPMODEL_API EnergyManagementSystemCurveOrTableIndexVariable_Impl : public ModelObject_Impl
@@ -18,6 +20,9 @@ namespace epmodel {
      public:
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~EnergyManagementSystemCurveOrTableIndexVariable_Impl() override = default;
+
+      ModelObject curveOrTableObject() const;
+      bool setCurveOrTableObject(const Curve& allCurves);
     };
 
   }  // namespace detail

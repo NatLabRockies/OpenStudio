@@ -18,6 +18,9 @@ namespace epmodel {
      public:
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~EnergyManagementSystemConstructionIndexVariable_Impl() override = default;
+
+      ModelObject constructionObject() const;
+      bool setConstructionObject(const ModelObject& construction);
     };
 
   }  // namespace detail
