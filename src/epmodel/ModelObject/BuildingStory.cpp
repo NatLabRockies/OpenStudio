@@ -24,16 +24,21 @@
 namespace openstudio {
 namespace epmodel {
 
-  BuildingStory::BuildingStory(const Model& model) : ModelObject(BuildingStory::iddObjectType(), model, false, true) {
+  // fastName: the transient OS:BuildingStory must not take a "Building Story N" name, its SpaceList carries it
+  BuildingStory::BuildingStory(const Model& model) : ModelObject(BuildingStory::iddObjectType(), model, true, true) {
     SpaceList spaceList(model);
     auto impl = getImpl<detail::BuildingStory_Impl>();
     impl->setSpaceListHandle(spaceList.handle());
     spaceList.setComment("BuildingStory()");
+    // Name it like Model's BuildingStory instead of the IDD-derived "Space List". Renames the SpaceList too
+    setName(model.nextName("Building Story", true));
   }
 
   BuildingStory::BuildingStory(std::shared_ptr<detail::BuildingStory_Impl> impl) : ModelObject(std::move(impl)) {}
 
-  BuildingStory::BuildingStory(const SpaceList& spaceList) : ModelObject(BuildingStory::iddObjectType(), spaceList.model(), false, true) {
+  BuildingStory::BuildingStory(const SpaceList& spaceList) : ModelObject(BuildingStory::iddObjectType(), spaceList.model(), true, true) {
+    // Mirror the SpaceList name. Done before attaching the SpaceList, so it is not renamed
+    setName(spaceList.nameString());
     getImpl<detail::BuildingStory_Impl>()->setSpaceListHandle(spaceList.handle());
   }
 
@@ -160,6 +165,21 @@ namespace epmodel {
         comment.remove_prefix(2);
       }
       return comment.starts_with("BuildingStory(") && comment.ends_with(')');
+    }
+
+    boost::optional<std::string> BuildingStory_Impl::setName(const std::string& newName, bool checkValidity) {
+      // The transient OS:BuildingStory only mirrors its SpaceList name, so it is set without validity checks: several transient wrappers of
+      // the same SpaceList share its name, and checking would make it unique ("Level 1" -> "Level 2")
+      // Not yet attached to its SpaceList (construction): only name the transient object
+      if (m_spaceListHandle.isNull()) {
+        return openstudio::detail::WorkspaceObject_Impl::setName(newName, false);
+      }
+      // The SpaceList is what EnergyPlus sees: rename it first (with the requested checks), then mirror the name it actually got
+      auto result = spaceList().getImpl<openstudio::detail::WorkspaceObject_Impl>()->setName(newName, checkValidity);
+      if (!result) {
+        return boost::none;
+      }
+      return openstudio::detail::WorkspaceObject_Impl::setName(*result, false);
     }
 
     void BuildingStory_Impl::updateSpaceListComment() {
