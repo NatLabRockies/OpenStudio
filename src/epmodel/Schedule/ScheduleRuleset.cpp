@@ -11,6 +11,7 @@
 #include "Model.hpp"
 #include "ScheduleBase/ScheduleDay.hpp"
 #include "ScheduleBase/ScheduleDay_Impl.hpp"
+#include "ResourceObject/ScheduleTypeLimits.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/IddEnums.hxx>
@@ -155,9 +156,8 @@ namespace epmodel {
 
     std::vector<ScheduleRule> ScheduleRuleset_Impl::scheduleRules() const {
       auto result = getObject<ModelObject>().getModelObjectSources<ScheduleRule>(ScheduleRule::iddObjectType());
-      std::sort(result.begin(), result.end(), [](const ScheduleRule& left, const ScheduleRule& right) {
-        return left.rulePriorityOrder() < right.rulePriorityOrder();
-      });
+      std::sort(result.begin(), result.end(),
+                [](const ScheduleRule& left, const ScheduleRule& right) { return left.rulePriorityOrder() < right.rulePriorityOrder(); });
       return result;
     }
 
@@ -167,9 +167,8 @@ namespace epmodel {
         return false;
       }
 
-      auto target = std::find_if(rules.begin(), rules.end(), [&scheduleRule](const ScheduleRule& rule) {
-        return rule.handle() == scheduleRule.handle();
-      });
+      auto target =
+        std::find_if(rules.begin(), rules.end(), [&scheduleRule](const ScheduleRule& rule) { return rule.handle() == scheduleRule.handle(); });
       if (target == rules.end()) {
         return false;
       }
@@ -334,6 +333,49 @@ namespace epmodel {
 
     void ScheduleRuleset_Impl::resetCustomDay2Schedule() {
       OS_ASSERT(setString(Schedule_Year_RulesFields::CustomDay2ScheduleName, ""));
+    }
+
+    bool ScheduleRuleset_Impl::setScheduleTypeLimits(const ScheduleTypeLimits& scheduleTypeLimits) {
+      if (!ScheduleBase_Impl::setScheduleTypeLimits(scheduleTypeLimits)) {
+        return false;
+      }
+      for (auto& daySchedule : ownedDaySchedules()) {
+        OS_ASSERT(daySchedule.setScheduleTypeLimits(scheduleTypeLimits));
+      }
+      return true;
+    }
+
+    bool ScheduleRuleset_Impl::resetScheduleTypeLimits() {
+      if (!ScheduleBase_Impl::resetScheduleTypeLimits()) {
+        return false;
+      }
+      for (auto& daySchedule : ownedDaySchedules()) {
+        OS_ASSERT(daySchedule.resetScheduleTypeLimits());
+      }
+      return true;
+    }
+
+    std::vector<ScheduleDay> ScheduleRuleset_Impl::ownedDaySchedules() const {
+      std::vector<ScheduleDay> result{defaultDaySchedule()};
+      if (!isSummerDesignDayScheduleDefaulted()) {
+        result.push_back(summerDesignDaySchedule());
+      }
+      if (!isWinterDesignDayScheduleDefaulted()) {
+        result.push_back(winterDesignDaySchedule());
+      }
+      if (!isHolidayScheduleDefaulted()) {
+        result.push_back(holidaySchedule());
+      }
+      if (!isCustomDay1ScheduleDefaulted()) {
+        result.push_back(customDay1Schedule());
+      }
+      if (!isCustomDay2ScheduleDefaulted()) {
+        result.push_back(customDay2Schedule());
+      }
+      for (const auto& rule : scheduleRules()) {
+        result.push_back(rule.daySchedule());
+      }
+      return result;
     }
 
     unsigned ScheduleRuleset_Impl::scheduleTypeLimitsFieldIndex() const {

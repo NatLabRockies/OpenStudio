@@ -32,6 +32,10 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-schedules.html#scheduleyearrules,Schedule:Year:Rules}
    *
+   * \par Important behavior
+   * Like Model, <code>setScheduleTypeLimits()</code> and <code>resetScheduleTypeLimits()</code> also apply to the day schedules the
+   * ruleset owns: the default day, the summer/winter design day, holiday and custom day schedules that are set, and the rules' days.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::ScheduleRuleset</code>. EPModel exposes the
