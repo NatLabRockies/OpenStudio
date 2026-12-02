@@ -36,7 +36,7 @@ namespace epmodel {
    *
    * \par Known limitations
    * Ownership and lifecycle of the referenced spaces remain with their owning objects;
-   * existing entries cannot be removed or reordered through this wrapper.
+   * existing entries cannot be reordered through this wrapper.
    */
   class EPMODEL_API SpaceList : public ModelObject
   {
@@ -56,6 +56,9 @@ namespace epmodel {
 
     /** Returns all Spaces in this SpaceList. */
     std::vector<Space> spaces() const;
+
+    /** Removes every entry referencing space. Returns false if space was not listed. */
+    bool removeSpace(const Space& space);
 
    protected:
     using ImplType = detail::SpaceList_Impl;

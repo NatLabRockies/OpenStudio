@@ -262,7 +262,7 @@
 #include "PlanarSurface/InteriorPartitionSurface_Impl.hpp"
 #include "BranchList_Impl.hpp"
 #include "ModelObject/BuildingStory_Impl.hpp"
-#include "ModelObject/SpaceList_Impl.hpp"
+#include "ModelObject/SpaceType_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXMultiSpeed_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXSingleSpeed_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXSingleSpeedThermalStorage_Impl.hpp"
@@ -676,21 +676,36 @@
 #include "ResourceObject/ConstructionAssignmentSet_Impl.hpp"
 #include "ResourceObject/SubSurfaceConstructionAssignments_Impl.hpp"
 #include "ResourceObject/SurfaceConstructionAssignments_Impl.hpp"
-#include "ResourceObject/SpaceType_Impl.hpp"
 #include "ResourceObject/TableIndependentVariable_Impl.hpp"
 #include "scaffolds/DemandManagerLights_Impl.hpp"
 #include "scaffolds/DemandManagerThermostats_Impl.hpp"
 #include "scaffolds/DemandManagerVentilation_Impl.hpp"
 #include "scaffolds/DemandManagerAssignmentList_Impl.hpp"
 #include "scaffolds/MatrixTwoDimension_Impl.hpp"
-#include "SpaceLoadInstance/ElectricEquipment_Impl.hpp"
-#include "SpaceLoadInstance/ElectricEquipmentITEAirCooled_Impl.hpp"
-#include "SpaceLoadInstance/GasEquipment_Impl.hpp"
-#include "SpaceLoadInstance/HotWaterEquipment_Impl.hpp"
-#include "SpaceLoadInstance/SteamEquipment_Impl.hpp"
-#include "SpaceLoadInstance/OtherEquipment_Impl.hpp"
-#include "SpaceLoadInstance/Lights_Impl.hpp"
-#include "SpaceLoadInstance/People_Impl.hpp"
+#include "SpaceLoad/ElectricEquipment_Impl.hpp"
+#include "SpaceLoad/ElectricEquipmentITEAirCooled_Impl.hpp"
+#include "SpaceLoad/GasEquipment_Impl.hpp"
+#include "SpaceLoad/HotWaterEquipment_Impl.hpp"
+#include "SpaceLoad/SteamEquipment_Impl.hpp"
+#include "SpaceLoad/OtherEquipment_Impl.hpp"
+#include "SpaceLoad/Lights_Impl.hpp"
+#include "SpaceLoad/People_Impl.hpp"
+#include "SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/LightsDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/OtherEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/PeopleDefinition_Impl.hpp"
+#include "SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp"
+#include "SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance_Impl.hpp"
+#include "SpaceLoadInstance/GasEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/LightsInstance_Impl.hpp"
+#include "SpaceLoadInstance/OtherEquipmentInstance_Impl.hpp"
+#include "SpaceLoadInstance/PeopleInstance_Impl.hpp"
+#include "SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp"
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
 #include "OpaqueMaterial/StandardOpaqueMaterial_Impl.hpp"
 #include "OpaqueMaterial/AirGap_Impl.hpp"
@@ -1743,7 +1758,11 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Duct_Loss_Leakage, DuctLossLeakage_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Duct_Loss_MakeupAir, DuctLossMakeupAir_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment, ElectricEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_Definition, ElectricEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_Instance, ElectricEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled, ElectricEquipmentITEAirCooled_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Definition, ElectricEquipmentITEAirCooledDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Instance, ElectricEquipmentITEAirCooledInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Distribution, ElectricLoadCenterDistribution_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_FunctionOfPower, ElectricLoadCenterInverterFunctionOfPower_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_LookUpTable, ElectricLoadCenterInverterLookUpTable_Impl);
@@ -1840,6 +1859,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Foundation_Kiva_Settings, FoundationKivaSettings_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::FuelFactors, FuelFactors_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::GasEquipment, GasEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::GasEquipment_Definition, GasEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::GasEquipment_Instance, GasEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Generator_CombustionTurbine, GeneratorCombustionTurbine_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Generator_FuelCell, GeneratorFuelCell_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Generator_FuelCell_AirSupply, GeneratorFuelCellAirSupply_Impl);
@@ -1948,6 +1969,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HeatPump_WaterToWater_ParameterEstimation_Cooling, HeatPumpWaterToWaterParameterEstimationCooling_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HeatPump_WaterToWater_ParameterEstimation_Heating, HeatPumpWaterToWaterParameterEstimationHeating_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HotWaterEquipment, HotWaterEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Definition, HotWaterEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Instance, HotWaterEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Electric, HumidifierSteamElectric_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Gas, HumidifierSteamGas_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::HybridModel_Zone, HybridModelZone_Impl);
@@ -1959,6 +1982,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::LifeCycleCost_UseAdjustment, LifeCycleCostUseAdjustment_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::LifeCycleCost_UsePriceEscalation, LifeCycleCostUsePriceEscalation_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Lights, Lights_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Lights_Definition, LightsDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Lights_Instance, LightsInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::LoadProfile_Plant, LoadProfilePlant_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Material, StandardOpaqueMaterial_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::MaterialProperty_GlazingSpectralData, MaterialPropertyGlazingSpectralData_Impl);
@@ -1989,6 +2014,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Node, Node_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::NodeList, NodeList_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OtherEquipment, OtherEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::OtherEquipment_Definition, OtherEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::OtherEquipment_Instance, OtherEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OutdoorAir_Mixer, OutdoorAirMixer_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OutputControl_Files, OutputControlFiles_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OutputControl_IlluminanceMap_Style, OutputControlIlluminanceMapStyle_Impl);
@@ -2026,6 +2053,8 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Parametric_RunControl, ParametricRunControl_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Parametric_SetValueForRun, ParametricSetValueForRun_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::People, People_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::People_Definition, PeopleDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::People_Instance, PeopleInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::PerformancePrecisionTradeoffs, PerformancePrecisionTradeoffs_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::PhotovoltaicPerformance_Sandia, PhotovoltaicPerformanceSandia_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::PhotovoltaicPerformance_Simple, PhotovoltaicPerformanceSimple_Impl);
@@ -2204,9 +2233,12 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentMixer, SpaceHVACZoneEquipmentMixer_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentSplitter, SpaceHVACZoneEquipmentSplitter_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneReturnMixer, SpaceHVACZoneReturnMixer_Impl);
-      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceList, SpaceList_Impl);
+      // SpaceType_Impl derives from SpaceList_Impl: every SpaceList is also a SpaceType.
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceList, SpaceType_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment_Instance, SteamEquipmentInstance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SubSurfaceConstructionAssignments, SubSurfaceConstructionAssignments_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SurfaceConstructionAssignments, SurfaceConstructionAssignments_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SurfaceContaminantSourceAndSink_Generic_BoundaryLayerDiffusion,
@@ -2688,7 +2720,11 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Duct_Loss_Leakage, DuctLossLeakage_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Duct_Loss_MakeupAir, DuctLossMakeupAir_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment, ElectricEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_Definition, ElectricEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_Instance, ElectricEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled, ElectricEquipmentITEAirCooled_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Definition, ElectricEquipmentITEAirCooledDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricEquipment_ITE_AirCooled_Instance, ElectricEquipmentITEAirCooledInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Distribution, ElectricLoadCenterDistribution_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_FunctionOfPower, ElectricLoadCenterInverterFunctionOfPower_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ElectricLoadCenter_Inverter_LookUpTable, ElectricLoadCenterInverterLookUpTable_Impl);
@@ -2787,6 +2823,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Foundation_Kiva_Settings, FoundationKivaSettings_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::FuelFactors, FuelFactors_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::GasEquipment, GasEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::GasEquipment_Definition, GasEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::GasEquipment_Instance, GasEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Generator_CombustionTurbine, GeneratorCombustionTurbine_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Generator_FuelCell, GeneratorFuelCell_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Generator_FuelCell_AirSupply, GeneratorFuelCellAirSupply_Impl);
@@ -2897,6 +2935,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::HeatPump_WaterToWater_ParameterEstimation_Heating,
                                 HeatPumpWaterToWaterParameterEstimationHeating_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::HotWaterEquipment, HotWaterEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Definition, HotWaterEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::HotWaterEquipment_Instance, HotWaterEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Electric, HumidifierSteamElectric_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Humidifier_Steam_Gas, HumidifierSteamGas_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::HybridModel_Zone, HybridModelZone_Impl);
@@ -2908,6 +2948,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::LifeCycleCost_UseAdjustment, LifeCycleCostUseAdjustment_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::LifeCycleCost_UsePriceEscalation, LifeCycleCostUsePriceEscalation_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Lights, Lights_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Lights_Definition, LightsDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Lights_Instance, LightsInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::LoadProfile_Plant, LoadProfilePlant_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Material, StandardOpaqueMaterial_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::MaterialProperty_GlazingSpectralData, MaterialPropertyGlazingSpectralData_Impl);
@@ -2938,6 +2980,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Node, Node_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::NodeList, NodeList_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OtherEquipment, OtherEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::OtherEquipment_Definition, OtherEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::OtherEquipment_Instance, OtherEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OutdoorAir_Mixer, OutdoorAirMixer_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OutputControl_Files, OutputControlFiles_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OutputControl_IlluminanceMap_Style, OutputControlIlluminanceMapStyle_Impl);
@@ -2975,6 +3019,8 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Parametric_RunControl, ParametricRunControl_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Parametric_SetValueForRun, ParametricSetValueForRun_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::People, People_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::People_Definition, PeopleDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::People_Instance, PeopleInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::PerformancePrecisionTradeoffs, PerformancePrecisionTradeoffs_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::PhotovoltaicPerformance_Sandia, PhotovoltaicPerformanceSandia_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::PhotovoltaicPerformance_Simple, PhotovoltaicPerformanceSimple_Impl);
@@ -3158,9 +3204,11 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentMixer, SpaceHVACZoneEquipmentMixer_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneEquipmentSplitter, SpaceHVACZoneEquipmentSplitter_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneReturnMixer, SpaceHVACZoneReturnMixer_Impl);
-      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceList, SpaceList_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceList, SpaceType_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment_Instance, SteamEquipmentInstance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SubSurfaceConstructionAssignments, SubSurfaceConstructionAssignments_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SurfaceConstructionAssignments, SurfaceConstructionAssignments_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SurfaceContaminantSourceAndSink_Generic_BoundaryLayerDiffusion,

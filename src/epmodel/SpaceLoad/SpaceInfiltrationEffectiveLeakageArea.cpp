@@ -20,19 +20,19 @@ namespace epmodel {
 
     SpaceInfiltrationEffectiveLeakageArea_Impl::SpaceInfiltrationEffectiveLeakageArea_Impl(const IdfObject& object, Model_Impl* model,
                                                                                            bool keepHandle)
-      : ModelObject_Impl(object, model, keepHandle) {
+      : SpaceLoad_Impl(object, model, keepHandle) {
       OS_ASSERT(object.iddObject().type() == SpaceInfiltrationEffectiveLeakageArea::iddObjectType());
     }
 
     SpaceInfiltrationEffectiveLeakageArea_Impl::SpaceInfiltrationEffectiveLeakageArea_Impl(const openstudio::detail::WorkspaceObject_Impl& other,
                                                                                            Model_Impl* model, bool keepHandle)
-      : ModelObject_Impl(other, model, keepHandle) {
+      : SpaceLoad_Impl(other, model, keepHandle) {
       OS_ASSERT(other.iddObject().type() == SpaceInfiltrationEffectiveLeakageArea::iddObjectType());
     }
 
     SpaceInfiltrationEffectiveLeakageArea_Impl::SpaceInfiltrationEffectiveLeakageArea_Impl(const SpaceInfiltrationEffectiveLeakageArea_Impl& other,
                                                                                            Model_Impl* model, bool keepHandle)
-      : ModelObject_Impl(other, model, keepHandle) {}
+      : SpaceLoad_Impl(other, model, keepHandle) {}
 
     double SpaceInfiltrationEffectiveLeakageArea_Impl::effectiveAirLeakageArea() const {
       boost::optional<double> value = getDouble(ZoneInfiltration_EffectiveLeakageAreaFields::EffectiveAirLeakageArea, true);
@@ -73,10 +73,14 @@ namespace epmodel {
       return setDouble(ZoneInfiltration_EffectiveLeakageAreaFields::WindCoefficient, windCoefficient);
     }
 
+    unsigned SpaceInfiltrationEffectiveLeakageArea_Impl::parentIndex() const {
+      return ZoneInfiltration_EffectiveLeakageAreaFields::ZoneorSpaceName;
+    }
+
   }  // namespace detail
 
   SpaceInfiltrationEffectiveLeakageArea::SpaceInfiltrationEffectiveLeakageArea(const Model& model)
-    : ModelObject(SpaceInfiltrationEffectiveLeakageArea::iddObjectType(), model) {
+    : SpaceLoad(SpaceInfiltrationEffectiveLeakageArea::iddObjectType(), model) {
     OS_ASSERT(setEffectiveAirLeakageArea(0.1));
     OS_ASSERT(setStackCoefficient(0.1));
     OS_ASSERT(setWindCoefficient(0.1));
@@ -84,7 +88,7 @@ namespace epmodel {
 
   SpaceInfiltrationEffectiveLeakageArea::SpaceInfiltrationEffectiveLeakageArea(
     std::shared_ptr<detail::SpaceInfiltrationEffectiveLeakageArea_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : SpaceLoad(std::move(impl)) {}
 
   IddObjectType SpaceInfiltrationEffectiveLeakageArea::iddObjectType() {
     return IddObjectType::ZoneInfiltration_EffectiveLeakageArea;

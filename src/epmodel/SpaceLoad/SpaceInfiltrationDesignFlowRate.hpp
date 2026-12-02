@@ -7,7 +7,7 @@
 #define EPMODEL_SPACEINFILTRATIONDESIGNFLOWRATE_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject.hpp"
+#include "SpaceLoad.hpp"
 
 #include <boost/optional.hpp>
 
@@ -30,12 +30,12 @@ namespace epmodel {
    * \epobject{group-airflow.html#zoneinfiltrationdesignflowrate,ZoneInfiltration:DesignFlowRate}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceInfiltrationDesignFlowRate</code>. <b>Not yet available:</b> the Model <code>schedule()</code>, <code>setSchedule()</code>, and <code>resetSchedule()</code> methods and the Space/SpaceType relationship APIs. EPModel exposes the scalar calculation-method and flow inputs.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceInfiltrationDesignFlowRate</code>. <b>Not yet available:</b> the Model <code>schedule()</code>, <code>setSchedule()</code>, and <code>resetSchedule()</code> methods. EPModel exposes the scalar calculation-method and flow inputs.
    *
    * \par Known limitations
-   * The EnergyPlus object is zone-infiltration storage; relationship assignment must be maintained by the owning space/zone workflow.
+   * See SpaceLoad for parent assignment limitations.
    */
-  class EPMODEL_API SpaceInfiltrationDesignFlowRate : public ModelObject
+  class EPMODEL_API SpaceInfiltrationDesignFlowRate : public SpaceLoad
   {
    public:
     explicit SpaceInfiltrationDesignFlowRate(const Model& model);

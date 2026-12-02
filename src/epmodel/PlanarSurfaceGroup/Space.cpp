@@ -27,6 +27,8 @@
 #include "ModelObject/BuildingStory_Impl.hpp"
 #include "ModelObject/SpaceList.hpp"
 #include "ModelObject/SpaceList_Impl.hpp"
+#include "ModelObject/SpaceType.hpp"
+#include "ModelObject/SpaceType_Impl.hpp"
 #include "ModelObject/DesignSpecificationOutdoorAirSpaceList.hpp"
 #include "ModelObject/DesignSpecificationOutdoorAirSpaceList_Impl.hpp"
 #include "SizingZone.hpp"
@@ -227,6 +229,18 @@ namespace epmodel {
 
   bool Space::setBuildingStory(BuildingStory& buildingStory) {
     return getImpl<detail::Space_Impl>()->setBuildingStory(buildingStory);
+  }
+
+  boost::optional<SpaceType> Space::spaceType() const {
+    return getImpl<detail::Space_Impl>()->spaceType();
+  }
+
+  bool Space::setSpaceType(const SpaceType& spaceType) {
+    return getImpl<detail::Space_Impl>()->setSpaceType(spaceType);
+  }
+
+  void Space::resetSpaceType() {
+    getImpl<detail::Space_Impl>()->resetSpaceType();
   }
 
   boost::optional<ThermalZone> Space::thermalZone() const {
@@ -669,6 +683,70 @@ namespace epmodel {
 
     bool Space_Impl::setBuildingStory(BuildingStory& buildingStory) {
       return buildingStory.addSpace(getObject<Space>());
+    }
+
+    std::vector<SpaceType> Space_Impl::spaceTypes() const {
+      std::vector<SpaceType> result;
+      for (const WorkspaceObject& wo : getSources(IddObjectType::SpaceList)) {
+        auto spaceType = wo.cast<SpaceType>();
+        if (!detail::BuildingStory_Impl::isBuildingStorySpaceList(spaceType)) {
+          result.push_back(spaceType);
+        }
+      }
+      return result;
+    }
+
+    boost::optional<SpaceType> Space_Impl::spaceType() const {
+      // The EnergyPlus Space Type tag, written by setSpaceType(), names the SpaceType that this space belongs to. Other SpaceLists listing
+      // the space (e.g. ones targeted by loads) are memberships, not its type.
+      const auto tag = getString(openstudio::SpaceFields::SpaceType, false, true);
+      if (!tag || tag->empty()) {
+        return boost::none;
+      }
+      for (const auto& candidate : spaceTypes()) {
+        if (istringEqual(candidate.nameString(), *tag)) {
+          return candidate;
+        }
+      }
+      return boost::none;
+    }
+
+    bool Space_Impl::setSpaceType(const SpaceType& spaceType) {
+      if (spaceType.model() != model()) {
+        return false;
+      }
+      if (detail::BuildingStory_Impl::isBuildingStorySpaceList(spaceType)) {
+        LOG(Error,
+            "Cannot use the SpaceList '" << spaceType.nameString() << "' of a BuildingStory as the SpaceType of " << briefDescription() << ".");
+        return false;
+      }
+
+      auto thisSpace = getObject<Space>();
+      const auto previous = this->spaceType();
+      bool alreadyListed = false;
+      for (const auto& candidate : spaceTypes()) {
+        if (candidate == spaceType) {
+          alreadyListed = true;
+        }
+      }
+      if (!alreadyListed && !SpaceType(spaceType).addSpace(thisSpace)) {
+        return false;
+      }
+
+      // A Space has a single SpaceType: only leave the one it had, other SpaceLists listing it are left untouched
+      if (previous && (*previous != spaceType)) {
+        SpaceType(*previous).removeSpace(thisSpace);
+      }
+
+      OS_ASSERT(setString(openstudio::SpaceFields::SpaceType, spaceType.nameString()));
+      return true;
+    }
+
+    void Space_Impl::resetSpaceType() {
+      if (auto current = spaceType()) {
+        current->removeSpace(getObject<Space>());
+      }
+      OS_ASSERT(setString(openstudio::SpaceFields::SpaceType, ""));
     }
 
     boost::optional<openstudio::epmodel::ThermalZone> Space_Impl::thermalZone() const {

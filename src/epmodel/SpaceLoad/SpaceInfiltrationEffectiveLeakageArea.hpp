@@ -7,7 +7,7 @@
 #define EPMODEL_SPACEINFILTRATIONEFFECTIVELEAKAGEAREA_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject.hpp"
+#include "SpaceLoad.hpp"
 
 #include <memory>
 
@@ -26,12 +26,12 @@ namespace epmodel {
    * \epobject{group-airflow.html#zoneinfiltrationeffectiveleakagearea,ZoneInfiltration:EffectiveLeakageArea}
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceInfiltrationEffectiveLeakageArea</code>. <b>Not yet available:</b> the Model <code>schedule()</code>, <code>setSchedule()</code>, and <code>resetSchedule()</code> methods and space/zone relationship APIs. EPModel exposes effective leakage and coefficient scalars.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceInfiltrationEffectiveLeakageArea</code>. <b>Not yet available:</b> the Model <code>schedule()</code>, <code>setSchedule()</code>, and <code>resetSchedule()</code> methods. EPModel exposes effective leakage and coefficient scalars.
    *
    * \par Known limitations
-   * Only the EnergyPlus scalar fields are directly managed by this wrapper.
+   * EnergyPlus accepts only a Zone or a Space as the parent, not a ZoneList or SpaceList. See SpaceLoad for parent assignment limitations.
    */
-  class EPMODEL_API SpaceInfiltrationEffectiveLeakageArea : public ModelObject
+  class EPMODEL_API SpaceInfiltrationEffectiveLeakageArea : public SpaceLoad
   {
    public:
     explicit SpaceInfiltrationEffectiveLeakageArea(const Model& model);

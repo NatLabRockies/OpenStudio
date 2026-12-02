@@ -34,6 +34,10 @@ namespace epmodel {
     return getImpl<detail::SpaceList_Impl>()->spaces();
   }
 
+  bool SpaceList::removeSpace(const Space& space) {
+    return getImpl<detail::SpaceList_Impl>()->removeSpace(space);
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
@@ -55,6 +59,20 @@ namespace epmodel {
         }
       }
       return result;
+    }
+
+    bool SpaceList_Impl::removeSpace(const Space& space) {
+      bool removed = false;
+      const auto groups = extensibleGroups();
+      // Erase from the back so the remaining indices stay valid.
+      for (auto i = static_cast<int>(groups.size()) - 1; i >= 0; --i) {
+        auto group = groups[i].cast<WorkspaceExtensibleGroup>();
+        auto target = group.getTarget(openstudio::SpaceListExtensibleFields::SpaceName);
+        if (target && (target->handle() == space.handle()) && !eraseExtensibleGroup(static_cast<unsigned>(i)).empty()) {
+          removed = true;
+        }
+      }
+      return removed;
     }
 
     void SpaceList_Impl::doCanonicalize(LoadContext& /*context*/) {

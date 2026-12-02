@@ -6,7 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
-#include "../SpaceLoadInstance/Lights.hpp"
+#include "../SpaceLoad/Lights.hpp"
 
 using namespace openstudio::epmodel;
 

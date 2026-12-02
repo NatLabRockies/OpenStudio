@@ -6,7 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
-#include "../SpaceLoadInstance/ElectricEquipmentITEAirCooled.hpp"
+#include "../SpaceLoad/ElectricEquipmentITEAirCooled.hpp"
 
 #include <utilities/idd/ElectricEquipment_ITE_AirCooled_FieldEnums.hxx>
 

@@ -705,6 +705,9 @@ set(${target_name}_src
   ModelObject/SpaceList.hpp
   ModelObject/SpaceList_Impl.hpp
   ModelObject/SpaceList.cpp
+  ModelObject/SpaceType.hpp
+  ModelObject/SpaceType_Impl.hpp
+  ModelObject/SpaceType.cpp
   ModelObject/SurfaceControlMovableInsulation.hpp
   ModelObject/SurfaceControlMovableInsulation_Impl.hpp
   ModelObject/SurfaceControlMovableInsulation.cpp
@@ -1001,9 +1004,6 @@ set(${target_name}_src
   ResourceObject/ShadingControl_Impl.hpp
   ResourceObject/ShadingControl.cpp
   ResourceObject/ShadingControl.cpp
-  ResourceObject/SpaceType.hpp
-  ResourceObject/SpaceType_Impl.hpp
-  ResourceObject/SpaceType.cpp
   ResourceObject/SubSurfaceConstructionAssignments.hpp
   ResourceObject/SubSurfaceConstructionAssignments_Impl.hpp
   ResourceObject/SubSurfaceConstructionAssignments.cpp
@@ -2176,6 +2176,9 @@ set(${target_name}_src
   SizingPeriod/DesignDay_Impl.hpp
   SizingPeriod/DesignDay.cpp
 
+  SpaceLoad/SpaceLoad.hpp
+  SpaceLoad/SpaceLoad_Impl.hpp
+  SpaceLoad/SpaceLoad.cpp
   SpaceLoad/SpaceInfiltrationDesignFlowRate.hpp
   SpaceLoad/SpaceInfiltrationDesignFlowRate_Impl.hpp
   SpaceLoad/SpaceInfiltrationDesignFlowRate.cpp
@@ -2185,31 +2188,86 @@ set(${target_name}_src
   SpaceLoad/SpaceInfiltrationFlowCoefficient.hpp
   SpaceLoad/SpaceInfiltrationFlowCoefficient_Impl.hpp
   SpaceLoad/SpaceInfiltrationFlowCoefficient.cpp
+  SpaceLoad/ElectricEquipment.hpp
+  SpaceLoad/ElectricEquipment_Impl.hpp
+  SpaceLoad/ElectricEquipment.cpp
+  SpaceLoad/ElectricEquipmentITEAirCooled.hpp
+  SpaceLoad/ElectricEquipmentITEAirCooled_Impl.hpp
+  SpaceLoad/ElectricEquipmentITEAirCooled.cpp
+  SpaceLoad/GasEquipment.hpp
+  SpaceLoad/GasEquipment_Impl.hpp
+  SpaceLoad/GasEquipment.cpp
+  SpaceLoad/HotWaterEquipment.hpp
+  SpaceLoad/HotWaterEquipment_Impl.hpp
+  SpaceLoad/HotWaterEquipment.cpp
+  SpaceLoad/Lights.hpp
+  SpaceLoad/Lights_Impl.hpp
+  SpaceLoad/Lights.cpp
+  SpaceLoad/OtherEquipment.hpp
+  SpaceLoad/OtherEquipment_Impl.hpp
+  SpaceLoad/OtherEquipment.cpp
+  SpaceLoad/People.hpp
+  SpaceLoad/People_Impl.hpp
+  SpaceLoad/People.cpp
+  SpaceLoad/SteamEquipment.hpp
+  SpaceLoad/SteamEquipment_Impl.hpp
+  SpaceLoad/SteamEquipment.cpp
 
-  SpaceLoadInstance/ElectricEquipment.hpp
-  SpaceLoadInstance/ElectricEquipment_Impl.hpp
-  SpaceLoadInstance/ElectricEquipment.cpp
-  SpaceLoadInstance/ElectricEquipmentITEAirCooled.hpp
-  SpaceLoadInstance/ElectricEquipmentITEAirCooled_Impl.hpp
-  SpaceLoadInstance/ElectricEquipmentITEAirCooled.cpp
-  SpaceLoadInstance/GasEquipment.hpp
-  SpaceLoadInstance/GasEquipment_Impl.hpp
-  SpaceLoadInstance/GasEquipment.cpp
-  SpaceLoadInstance/HotWaterEquipment.hpp
-  SpaceLoadInstance/HotWaterEquipment_Impl.hpp
-  SpaceLoadInstance/HotWaterEquipment.cpp
-  SpaceLoadInstance/Lights.hpp
-  SpaceLoadInstance/Lights_Impl.hpp
-  SpaceLoadInstance/Lights.cpp
-  SpaceLoadInstance/OtherEquipment.hpp
-  SpaceLoadInstance/OtherEquipment_Impl.hpp
-  SpaceLoadInstance/OtherEquipment.cpp
-  SpaceLoadInstance/People.hpp
-  SpaceLoadInstance/People_Impl.hpp
-  SpaceLoadInstance/People.cpp
-  SpaceLoadInstance/SteamEquipment.hpp
-  SpaceLoadInstance/SteamEquipment_Impl.hpp
-  SpaceLoadInstance/SteamEquipment.cpp
+  SpaceLoadDefinition/SpaceLoadDefinition.hpp
+  SpaceLoadDefinition/SpaceLoadDefinition_Impl.hpp
+  SpaceLoadDefinition/SpaceLoadDefinition.cpp
+  SpaceLoadDefinition/ElectricEquipmentDefinition.hpp
+  SpaceLoadDefinition/ElectricEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/ElectricEquipmentDefinition.cpp
+  SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition.hpp
+  SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition_Impl.hpp
+  SpaceLoadDefinition/ElectricEquipmentITEAirCooledDefinition.cpp
+  SpaceLoadDefinition/GasEquipmentDefinition.hpp
+  SpaceLoadDefinition/GasEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/GasEquipmentDefinition.cpp
+  SpaceLoadDefinition/HotWaterEquipmentDefinition.hpp
+  SpaceLoadDefinition/HotWaterEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/HotWaterEquipmentDefinition.cpp
+  SpaceLoadDefinition/LightsDefinition.hpp
+  SpaceLoadDefinition/LightsDefinition_Impl.hpp
+  SpaceLoadDefinition/LightsDefinition.cpp
+  SpaceLoadDefinition/OtherEquipmentDefinition.hpp
+  SpaceLoadDefinition/OtherEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/OtherEquipmentDefinition.cpp
+  SpaceLoadDefinition/PeopleDefinition.hpp
+  SpaceLoadDefinition/PeopleDefinition_Impl.hpp
+  SpaceLoadDefinition/PeopleDefinition.cpp
+  SpaceLoadDefinition/SteamEquipmentDefinition.hpp
+  SpaceLoadDefinition/SteamEquipmentDefinition_Impl.hpp
+  SpaceLoadDefinition/SteamEquipmentDefinition.cpp
+
+  SpaceLoadInstance/SpaceLoadInstance.hpp
+  SpaceLoadInstance/SpaceLoadInstance_Impl.hpp
+  SpaceLoadInstance/SpaceLoadInstance.cpp
+  SpaceLoadInstance/ElectricEquipmentInstance.hpp
+  SpaceLoadInstance/ElectricEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/ElectricEquipmentInstance.cpp
+  SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance.hpp
+  SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance_Impl.hpp
+  SpaceLoadInstance/ElectricEquipmentITEAirCooledInstance.cpp
+  SpaceLoadInstance/GasEquipmentInstance.hpp
+  SpaceLoadInstance/GasEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/GasEquipmentInstance.cpp
+  SpaceLoadInstance/HotWaterEquipmentInstance.hpp
+  SpaceLoadInstance/HotWaterEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/HotWaterEquipmentInstance.cpp
+  SpaceLoadInstance/LightsInstance.hpp
+  SpaceLoadInstance/LightsInstance_Impl.hpp
+  SpaceLoadInstance/LightsInstance.cpp
+  SpaceLoadInstance/OtherEquipmentInstance.hpp
+  SpaceLoadInstance/OtherEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/OtherEquipmentInstance.cpp
+  SpaceLoadInstance/PeopleInstance.hpp
+  SpaceLoadInstance/PeopleInstance_Impl.hpp
+  SpaceLoadInstance/PeopleInstance.cpp
+  SpaceLoadInstance/SteamEquipmentInstance.hpp
+  SpaceLoadInstance/SteamEquipmentInstance_Impl.hpp
+  SpaceLoadInstance/SteamEquipmentInstance.cpp
   SpaceLoadInstance/WaterUseEquipment.hpp
   SpaceLoadInstance/WaterUseEquipment_Impl.hpp
   SpaceLoadInstance/WaterUseEquipment.cpp
@@ -3153,7 +3211,9 @@ set(${target_name}_test_src
   test/DuctLossLeakage_GTest.cpp
   test/DuctLossMakeupAir_GTest.cpp
   test/ElectricEquipment_GTest.cpp
+  test/ElectricEquipmentInstance_GTest.cpp
   test/ElectricEquipmentITEAirCooled_GTest.cpp
+  test/ElectricEquipmentITEAirCooledInstance_GTest.cpp
   test/ElectricLoadCenterDistribution_GTest.cpp
   test/ElectricLoadCenterInverterFunctionOfPower_GTest.cpp
   test/ElectricLoadCenterInverterLookUpTable_GTest.cpp
@@ -3243,6 +3303,7 @@ set(${target_name}_test_src
   test/FuelFactors_GTest.cpp
   test/Gas_GTest.cpp
   test/GasEquipment_GTest.cpp
+  test/GasEquipmentInstance_GTest.cpp
   test/GasMixture_GTest.cpp
   test/GeneratorCombustionTurbine_GTest.cpp
   test/GeneratorFuelCell_GTest.cpp
@@ -3318,6 +3379,7 @@ set(${target_name}_test_src
   test/HeatPumpWaterToWaterParameterEstimationCooling_GTest.cpp
   test/HeatPumpWaterToWaterParameterEstimationHeating_GTest.cpp
   test/HotWaterEquipment_GTest.cpp
+  test/HotWaterEquipmentInstance_GTest.cpp
   test/HumidifierSteamElectric_GTest.cpp
   test/HumidifierSteamGas_GTest.cpp
   test/HVACSystemRootFindingAlgorithm_GTest.cpp
@@ -3362,6 +3424,7 @@ set(${target_name}_test_src
   test/LifeCycleCostUseAdjustment_GTest.cpp
   test/LifeCycleCostUsePriceEscalation_GTest.cpp
   test/Lights_GTest.cpp
+  test/LightsInstance_GTest.cpp
   test/LoadProfilePlant_GTest.cpp
   test/MasslessOpaqueMaterial_GTest.cpp
   test/MaterialPropertyGlazingSpectralData_GTest.cpp
@@ -3382,6 +3445,7 @@ set(${target_name}_test_src
   test/Model_GTest.cpp
   test/Node_GTest.cpp
   test/OtherEquipment_GTest.cpp
+  test/OtherEquipmentInstance_GTest.cpp
   test/OutdoorAirMixer_GTest.cpp
   test/OutputConstructions_GTest.cpp
   test/OutputControlFiles_GTest.cpp
@@ -3420,6 +3484,7 @@ set(${target_name}_test_src
   test/ParametricRunControl_GTest.cpp
   test/ParametricSetValueForRun_GTest.cpp
   test/People_GTest.cpp
+  test/PeopleInstance_GTest.cpp
   test/PerformancePrecisionTradeoffs_GTest.cpp
   test/PhotovoltaicPerformanceSandia_GTest.cpp
   test/PhotovoltaicPerformanceSimple_GTest.cpp
@@ -3579,6 +3644,7 @@ set(${target_name}_test_src
   test/SolarCollectorUnglazedTranspired_GTest.cpp
   test/SolarCollectorUnglazedTranspiredMultisystem_GTest.cpp
   test/Space_GTest.cpp
+  test/SpaceType_GTest.cpp
   test/SpaceHVACEquipmentConnections_GTest.cpp
   test/SpaceHVACZoneEquipmentMixer_GTest.cpp
   test/SpaceHVACZoneEquipmentSplitter_GTest.cpp
@@ -3586,10 +3652,11 @@ set(${target_name}_test_src
   test/SpaceInfiltrationDesignFlowRate_GTest.cpp
   test/SpaceInfiltrationEffectiveLeakageArea_GTest.cpp
   test/SpaceInfiltrationFlowCoefficient_GTest.cpp
-  test/SpaceType_GTest.cpp
+  test/SpaceLoad_GTest.cpp
   test/StandardGlazing_GTest.cpp
   test/StandardOpaqueMaterial_GTest.cpp
   test/SteamEquipment_GTest.cpp
+  test/SteamEquipmentInstance_GTest.cpp
   test/SubSurface_GTest.cpp
   test/SubSurfaceConstructionAssignments_GTest.cpp
   test/Surface_GTest.cpp

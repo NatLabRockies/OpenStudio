@@ -37,6 +37,11 @@ namespace epmodel {
       void resetNominalFloortoCeilingHeight();
 
       void setSpaceListHandle(const Handle& handle);
+      const Handle& spaceListHandle() const;
+
+      /// Whether the SpaceList stores a BuildingStory (its comment is "BuildingStory(...)"). Read-only: unlike
+      /// BuildingStory::fromSpaceList, it does not create the transient BuildingStory.
+      static bool isBuildingStorySpaceList(const SpaceList& spaceList);
 
       SpaceList spaceList() const;
       bool addSpace(const Space& space);

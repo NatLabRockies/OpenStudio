@@ -21,6 +21,7 @@ namespace epmodel {
   class ConstructionAssignmentSet;
   class DesignSpecificationOutdoorAir;
   class Space;
+  class SpaceType;
   class ThermalZone;
 
   namespace detail {
@@ -61,6 +62,10 @@ namespace epmodel {
       boost::optional<openstudio::epmodel::DesignSpecificationOutdoorAir> designSpecificationOutdoorAir() const;
       bool setDesignSpecificationOutdoorAir(const openstudio::epmodel::DesignSpecificationOutdoorAir& designSpecificationOutdoorAir);
 
+      boost::optional<SpaceType> spaceType() const;
+      bool setSpaceType(const SpaceType& spaceType);
+      void resetSpaceType();
+
       boost::optional<ConstructionAssignmentSet> constructionAssignmentSet() const;
       bool setConstructionAssignmentSet(const ConstructionAssignmentSet& constructionAssignmentSet);
       void resetConstructionAssignmentSet();
@@ -88,6 +93,9 @@ namespace epmodel {
       openstudio::BoundingBox boundingBox() const override;
 
      private:
+      /** The SpaceLists listing this space, excluding BuildingStory companion lists. */
+      std::vector<SpaceType> spaceTypes() const;
+
       REGISTER_LOGGER("openstudio.epmodel.Space");
 
       mutable boost::optional<std::vector<Surface>> m_cachedNonConvexSurfaces;
