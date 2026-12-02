@@ -7,6 +7,8 @@
 #include "Model.hpp"
 
 // Used in getUniqueModelObject / getConcreteModelObjects / getModelObjectByName / cast: public + _Impl
+#include "ConstructionBase/ConstructionAirBoundary.hpp"
+#include "ConstructionBase/ConstructionAirBoundary_Impl.hpp"
 #include "ModelObject/ConvergenceLimits.hpp"
 #include "ModelObject/ConvergenceLimits_Impl.hpp"
 #include "ModelObject/GlobalGeometryRules.hpp"
@@ -55,7 +57,6 @@
 #include "StraightComponent/Node_Impl.hpp"
 
 // Constructed / used directly: public only
-#include "ConstructionBase/ConstructionAirBoundary.hpp"
 #include "Curve/CurveBiquadratic.hpp"
 #include "Curve/CurveQuadratic.hpp"
 #include "FenestrationMaterial/FenestrationMaterial.hpp"
@@ -564,6 +565,19 @@ namespace epmodel {
     // match surfaces
     std::vector<Space> spaces = model.getConcreteModelObjects<Space>();
     matchSurfaces(spaces);
+
+    // TODO: remove once https://github.com/NatLabRockies/EnergyPlus/issues/11981 is fixed. EnergyPlus resolves ConstructionAssignmentSets
+    // after grouping air boundary surfaces, so a matched surface that inherits a Construction:AirBoundary stays in its space's heat transfer
+    // surfaces with no radiant enclosure: EnergyPlus reads EnclRadInfo(0) and, depending on what is in memory, the zone loads can turn into
+    // NaN. Name the air boundary on these surfaces instead, as Model's ForwardTranslator does.
+    for (auto& surface : model.getConcreteModelObjects<Surface>()) {
+      if (!surface.adjacentSurface() || !surface.isConstructionDefaulted()) {
+        continue;
+      }
+      if (auto construction = surface.construction(); construction && construction->optionalCast<ConstructionAirBoundary>()) {
+        OS_ASSERT(surface.setConstruction(*construction));
+      }
+    }
 
     // Add an air loop
     ScheduleCompact alwaysOnSchedule(model);
