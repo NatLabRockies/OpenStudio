@@ -579,8 +579,9 @@ TEST_F(EPModelFixture, ConstructionAssignmentSet_GetDefaultConstruction_Inferred
   EXPECT_EQ("Exterior FixedWindow", defaultConstructionName(set, window));
 
   SubSurface door({{6.0, 0.0, 2.0}, {6.0, 0.0, 0.0}, {7.0, 0.0, 0.0}, {7.0, 0.0, 2.0}}, model);
+  EXPECT_EQ("FixedWindow", door.subSurfaceType());
+  // Re-derived from the base surface once it is set
   ASSERT_TRUE(door.setSurface(wall));
-  door.assignDefaultSubSurfaceType();
   EXPECT_EQ("Door", door.subSurfaceType());
   EXPECT_EQ("Exterior Door", defaultConstructionName(set, door));
 

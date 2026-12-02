@@ -359,8 +359,10 @@ namespace epmodel {
 
     bool SubSurface_Impl::setSurface(const Surface& surface) {
       bool emptySurface = isEmpty(openstudio::FenestrationSurface_DetailedFields::BuildingSurfaceName);
+      // The type auto-assigned from the tilt alone (no parent surface yet) must be re-derived, e.g. Door vs FixedWindow
+      bool typeIsAutoAssigned = isSubSurfaceTypeDefaulted() || (emptySurface && istringEqual(subSurfaceType(), defaultSubSurfaceType()));
       bool result = setPointer(openstudio::FenestrationSurface_DetailedFields::BuildingSurfaceName, surface.handle());
-      if (result && emptySurface && isSubSurfaceTypeDefaulted()) {
+      if (result && emptySurface && typeIsAutoAssigned) {
         assignDefaultSubSurfaceType();
       }
       return result;
