@@ -23,10 +23,25 @@ namespace epmodel {
     class GlobalGeometryRules_Impl;
   }
 
+  /** \brief Represents <code>GlobalGeometryRules</code>.
+   *
+   * \par EnergyPlus object
+   * \epobject{group-simulation-parameters.html#globalgeometryrules,GlobalGeometryRules}
+   *
+   * \par Important behavior
+   * Unique and required: get it with <code>Model::getUniqueModelObject<GlobalGeometryRules>()</code>. A new one uses the
+   * OpenStudio conventions: UpperLeftCorner, Counterclockwise, and Relative coordinate systems.
+   *
+   * \par OpenStudio Model API
+   * OpenStudio Model has no counterpart: the ForwardTranslator writes this object with the same values.
+   *
+   * \par Known limitations
+   * No known EPModel-specific limitations.
+   */
   class EPMODEL_API GlobalGeometryRules : public ModelObject
   {
    public:
-    explicit GlobalGeometryRules(const Model& model);
+    static constexpr bool is_unique = true;  // This is a Unique ModelObject
 
     virtual ~GlobalGeometryRules() override = default;
     GlobalGeometryRules(const GlobalGeometryRules& other) = default;
@@ -70,6 +85,8 @@ namespace epmodel {
     void resetRectangularSurfaceCoordinateSystem();
 
    protected:
+    explicit GlobalGeometryRules(const Model& model);
+
     using ImplType = detail::GlobalGeometryRules_Impl;
 
     friend class Model;

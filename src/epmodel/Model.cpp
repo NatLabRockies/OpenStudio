@@ -517,8 +517,8 @@
 #include "scaffolds/SurfacePropertyUnderwater_Impl.hpp"
 #include "ResourceObject/SurfacePropertyOtherSideCoefficients_Impl.hpp"
 #include "ResourceObject/SurfacePropertyOtherSideConditionsModel_Impl.hpp"
-#include "scaffolds/GlobalGeometryRules_Impl.hpp"
-#include "scaffolds/GlobalGeometryRules.hpp"
+#include "ModelObject/GlobalGeometryRules_Impl.hpp"
+#include "ModelObject/GlobalGeometryRules.hpp"
 #include "scaffolds/GeometryTransform_Impl.hpp"
 #include "ModelObject/DaylightingDeviceLightWell_Impl.hpp"
 #include "ModelObject/DaylightingDeviceShelf_Impl.hpp"
@@ -1242,17 +1242,8 @@ namespace epmodel {
     const auto geometryRules = this->getObjectsByType(GlobalGeometryRules::iddObjectType());
     if (geometryRules.empty()) {
       if (context.repairEnabled()) {
-        GlobalGeometryRules globalGeometryRules(*this);
-        const bool initialized =
-          globalGeometryRules.setStartingVertexPosition("UpperLeftCorner") && globalGeometryRules.setVertexEntryDirection("Counterclockwise")
-          && globalGeometryRules.setCoordinateSystem("Relative") && globalGeometryRules.setDaylightingReferencePointCoordinateSystem("Relative")
-          && globalGeometryRules.setRectangularSurfaceCoordinateSystem("Relative");
-        if (initialized) {
-          detail::addLoadInfo(context, "Created the required GlobalGeometryRules object.");
-        } else {
-          globalGeometryRules.remove();
-          detail::addLoadError(context, "Failed to initialize the required GlobalGeometryRules object.");
-        }
+        getUniqueModelObject<GlobalGeometryRules>();
+        detail::addLoadInfo(context, "Created the required GlobalGeometryRules object.");
       } else {
         detail::addLoadWarning(context, "Model is missing the required GlobalGeometryRules object.");
       }

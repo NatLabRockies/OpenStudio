@@ -39,6 +39,7 @@ EPMODELOBJECT_WRAP(PerformancePrecisionTradeoffs, <epmodel/ModelObject/Performan
 EPMODELOBJECT_WRAP(HeatBalanceAlgorithm, <epmodel/ModelObject/HeatBalanceAlgorithm.hpp>, 1, 1)
 EPMODELOBJECT_WRAP(InsideSurfaceConvectionAlgorithm, <epmodel/ModelObject/InsideSurfaceConvectionAlgorithm.hpp>, 1, 1)
 EPMODELOBJECT_WRAP(OutsideSurfaceConvectionAlgorithm, <epmodel/ModelObject/OutsideSurfaceConvectionAlgorithm.hpp>, 1, 1)
+EPMODELOBJECT_WRAP(GlobalGeometryRules, <epmodel/ModelObject/GlobalGeometryRules.hpp>, 1, 1)
 EPMODELOBJECT_WRAP(SurfacePropertyConvectionCoefficients, <epmodel/ModelObject/SurfacePropertyConvectionCoefficients.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(SurfacePropertyConvectionCoefficientsMultipleSurface, <epmodel/ModelObject/SurfacePropertyConvectionCoefficientsMultipleSurface.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(SurfacePropertyExposedFoundationPerimeter, <epmodel/ModelObject/SurfacePropertyExposedFoundationPerimeter.hpp>, 0, 1)

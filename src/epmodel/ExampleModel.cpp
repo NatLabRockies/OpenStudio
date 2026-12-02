@@ -9,6 +9,8 @@
 // Used in getUniqueModelObject / getConcreteModelObjects / getModelObjectByName / cast: public + _Impl
 #include "ModelObject/ConvergenceLimits.hpp"
 #include "ModelObject/ConvergenceLimits_Impl.hpp"
+#include "ModelObject/GlobalGeometryRules.hpp"
+#include "ModelObject/GlobalGeometryRules_Impl.hpp"
 #include "ModelObject/HeatBalanceAlgorithm.hpp"
 #include "ModelObject/HeatBalanceAlgorithm_Impl.hpp"
 #include "ModelObject/InsideSurfaceConvectionAlgorithm.hpp"
@@ -155,6 +157,9 @@ namespace epmodel {
 
     // add ShadowCalculation
     auto shadowCalculation = model.getUniqueModelObject<ShadowCalculation>();
+
+    // add GlobalGeometryRules: Model has none, the ForwardTranslator writes it with the same values
+    auto globalGeometryRules = model.getUniqueModelObject<GlobalGeometryRules>();
 
     // add Site
     Site site = model.getUniqueModelObject<Site>();

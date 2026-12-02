@@ -517,6 +517,9 @@ set(${target_name}_src
   ModelObject/GeneratorFuelSupply.hpp
   ModelObject/GeneratorFuelSupply_Impl.hpp
   ModelObject/GeneratorFuelSupply.cpp
+  ModelObject/GlobalGeometryRules.hpp
+  ModelObject/GlobalGeometryRules_Impl.hpp
+  ModelObject/GlobalGeometryRules.cpp
   ModelObject/HeatBalanceAlgorithm.hpp
   ModelObject/HeatBalanceAlgorithm_Impl.hpp
   ModelObject/HeatBalanceAlgorithm.cpp
@@ -1306,9 +1309,6 @@ set(${target_name}_src
   scaffolds/GlazedDoorInterzone.hpp
   scaffolds/GlazedDoorInterzone_Impl.hpp
   scaffolds/GlazedDoorInterzone.cpp
-  scaffolds/GlobalGeometryRules.hpp
-  scaffolds/GlobalGeometryRules_Impl.hpp
-  scaffolds/GlobalGeometryRules.cpp
   scaffolds/GroundHeatExchangerPond.hpp
   scaffolds/GroundHeatExchangerPond_Impl.hpp
   scaffolds/GroundHeatExchangerPond.cpp
