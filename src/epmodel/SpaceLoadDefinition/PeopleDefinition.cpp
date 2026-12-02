@@ -523,6 +523,13 @@ namespace epmodel {
         addLoadWarning(context, description + " has no value for its '" + method + "' number of people calculation method.");
         return;
       }
+      if (activeField == openstudio::People_DefinitionFields::FloorAreaperPerson) {
+        // Zero floor area per person would be a division by zero (EnergyPlus terminates, and getNumberOfPeople throws). EnergyPlus treats the
+        // blank value as zero occupants, so store that explicitly with the People method.
+        OS_ASSERT(setNumberofPeople(0.0));
+        addLoadWarning(context, "Set the blank 'Area/Person' value of " + description + " to zero occupants using the 'People' method.");
+        return;
+      }
       OS_ASSERT(setDouble(activeField, 0.0));
       addLoadWarning(context, "Set the blank '" + method + "' value of " + description + " to zero.");
     }

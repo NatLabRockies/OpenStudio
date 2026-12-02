@@ -439,6 +439,11 @@ TEST_F(EPModelFixture, PeopleInstance_LoadRepairsRawObjects) {
   ASSERT_TRUE(blankDefinition.setString(openstudio::People_DefinitionFields::NumberofPeopleCalculationMethod, "People/Area"));
   idf.addObject(blankDefinition);
 
+  openstudio::IdfObject blankAreaPerPerson(openstudio::IddObjectType::People_Definition);
+  ASSERT_TRUE(blankAreaPerPerson.setName("Blank Area per Person"));
+  ASSERT_TRUE(blankAreaPerPerson.setString(openstudio::People_DefinitionFields::NumberofPeopleCalculationMethod, "Area/Person"));
+  idf.addObject(blankAreaPerPerson);
+
   openstudio::IdfObject noSchedules(openstudio::IddObjectType::People_Instance);
   ASSERT_TRUE(noSchedules.setName("No Schedules"));
   ASSERT_TRUE(noSchedules.setString(openstudio::People_InstanceFields::PeopleDefinitionName, "Blank People per Area"));
@@ -455,6 +460,15 @@ TEST_F(EPModelFixture, PeopleInstance_LoadRepairsRawObjects) {
   ASSERT_TRUE(definition);
   ASSERT_TRUE(definition->peopleperSpaceFloorArea());
   EXPECT_DOUBLE_EQ(0.0, definition->peopleperSpaceFloorArea().get());
+
+  // A zero Area/Person would be a division by zero: the blank value becomes zero occupants instead
+  auto areaPerPerson = model.getConcreteModelObjectByName<PeopleDefinition>("Blank Area per Person");
+  ASSERT_TRUE(areaPerPerson);
+  EXPECT_EQ("People", areaPerPerson->numberofPeopleCalculationMethod());
+  ASSERT_TRUE(areaPerPerson->numberofPeople());
+  EXPECT_DOUBLE_EQ(0.0, areaPerPerson->numberofPeople().get());
+  EXPECT_FALSE(areaPerPerson->spaceFloorAreaperPerson());
+  EXPECT_DOUBLE_EQ(0.0, areaPerPerson->getNumberOfPeople(100.0));
 
   auto instance = model.getConcreteModelObjectByName<PeopleInstance>("No Schedules");
   ASSERT_TRUE(instance);
