@@ -19,7 +19,6 @@
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "WaterToAirComponent/CoilHeatingWater.hpp"
 #include "WaterToAirComponent/CoilHeatingWater_Impl.hpp"
 
@@ -274,8 +273,7 @@ namespace epmodel {
 
   AirTerminalSingleDuctVAVReheat::AirTerminalSingleDuctVAVReheat(const Model& model)
     : StraightComponent(AirTerminalSingleDuctVAVReheat::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    assertSuccessfulMutation(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     assertSuccessfulMutation(setAvailabilitySchedule(alwaysOn));
     autosizeMaximumAirFlowRate();
     assertSuccessfulMutation(setZoneMinimumAirFlowInputMethod("Constant"));

@@ -19,7 +19,6 @@
 #include "Model.hpp"
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -51,8 +50,7 @@ namespace epmodel {
     void applyConstructorDefaults(CoilCoolingDXTwoSpeed& coil) {
       const auto& model = coil.model();
 
-      ScheduleConstant availability(model);
-      OS_ASSERT(availability.setValue(1.0));
+      auto availability = model.alwaysOnDiscreteSchedule();
       OS_ASSERT(coil.setAvailabilitySchedule(availability));
 
       CurveBiquadratic totalCoolingCapacityFunctionOfTemperatureCurve(model);

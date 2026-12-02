@@ -13,7 +13,6 @@
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Loop/AirLoopHVAC_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -38,8 +37,7 @@ namespace epmodel {
 
   AirTerminalSingleDuctVAVNoReheat::AirTerminalSingleDuctVAVNoReheat(const Model& model)
     : StraightComponent(AirTerminalSingleDuctVAVNoReheat::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    assertSuccessfulMutation(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     assertSuccessfulMutation(setAvailabilitySchedule(alwaysOn));
     autosizeMaximumAirFlowRate();
     assertSuccessfulMutation(setZoneMinimumAirFlowInputMethod("Constant"));
@@ -216,7 +214,8 @@ namespace epmodel {
         return false;
       }
       auto terminal = getObject<openstudio::epmodel::ModelObject>().cast<StraightComponent>();
-      return !AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(terminal) || static_cast<bool>(AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::prepare(terminal));
+      return !AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(terminal)
+             || static_cast<bool>(AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::prepare(terminal));
     }
 
     bool AirTerminalSingleDuctVAVNoReheat_Impl::removeFromLoop() {

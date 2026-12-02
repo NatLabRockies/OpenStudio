@@ -67,8 +67,7 @@ namespace epmodel {
     FanOnOff fan(model);
     OS_ASSERT(setFan(fan));
 
-    ScheduleConstant availability(model);
-    OS_ASSERT(availability.setValue(1.0));
+    auto availability = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(availability));
 
     ScheduleConstant compressorSetpoint(model);

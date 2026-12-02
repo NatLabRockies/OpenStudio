@@ -16,7 +16,6 @@
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/core/StringHelpers.hpp>
@@ -74,8 +73,7 @@ namespace epmodel {
     OS_ASSERT(impl);
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
     impl->canonicalize(context);
-    ScheduleConstant schedule(model);
-    OS_ASSERT(schedule.setValue(1.0));
+    auto schedule = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(schedule));
     autosizeDesignMaximumAirFlowRate();
     OS_ASSERT(setDesignPressureRise(500.0));
