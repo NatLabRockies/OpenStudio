@@ -308,13 +308,16 @@ import warnings
 #endif
 
 
+// The features must come before `class _name;`: SWIG attaches a %feature only to declarations parsed after it. A
+// submodule that sees _name only through this forward declaration (eg a local EPMODELOBJECT_TEMPLATES for a type
+// wrapped elsewhere) otherwise returns it by value without SwigValueWrapper, which needs a default constructor.
 %define EPMODELOBJECT_FORWARD_DECLARE(_name)
   namespace openstudio {
     namespace epmodel {
-      class _name;
       %feature("valuewrapper") _name; // Allow by-value returns without needing a default ctor
       %nodefaultctor _name; // Do not generate **implicit** default constructors
       %ignore _name::_name(); // Ignore **explicit** default constructors too
+      class _name;
     }
   }
 %enddef
