@@ -98,10 +98,16 @@
 #include "StraightComponent/FanConstantVolume.hpp"
 #include "Thermostat/ThermostatSetpointDualSetpoint.hpp"
 #include "scaffolds/OutputMeter.hpp"
+#include "scaffolds/ShadingBuildingDetailed.hpp"
+#include "scaffolds/ShadingSiteDetailed.hpp"
+#include "scaffolds/ShadingZoneDetailed.hpp"
 
 #include <utilities/core/Assert.hpp>
+#include <utilities/core/String.hpp>
 #include <utilities/data/DataEnums.hpp>
 #include <utilities/geometry/Point3d.hpp>
+#include <utilities/idf/IdfExtensibleGroup.hpp>
+#include <utilities/idd/Shading_Zone_Detailed_FieldEnums.hxx>
 #include <utilities/sql/SqlFileEnums.hpp>
 #include <utilities/time/Time.hpp>
 
@@ -385,11 +391,12 @@ namespace epmodel {
     door.setSurface(searchResults[0]);
 
     // add a window to east wall of space2
+    // Space 2 is built in absolute coordinates (Model uses space coordinates with an X origin of 10)
     std::vector<Point3d> windowPoints{
-      {10, 2, 2},
-      {10, 2, 1},
-      {10, 8, 1},
-      {10, 8, 2},
+      {20, 2, 2},
+      {20, 2, 1},
+      {20, 8, 1},
+      {20, 8, 2},
     };
 
     // find east wall
@@ -401,10 +408,26 @@ namespace epmodel {
     window.setName("Space 2 East Window");
     window.setSurface(searchResults[0]);
 
-#if 0
     // add overhang to the window
-    bool test = window.addOverhangByProjectionFactor(0.5, 0.1).has_value();
-    OS_ASSERT(test);
+    // TODO: use window.addOverhangByProjectionFactor(0.5, 0.1) once ShadingSurface is implemented, see #5725
+    // Meanwhile, these are the vertices and base surface Model's ForwardTranslator writes: projection 0.5 * (1 + 0.1), offset 0.1 beyond the window on each side
+    std::vector<Point3d> overhangPoints{
+      {20, 8.1, 2.1},
+      {20, 1.9, 2.1},
+      {20.55, 1.9, 2.1},
+      {20.55, 8.1, 2.1},
+    };
+    ShadingZoneDetailed overhang(model);
+    overhang.setName("Shading Surface 1");
+    auto space2Roof = model.getConcreteModelObjectByName<Surface>("Space 2 RoofCeiling");
+    OS_ASSERT(space2Roof);
+    OS_ASSERT(overhang.setPointer(openstudio::Shading_Zone_DetailedFields::BaseSurfaceName, space2Roof->handle()));
+    for (const Point3d& point : overhangPoints) {
+      OS_ASSERT(!overhang.pushExtensibleGroup({toString(point.x()), toString(point.y()), toString(point.z())}).empty());
+    }
+
+#if 0
+    bool test = false;
 
     // add daylighting control point to center of space2
     DaylightingControl daylightingControl(model);
@@ -459,33 +482,32 @@ namespace epmodel {
     printer.setName("Printer");
     printer.setSpace(space4);
 
-#if 0
-    // add a building shading device
-    ShadingSurfaceGroup canopyGroup(model);
-    canopyGroup.setShadingSurfaceType("Building");
-
+    // add a building shading device: Model's Building ShadingSurfaceGroup is a Shading:Building:Detailed
     std::vector<Point3d> canopyPoints{
       {2, 0, 2},
       {2, -1, 2},
       {4, -1, 2},
       {4, 0, 2},
     };
-    ShadingSurface canopy(canopyPoints, model);
-    canopy.setShadingSurfaceGroup(canopyGroup);
+    // TODO: use ShadingSurface once implemented (#5725), the scaffold has no vertex API
+    ShadingBuildingDetailed canopy(model);
+    canopy.setName("Shading Surface 2");
+    for (const Point3d& point : canopyPoints) {
+      OS_ASSERT(!canopy.pushExtensibleGroup({toString(point.x()), toString(point.y()), toString(point.z())}).empty());
+    }
 
-    // add a neighboring building
-    ShadingSurfaceGroup neighboringBuildingGroup(model);
-    neighboringBuildingGroup.setShadingSurfaceType("Site");
-
+    // add a neighboring building: Model's Site ShadingSurfaceGroup is a Shading:Site:Detailed
     std::vector<Point3d> neighboringBuildingPoints{
       {-30, 0, 20},
       {-30, 0, 0},
       {-30, 20, 0},
       {-30, 20, 20},
     };
-    ShadingSurface neighboringBuilding(neighboringBuildingPoints, model);
-    neighboringBuilding.setShadingSurfaceGroup(neighboringBuildingGroup);
-#endif
+    ShadingSiteDetailed neighboringBuilding(model);
+    neighboringBuilding.setName("Shading Surface 3");
+    for (const Point3d& point : neighboringBuildingPoints) {
+      OS_ASSERT(!neighboringBuilding.pushExtensibleGroup({toString(point.x()), toString(point.y()), toString(point.z())}).empty());
+    }
 
     // match surfaces
     std::vector<Space> spaces = model.getConcreteModelObjects<Space>();
