@@ -12,6 +12,7 @@
 #include "Curve/CurveQuadratic.hpp"
 #include "Loop/AirLoopHVAC.hpp"
 #include "HVACComponent/AirLoopHVACOutdoorAirSystem.hpp"
+#include "ModelObject/AirLoopHVACDedicatedOutdoorAirSystem.hpp"
 #include "ModelObject/CoilSystemCoolingDX.hpp"
 #include "ModelObject/CoilSystemCoolingDX_Impl.hpp"
 #include "Model.hpp"
@@ -23,6 +24,7 @@
 #include <utilities/core/Logger.hpp>
 #include <utilities/core/StringHelpers.hpp>
 #include <utilities/idd/Coil_Cooling_DX_SingleSpeed_FieldEnums.hxx>
+#include <utilities/idd/CoilSystem_Cooling_DX_FieldEnums.hxx>
 #include <utilities/idd/IddEnums.hxx>
 #include <utilities/idd/IddFactory.hxx>
 #include <utilities/idd/IddObject.hpp>
@@ -31,6 +33,21 @@
 
 namespace openstudio {
 namespace epmodel {
+
+  namespace {
+
+    std::vector<CoilSystemCoolingDX> coilSystemsFor(const Model& model, const Handle& coilHandle) {
+      std::vector<CoilSystemCoolingDX> result;
+      for (const auto& system : model.getConcreteModelObjects<CoilSystemCoolingDX>()) {
+        auto linkedCoil = system.coolingCoil();
+        if (linkedCoil && linkedCoil->handle() == coilHandle) {
+          result.push_back(system);
+        }
+      }
+      return result;
+    }
+
+  }  // namespace
 
   CoilCoolingDXSingleSpeed::CoilCoolingDXSingleSpeed(const Model& model) : StraightComponent(CoilCoolingDXSingleSpeed::iddObjectType(), model) {
     CurveBiquadratic coolingCurveFofTemp = CurveBiquadratic(model);
@@ -474,8 +491,23 @@ namespace epmodel {
     }
 
     bool CoilCoolingDXSingleSpeed_Impl::setAvailabilitySchedule(Schedule& schedule) {
-      return ModelObject_Impl::setSchedule(openstudio::Coil_Cooling_DX_SingleSpeedFields::AvailabilityScheduleName, "CoilCoolingDXSingleSpeed",
-                                           "Availability", schedule);
+      auto systems = coilSystemsFor(model(), handle());
+      if (systems.size() > 1u) {
+        return false;
+      }
+
+      const auto oldSchedule = getObject<ModelObject>().getTarget(openstudio::Coil_Cooling_DX_SingleSpeedFields::AvailabilityScheduleName);
+      if (!ModelObject_Impl::setSchedule(openstudio::Coil_Cooling_DX_SingleSpeedFields::AvailabilityScheduleName, "CoilCoolingDXSingleSpeed",
+                                         "Availability", schedule)) {
+        return false;
+      }
+      // The CoilSystem:Cooling:DX adapter carries the same availability schedule as its coil
+      if (systems.size() == 1u && !systems.front().setPointer(openstudio::CoilSystem_Cooling_DXFields::AvailabilityScheduleName, schedule.handle())) {
+        OS_ASSERT(
+          setPointer(openstudio::Coil_Cooling_DX_SingleSpeedFields::AvailabilityScheduleName, oldSchedule ? oldSchedule->handle() : Handle(), false));
+        return false;
+      }
+      return true;
     }
 
     Curve CoilCoolingDXSingleSpeed_Impl::totalCoolingCapacityFunctionOfTemperatureCurve() const {
@@ -1003,9 +1035,37 @@ namespace epmodel {
       if (!isRemovable()) {
         return {};
       }
+
+      auto systems = coilSystemsFor(model(), handle());
+      if (systems.size() > 1u) {
+        return {};
+      }
+
+      // The CoilSystem:Cooling:DX adapter that places this coil on a branch is removed with it
+      std::vector<IdfObject> result;
+      if (systems.size() == 1u) {
+        auto system = systems.front();
+        auto thisCoil = getObject<CoilCoolingDXSingleSpeed>();
+        auto systemImpl = system.getImpl<CoilSystemCoolingDX_Impl>();
+        OS_ASSERT(systemImpl);
+        if (!systemImpl->isCoherentForCoolingCoil(thisCoil)) {
+          return {};
+        }
+        if ((system.airLoopHVAC() || system.airLoopHVACOutdoorAirSystem()) && !system.removeFromLoop()) {
+          return {};
+        }
+        auto removedSystem = system.remove();
+        if (model().getObject(system.handle())) {
+          return {};
+        }
+        result.insert(result.end(), removedSystem.begin(), removedSystem.end());
+      }
+
       const auto condenserInlet = condenserAirInletNodeName().value_or("");
       removeUnusedCondenserOutdoorAirNode(condenserInlet);
-      return HVACComponent_Impl::remove();
+      auto removedCoil = HVACComponent_Impl::remove();
+      result.insert(result.end(), removedCoil.begin(), removedCoil.end());
+      return result;
     }
 
     double CoilCoolingDXSingleSpeed_Impl::minimumOutdoorDryBulbTemperatureforCompressorOperation() const {
@@ -1021,31 +1081,104 @@ namespace epmodel {
     }
 
     bool CoilCoolingDXSingleSpeed_Impl::addToNode(Node& node) {
-      if (node.airLoopHVACOutdoorAirSystem()) {
-        return StraightComponent_Impl::addToNode(node);
-      }
-
-      auto airLoop = node.airLoopHVAC();
-
-      if (!(airLoop && airLoop->supplyComponent(node.handle()))) {
+      auto thisCoil = getObject<CoilCoolingDXSingleSpeed>();
+      if (thisCoil.containingHVACComponent()) {
         return false;
       }
 
-      return StraightComponent_Impl::addToNode(node);
-    }
+      const auto airLoop = node.airLoopHVAC();
+      const auto oaSystem = node.airLoopHVACOutdoorAirSystem();
+      const bool onAirLoopSupply = airLoop && airLoop->supplyComponent(node.handle());
+      const bool onDedicatedOutdoorAirSystem = oaSystem && oaSystem->airLoopHVACDedicatedOutdoorAirSystem();
+      if (!onAirLoopSupply && !onDedicatedOutdoorAirSystem) {
+        return false;
+      }
 
-    boost::optional<CoilSystemCoolingDX> CoilCoolingDXSingleSpeed_Impl::coilSystemCoolingDX() const {
-      const auto thisHandle = handle();
+      auto systems = coilSystemsFor(model(), handle());
+      if (systems.size() > 1u) {
+        return false;
+      }
 
-      for (const auto& system : model().getConcreteModelObjects<CoilSystemCoolingDX>()) {
-        auto systemImpl = system.getImpl<openstudio::epmodel::detail::CoilSystemCoolingDX_Impl>();
+      boost::optional<CoilSystemCoolingDX> system;
+      bool createdSystem = false;
+      if (systems.empty()) {
+        // A bare DX coil is not valid branch or outdoor air equipment in EnergyPlus: place it through a CoilSystem:Cooling:DX adapter, like
+        // Model's ForwardTranslator. Refuse to layer an adapter over legacy live topology that we cannot replace as one transaction.
+        if (StraightComponent_Impl::airLoopHVAC() || StraightComponent_Impl::airLoopHVACOutdoorAirSystem()) {
+          return false;
+        }
+
+        CoilSystemCoolingDX newSystem(model());
+        if (!newSystem.setName(thisCoil.nameString() + " CoilSystem")) {
+          newSystem.remove();
+          return false;
+        }
+        auto systemImpl = newSystem.getImpl<CoilSystemCoolingDX_Impl>();
         OS_ASSERT(systemImpl);
-        auto coolingCoil = systemImpl->coolingCoil();
-        if (coolingCoil && (coolingCoil->handle() == thisHandle)) {
-          return system;
+        if (!systemImpl->configureForCoolingCoil(thisCoil)) {
+          newSystem.remove();
+          return false;
+        }
+        system = newSystem;
+        createdSystem = true;
+      } else {
+        system = systems.front();
+        auto systemImpl = system->getImpl<CoilSystemCoolingDX_Impl>();
+        OS_ASSERT(systemImpl);
+        if (!systemImpl->isCoherentForCoolingCoil(thisCoil)) {
+          return false;
         }
       }
 
+      if (system->addToNode(node)) {
+        return true;
+      }
+      if (createdSystem) {
+        system->remove();
+      }
+      return false;
+    }
+
+    bool CoilCoolingDXSingleSpeed_Impl::removeFromLoop() {
+      auto systems = coilSystemsFor(model(), handle());
+      if (systems.size() > 1u) {
+        return false;
+      }
+      if (systems.empty()) {
+        return StraightComponent_Impl::removeFromLoop();
+      }
+      auto thisCoil = getObject<CoilCoolingDXSingleSpeed>();
+      auto systemImpl = systems.front().getImpl<CoilSystemCoolingDX_Impl>();
+      OS_ASSERT(systemImpl);
+      if (!systemImpl->isCoherentForCoolingCoil(thisCoil)) {
+        return false;
+      }
+      return systems.front().removeFromLoop();
+    }
+
+    void CoilCoolingDXSingleSpeed_Impl::disconnect() {
+      auto systems = coilSystemsFor(model(), handle());
+      if (systems.size() > 1u) {
+        return;
+      }
+      if (systems.size() == 1u) {
+        auto thisCoil = getObject<CoilCoolingDXSingleSpeed>();
+        auto systemImpl = systems.front().getImpl<CoilSystemCoolingDX_Impl>();
+        OS_ASSERT(systemImpl);
+        if (!systemImpl->isCoherentForCoolingCoil(thisCoil)) {
+          return;
+        }
+        systems.front().disconnect();
+        return;
+      }
+      StraightComponent_Impl::disconnect();
+    }
+
+    boost::optional<CoilSystemCoolingDX> CoilCoolingDXSingleSpeed_Impl::coilSystemCoolingDX() const {
+      auto systems = coilSystemsFor(model(), handle());
+      if (systems.size() == 1u) {
+        return systems.front();
+      }
       return boost::none;
     }
 

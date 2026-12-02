@@ -68,6 +68,8 @@
 #include "StraightComponent/StraightComponent.hpp"
 #include "StraightComponent/CoilCoolingDX.hpp"
 #include "StraightComponent/CoilCoolingDX_Impl.hpp"
+#include "StraightComponent/CoilCoolingDXSingleSpeed.hpp"
+#include "StraightComponent/CoilCoolingDXSingleSpeed_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXTwoSpeed.hpp"
 #include "StraightComponent/CoilCoolingDXTwoSpeed_Impl.hpp"
 #include "StraightComponent/CoilSystemCoolingWaterHeatExchangerAssisted.hpp"
@@ -8114,6 +8116,9 @@ namespace epmodel {
               OS_ASSERT(coilSystemImpl);
               if (auto coolingCoil = coolingCoilObject->optionalCast<CoilCoolingDX>();
                   coolingCoil && coilSystemImpl->isCoherentForCoolingCoil(*coolingCoil)) {
+                collectRemovalObject(component);
+              } else if (auto coolingCoil = coolingCoilObject->optionalCast<CoilCoolingDXSingleSpeed>();
+                         coolingCoil && coilSystemImpl->isCoherentForCoolingCoil(*coolingCoil)) {
                 collectRemovalObject(component);
               } else if (auto coolingCoil = coolingCoilObject->optionalCast<CoilCoolingDXTwoSpeed>();
                          coolingCoil && coilSystemImpl->isCoherentForCoolingCoil(*coolingCoil)) {

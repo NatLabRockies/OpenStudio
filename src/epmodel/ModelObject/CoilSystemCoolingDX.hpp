@@ -37,7 +37,7 @@ namespace epmodel {
    * supported child coil's inlet and outlet nodes with the container and uses
    * the outlet as the sensor node. The public navigation methods expose the
    * linked cooling coil and sensor node; the linked coil may be a
-   * <code>Coil:Cooling:DX</code> or <code>Coil:Cooling:DX:TwoSpeed</code> object.
+   * <code>Coil:Cooling:DX</code>, <code>Coil:Cooling:DX:SingleSpeed</code>, or <code>Coil:Cooling:DX:TwoSpeed</code> object.
    *
    * \par OpenStudio Model API
    * OpenStudio Model has no public wrapper for
@@ -45,7 +45,7 @@ namespace epmodel {
    *
    * \par Known limitations
    * Topology operations currently support only linked
-   * <code>Coil:Cooling:DX</code> and <code>Coil:Cooling:DX:TwoSpeed</code>
+   * <code>Coil:Cooling:DX</code>, <code>Coil:Cooling:DX:SingleSpeed</code>, and <code>Coil:Cooling:DX:TwoSpeed</code>
    * objects. Other child-coil types allowed by the EnergyPlus schema may be
    * stored and inspected, but they are not yet integrated into this wrapper's
    * topology operations.
