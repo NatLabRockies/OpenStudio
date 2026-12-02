@@ -32,6 +32,8 @@ namespace openstudio {
 namespace epmodel {
 
   SubSurface::SubSurface(const std::vector<Point3d>& vertices, const Model& model) : PlanarSurface(SubSurface::iddObjectType(), model) {
+    // Name it like Model's SubSurface instead of the IDD-derived "Fenestration Surface Detailed"
+    setName(model.nextName("Sub Surface", true));
     getImpl<detail::SubSurface_Impl>()->setVertices(vertices);
   }
 

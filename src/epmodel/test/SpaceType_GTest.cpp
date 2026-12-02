@@ -25,6 +25,7 @@ using namespace openstudio::epmodel;
 TEST_F(EPModelFixture, SpaceType_IsASpaceList) {
   Model model;
   SpaceType spaceType(model);
+  EXPECT_EQ("Space Type 1", spaceType.nameString());
   ASSERT_TRUE(spaceType.setName("Office"));
   EXPECT_EQ(openstudio::IddObjectType(openstudio::IddObjectType::SpaceList), spaceType.iddObject().type());
   EXPECT_TRUE(spaceType.optionalCast<SpaceList>());

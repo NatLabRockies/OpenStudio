@@ -20,7 +20,10 @@
 namespace openstudio {
 namespace epmodel {
 
-  Building::Building(const Model& model) : ModelObject(Building::iddObjectType(), model) {}
+  Building::Building(const Model& model) : ModelObject(Building::iddObjectType(), model) {
+    // The IDD Name defaults to NONE, so no name is created on construction. Name it like Model's Building
+    setName(model.nextName("Building", true));
+  }
 
   Building::Building(std::shared_ptr<detail::Building_Impl> impl) : ModelObject(std::move(impl)) {}
 

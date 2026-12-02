@@ -24,13 +24,14 @@ namespace epmodel {
     class Site_Impl;
   }
 
-/** \brief Defines the geographic site location and site-level simulation settings.
+  /** \brief Defines the geographic site location and site-level simulation settings.
  *
  * \par EnergyPlus object
  * \epobject{group-location-climate-weather-file-access.html#sitelocation,Site:Location}
  *
  * \par Important behavior
  * Latitude, longitude, time zone, elevation, and site-location controls are stored on Site:Location. The terrain methods are a projected view of the EnergyPlus Building Terrain field, because Site:Location has no terrain field.
+ * A new Site is named "Site 1" like in Model.
  *
  * \par OpenStudio Model API
  * The corresponding OpenStudio Model class is <code>openstudio::model::Site</code>.
