@@ -81,6 +81,7 @@
 #include "AvailabilityManager/AvailabilityManagerHybridVentilation_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerNightVentilation_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerOptimumStart_Impl.hpp"
+#include "AvailabilityManager/AvailabilityManagerScheduled_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerScheduledOff_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerScheduledOn_Impl.hpp"
 #include "StraightComponent/AirTerminalSingleDuctConstantVolumeNoReheat_Impl.hpp"
@@ -1617,6 +1618,7 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightCycle, AvailabilityManagerNightCycle_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightVentilation, AvailabilityManagerNightVentilation_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_OptimumStart, AvailabilityManagerOptimumStart_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_Scheduled, AvailabilityManagerScheduled_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOff, AvailabilityManagerScheduledOff_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOn, AvailabilityManagerScheduledOn_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Boiler_HotWater, BoilerHotWater_Impl);
@@ -2579,6 +2581,7 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightCycle, AvailabilityManagerNightCycle_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightVentilation, AvailabilityManagerNightVentilation_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_OptimumStart, AvailabilityManagerOptimumStart_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_Scheduled, AvailabilityManagerScheduled_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOff, AvailabilityManagerScheduledOff_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOn, AvailabilityManagerScheduledOn_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Boiler_HotWater, BoilerHotWater_Impl);
