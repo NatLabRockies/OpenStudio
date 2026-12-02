@@ -9,6 +9,7 @@
 #include "Model_Impl.hpp"
 #include "Node.hpp"
 #include "ResourceObject/ScheduleTypeLimits.hpp"
+#include "ResourceObject/ScheduleTypeLimits_Impl.hpp"
 #include "Schedule/Schedule.hpp"
 
 #include "../../utilities/core/Assert.hpp"
@@ -393,6 +394,23 @@ namespace epmodel {
       return true;
     }
 
+    // Whether limits are exactly what makeScheduleTypeLimits would create for spec, so they can be shared instead of duplicated
+    bool isDefaultScheduleTypeLimits(const ScheduleTypeSpec& spec, const openstudio::epmodel::ScheduleTypeLimits& limits) {
+      const auto numericType = limits.numericType();
+      if (!numericType || !openstudio::istringEqual(*numericType, spec.isContinuous ? "Continuous" : "Discrete")) {
+        return false;
+      }
+      if (!isUnitTypeCompatible(spec, limits)) {
+        return false;
+      }
+      const auto lower = limits.lowerLimitValue();
+      if (std::isfinite(spec.lowerLimitValue) ? (!lower || (*lower != spec.lowerLimitValue)) : lower.has_value()) {
+        return false;
+      }
+      const auto upper = limits.upperLimitValue();
+      return std::isfinite(spec.upperLimitValue) ? (upper && (*upper == spec.upperLimitValue)) : !upper.has_value();
+    }
+
     openstudio::epmodel::ScheduleTypeLimits makeScheduleTypeLimits(const ScheduleTypeSpec& spec, openstudio::epmodel::Model model) {
       openstudio::epmodel::ScheduleTypeLimits limits(model);
       if (!defaultScheduleTypeLimitsName(spec).empty()) {
@@ -589,10 +607,19 @@ namespace epmodel {
           return false;
         }
       } else {
-        auto candidate = makeScheduleTypeLimits(*spec, model());
-        if (!schedule.setScheduleTypeLimits(candidate)) {
-          candidate.remove();
-          return false;
+        // Like Model's ScheduleTypeRegistry::getOrCreateScheduleTypeLimits: reuse the default limits when the model already has them
+        // (e.g. "OnOff" from Model::alwaysOnDiscreteSchedule), rather than creating "OnOff 1"
+        auto existing = model().getConcreteModelObjectByName<openstudio::epmodel::ScheduleTypeLimits>(defaultScheduleTypeLimitsName(*spec));
+        if (existing && isDefaultScheduleTypeLimits(*spec, *existing)) {
+          if (!schedule.setScheduleTypeLimits(*existing)) {
+            return false;
+          }
+        } else {
+          auto candidate = makeScheduleTypeLimits(*spec, model());
+          if (!schedule.setScheduleTypeLimits(candidate)) {
+            candidate.remove();
+            return false;
+          }
         }
       }
 
