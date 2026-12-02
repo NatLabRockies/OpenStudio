@@ -908,6 +908,9 @@ set(${target_name}_src
   PlanarSurface/InteriorPartitionSurface.hpp
   PlanarSurface/InteriorPartitionSurface_Impl.hpp
   PlanarSurface/InteriorPartitionSurface.cpp
+  PlanarSurface/ShadingSurface.hpp
+  PlanarSurface/ShadingSurface_Impl.hpp
+  PlanarSurface/ShadingSurface.cpp
   PlanarSurface/SubSurface.hpp
   PlanarSurface/SubSurface_Impl.hpp
   PlanarSurface/SubSurface.cpp
@@ -921,6 +924,9 @@ set(${target_name}_src
   PlanarSurfaceGroup/Space.hpp
   PlanarSurfaceGroup/Space_Impl.hpp
   PlanarSurfaceGroup/Space.cpp
+  PlanarSurfaceGroup/ShadingSurfaceGroup.hpp
+  PlanarSurfaceGroup/ShadingSurfaceGroup_Impl.hpp
+  PlanarSurfaceGroup/ShadingSurfaceGroup.cpp
 
   PlantEquipmentOperationScheme/PlantEquipmentOperationChillerHeaterChangeover.hpp
   PlantEquipmentOperationScheme/PlantEquipmentOperationChillerHeaterChangeover_Impl.hpp
@@ -1711,9 +1717,6 @@ set(${target_name}_src
   scaffolds/ShadingBuilding.hpp
   scaffolds/ShadingBuilding_Impl.hpp
   scaffolds/ShadingBuilding.cpp
-  scaffolds/ShadingBuildingDetailed.hpp
-  scaffolds/ShadingBuildingDetailed_Impl.hpp
-  scaffolds/ShadingBuildingDetailed.cpp
   scaffolds/ShadingFin.hpp
   scaffolds/ShadingFin_Impl.hpp
   scaffolds/ShadingFin.cpp
@@ -1732,12 +1735,6 @@ set(${target_name}_src
   scaffolds/ShadingSite.hpp
   scaffolds/ShadingSite_Impl.hpp
   scaffolds/ShadingSite.cpp
-  scaffolds/ShadingSiteDetailed.hpp
-  scaffolds/ShadingSiteDetailed_Impl.hpp
-  scaffolds/ShadingSiteDetailed.cpp
-  scaffolds/ShadingZoneDetailed.hpp
-  scaffolds/ShadingZoneDetailed_Impl.hpp
-  scaffolds/ShadingZoneDetailed.cpp
   scaffolds/SiteGroundDomainBasement.hpp
   scaffolds/SiteGroundDomainBasement_Impl.hpp
   scaffolds/SiteGroundDomainBasement.cpp
@@ -3427,6 +3424,7 @@ set(${target_name}_test_src
   test/InfraredTransparentMaterial_GTest.cpp
   test/InsideSurfaceConvectionAlgorithm_GTest.cpp
   test/InteriorPartitionSurface_GTest.cpp
+  test/ShadingSurface_GTest.cpp
   test/LifeCycleCost_GTest.cpp
   test/LifeCycleCostParameters_GTest.cpp
   test/LifeCycleCostUseAdjustment_GTest.cpp
@@ -3603,7 +3601,6 @@ set(${target_name}_test_src
   test/SetpointManagerSystemNodeResetTemperature_GTest.cpp
   test/Shade_GTest.cpp
   test/ShadingBuilding_GTest.cpp
-  test/ShadingBuildingDetailed_GTest.cpp
   test/ShadingControl_GTest.cpp
   test/ShadingFin_GTest.cpp
   test/ShadingFinProjection_GTest.cpp
@@ -3611,8 +3608,6 @@ set(${target_name}_test_src
   test/ShadingOverhangProjection_GTest.cpp
   test/ShadingPropertyReflectance_GTest.cpp
   test/ShadingSite_GTest.cpp
-  test/ShadingSiteDetailed_GTest.cpp
-  test/ShadingZoneDetailed_GTest.cpp
   test/ShadowCalculation_GTest.cpp
   test/SimpleGlazing_GTest.cpp
   test/SimulationControl_GTest.cpp

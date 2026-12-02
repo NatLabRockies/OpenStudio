@@ -18,5 +18,6 @@
 
 EPMODELOBJECT_WRAP(PlanarSurfaceGroup, <epmodel/PlanarSurfaceGroup/PlanarSurfaceGroup.hpp>, 0, 0)
 EPMODELOBJECT_WRAP(Space, <epmodel/PlanarSurfaceGroup/Space.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(ShadingSurfaceGroup, <epmodel/PlanarSurfaceGroup/ShadingSurfaceGroup.hpp>, 0, 1)
 
 #endif

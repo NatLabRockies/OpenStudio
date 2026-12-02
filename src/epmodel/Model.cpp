@@ -261,6 +261,8 @@
 #include "PlanarSurface/Surface_Impl.hpp"
 #include "PlanarSurface/SubSurface_Impl.hpp"
 #include "PlanarSurface/InteriorPartitionSurface_Impl.hpp"
+#include "PlanarSurface/ShadingSurface_Impl.hpp"
+#include "PlanarSurfaceGroup/ShadingSurfaceGroup_Impl.hpp"
 #include "BranchList_Impl.hpp"
 #include "ModelObject/BuildingStory_Impl.hpp"
 #include "ModelObject/SpaceType_Impl.hpp"
@@ -420,14 +422,11 @@
 #include "scaffolds/ConstructionComplexFenestrationState_Impl.hpp"
 #include "scaffolds/ComplianceBuilding_Impl.hpp"
 #include "scaffolds/ShadingBuilding_Impl.hpp"
-#include "scaffolds/ShadingBuildingDetailed_Impl.hpp"
 #include "scaffolds/ShadingFin_Impl.hpp"
 #include "scaffolds/ShadingFinProjection_Impl.hpp"
 #include "scaffolds/ShadingOverhang_Impl.hpp"
 #include "scaffolds/ShadingOverhangProjection_Impl.hpp"
 #include "scaffolds/ShadingSite_Impl.hpp"
-#include "scaffolds/ShadingSiteDetailed_Impl.hpp"
-#include "scaffolds/ShadingZoneDetailed_Impl.hpp"
 #include "scaffolds/ShadingPropertyReflectance_Impl.hpp"
 #include "ShadingMaterial/Blind_Impl.hpp"
 #include "ShadingMaterial/Shade_Impl.hpp"
@@ -2208,14 +2207,14 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SetpointManager_WarmestTemperatureFlow, SetpointManagerWarmestTemperatureFlow_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ShadingProperty_Reflectance, ShadingPropertyReflectance_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Building, ShadingBuilding_Impl);
-      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Building_Detailed, ShadingBuildingDetailed_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Building_Detailed, ShadingSurface_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Fin, ShadingFin_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Fin_Projection, ShadingFinProjection_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Overhang, ShadingOverhang_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Overhang_Projection, ShadingOverhangProjection_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Site, ShadingSite_Impl);
-      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Site_Detailed, ShadingSiteDetailed_Impl);
-      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Zone_Detailed, ShadingZoneDetailed_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Site_Detailed, ShadingSurface_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Shading_Zone_Detailed, ShadingSurface_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::ShadowCalculation, ShadowCalculation_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SimulationControl, SimulationControl_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Site_GroundDomain_Basement, SiteGroundDomainBasement_Impl);
@@ -2266,6 +2265,7 @@ namespace epmodel {
       // SpaceType_Impl derives from SpaceList_Impl: every SpaceList is also a SpaceType.
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SpaceList, SpaceType_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::OS_ShadingSurfaceGroup, ShadingSurfaceGroup_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::SteamEquipment_Instance, SteamEquipmentInstance_Impl);
@@ -3180,14 +3180,14 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SetpointManager_WarmestTemperatureFlow, SetpointManagerWarmestTemperatureFlow_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ShadingProperty_Reflectance, ShadingPropertyReflectance_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Building, ShadingBuilding_Impl);
-      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Building_Detailed, ShadingBuildingDetailed_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Building_Detailed, ShadingSurface_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Fin, ShadingFin_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Fin_Projection, ShadingFinProjection_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Overhang, ShadingOverhang_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Overhang_Projection, ShadingOverhangProjection_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Site, ShadingSite_Impl);
-      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Site_Detailed, ShadingSiteDetailed_Impl);
-      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Zone_Detailed, ShadingZoneDetailed_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Site_Detailed, ShadingSurface_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Shading_Zone_Detailed, ShadingSurface_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::ShadowCalculation, ShadowCalculation_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SimulationControl, SimulationControl_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Site_GroundDomain_Basement, SiteGroundDomainBasement_Impl);
@@ -3237,6 +3237,7 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceHVAC_ZoneReturnMixer, SpaceHVACZoneReturnMixer_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SpaceList, SpaceType_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::OS_BuildingStory, BuildingStory_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::OS_ShadingSurfaceGroup, ShadingSurfaceGroup_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment, SteamEquipment_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment_Definition, SteamEquipmentDefinition_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::SteamEquipment_Instance, SteamEquipmentInstance_Impl);
