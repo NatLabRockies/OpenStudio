@@ -89,7 +89,7 @@ namespace epmodel {
       for (const auto& bodyLine : splitString(cleanBody, '\n')) {
         std::vector<std::string> parts = splitString(bodyLine, '!');
         if (parts.empty()) {
-          return false;
+          continue;  // a blank line splits into no parts
         }
         boost::trim(parts[0]);
         boost::erase_all(parts[0], ",");
