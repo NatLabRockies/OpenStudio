@@ -8,26 +8,14 @@
 #include "EPModelFixture.hpp"
 #include "../ParentObject/Building.hpp"
 #include "../ParentObject/Building_Impl.hpp"
-#include "../scaffolds/GlobalGeometryRules.hpp"
-#include "../scaffolds/GlobalGeometryRules_Impl.hpp"
+#include "../ModelObject/GlobalGeometryRules.hpp"
+#include "../ModelObject/GlobalGeometryRules_Impl.hpp"
 
 #include <utilities/core/Filesystem.hpp>
 
 #include <set>
 
 using namespace openstudio::epmodel;
-
-namespace {
-
-GlobalGeometryRules makeCompleteGeometryRules(Model& model) {
-  GlobalGeometryRules result(model);
-  EXPECT_TRUE(result.setStartingVertexPosition("UpperLeftCorner"));
-  EXPECT_TRUE(result.setVertexEntryDirection("Counterclockwise"));
-  EXPECT_TRUE(result.setCoordinateSystem("Relative"));
-  return result;
-}
-
-}  // namespace
 
 TEST_F(EPModelFixture, Building_DefaultConstructor) {
   Model model;
@@ -53,7 +41,7 @@ TEST_F(EPModelFixture, Building_ScalarAccessors_RoundTrip) {
 
 TEST_F(EPModelFixture, Building_CanonicalizeRequiredSingleton) {
   Model model;
-  const auto geometryRules = makeCompleteGeometryRules(model);
+  model.getUniqueModelObject<GlobalGeometryRules>();
   EXPECT_TRUE(model.getObjectsByType(Building::iddObjectType()).empty());
 
   const auto audit = model.canonicalize(SanitizationPolicy::ReportOnly);
@@ -91,7 +79,7 @@ TEST_F(EPModelFixture, Building_CanonicalizeRequiredSingleton) {
 
 TEST_F(EPModelFixture, Building_CanonicalizePreservesDuplicates) {
   Model model;
-  const auto geometryRules = makeCompleteGeometryRules(model);
+  model.getUniqueModelObject<GlobalGeometryRules>();
   auto first = model.getUniqueModelObject<Building>();
   EXPECT_TRUE(first.setName("First Building"));
 
