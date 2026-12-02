@@ -272,9 +272,8 @@ namespace epmodel {
 
         auto nodeList = existingNodeList ? *existingNodeList : openstudio::epmodel::NodeList(connections.model());
         if (!existingNodeList) {
-          const auto baseName =
-            connections.nameString().empty() ? connections.model().nextName(connections.iddObject().type(), true) : connections.nameString();
-          if (!nodeList.setName(baseName + suffix)) {
+          // ZoneHVAC:EquipmentConnections has no Name field: name the list after its zone, like the ForwardTranslator does for Model
+          if (!nodeList.setName(connections.thermalZone().nameString() + suffix)) {
             nodeList.createName();
           }
         }
@@ -345,6 +344,8 @@ namespace epmodel {
                                        + "' on ZoneHVAC:EquipmentConnections '" + equipmentConnections.nameString() + "'.");
       } else {
         openstudio::epmodel::ZoneHVACEquipmentList createdEquipmentList(model());
+        // Named like the ForwardTranslator does for Model
+        createdEquipmentList.setName(zone->nameString() + " Equipment List");
         if (!equipmentConnections.setPointer(openstudio::ZoneHVAC_EquipmentConnectionsFields::ZoneConditioningEquipmentListName,
                                              createdEquipmentList.handle())) {
           detail::addLoadError(context, "Failed to attach created ZoneHVAC:EquipmentList '" + createdEquipmentList.nameString()

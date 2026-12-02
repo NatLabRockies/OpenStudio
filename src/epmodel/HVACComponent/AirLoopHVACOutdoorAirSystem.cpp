@@ -1340,7 +1340,7 @@ namespace epmodel {
 
       if (!el) {
         el = openstudio::epmodel::AirLoopHVACOutdoorAirSystemEquipmentList(model());
-        el->setName(oaSystem.nameString() + " equipment list");
+        el->setName(oaSystem.nameString() + " Equipment List");
         OS_ASSERT(oaSystem.setPointer(openstudio::AirLoopHVAC_OutdoorAirSystemFields::OutdoorAirEquipmentListName, el->handle()));
         detail::addLoadInfo(context, "Created missing AirLoopHVAC:OutdoorAirSystem:EquipmentList '" + el->nameString()
                                        + "' for AirLoopHVAC:OutdoorAirSystem '" + oaSystem.nameString() + "'.");
@@ -1353,7 +1353,7 @@ namespace epmodel {
       const auto mixers = subsetCastVector<openstudio::epmodel::OutdoorAirMixer>(el->equipment());
       if (mixers.empty()) {
         mixer = OutdoorAirMixer(model());
-        mixer->setName(oaSystem.nameString() + " mixer");
+        mixer->setName(oaSystem.nameString() + " Outdoor Air Mixer");
         if (dedicated) {
           mixer->getImpl<openstudio::epmodel::detail::OutdoorAirMixer_Impl>()->setTransient(true);
         } else {

@@ -5419,11 +5419,14 @@ namespace epmodel {
            // BranchList is the E+ source-of-truth for supply component order.
            // Ensure at least one branch exists so path extraction can build a
            // deterministic adjacency graph.
-          auto branchList = getOrCreateTarget<BranchList>(AirLoopHVACFields::BranchListName);
-          if (branchList.branches().empty()) {
-            const auto branch = Branch(model());
-            branchList.getImpl<detail::BranchList_Impl>()->addBranch(branch);
-            detail::addLoadInfo(context, "Added default Branch '" + branch.nameString() + "' to BranchList '" + branchList.nameString()
+          const bool hadBranchList = getTarget(AirLoopHVACFields::BranchListName).has_value();
+          auto branchList = getOrCreateTarget<BranchList>(AirLoopHVACFields::BranchListName, loopName + " Supply Branches");
+          if (!hadBranchList) {
+            // A new BranchList always holds a default Branch (BranchList canonicalization): name it after the loop, like Model's
+            // ForwardTranslator does
+            auto branch = branchList.branches().front();
+            branch.setName(loopName + " Main Branch");
+            detail::addLoadInfo(context, "Named default Branch '" + branch.nameString() + "' in BranchList '" + branchList.nameString()
                                            + "' for AirLoopHVAC '" + airLoop.nameString() + "'.");
           }
         }
@@ -6269,7 +6272,8 @@ namespace epmodel {
 
       m_provisionalState->airDistributionUnit = ZoneHVACAirDistributionUnit(m_airLoop.model());
       if (!m_terminal.nameString().empty()) {
-        m_provisionalState->airDistributionUnit->setName(m_terminal.nameString() + " Air Distribution Unit");
+        // Named like the ForwardTranslator does for Model
+        m_provisionalState->airDistributionUnit->setName("ADU " + m_terminal.nameString());
       }
 
       auto airDistributionUnitImpl = m_provisionalState->airDistributionUnit->getImpl<detail::ZoneHVACAirDistributionUnit_Impl>();
@@ -6633,7 +6637,8 @@ namespace epmodel {
       if (m_equipmentListToRegister && !m_airDistributionUnitToSynchronize) {
         m_provisionalObjects->airDistributionUnit = ZoneHVACAirDistributionUnit(m_terminal.model());
         if (!m_terminal.nameString().empty()) {
-          m_provisionalObjects->airDistributionUnit->setName(m_terminal.nameString() + " Air Distribution Unit");
+          // Named like the ForwardTranslator does for Model
+          m_provisionalObjects->airDistributionUnit->setName("ADU " + m_terminal.nameString());
         }
         auto airDistributionUnitImpl = m_provisionalObjects->airDistributionUnit->getImpl<detail::ZoneHVACAirDistributionUnit_Impl>();
         OS_ASSERT(airDistributionUnitImpl);
