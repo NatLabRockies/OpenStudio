@@ -22,7 +22,7 @@ namespace epmodel {
   class AirLoopHVACDedicatedOutdoorAirSystem;
   class AirLoopHVACOutdoorAirSystem;
   class AvailabilityManager;
-  class AvailabilityManagerScheduledOn;
+  class AvailabilityManagerScheduled;
   class AirLoopHVACZoneMixer;
   class AirLoopHVACZoneSplitter;
   class Schedule;
@@ -43,6 +43,8 @@ namespace epmodel {
    *
    * \par Important behavior
    * A loop may be constructed as single-duct or dual-duct. Dual-duct operations maintain the common return and both supply paths as one topology.
+   * <code>availabilitySchedule()</code> is stored on an AvailabilityManager:Scheduled named after the loop (e.g. "Air Loop HVAC 1 Availability Manager") in the loop's
+   * availability manager list, like Model's ForwardTranslator writes it: a zero schedule value turns the loop off.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::AirLoopHVAC</code>.

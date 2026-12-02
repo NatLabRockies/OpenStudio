@@ -20,7 +20,7 @@ namespace epmodel {
   class AirLoopHVACReturnPath;
   class AirLoopHVACSupplyPath;
   class AvailabilityManager;
-  class AvailabilityManagerScheduledOn;
+  class AvailabilityManagerScheduled;
   class AvailabilityManagerAssignmentList;
   class AirLoopHVACDedicatedOutdoorAirSystem;
   class AirLoopHVACOutdoorAirSystem;
@@ -308,11 +308,11 @@ namespace epmodel {
       static bool isSupportedMixedAirFanType(openstudio::IddObjectType objectType);
       static boost::optional<openstudio::epmodel::HVACComponent> lastSupportedFan(const std::vector<openstudio::epmodel::ModelObject>& components);
       // AirLoopHVAC availability-schedule APIs are mapped onto one canonical
-      // AvailabilityManager:ScheduledOn entry in the loop assignment list.
+      // AvailabilityManager:Scheduled entry in the loop assignment list.
       // These helpers centralize that policy so public APIs and availability
       // manager mutators preserve the same invariant.
-      boost::optional<openstudio::epmodel::AvailabilityManagerScheduledOn> availabilityScheduleManager() const;
-      openstudio::epmodel::AvailabilityManagerScheduledOn ensureAvailabilityScheduleManager();
+      boost::optional<openstudio::epmodel::AvailabilityManagerScheduled> availabilityScheduleManager() const;
+      openstudio::epmodel::AvailabilityManagerScheduled ensureAvailabilityScheduleManager();
       // Schema Alignment Notes:
       // - Field Mapping: AirLoopHVAC::ConnectorListName stores branch connector relationships, not scalar data.
       // - API: AirLoopHVAC exposes Connector:Splitter behavior through zoneSplitter()/zoneMixer() and demand topology traversal.

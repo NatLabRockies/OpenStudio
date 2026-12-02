@@ -13,6 +13,8 @@
 #include "../Model.hpp"
 #include "../ModelObject/AvailabilityManagerAssignmentList.hpp"
 #include "../ModelObject/AvailabilityManagerAssignmentList_Impl.hpp"
+#include "../AvailabilityManager/AvailabilityManagerScheduled.hpp"
+#include "../AvailabilityManager/AvailabilityManagerScheduled_Impl.hpp"
 #include "../AvailabilityManager/AvailabilityManagerScheduledOn.hpp"
 #include "../AvailabilityManager/AvailabilityManagerScheduledOn_Impl.hpp"
 #include "../AvailabilityManager/AvailabilityManagerNightCycle.hpp"
@@ -98,22 +100,22 @@ TEST_F(EPModelFixture, AirLoopHVAC_AvailabilityManagerApis) {
 
   auto managers = airLoop.availabilityManagers();
   ASSERT_EQ(1u, managers.size());
-  auto scheduledOn = managers.front().optionalCast<AvailabilityManagerScheduledOn>();
-  ASSERT_TRUE(scheduledOn);
-  EXPECT_EQ(1u, airLoop.availabilityManagerPriority(*scheduledOn));
+  auto scheduled = managers.front().optionalCast<AvailabilityManagerScheduled>();
+  ASSERT_TRUE(scheduled);
+  EXPECT_EQ(1u, airLoop.availabilityManagerPriority(*scheduled));
 
   ASSERT_TRUE(airLoop.addAvailabilityManager(availabilityManager1));
   managers = airLoop.availabilityManagers();
   ASSERT_EQ(2u, managers.size());
   EXPECT_EQ(2u, airLoop.availabilityManagerPriority(availabilityManager1));
-  EXPECT_EQ(1u, airLoop.availabilityManagerPriority(*scheduledOn));
+  EXPECT_EQ(1u, airLoop.availabilityManagerPriority(*scheduled));
 
   ASSERT_TRUE(airLoop.addAvailabilityManager(availabilityManager2, 1u));
   managers = airLoop.availabilityManagers();
   ASSERT_EQ(3u, managers.size());
   EXPECT_EQ(availabilityManager2, managers[0]);
   EXPECT_EQ(1u, airLoop.availabilityManagerPriority(availabilityManager2));
-  EXPECT_EQ(2u, airLoop.availabilityManagerPriority(*scheduledOn));
+  EXPECT_EQ(2u, airLoop.availabilityManagerPriority(*scheduled));
   EXPECT_EQ(3u, airLoop.availabilityManagerPriority(availabilityManager1));
 
   ASSERT_TRUE(airLoop.setAvailabilityManagerPriority(availabilityManager1, 1u));
@@ -121,7 +123,7 @@ TEST_F(EPModelFixture, AirLoopHVAC_AvailabilityManagerApis) {
   ASSERT_EQ(3u, managers.size());
   EXPECT_EQ(availabilityManager1, managers[0]);
   EXPECT_EQ(2u, airLoop.availabilityManagerPriority(availabilityManager2));
-  EXPECT_EQ(3u, airLoop.availabilityManagerPriority(*scheduledOn));
+  EXPECT_EQ(3u, airLoop.availabilityManagerPriority(*scheduled));
 
   ASSERT_TRUE(availabilityManager1.loop());
   auto owningAirLoop = availabilityManager1.airLoopHVAC();
@@ -136,19 +138,19 @@ TEST_F(EPModelFixture, AirLoopHVAC_AvailabilityManagerApis) {
   ASSERT_TRUE(airLoop.removeAvailabilityManager(1u));
   managers = airLoop.availabilityManagers();
   ASSERT_EQ(1u, managers.size());
-  EXPECT_TRUE(managers.front().optionalCast<AvailabilityManagerScheduledOn>());
+  EXPECT_TRUE(managers.front().optionalCast<AvailabilityManagerScheduled>());
 
   ASSERT_TRUE(airLoop.setAvailabilityManagers({availabilityManager2, availabilityManager1}));
   managers = airLoop.availabilityManagers();
   ASSERT_EQ(3u, managers.size());
   EXPECT_EQ(availabilityManager2, managers[0]);
   EXPECT_EQ(availabilityManager1, managers[1]);
-  EXPECT_TRUE(managers[2].optionalCast<AvailabilityManagerScheduledOn>());
+  EXPECT_TRUE(managers[2].optionalCast<AvailabilityManagerScheduled>());
 
   airLoop.resetAvailabilityManagers();
   managers = airLoop.availabilityManagers();
   ASSERT_EQ(1u, managers.size());
-  EXPECT_TRUE(managers.front().optionalCast<AvailabilityManagerScheduledOn>());
+  EXPECT_TRUE(managers.front().optionalCast<AvailabilityManagerScheduled>());
 }
 
 TEST_F(EPModelFixture, PlantLoop_AvailabilityManagerAssignmentLifecycle) {
