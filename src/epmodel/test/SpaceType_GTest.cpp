@@ -167,3 +167,47 @@ TEST_F(EPModelFixture, SpaceType_TagDisambiguatesSeveralSpaceTypes) {
   EXPECT_FALSE(office.removeSpace(space));
   EXPECT_TRUE(office.spaces().empty());
 }
+
+TEST_F(EPModelFixture, SpaceType_SetSpaceTypeKeepsOtherSpaceLists) {
+  Model model;
+  Space space(model);
+  // Ordinary SpaceLists, e.g. targeted by Lights and People: memberships, not the type of the space
+  SpaceList lightsList(model);
+  ASSERT_TRUE(lightsList.setName("Lights List"));
+  ASSERT_TRUE(lightsList.addSpace(space));
+  SpaceList peopleList(model);
+  ASSERT_TRUE(peopleList.setName("People List"));
+  ASSERT_TRUE(peopleList.addSpace(space));
+
+  // The tag ("General" by default) names none of them
+  EXPECT_FALSE(space.spaceType());
+
+  SpaceType office(model);
+  ASSERT_TRUE(office.setName("Office"));
+  EXPECT_TRUE(space.setSpaceType(office));
+  EXPECT_EQ(office, space.spaceType().get());
+  EXPECT_EQ(1u, lightsList.spaces().size());
+  EXPECT_EQ(1u, peopleList.spaces().size());
+
+  SpaceType storage(model);
+  ASSERT_TRUE(storage.setName("Storage"));
+  EXPECT_TRUE(space.setSpaceType(storage));
+  EXPECT_EQ(storage, space.spaceType().get());
+  EXPECT_TRUE(office.spaces().empty());
+  EXPECT_EQ(1u, lightsList.spaces().size());
+  EXPECT_EQ(1u, peopleList.spaces().size());
+
+  space.resetSpaceType();
+  EXPECT_FALSE(space.spaceType());
+  EXPECT_TRUE(storage.spaces().empty());
+  EXPECT_EQ(1u, lightsList.spaces().size());
+  EXPECT_EQ(1u, peopleList.spaces().size());
+
+  // An existing membership can become the SpaceType, and resetting it only removes that one
+  EXPECT_TRUE(space.setSpaceType(lightsList.cast<SpaceType>()));
+  EXPECT_EQ(lightsList.cast<SpaceType>(), space.spaceType().get());
+  EXPECT_EQ(1u, lightsList.spaces().size());
+  space.resetSpaceType();
+  EXPECT_TRUE(lightsList.spaces().empty());
+  EXPECT_EQ(1u, peopleList.spaces().size());
+}

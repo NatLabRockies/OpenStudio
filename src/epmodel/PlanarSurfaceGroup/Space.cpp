@@ -697,23 +697,18 @@ namespace epmodel {
     }
 
     boost::optional<SpaceType> Space_Impl::spaceType() const {
-      const auto candidates = spaceTypes();
-      if (candidates.empty()) {
+      // The EnergyPlus Space Type tag, written by setSpaceType(), names the SpaceType that this space belongs to. Other SpaceLists listing
+      // the space (e.g. ones targeted by loads) are memberships, not its type.
+      const auto tag = getString(openstudio::SpaceFields::SpaceType, false, true);
+      if (!tag || tag->empty()) {
         return boost::none;
       }
-      if (candidates.size() == 1) {
-        return candidates.front();
-      }
-      // The EnergyPlus Space Type tag, written by setSpaceType(), disambiguates.
-      if (auto tag = getString(openstudio::SpaceFields::SpaceType, false, true)) {
-        for (const auto& candidate : candidates) {
-          if (istringEqual(candidate.nameString(), *tag)) {
-            return candidate;
-          }
+      for (const auto& candidate : spaceTypes()) {
+        if (istringEqual(candidate.nameString(), *tag)) {
+          return candidate;
         }
       }
-      LOG(Warn, briefDescription() << " is listed in " << candidates.size() << " SpaceTypes, returning '" << candidates.front().nameString() << "'.");
-      return candidates.front();
+      return boost::none;
     }
 
     bool Space_Impl::setSpaceType(const SpaceType& spaceType) {
@@ -727,6 +722,7 @@ namespace epmodel {
       }
 
       auto thisSpace = getObject<Space>();
+      const auto previous = this->spaceType();
       bool alreadyListed = false;
       for (const auto& candidate : spaceTypes()) {
         if (candidate == spaceType) {
@@ -737,12 +733,9 @@ namespace epmodel {
         return false;
       }
 
-      // A Space has a single SpaceType.
-      for (auto& other : spaceTypes()) {
-        if (other != spaceType) {
-          LOG(Warn, "Removing " << briefDescription() << " from SpaceType '" << other.nameString() << "': a Space can only have one SpaceType.");
-          other.removeSpace(thisSpace);
-        }
+      // A Space has a single SpaceType: only leave the one it had, other SpaceLists listing it are left untouched
+      if (previous && (*previous != spaceType)) {
+        SpaceType(*previous).removeSpace(thisSpace);
       }
 
       OS_ASSERT(setString(openstudio::SpaceFields::SpaceType, spaceType.nameString()));
@@ -750,9 +743,8 @@ namespace epmodel {
     }
 
     void Space_Impl::resetSpaceType() {
-      auto thisSpace = getObject<Space>();
-      for (auto& spaceType : spaceTypes()) {
-        spaceType.removeSpace(thisSpace);
+      if (auto current = spaceType()) {
+        current->removeSpace(getObject<Space>());
       }
       OS_ASSERT(setString(openstudio::SpaceFields::SpaceType, ""));
     }
