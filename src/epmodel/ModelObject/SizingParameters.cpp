@@ -15,7 +15,11 @@
 namespace openstudio {
 namespace epmodel {
 
-  SizingParameters::SizingParameters(const Model& model) : ModelObject(SizingParameters::iddObjectType(), model) {}
+  SizingParameters::SizingParameters(const Model& model) : ModelObject(SizingParameters::iddObjectType(), model) {
+    // Model's defaults, rather than the EnergyPlus IDD defaults of 1.0
+    OS_ASSERT(setHeatingSizingFactor(1.25));
+    OS_ASSERT(setCoolingSizingFactor(1.15));
+  }
 
   SizingParameters::SizingParameters(std::shared_ptr<detail::SizingParameters_Impl> impl) : ModelObject(std::move(impl)) {}
 
