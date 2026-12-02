@@ -2519,20 +2519,19 @@ namespace model {
     };
 
     // make spaces
-    boost::optional<Space> space1 = Space::fromFloorPrint(floorPrint, 3, model);
-    OS_ASSERT(space1);
-    space1->setThermalZone(thermalZone);
-    space1->setBuildingStory(buildingStory);
-
-    auto space2 = space1->clone(model).cast<Space>();
-    space2.setXOrigin(10);
-
-    auto space3 = space1->clone(model).cast<Space>();
-    space3.setYOrigin(10);
-
-    auto space4 = space1->clone(model).cast<Space>();
-    space4.setXOrigin(10);
-    space4.setYOrigin(10);
+    auto make_space = [&model, &thermalZone, &buildingStory, &floorPrint](double xOrigin, double yOrigin, const std::string& name) {
+      boost::optional<Space> space = Space::fromFloorPrint(floorPrint, 3, model, name);
+      OS_ASSERT(space);
+      space->setThermalZone(thermalZone);
+      space->setBuildingStory(buildingStory);
+      space->setXOrigin(xOrigin);
+      space->setYOrigin(yOrigin);
+      return *space;
+    };
+    auto space1 = make_space(0.0, 0.0, "Space 1");
+    auto space2 = make_space(10.0, 0.0, "Space 2");
+    auto space3 = make_space(0.0, 10.0, "Space 3");
+    auto space4 = make_space(10.0, 10.0, "Space 4");
 
     // add a door to south wall of space1
     std::vector<Point3d> doorPoints{
@@ -2543,7 +2542,7 @@ namespace model {
     };
 
     // find south wall
-    searchResults = space1->findSurfaces(180.0, 180.0, 90.0, 90.0);
+    searchResults = space1.findSurfaces(180.0, 180.0, 90.0, 90.0);
     OS_ASSERT(!searchResults.empty());
 
     // add door
