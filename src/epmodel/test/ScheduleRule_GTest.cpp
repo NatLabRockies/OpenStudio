@@ -165,8 +165,32 @@ TEST_F(EPModelFixture, ScheduleRule_DateRanges) {
   EXPECT_EQ(leapDay, ranges[1].first);
   EXPECT_EQ(leapDay, ranges[1].second);
 
+  // Without date range, the rule applies all year
   rule.resetDateRanges();
-  EXPECT_TRUE(rule.dateRanges().empty());
+  ASSERT_EQ(1, rule.dateRanges().size());
+  EXPECT_EQ(openstudio::Date(openstudio::MonthOfYear::Jan, 1), rule.dateRanges().front().first);
+  EXPECT_EQ(openstudio::Date(openstudio::MonthOfYear::Dec, 31), rule.dateRanges().front().second);
+}
+
+TEST_F(EPModelFixture, ScheduleRule_NoDateRangeAppliesAllYear) {
+  Model model;
+  ScheduleRuleset scheduleRuleset(model);
+  ScheduleRule rule(scheduleRuleset);
+  EXPECT_EQ(0, rule.numExtensibleGroups());
+  ASSERT_TRUE(rule.startDate());
+  ASSERT_TRUE(rule.endDate());
+  EXPECT_EQ(openstudio::Date(openstudio::MonthOfYear::Jan, 1), *rule.startDate());
+  EXPECT_EQ(openstudio::Date(openstudio::MonthOfYear::Dec, 31), *rule.endDate());
+  EXPECT_EQ("DateRange", rule.dateSpecificationType());
+  ASSERT_TRUE(rule.setApplySaturday(true));
+
+  // Like EnergyPlus: without date range, the rule applies all year on its weekdays
+  const openstudio::Date saturday(openstudio::MonthOfYear::Jul, 13, 2024);
+  const openstudio::Date sunday(openstudio::MonthOfYear::Jul, 14, 2024);
+  ASSERT_EQ(openstudio::DayOfWeek(openstudio::DayOfWeek::Saturday), saturday.dayOfWeek());
+  EXPECT_TRUE(rule.containsDate(saturday));
+  EXPECT_FALSE(rule.containsDate(sunday));
+  EXPECT_TRUE(rule.containsDate(openstudio::Date(openstudio::MonthOfYear::Dec, 28, 2024)));
 }
 
 TEST_F(EPModelFixture, ScheduleRule_SpecificDatesAndConvenienceMethods) {
