@@ -10,12 +10,18 @@
 %import <epmodel/HVACComponent/EPModelHVACComponent.i>
 %import <epmodel/StraightComponent/EPModelStraightComponent.i>
 
+// std::vector<T> for types wrapped in submodules this one does not %import. Without a local %template, SWIG mangles
+// it with the default std::allocator<T> argument (swig/swig#3553), so it never merges with the owning submodule's
+// vector: methods return an opaque pointer, and the stray type can shadow TVector in SWIG's by-name lookup.
+EPMODELOBJECT_TEMPLATES(Surface, 0)
+
 #ifdef SWIGPYTHON
-  // The standard VRF outdoor unit owns the terminal collection wrappers in
-  // the StraightComponent module. Import those proxy names before this module
-  // emits the concrete terminal helpers and their Python return annotations.
+  // The VRF outdoor units own the terminal collection wrappers, instantiated in
+  // the HVACComponent module (StraightComponent gets them through its %import).
+  // Import those proxy names before this module emits the concrete terminal
+  // helpers and their Python return annotations.
   %pythoncode %{
-from openstudioepmodelstraightcomponent import OptionalZoneHVACTerminalUnitVariableRefrigerantFlow, ZoneHVACTerminalUnitVariableRefrigerantFlowVector
+from openstudioepmodelhvaccomponent import OptionalZoneHVACTerminalUnitVariableRefrigerantFlow, ZoneHVACTerminalUnitVariableRefrigerantFlowVector
   %}
 #endif
 

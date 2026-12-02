@@ -9,6 +9,12 @@
 %import <epmodel/EPModel.i>
 %import <epmodel/Loop/EPModelLoop.i>
 
+// std::vector<T> for types wrapped in submodules this one does not %import. Without a local %template, SWIG mangles
+// it with the default std::allocator<T> argument (swig/swig#3553), so it never merges with the owning submodule's
+// vector: methods return an opaque pointer, and the stray type can shadow TVector in SWIG's by-name lookup.
+EPMODELOBJECT_TEMPLATES(Space, 0)
+EPMODELOBJECT_TEMPLATES(Surface, 0)
+
 %include <epmodel/ModelObject/ModelObject.hpp>
 
 EPMODELOBJECT_WRAP(Timestep, <epmodel/ModelObject/Timestep.hpp>, 1, 1)

@@ -53,9 +53,6 @@ namespace ruby {
     Init_openstudioepmodel();
     rb_provide("openstudioepmodel");
     rb_provide("openstudioepmodel.so");
-    Init_openstudioepmodelmodelobject();
-    rb_provide("openstudioepmodelmodelobject");
-    rb_provide("openstudioepmodelmodelobject.so");
     Init_openstudioepmodelresourceobject();
     rb_provide("openstudioepmodelresourceobject");
     rb_provide("openstudioepmodelresourceobject.so");
@@ -65,9 +62,6 @@ namespace ruby {
     Init_openstudioepmodelfenestrationmaterial();
     rb_provide("openstudioepmodelfenestrationmaterial");
     rb_provide("openstudioepmodelfenestrationmaterial.so");
-    Init_openstudioepmodelplantequipmentoperationscheme();
-    rb_provide("openstudioepmodelplantequipmentoperationscheme");
-    rb_provide("openstudioepmodelplantequipmentoperationscheme.so");
     Init_openstudioepmodelparentobject();
     rb_provide("openstudioepmodelparentobject");
     rb_provide("openstudioepmodelparentobject.so");
@@ -89,12 +83,12 @@ namespace ruby {
     Init_openstudioepmodelexteriorloadinstance();
     rb_provide("openstudioepmodelexteriorloadinstance");
     rb_provide("openstudioepmodelexteriorloadinstance.so");
-    Init_openstudioepmodelschedule();
-    rb_provide("openstudioepmodelschedule");
-    rb_provide("openstudioepmodelschedule.so");
     Init_openstudioepmodelschedulebase();
     rb_provide("openstudioepmodelschedulebase");
     rb_provide("openstudioepmodelschedulebase.so");
+    Init_openstudioepmodelschedule();
+    rb_provide("openstudioepmodelschedule");
+    rb_provide("openstudioepmodelschedule.so");
     Init_openstudioepmodelspaceload();
     rb_provide("openstudioepmodelspaceload");
     rb_provide("openstudioepmodelspaceload.so");
@@ -149,12 +143,20 @@ namespace ruby {
     Init_openstudioepmodelscheduleinterval();
     rb_provide("openstudioepmodelscheduleinterval");
     rb_provide("openstudioepmodelscheduleinterval.so");
-    Init_openstudioepmodelloop();
-    rb_provide("openstudioepmodelloop");
-    rb_provide("openstudioepmodelloop.so");
     Init_openstudioepmodelstraightcomponent();
     rb_provide("openstudioepmodelstraightcomponent");
     rb_provide("openstudioepmodelstraightcomponent.so");
+    Init_openstudioepmodelloop();
+    rb_provide("openstudioepmodelloop");
+    rb_provide("openstudioepmodelloop.so");
+    Init_openstudioepmodelmodelobject();
+    rb_provide("openstudioepmodelmodelobject");
+    rb_provide("openstudioepmodelmodelobject.so");
+    // After modelobject: PlantEquipmentOperationSchemes' Model#getPlantEquipmentOperationSchemes(handle) clashes with
+    // PlantEquipmentOperationScheme's plural getter, and the last loaded wins. Keep the plural one.
+    Init_openstudioepmodelplantequipmentoperationscheme();
+    rb_provide("openstudioepmodelplantequipmentoperationscheme");
+    rb_provide("openstudioepmodelplantequipmentoperationscheme.so");
     Init_openstudioepmodelwatertoaircomponent();
     rb_provide("openstudioepmodelwatertoaircomponent");
     rb_provide("openstudioepmodelwatertoaircomponent.so");

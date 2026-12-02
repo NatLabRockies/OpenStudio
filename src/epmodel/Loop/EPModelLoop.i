@@ -11,6 +11,11 @@
 %import <epmodel/HVACComponent/EPModelHVACComponent.i>
 %import <epmodel/StraightComponent/EPModelStraightComponent.i>
 
+// std::vector<T> for types wrapped in submodules this one does not %import. Without a local %template, SWIG mangles
+// it with the default std::allocator<T> argument (swig/swig#3553), so it never merges with the owning submodule's
+// vector: methods return an opaque pointer, and the stray type can shadow TVector in SWIG's by-name lookup.
+EPMODELOBJECT_TEMPLATES(AvailabilityManager, 0)
+
 %{
   #include <epmodel/Loop/AirLoopHVAC_Impl.hpp>
 %}

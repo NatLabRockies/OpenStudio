@@ -3,16 +3,14 @@
 
 #ifdef SWIGPYTHON
   %pythoncode %{
-    from openstudioepmodelmodelobject import *
     from openstudioepmodelresourceobject import *
-    from openstudioepmodelplantequipmentoperationscheme import *
     from openstudioepmodelparentobject import *
     from openstudioepmodelairflownetworklinkage import *
     from openstudioepmodelairflownetworknode import *
     from openstudioepmodelavailabilitymanager import *
     from openstudioepmodelexteriorloadinstance import *
-    from openstudioepmodelschedule import *
     from openstudioepmodelschedulebase import *
+    from openstudioepmodelschedule import *
     from openstudioepmodelspaceload import *
     from openstudioepmodelspaceloadinstance import *
     from openstudioepmodelmaterial import *
@@ -35,8 +33,12 @@
     from openstudioepmodelcurve import *
     from openstudioepmodelhvaccomponent import *
     from openstudioepmodelscheduleinterval import *
-    from openstudioepmodelloop import *
     from openstudioepmodelstraightcomponent import *
+    from openstudioepmodelloop import *
+    from openstudioepmodelmodelobject import *
+    # After modelobject: PlantEquipmentOperationSchemes' Model.getPlantEquipmentOperationSchemes(handle) clashes with
+    # PlantEquipmentOperationScheme's plural getter, and the last loaded wins. Keep the plural one.
+    from openstudioepmodelplantequipmentoperationscheme import *
     from openstudioepmodelwatertoaircomponent import *
     from openstudioepmodelzonehvaccomponent import *
     from openstudioepmodelwatertowatercomponent import *
