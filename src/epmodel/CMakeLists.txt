@@ -64,6 +64,9 @@ set(${target_name}_src
   AvailabilityManager/AvailabilityManagerScheduledOff.hpp
   AvailabilityManager/AvailabilityManagerScheduledOff_Impl.hpp
   AvailabilityManager/AvailabilityManagerScheduledOff.cpp
+  AvailabilityManager/AvailabilityManagerScheduled.hpp
+  AvailabilityManager/AvailabilityManagerScheduled_Impl.hpp
+  AvailabilityManager/AvailabilityManagerScheduled.cpp
   AvailabilityManager/AvailabilityManagerScheduledOn.hpp
   AvailabilityManager/AvailabilityManagerScheduledOn_Impl.hpp
   AvailabilityManager/AvailabilityManagerScheduledOn.cpp
@@ -3062,6 +3065,7 @@ set(${target_name}_test_src
   test/AvailabilityManagerLowTemperatureTurnOn_GTest.cpp
   test/AvailabilityManagerOptimumStart_GTest.cpp
   test/AvailabilityManagerScheduledOff_GTest.cpp
+  test/AvailabilityManagerScheduled_GTest.cpp
   test/AvailabilityManagerScheduledOn_GTest.cpp
   test/Blind_GTest.cpp
   test/BoilerHotWater_GTest.cpp
