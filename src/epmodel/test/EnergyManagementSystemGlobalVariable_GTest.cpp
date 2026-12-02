@@ -6,6 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
+#include "../ModelObject/EnergyManagementSystemGlobalVariable_Impl.hpp"
 #include "../ModelObject/EnergyManagementSystemGlobalVariable.hpp"
 
 #include <utilities/idd/EnergyManagementSystem_GlobalVariable_FieldEnums.hxx>

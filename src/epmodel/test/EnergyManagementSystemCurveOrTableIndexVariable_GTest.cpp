@@ -6,6 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
+#include "../Curve/CurveLinear_Impl.hpp"
 #include "../ModelObject/EnergyManagementSystemCurveOrTableIndexVariable.hpp"
 #include "../Curve/CurveLinear.hpp"
 #include "../Curve/CurveQuadratic.hpp"

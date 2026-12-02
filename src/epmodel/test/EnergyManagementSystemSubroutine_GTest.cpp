@@ -6,11 +6,14 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
+#include "../ModelObject/EnergyManagementSystemSubroutine_Impl.hpp"
 #include "../ModelObject/EnergyManagementSystemSubroutine.hpp"
 #include "../ModelObject/EnergyManagementSystemMeteredOutputVariable.hpp"
 
 #include <string>
 #include <vector>
+
+#include <utilities/idf/IdfFile.hpp>
 
 using namespace openstudio::epmodel;
 

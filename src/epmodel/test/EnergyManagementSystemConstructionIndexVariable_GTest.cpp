@@ -6,6 +6,8 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
+#include "../ModelObject/EnergyManagementSystemConstructionIndexVariable_Impl.hpp"
+#include "../LayeredConstruction/Construction_Impl.hpp"
 #include "../ModelObject/EnergyManagementSystemConstructionIndexVariable.hpp"
 #include "../LayeredConstruction/Construction.hpp"
 

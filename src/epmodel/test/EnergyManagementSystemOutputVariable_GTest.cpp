@@ -7,6 +7,7 @@
 
 #include "EPModelFixture.hpp"
 #include "../ModelObject/EnergyManagementSystemOutputVariable.hpp"
+#include "../ModelObject/EnergyManagementSystemOutputVariable_Impl.hpp"
 #include "../ModelObject/EnergyManagementSystemActuator.hpp"
 #include "../ModelObject/EnergyManagementSystemConstructionIndexVariable.hpp"
 #include "../ModelObject/EnergyManagementSystemCurveOrTableIndexVariable.hpp"

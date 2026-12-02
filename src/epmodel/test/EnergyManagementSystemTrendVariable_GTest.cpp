@@ -6,6 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
+#include "../ModelObject/EnergyManagementSystemTrendVariable_Impl.hpp"
 #include "../ModelObject/EnergyManagementSystemTrendVariable.hpp"
 #include "../ModelObject/EnergyManagementSystemActuator.hpp"
 #include "../ModelObject/EnergyManagementSystemConstructionIndexVariable.hpp"
