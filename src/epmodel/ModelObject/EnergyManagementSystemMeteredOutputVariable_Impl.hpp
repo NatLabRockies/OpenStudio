@@ -8,10 +8,24 @@
 
 #include "ModelObject_Impl.hpp"
 
+#include <utilities/data/DataEnums.hpp>
+
+#include <boost/optional.hpp>
+
 #include <vector>
 
 namespace openstudio {
 namespace epmodel {
+
+  class EnergyManagementSystemActuator;
+  class EnergyManagementSystemSensor;
+  class EnergyManagementSystemGlobalVariable;
+  class EnergyManagementSystemTrendVariable;
+  class EnergyManagementSystemInternalVariable;
+  class EnergyManagementSystemCurveOrTableIndexVariable;
+  class EnergyManagementSystemConstructionIndexVariable;
+  class EnergyManagementSystemProgram;
+  class EnergyManagementSystemSubroutine;
 
   namespace detail {
 
@@ -27,7 +41,29 @@ namespace epmodel {
       std::vector<std::string> endUseCategoryValues() const;
 
       std::string emsVariableName() const;
+      boost::optional<ModelObject> emsVariableObject() const;
+      boost::optional<EnergyManagementSystemActuator> emsActuator() const;
+      boost::optional<EnergyManagementSystemSensor> emsSensor() const;
+      boost::optional<EnergyManagementSystemGlobalVariable> emsGlobalVariable() const;
+      boost::optional<EnergyManagementSystemTrendVariable> emsTrendVariable() const;
+      boost::optional<EnergyManagementSystemInternalVariable> emsInternalVariable() const;
+      boost::optional<EnergyManagementSystemCurveOrTableIndexVariable> emsCurveOrTableIndexVariable() const;
+      boost::optional<EnergyManagementSystemConstructionIndexVariable> emsConstructionIndexVariable() const;
       bool setEMSVariableName(const std::string& eMSVariableName);
+      bool setEMSVariableName(const EnergyManagementSystemActuator& object);
+      bool setEMSVariableName(const EnergyManagementSystemSensor& object);
+      bool setEMSVariableName(const EnergyManagementSystemGlobalVariable& object);
+      bool setEMSVariableName(const EnergyManagementSystemTrendVariable& object);
+      bool setEMSVariableName(const EnergyManagementSystemInternalVariable& object);
+      bool setEMSVariableName(const EnergyManagementSystemCurveOrTableIndexVariable& object);
+      bool setEMSVariableName(const EnergyManagementSystemConstructionIndexVariable& object);
+
+      std::string emsProgramOrSubroutineName() const;
+      boost::optional<EnergyManagementSystemProgram> emsProgram() const;
+      boost::optional<EnergyManagementSystemSubroutine> emsSubroutine() const;
+      bool setEMSProgramOrSubroutineName(const EnergyManagementSystemProgram& program);
+      bool setEMSProgramOrSubroutineName(const EnergyManagementSystemSubroutine& subroutine);
+      void resetEMSProgramOrSubroutineName();
 
       std::string updateFrequency() const;
       bool setUpdateFrequency(const std::string& updateFrequency);
@@ -48,6 +84,15 @@ namespace epmodel {
       std::string units() const;
       bool setUnits(const std::string& units);
       void resetUnits();
+
+      ComponentType componentType() const;
+      std::vector<FuelType> coolingFuelTypes() const;
+      std::vector<FuelType> heatingFuelTypes() const;
+      std::vector<AppGFuelType> appGHeatingFuelTypes() const;
+
+     private:
+      // Shared by the three fuel-type methods, as in OpenStudio Model.
+      boost::optional<FuelType> fuelTypeFromResourceType() const;
     };
 
   }  // namespace detail
