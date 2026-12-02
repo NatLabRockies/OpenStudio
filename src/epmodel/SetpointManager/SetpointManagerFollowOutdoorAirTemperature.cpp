@@ -22,7 +22,9 @@ namespace epmodel {
     OS_ASSERT(impl);
     OS_ASSERT(setControlVariable("Temperature"));
     OS_ASSERT(setReferenceTemperatureType("OutdoorAirWetBulb"));
+    // NOTE: [model-parity-override] Offset Temperature Difference: Model 1.5, E+ default blank (0)
     OS_ASSERT(setOffsetTemperatureDifference(1.5));
+    // NOTE: [model-parity-override] Maximum / Minimum Setpoint Temperature: Model 80 / 6, E+ default blank (0, which pins the setpoint at 0C)
     OS_ASSERT(setMaximumSetpointTemperature(80.0));
     OS_ASSERT(setMinimumSetpointTemperature(6.0));
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
@@ -196,25 +198,30 @@ namespace epmodel {
       if (auto value = getDouble(openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::OffsetTemperatureDifference, true)) {
         (void)value;
       } else {
-        OS_ASSERT(setDouble(openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::OffsetTemperatureDifference, 1.5));
-        detail::addLoadInfo(context, "Set default Offset Temperature Difference to 1.5 for SetpointManager:FollowOutdoorAirTemperature '"
-                                       + getObject<ModelObject>().nameString() + "'.");
+        // EnergyPlus reads a blank offset as 0, not Model's constructor value (1.5): keep the simulation unchanged
+        OS_ASSERT(setDouble(openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::OffsetTemperatureDifference, 0.0));
+        detail::addLoadInfo(context,
+                            "Set blank Offset Temperature Difference to 0 (EnergyPlus default) for SetpointManager:FollowOutdoorAirTemperature '"
+                              + getObject<ModelObject>().nameString() + "'.");
       }
 
       if (auto value = getDouble(openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::MaximumSetpointTemperature, true)) {
         (void)value;
       } else {
         OS_ASSERT(setDouble(openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::MaximumSetpointTemperature, 80.0));
-        detail::addLoadInfo(context, "Set default Maximum Setpoint Temperature to 80 for SetpointManager:FollowOutdoorAirTemperature '"
-                                       + getObject<ModelObject>().nameString() + "'.");
+        // EnergyPlus reads a blank limit as 0, which would pin the setpoint at 0C: repair it, and warn since this changes the results
+        detail::addLoadWarning(
+          context, "Set blank Maximum Setpoint Temperature (read as 0 by EnergyPlus) to 80 for SetpointManager:FollowOutdoorAirTemperature '"
+                     + getObject<ModelObject>().nameString() + "'.");
       }
 
       if (auto value = getDouble(openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::MinimumSetpointTemperature, true)) {
         (void)value;
       } else {
         OS_ASSERT(setDouble(openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::MinimumSetpointTemperature, 6.0));
-        detail::addLoadInfo(context, "Set default Minimum Setpoint Temperature to 6 for SetpointManager:FollowOutdoorAirTemperature '"
-                                       + getObject<ModelObject>().nameString() + "'.");
+        detail::addLoadWarning(
+          context, "Set blank Minimum Setpoint Temperature (read as 0 by EnergyPlus) to 6 for SetpointManager:FollowOutdoorAirTemperature '"
+                     + getObject<ModelObject>().nameString() + "'.");
       }
     }
 

@@ -21,6 +21,7 @@
 #include "../SetpointManager/SetpointManagerColdest.hpp"
 #include "../SetpointManager/SetpointManagerFollowGroundTemperature.hpp"
 #include "../SetpointManager/SetpointManagerFollowOutdoorAirTemperature.hpp"
+#include "../SetpointManager/SetpointManagerFollowOutdoorAirTemperature_Impl.hpp"
 #include "../SetpointManager/SetpointManagerFollowSystemNodeTemperature.hpp"
 #include "../SetpointManager/SetpointManagerFollowSystemNodeTemperature_Impl.hpp"
 #include "../SetpointManager/SetpointManagerScheduled.hpp"
@@ -43,6 +44,7 @@
 
 #include <utilities/core/Filesystem.hpp>
 #include <utilities/core/UUID.hpp>
+#include <utilities/idd/SetpointManager_FollowOutdoorAirTemperature_FieldEnums.hxx>
 #include <utilities/idd/SetpointManager_FollowSystemNodeTemperature_FieldEnums.hxx>
 #include <utilities/idd/SetpointManager_Scheduled_DualSetpoint_FieldEnums.hxx>
 #include <utilities/idd/SetpointManager_Scheduled_FieldEnums.hxx>
@@ -76,6 +78,31 @@ openstudio::path uniqueSetpointManagerIdfPath(const std::string& stem) {
 }
 
 }  // namespace
+
+TEST_F(EPModelFixture, SetpointManagerFollowOutdoorAirTemperature_ConstructorUsesModelDefaultsButLoadKeepsEnergyPlusDefaults) {
+  const auto idfPath = uniqueSetpointManagerIdfPath("epmodel-follow-outdoor-air-temperature-blank-offset");
+  const ScopedSetpointManagerFileRemoval removeIdf(idfPath);
+
+  Model model;
+  SetpointManagerFollowOutdoorAirTemperature manager(model);
+  // Same default as Model's constructor
+  EXPECT_DOUBLE_EQ(1.5, manager.offsetTemperatureDifference());
+
+  // A blank offset is 0 for EnergyPlus, loading must not turn it into Model's 1.5
+  ASSERT_TRUE(manager.setName("Blank Offset Follow OA Temperature"));
+  auto impl = manager.getImpl<openstudio::detail::WorkspaceObject_Impl>();
+  ASSERT_TRUE(impl);
+  ASSERT_TRUE(impl->openstudio::detail::IdfObject_Impl::setString(
+    openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::OffsetTemperatureDifference, "", false));
+  ASSERT_TRUE(model.save(idfPath, true));
+
+  auto loadedModel = Model::load(idfPath);
+  ASSERT_TRUE(loadedModel);
+  auto loaded = loadedModel->getConcreteModelObjectByName<SetpointManagerFollowOutdoorAirTemperature>("Blank Offset Follow OA Temperature");
+  ASSERT_TRUE(loaded);
+  EXPECT_DOUBLE_EQ(0.0, loaded->offsetTemperatureDifference());
+  EXPECT_DOUBLE_EQ(80.0, loaded->maximumSetpointTemperature());
+}
 
 TEST_F(EPModelFixture, SetpointManagerScheduled_DefaultConstructor) {
   Model model;

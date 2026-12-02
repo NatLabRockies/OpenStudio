@@ -150,22 +150,6 @@ namespace epmodel {
                                        + getObject<ModelObject>().nameString() + "'.");
       }
 
-      if (auto value = getDouble(openstudio::SetpointManager_WarmestFields::MinimumSetpointTemperature, true)) {
-        (void)value;
-      } else {
-        OS_ASSERT(setDouble(openstudio::SetpointManager_WarmestFields::MinimumSetpointTemperature, 12.2));
-        detail::addLoadInfo(context, "Set default Minimum Setpoint Temperature to 12.2 for SetpointManager:Warmest '"
-                                       + getObject<ModelObject>().nameString() + "'.");
-      }
-
-      if (auto value = getDouble(openstudio::SetpointManager_WarmestFields::MaximumSetpointTemperature, true)) {
-        (void)value;
-      } else {
-        OS_ASSERT(setDouble(openstudio::SetpointManager_WarmestFields::MaximumSetpointTemperature, 15.6));
-        detail::addLoadInfo(context, "Set default Maximum Setpoint Temperature to 15.6 for SetpointManager:Warmest '"
-                                       + getObject<ModelObject>().nameString() + "'.");
-      }
-
       if (auto value = getString(openstudio::SetpointManager_WarmestFields::Strategy, true)) {
         if (!value->empty()) {
           return;
