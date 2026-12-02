@@ -17,11 +17,12 @@ TEST_F(EPModelFixture, SizingParameters_DefaultConstructor) {
 
   EXPECT_EQ(SizingParameters::iddObjectType(), object.iddObject().type());
 
-  EXPECT_TRUE(object.isHeatingSizingFactorDefaulted());
-  EXPECT_DOUBLE_EQ(1.0, object.heatingSizingFactor());
+  // Model's defaults, not the EnergyPlus ones
+  EXPECT_FALSE(object.isHeatingSizingFactorDefaulted());
+  EXPECT_DOUBLE_EQ(1.25, object.heatingSizingFactor());
 
-  EXPECT_TRUE(object.isCoolingSizingFactorDefaulted());
-  EXPECT_DOUBLE_EQ(1.0, object.coolingSizingFactor());
+  EXPECT_FALSE(object.isCoolingSizingFactorDefaulted());
+  EXPECT_DOUBLE_EQ(1.15, object.coolingSizingFactor());
 
   EXPECT_FALSE(object.timestepsinAveragingWindow());
 }

@@ -27,6 +27,9 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-design-objects.html#sizingparameters,Sizing:Parameters}.
    *
+   * \par Important behavior
+   * A new object uses Model's sizing factors, 1.25 for heating and 1.15 for cooling, rather than the EnergyPlus defaults of 1.0.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::SizingParameters</code>. The heating factor, cooling factor, and averaging-window fields map directly to EnergyPlus.
    *
