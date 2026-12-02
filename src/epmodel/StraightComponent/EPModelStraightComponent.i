@@ -9,11 +9,14 @@
 %import <epmodel/EPModel.i>
 %import <epmodel/HVACComponent/EPModelHVACComponent.i>
 
-// The standard VRF outdoor unit exposes its terminal collection from this
-// module while the concrete terminal wrapper is emitted by the zone-HVAC
-// module. Instantiate the collection here so scripting languages receive a
-// real vector instead of an opaque SWIG pointer.
-EPMODELOBJECT_TEMPLATES(ZoneHVACTerminalUnitVariableRefrigerantFlow, 0)
+// ZoneHVACTerminalUnitVariableRefrigerantFlowVector (used by the VRF outdoor units here) comes from the
+// HVACComponent import.
+
+// std::vector<T> for types wrapped in submodules this one does not %import. Without a local %template, SWIG mangles
+// it with the default std::allocator<T> argument (swig/swig#3553), so it never merges with the owning submodule's
+// vector: methods return an opaque pointer, and the stray type can shadow TVector in SWIG's by-name lookup.
+EPMODELOBJECT_TEMPLATES(SetpointManager, 0)
+EPMODELOBJECT_TEMPLATES(WaterUseEquipment, 0)
 
 EPMODELOBJECT_WRAP(StraightComponent, <epmodel/StraightComponent/StraightComponent.hpp>, 0, 0)
 EPMODELOBJECT_WRAP(AirConditionerVariableRefrigerantFlow, <epmodel/StraightComponent/AirConditionerVariableRefrigerantFlow.hpp>, 0, 1)
