@@ -107,6 +107,11 @@
 #include <utilities/data/DataEnums.hpp>
 #include <utilities/geometry/Point3d.hpp>
 #include <utilities/idf/IdfExtensibleGroup.hpp>
+#include <utilities/idf/IdfObject.hpp>
+#include <utilities/idf/WorkspaceExtensibleGroup.hpp>
+#include <utilities/idd/Daylighting_Controls_FieldEnums.hxx>
+#include <utilities/idd/Daylighting_ReferencePoint_FieldEnums.hxx>
+#include <utilities/idd/Output_IlluminanceMap_FieldEnums.hxx>
 #include <utilities/idd/Shading_Zone_Detailed_FieldEnums.hxx>
 #include <utilities/sql/SqlFileEnums.hpp>
 #include <utilities/time/Time.hpp>
@@ -426,6 +431,12 @@ namespace epmodel {
       OS_ASSERT(!overhang.pushExtensibleGroup({toString(point.x()), toString(point.y()), toString(point.z())}).empty());
     }
 
+    // TODO: no DaylightingControl / IlluminanceMap / GlareSensor wrappers yet. Meanwhile, create the objects Model's ForwardTranslator writes for
+    //   DaylightingControl daylightingControl(model); setSpace(space2); setPosition(Point3d(5, 5, 1.1));
+    //   thermalZone.setPrimaryDaylightingControl(daylightingControl); thermalZone.setFractionofZoneControlledbyPrimaryDaylightingControl(0.25);
+    //   IlluminanceMap illuminanceMap(model); setSpace(space2); origin (1, 1, 1.1), X / Y length 8; thermalZone.setIlluminanceMap(illuminanceMap);
+    // and set them through the ThermalZone projections. Space 2 has an X origin of 10, so its coordinates are shifted by 10 in the zone.
+    // The GlareSensor is only used by Radiance, the ForwardTranslator does not write it.
 #if 0
     bool test = false;
 
@@ -456,6 +467,47 @@ namespace epmodel {
     GlareSensor glareSensor(model);
     glareSensor.setSpace(space2);
     glareSensor.setPosition(Point3d(5, 5, 1.1));
+#else
+    {
+      // add daylighting control point to center of space2
+      openstudio::IdfObject referencePointObject(openstudio::IddObjectType::Daylighting_ReferencePoint);
+      OS_ASSERT(referencePointObject.setName("Daylighting Control 1"));
+      auto referencePoint = model.addObject(referencePointObject);
+      OS_ASSERT(referencePoint);
+      OS_ASSERT(referencePoint->setPointer(openstudio::Daylighting_ReferencePointFields::ZoneorSpaceName, thermalZone.handle()));
+
+      // hook daylighting control up to zone
+      openstudio::IdfObject daylightingControlsObject(openstudio::IddObjectType::Daylighting_Controls);
+      OS_ASSERT(daylightingControlsObject.setName(thermalZone.nameString() + " DaylightingControls"));
+      auto daylightingControls = model.addObject(daylightingControlsObject);
+      OS_ASSERT(daylightingControls);
+      OS_ASSERT(daylightingControls->setPointer(openstudio::Daylighting_ControlsFields::ZoneorSpaceName, thermalZone.handle()));
+      OS_ASSERT(daylightingControls->setPointer(openstudio::Daylighting_ControlsFields::GlareCalculationDaylightingReferencePointName,
+                                                referencePoint->handle()));
+      auto group = daylightingControls->pushExtensibleGroup().cast<openstudio::WorkspaceExtensibleGroup>();
+      OS_ASSERT(group.setPointer(openstudio::Daylighting_ControlsExtensibleFields::DaylightingReferencePointName, referencePoint->handle()));
+
+      OS_ASSERT(thermalZone.setPrimaryDaylightingControlXCoordinate(15));
+      OS_ASSERT(thermalZone.setPrimaryDaylightingControlYCoordinate(5));
+      OS_ASSERT(thermalZone.setPrimaryDaylightingControlZCoordinate(1.1));
+      OS_ASSERT(thermalZone.setFractionofZoneControlledbyPrimaryDaylightingControl(0.25));
+
+      // add illuminance map to space2
+      openstudio::IdfObject illuminanceMapObject(openstudio::IddObjectType::Output_IlluminanceMap);
+      OS_ASSERT(illuminanceMapObject.setName("Illuminance Map 1"));
+      auto illuminanceMap = model.addObject(illuminanceMapObject);
+      OS_ASSERT(illuminanceMap);
+      OS_ASSERT(illuminanceMap->setPointer(openstudio::Output_IlluminanceMapFields::ZoneorSpaceName, thermalZone.handle()));
+
+      OS_ASSERT(thermalZone.setIlluminanceMapOriginXCoordinate(11));
+      OS_ASSERT(thermalZone.setIlluminanceMapXLength(8));
+      OS_ASSERT(thermalZone.setIlluminanceMapOriginYCoordinate(1));
+      OS_ASSERT(thermalZone.setIlluminanceMapYLength(8));
+      OS_ASSERT(thermalZone.setIlluminanceMapOriginZCoordinate(1.1));
+      // Model's IlluminanceMap defaults to 10 grid points, E+ to 2
+      OS_ASSERT(thermalZone.setIlluminanceMapNumberofXGridPoints(10));
+      OS_ASSERT(thermalZone.setIlluminanceMapNumberofYGridPoints(10));
+    }
 #endif
 
     // add a desk to space 2
