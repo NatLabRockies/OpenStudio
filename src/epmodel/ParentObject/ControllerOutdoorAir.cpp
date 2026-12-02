@@ -49,12 +49,32 @@ namespace epmodel {
   ControllerOutdoorAir::ControllerOutdoorAir(const Model& model) : ParentObject(ControllerOutdoorAir::iddObjectType(), model) {
     auto impl = getImpl<detail::ControllerOutdoorAir_Impl>();
     OS_ASSERT(impl);
-    impl->resetMinimumOutdoorAirSchedule();
-    impl->resetMinimumFractionofOutdoorAirSchedule();
-    impl->resetMaximumFractionofOutdoorAirSchedule();
-    impl->resetTimeofDayEconomizerControlSchedule();
-    impl->resetElectronicEnthalpyLimitCurve();
-    impl->resetHumidistatControlZone();
+
+    impl->setMinimumOutdoorAirFlowRate(0.0);
+    // impl->autosizeMaximumOutdoorAirFlowRate();
+    impl->setEconomizerControlType("NoEconomizer");
+    impl->setEconomizerControlActionType("ModulateFlow");
+    // Like Model. IDD default: blank = no limit. E+ applies these high limits whatever the economizer control type, so they only have no effect with NoEconomizer
+    impl->setEconomizerMaximumLimitDryBulbTemperature(28.0);
+    impl->setEconomizerMaximumLimitEnthalpy(64000.0);
+    // impl->resetEconomizerMaximumLimitDewpointTemperature();
+    // impl->resetElectronicEnthalpyLimitCurve()
+    // Like Model. IDD default: blank = no limit, which -100C is functionally equivalent to
+    impl->setEconomizerMinimumLimitDryBulbTemperature(-100.0);
+    impl->setLockoutType("NoLockout");
+    impl->setMinimumLimitType("FixedMinimum");  // Like Model. IDD default (and blank): ProportionalMinimum
+    // impl->resetMinimumOutdoorAirSchedule();
+    // impl->resetMinimumFractionofOutdoorAirSchedule();
+    // impl->resetMaximumFractionofOutdoorAirSchedule();
+    // impl->setString(Controller_OutdoorAirFields::MechanicalVentilationControllerName, "");
+    // impl->resetTimeofDayEconomizerControlSchedule();
+    impl->setString(Controller_OutdoorAirFields::HighHumidityControl, "No");
+    // impl->resetHumidistatControlZone();
+    impl->setHighHumidityOutdoorAirFlowRatio(1.0);
+    impl->setControlHighIndoorHumidityBasedOnOutdoorHumidityRatio(true);
+    impl->setHeatRecoveryBypassControlType("BypassWhenWithinEconomizerLimits");
+    impl->setEconomizerOperationStaging("InterlockedWithMechanicalCooling");
+
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
     impl->canonicalize(context);
   }
@@ -1056,7 +1076,8 @@ namespace epmodel {
         OS_ASSERT(setLockoutType("NoLockout"));
       }
       if (getMinimumLimitType().empty()) {
-        OS_ASSERT(setMinimumLimitType("FixedMinimum"));
+        // A blank field means the EnergyPlus default, not Model's constructor default (FixedMinimum): keep the simulation unchanged
+        OS_ASSERT(setMinimumLimitType("ProportionalMinimum"));
       }
       if (!getHighHumidityControl()) {
         OS_ASSERT(setString(openstudio::Controller_OutdoorAirFields::HighHumidityControl, "No"));
