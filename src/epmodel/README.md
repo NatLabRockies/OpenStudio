@@ -30,6 +30,28 @@ A matching class or method name is not enough. Compatibility can include:
 - execution from Ruby or Python; and
 - successful EnergyPlus simulation and comparable results.
 
+### Default names
+
+A new object is named as Model would name it, not from its EnergyPlus object
+type, so that the IDF written by EPModel can be compared with the IDF that the
+ForwardTranslator writes for the same Model:
+
+- The constructor sets `model.nextName("<Model name>", true)`, numbering like
+  the default name: a `Zone` is "Thermal Zone 1", a
+  `BuildingSurface:Detailed` "Surface 1", a `FenestrationSurface:Detailed`
+  "Sub Surface 1", a `Site:Location` "Site 1", and a `Lights:Instance`
+  "Lights 1". This also applies when the EnergyPlus Name field has a default
+  and would otherwise be left blank, such as the `Building` ("NONE").
+- Companion objects that Model only creates when translating are named as the
+  ForwardTranslator names them: `ADU <terminal>`, `<zone> Equipment List`,
+  `<zone> Inlet Node List`, `<loop> Supply Branches`, and so on.
+- A transient wrapper takes the name of the EnergyPlus object that stores it:
+  a `BuildingStory` is named like its `SpaceList`, and renaming the story
+  renames the list.
+
+Loading never renames objects. Mention a default name in the class's
+"Important behavior" documentation when it differs from the EnergyPlus type.
+
 ## Storage and conversion
 
 `epmodel::Model` derives from `Workspace` and uses the EnergyPlus IDD. It loads
