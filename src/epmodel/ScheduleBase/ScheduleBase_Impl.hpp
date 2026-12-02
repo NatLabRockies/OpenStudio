@@ -27,8 +27,8 @@ namespace epmodel {
       virtual ~ScheduleBase_Impl() override = default;
 
       boost::optional<ScheduleTypeLimits> scheduleTypeLimits() const;
-      bool setScheduleTypeLimits(const ScheduleTypeLimits& scheduleTypeLimits);
-      bool resetScheduleTypeLimits();
+      virtual bool setScheduleTypeLimits(const ScheduleTypeLimits& scheduleTypeLimits);
+      virtual bool resetScheduleTypeLimits();
 
       virtual std::vector<double> values() const = 0;
 
