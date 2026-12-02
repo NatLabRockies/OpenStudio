@@ -36,8 +36,8 @@ namespace epmodel {
    * Values are stored as sorted <code>Until: time</code> extensible rows.
    * <code>addValue()</code> rejects times no later than 30 seconds and times
    * after 24:00, rejects NaN and infinite values, and replaces the value at an
-   * existing endpoint. <code>clearValues()</code> leaves a single 24:00 value
-   * of zero. <code>timeSeries()</code> uses the selected EnergyPlus
+   * existing endpoint. A new day schedule, like <code>clearValues()</code>,
+   * holds a single 24:00 value of zero, as in Model. <code>timeSeries()</code> uses the selected EnergyPlus
    * interpolation mode (<code>No</code>, <code>Average</code>, or
    * <code>Linear</code>).
    *

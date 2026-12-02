@@ -32,7 +32,10 @@
 namespace openstudio {
 namespace epmodel {
 
-  ScheduleDay::ScheduleDay(const Model& model) : ScheduleBase(ScheduleDay::iddObjectType(), model) {}
+  ScheduleDay::ScheduleDay(const Model& model) : ScheduleBase(ScheduleDay::iddObjectType(), model) {
+    // Like Model: a valid day schedule holds at least one value, zero until 24:00
+    OS_ASSERT(addValue(openstudio::Time(1, 0), 0.0));
+  }
 
   ScheduleDay::ScheduleDay(std::shared_ptr<detail::ScheduleDay_Impl> impl) : ScheduleBase(std::move(impl)) {}
 
