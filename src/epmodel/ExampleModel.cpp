@@ -672,6 +672,7 @@ namespace epmodel {
     electricEquipment.setSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office Electric Equipment Schedule").get());
     printer.setSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office Electric Equipment Schedule").get());
     people.setNumberofPeopleSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office Number of People Schedule").get());
+    people.setActivityLevelSchedule(model.getConcreteModelObjectByName<ScheduleRuleset>("Medium Office People Activity Level Schedule").get());
 #endif
   }
 
