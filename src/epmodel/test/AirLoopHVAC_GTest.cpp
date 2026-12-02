@@ -21,7 +21,8 @@
 #include "../ModelObject/NodeList_Impl.hpp"
 #include "../ModelObject/SizingSystem.hpp"
 #include "../ModelObject/SizingSystem_Impl.hpp"
-#include "../AvailabilityManager/AvailabilityManagerScheduledOn.hpp"
+#include "../AvailabilityManager/AvailabilityManagerScheduled.hpp"
+#include "../AvailabilityManager/AvailabilityManagerScheduled_Impl.hpp"
 #include "../AvailabilityManager/AvailabilityManagerScheduledOn_Impl.hpp"
 #include "../ResourceObject/ScheduleTypeLimits.hpp"
 #include "../AvailabilityManager/AvailabilityManagerNightCycle.hpp"
@@ -5439,7 +5440,7 @@ TEST_F(EPModelFixture, AirLoopHVAC_SizingSystem_IsLoopOwnedCompanionObject) {
   EXPECT_EQ(sizingSystem, sizingSystems.front());
 }
 
-TEST_F(EPModelFixture, AirLoopHVAC_AvailabilitySchedule_IsBackedByCanonicalScheduledOnManager) {
+TEST_F(EPModelFixture, AirLoopHVAC_AvailabilitySchedule_IsBackedByCanonicalScheduledManager) {
   Model model;
   AirLoopHVAC airLoop(model);
 
@@ -5450,12 +5451,15 @@ TEST_F(EPModelFixture, AirLoopHVAC_AvailabilitySchedule_IsBackedByCanonicalSched
 
   auto managers = airLoop.availabilityManagers();
   ASSERT_EQ(1u, managers.size());
-  auto scheduledOn = managers.front().optionalCast<AvailabilityManagerScheduledOn>();
-  ASSERT_TRUE(scheduledOn);
-  EXPECT_EQ(schedule.cast<ModelObject>(), scheduledOn->schedule().cast<ModelObject>());
+  auto scheduled = managers.front().optionalCast<AvailabilityManagerScheduled>();
+  ASSERT_TRUE(scheduled);
+  EXPECT_EQ(schedule.cast<ModelObject>(), scheduled->schedule().cast<ModelObject>());
+  // Like Model's ForwardTranslator: named after the loop, using the always-on schedule
+  EXPECT_EQ(airLoop.nameString() + " Availability Manager", scheduled->nameString());
+  EXPECT_EQ(model.alwaysOnDiscreteSchedule(), schedule);
 }
 
-TEST_F(EPModelFixture, AirLoopHVAC_SetAvailabilitySchedule_UsesScheduledOnManager) {
+TEST_F(EPModelFixture, AirLoopHVAC_SetAvailabilitySchedule_UsesScheduledManager) {
   Model model;
   AirLoopHVAC airLoop(model);
   ScheduleCompact compactSchedule(model);
@@ -5468,9 +5472,9 @@ TEST_F(EPModelFixture, AirLoopHVAC_SetAvailabilitySchedule_UsesScheduledOnManage
 
   auto managers = airLoop.availabilityManagers();
   ASSERT_EQ(1u, managers.size());
-  auto scheduledOn = managers.front().optionalCast<AvailabilityManagerScheduledOn>();
-  ASSERT_TRUE(scheduledOn);
-  EXPECT_EQ(compactSchedule.cast<ModelObject>(), scheduledOn->schedule().cast<ModelObject>());
+  auto scheduled = managers.front().optionalCast<AvailabilityManagerScheduled>();
+  ASSERT_TRUE(scheduled);
+  EXPECT_EQ(compactSchedule.cast<ModelObject>(), scheduled->schedule().cast<ModelObject>());
 
   ScheduleYear yearSchedule(model);
   EXPECT_TRUE(airLoop.setAvailabilitySchedule(yearSchedule));
@@ -5491,7 +5495,7 @@ TEST_F(EPModelFixture, AirLoopHVAC_SetAvailabilitySchedule_RejectsIncompatibleSc
   EXPECT_FALSE(airLoop.setAvailabilitySchedule(wrongSchedule));
 }
 
-TEST_F(EPModelFixture, AirLoopHVAC_AvailabilityManagerMutators_PreserveCanonicalScheduledOnManager) {
+TEST_F(EPModelFixture, AirLoopHVAC_AvailabilityManagerMutators_PreserveCanonicalScheduledManager) {
   Model model;
   AirLoopHVAC airLoop(model);
   AvailabilityManagerNightCycle nightCycle(model);
@@ -5502,14 +5506,14 @@ TEST_F(EPModelFixture, AirLoopHVAC_AvailabilityManagerMutators_PreserveCanonical
   airLoop.resetAvailabilityManagers();
   auto managersAfterReset = airLoop.availabilityManagers();
   ASSERT_EQ(1u, managersAfterReset.size());
-  EXPECT_TRUE(managersAfterReset.front().optionalCast<AvailabilityManagerScheduledOn>());
+  EXPECT_TRUE(managersAfterReset.front().optionalCast<AvailabilityManagerScheduled>());
 
-  auto scheduledOn = managersAfterReset.front().cast<AvailabilityManagerScheduledOn>();
-  EXPECT_TRUE(airLoop.removeAvailabilityManager(scheduledOn));
+  auto scheduled = managersAfterReset.front().cast<AvailabilityManagerScheduled>();
+  EXPECT_TRUE(airLoop.removeAvailabilityManager(scheduled));
 
   auto managersAfterRemove = airLoop.availabilityManagers();
   ASSERT_EQ(1u, managersAfterRemove.size());
-  EXPECT_TRUE(managersAfterRemove.front().optionalCast<AvailabilityManagerScheduledOn>());
+  EXPECT_TRUE(managersAfterRemove.front().optionalCast<AvailabilityManagerScheduled>());
 }
 
 TEST_F(EPModelFixture, AirLoopHVAC_Canonicalize_DeduplicatesKeyedCompanions) {

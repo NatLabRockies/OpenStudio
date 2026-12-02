@@ -10,8 +10,8 @@
 #include "BranchList.hpp"
 #include "BranchList_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManager.hpp"
-#include "AvailabilityManager/AvailabilityManagerScheduledOn.hpp"
-#include "AvailabilityManager/AvailabilityManagerScheduledOn_Impl.hpp"
+#include "AvailabilityManager/AvailabilityManagerScheduled.hpp"
+#include "AvailabilityManager/AvailabilityManagerScheduled_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerNightCycle.hpp"
 #include "AvailabilityManager/AvailabilityManagerNightCycle_Impl.hpp"
 #include "ModelObject/AvailabilityManagerAssignmentList.hpp"
@@ -5770,11 +5770,13 @@ namespace epmodel {
       assignmentList.getImpl<detail::AvailabilityManagerAssignmentList_Impl>()->canonicalize(context);
 
       // AirLoopHVAC availability-schedule APIs are backed by one canonical
-      // scheduled-on manager in the assignment list. Canonicalization ensures
-      // it exists before any loop-facing availabilitySchedule() call relies on
-      // it, then canonicalizes all current availability managers.
+      // AvailabilityManager:Scheduled in the assignment list, like Model's
+      // ForwardTranslator writes: a zero schedule value turns the loop off.
+      // Canonicalization ensures it exists before any loop-facing
+      // availabilitySchedule() call relies on it, then canonicalizes all
+      // current availability managers.
       auto availabilityScheduleManager = ensureAvailabilityScheduleManager();
-      availabilityScheduleManager.getImpl<detail::AvailabilityManagerScheduledOn_Impl>()->canonicalize(context);
+      availabilityScheduleManager.getImpl<detail::AvailabilityManagerScheduled_Impl>()->canonicalize(context);
       for (auto& availabilityManager : availabilityManagers()) {
         availabilityManager.getImpl<detail::AvailabilityManager_Impl>()->canonicalize(context);
       }
@@ -5862,27 +5864,28 @@ namespace epmodel {
       return availabilityManagerAssignmentList().availabilityManagers();
     }
 
-    boost::optional<openstudio::epmodel::AvailabilityManagerScheduledOn> AirLoopHVAC_Impl::availabilityScheduleManager() const {
+    boost::optional<openstudio::epmodel::AvailabilityManagerScheduled> AirLoopHVAC_Impl::availabilityScheduleManager() const {
       for (const auto& availabilityManager : availabilityManagers()) {
-        if (auto scheduledOn = availabilityManager.optionalCast<openstudio::epmodel::AvailabilityManagerScheduledOn>()) {
-          return scheduledOn;
+        if (auto scheduled = availabilityManager.optionalCast<openstudio::epmodel::AvailabilityManagerScheduled>()) {
+          return scheduled;
         }
       }
       return boost::none;
     }
 
-    openstudio::epmodel::AvailabilityManagerScheduledOn AirLoopHVAC_Impl::ensureAvailabilityScheduleManager() {
-      if (auto scheduledOn = availabilityScheduleManager()) {
-        return *scheduledOn;
+    openstudio::epmodel::AvailabilityManagerScheduled AirLoopHVAC_Impl::ensureAvailabilityScheduleManager() {
+      if (auto scheduled = availabilityScheduleManager()) {
+        return *scheduled;
       }
 
-      auto scheduledOn = openstudio::epmodel::AvailabilityManagerScheduledOn(model());
+      auto scheduled = openstudio::epmodel::AvailabilityManagerScheduled(model());
       auto airLoop = getObject<AirLoopHVAC>();
       if (!airLoop.nameString().empty()) {
-        scheduledOn.setName(airLoop.nameString() + " Availability Manager Scheduled On");
+        // Named like Model's ForwardTranslator
+        scheduled.setName(airLoop.nameString() + " Availability Manager");
       }
-      OS_ASSERT(availabilityManagerAssignmentList().addAvailabilityManager(scheduledOn));
-      return scheduledOn;
+      OS_ASSERT(availabilityManagerAssignmentList().addAvailabilityManager(scheduled));
+      return scheduled;
     }
 
     bool AirLoopHVAC_Impl::addAvailabilityManager(const AvailabilityManager& availabilityManager) {
@@ -7904,9 +7907,9 @@ namespace epmodel {
     }
 
     openstudio::epmodel::Schedule AirLoopHVAC_Impl::availabilitySchedule() const {
-      auto scheduledOn = availabilityScheduleManager();
-      OS_ASSERT(scheduledOn);
-      return scheduledOn->schedule();
+      auto scheduled = availabilityScheduleManager();
+      OS_ASSERT(scheduled);
+      return scheduled->schedule();
     }
 
     bool AirLoopHVAC_Impl::setAvailabilitySchedule(openstudio::epmodel::Schedule& schedule) {
