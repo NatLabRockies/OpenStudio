@@ -138,16 +138,90 @@ def test_epmodel_table_lookup_and_independent_variable_vectors_cross_modules():
     assert isinstance(table_lookups[0], openstudio.epmodel.TableLookup)
 
 
-def _epmodel_submodule_imports():
-    """Map each epmodel SWIG submodule (lowercase, as in openstudioepmodel<name>) to the submodules it %imports."""
-    imports = {}
+def _epmodel_submodule_interfaces():
+    """Map each epmodel SWIG submodule (lowercase, as in openstudioepmodel<name>) to the content of its interface file."""
+    interfaces = {}
     for interface_file in sorted(EPMODEL_SOURCE_DIR.glob("*/EPModel*.i")):
         content = interface_file.read_text()
-        if "%module" not in content:
-            continue
-        imported = re.findall(r"^\s*%import\s+<epmodel/(\w+)/EPModel\w+\.i>", content, re.MULTILINE)
-        imports[interface_file.parent.name.lower()] = {d.lower() for d in imported}
-    return imports
+        if "%module" in content:
+            interfaces[interface_file.parent.name.lower()] = content
+    return interfaces
+
+
+def _epmodel_submodule_imports(interfaces):
+    """Map each epmodel SWIG submodule in `interfaces` (from _epmodel_submodule_interfaces) to the submodules it %imports."""
+    return {
+        module: {d.lower() for d in re.findall(r"^\s*%import\s+<epmodel/(\w+)/EPModel\w+\.i>", content, re.MULTILINE)}
+        for module, content in interfaces.items()
+    }
+
+
+# These parsers ignore #if/#ifdef in the interface files: a wrap or %template behind #ifdef SWIGPYTHON would count for
+# Ruby too. There are none today.
+def _epmodel_wrapped_types(content):
+    """The epmodel classes an interface file wraps with EPMODELOBJECT_WRAP."""
+    return set(re.findall(r"^\s*EPMODELOBJECT_WRAP\((\w+),", content, re.MULTILINE))
+
+
+def _epmodel_vector_templates(content):
+    """The epmodel classes whose std::vector<T> an interface file %template's (non-unique EPMODELOBJECT_WRAP and
+    EPMODELOBJECT_TEMPLATES, EPMODELEXTENSIBLEGROUP_TEMPLATES)."""
+    return (
+        set(re.findall(r"^\s*EPMODELOBJECT_WRAP\((\w+),\s*<[^>]+>,\s*0\s*,", content, re.MULTILINE))
+        | set(re.findall(r"^\s*EPMODELOBJECT_TEMPLATES\((\w+),\s*0\s*\)", content, re.MULTILINE))
+        | set(re.findall(r"^\s*EPMODELEXTENSIBLEGROUP_TEMPLATES\((\w+)\)", content, re.MULTILINE))
+    )
+
+
+def test_epmodel_submodules_see_the_vector_template_of_every_type_they_use():
+    """Each epmodel module using std::vector<T> must see T's %template, its own or through its (transitive) %imports.
+
+    Otherwise SWIG mangles std::vector<T> there with the default std::allocator<T> argument (swig/swig#3553), so it never
+    merges with the owning submodule's vector: methods return an opaque pointer, and the stray type can shadow TVector in
+    SWIG's by-name lookup. The runtime tests above only reach this through Model getters, <Type>Vector and TableLookup, so
+    eg a Space method returning std::vector<Surface> would break silently. Fix it with a local
+    EPMODELOBJECT_TEMPLATES(T, 0), not an %import (see the load-order test below).
+    """
+    interfaces = _epmodel_submodule_interfaces()
+    imports = _epmodel_submodule_imports(interfaces)
+    # The root EPModel.i is checked too (Model.hpp...). Every submodule %imports it, so its templates are visible
+    # everywhere, but it sees no submodule's templates.
+    root = "epmodel (root)"
+    interfaces[root] = (EPMODEL_SOURCE_DIR / "EPModel.i").read_text()
+    imports[root] = set()
+    root_templates = _epmodel_vector_templates(interfaces[root])
+    templates = {module: _epmodel_vector_templates(content) for module, content in interfaces.items()}
+    wrapped = {module: _epmodel_wrapped_types(content) for module, content in interfaces.items()}
+    epmodel_types = set().union(*templates.values(), *wrapped.values())
+
+    cross_module_uses = []
+    missing = []
+    for module, content in sorted(interfaces.items()):
+        reachable = {module}
+        pending = [module]
+        while pending:
+            for imported in imports[pending.pop()] - reachable:
+                reachable.add(imported)
+                pending.append(imported)
+        visible_templates = root_templates.union(*(templates[m] for m in reachable))
+
+        headers = re.findall(r"^\s*EPMODELOBJECT_WRAP\(\w+,\s*<([\w/]+\.hpp)>", content, re.MULTILINE)
+        headers += re.findall(r"^\s*%include\s+<(epmodel/[\w/]+\.hpp)>", content, re.MULTILINE)
+        used = set()
+        for header in headers:
+            # One pass, so a // inside a block comment (eg a URL) cannot hide its closing */
+            code = re.sub(r"//[^\n]*|/\*.*?\*/", "", (SOURCE_ROOT / "src" / header).read_text(), flags=re.DOTALL)
+            used |= set(re.findall(r"std::vector<\s*(?:(?:::)?openstudio::)?(?:epmodel::)?(\w+)\s*>", code))
+
+        for name in sorted(used & epmodel_types):
+            if name not in wrapped[module] and name not in root_templates:
+                cross_module_uses.append(f"{module}: {name}")
+            if name not in visible_templates:
+                missing.append(f"{module} uses std::vector<{name}>")
+
+    # Guard against a vacuous pass if the parsing above stops matching the interface files or headers
+    assert len(cross_module_uses) > 20, f"Found only {len(cross_module_uses)} cross-submodule vector uses: {cross_module_uses}"
+    assert not missing, f"These epmodel submodules do not see the %template of a std::vector they use: {missing}"
 
 
 @pytest.mark.parametrize(
@@ -165,7 +239,7 @@ def test_epmodel_submodules_load_after_the_submodules_they_import(language, load
     which cannot be loaded in a valid order: use EPMODELOBJECT_FORWARD_DECLARE (plus a local
     EPMODELOBJECT_TEMPLATES for any std::vector<T> in signatures) instead of %import'ing a module only for its types.
     """
-    imports = _epmodel_submodule_imports()
+    imports = _epmodel_submodule_imports(_epmodel_submodule_interfaces())
     load_order = re.findall(load_order_pattern, load_order_file.read_text(), re.MULTILINE)
 
     assert len(imports) > 30
