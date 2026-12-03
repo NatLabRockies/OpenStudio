@@ -175,3 +175,28 @@ TEST_F(ModelFixture, ConstructionWithInternalSource_ReverseConstructionWithInter
   EXPECT_NE(construction.handle(), construction3.handle());
   EXPECT_EQ(construction2.handle(), construction3.handle());
 }
+
+TEST_F(ModelFixture, ConstructionWithInternalSource_ReverseConstructionWithInternalSource_FaceAbsorptances) {
+  // Same face absorptance handling as Construction::reverseConstruction
+  Model model;
+
+  StandardOpaqueMaterial exterior(model);
+  EXPECT_TRUE(exterior.setSolarAbsorptanceInsideFace(0.3));
+
+  OpaqueMaterialVector layers{exterior, exterior};
+  ConstructionWithInternalSource construction(layers);
+  EXPECT_FALSE(construction.isSymmetric());
+
+  ConstructionWithInternalSource reversed = construction.reverseConstructionWithInternalSource();
+  EXPECT_NE(construction.handle(), reversed.handle());
+  MaterialVector reversedLayers = reversed.layers();
+  ASSERT_EQ(2, reversedLayers.size());
+  EXPECT_NE(exterior.handle(), reversedLayers[0].handle());
+  EXPECT_EQ(reversedLayers[0].handle(), reversedLayers[1].handle());
+  EXPECT_EQ(0.3, reversedLayers[0].cast<StandardOpaqueMaterial>().solarAbsorptance());
+  EXPECT_EQ(exterior.solarAbsorptance(), reversedLayers[0].cast<StandardOpaqueMaterial>().solarAbsorptanceInsideFace());
+
+  EXPECT_EQ(construction.handle(), reversed.reverseConstructionWithInternalSource().handle());
+  EXPECT_EQ(2, model.getConcreteModelObjects<ConstructionWithInternalSource>().size());
+  EXPECT_EQ(2, model.getConcreteModelObjects<StandardOpaqueMaterial>().size());
+}

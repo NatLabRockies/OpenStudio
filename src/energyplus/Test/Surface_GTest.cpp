@@ -35,9 +35,13 @@
 #include "../../model/DefaultSubSurfaceConstructions.hpp"
 #include "../../model/SimpleGlazing.hpp"
 
+#include "../../utilities/idf/IdfExtensibleGroup.hpp"
+
 #include <utilities/idd/BuildingSurface_Detailed_FieldEnums.hxx>
 #include <utilities/idd/FenestrationSurface_Detailed_FieldEnums.hxx>
 #include <utilities/idd/Building_FieldEnums.hxx>
+#include <utilities/idd/Construction_FieldEnums.hxx>
+#include <utilities/idd/Material_FieldEnums.hxx>
 #include <utilities/idd/IddEnums.hxx>
 
 #include <resources.hxx>
@@ -333,6 +337,86 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_Surface_MatchedPair) {
   // One side has the construction, the other its reverse
   EXPECT_EQ(2, constructionNames.size());
   EXPECT_EQ(1, constructionNames.count(interiorWallConstruction.nameString()));
+}
+
+TEST_F(EnergyPlusFixture, ForwardTranslator_Surface_MatchedPair_SingleLayerFaceAbsorptances) {
+  // A single layer construction whose material has different inside and outside face absorptances is not symmetric: the adjacent surface must get
+  // the reversed construction, whose material has the face absorptances swapped, so that each zone sees the inside face it was given
+  Model model;
+
+  StandardOpaqueMaterial material(model);
+  material.setName("Interior Wall Material");
+  EXPECT_TRUE(material.setThermalAbsorptance(0.9));
+  EXPECT_TRUE(material.setSolarAbsorptance(0.75));
+  EXPECT_TRUE(material.setVisibleAbsorptance(0.75));
+  EXPECT_TRUE(material.setThermalAbsorptanceInsideFace(0.85));
+  EXPECT_TRUE(material.setSolarAbsorptanceInsideFace(0.6));
+  EXPECT_TRUE(material.setVisibleAbsorptanceInsideFace(0.6));
+  Construction interiorWallConstruction(std::vector<OpaqueMaterial>{material});
+  ASSERT_FALSE(interiorWallConstruction.isSymmetric());
+
+  DefaultSurfaceConstructions interiorSurfaceConstructions(model);
+  EXPECT_TRUE(interiorSurfaceConstructions.setWallConstruction(interiorWallConstruction));
+  DefaultConstructionSet defaultConstructionSet(model);
+  EXPECT_TRUE(defaultConstructionSet.setDefaultInteriorSurfaceConstructions(interiorSurfaceConstructions));
+  EXPECT_TRUE(model.getUniqueModelObject<Building>().setDefaultConstructionSet(defaultConstructionSet));
+
+  std::vector<Space> spaces;
+  for (double x0 : {0.0, 10.0}) {
+    ThermalZone zone(model);
+    auto space_ = Space::fromFloorPrint({{x0, 0, 0}, {x0, 10, 0}, {x0 + 10, 10, 0}, {x0 + 10, 0, 0}}, 3.0, model);
+    ASSERT_TRUE(space_);
+    EXPECT_TRUE(space_->setThermalZone(zone));
+    spaces.push_back(*space_);
+  }
+  matchSurfaces(spaces);
+
+  std::vector<std::string> matchedNames;
+  for (const auto& surface : model.getConcreteModelObjects<Surface>()) {
+    if (surface.adjacentSurface()) {
+      matchedNames.push_back(surface.nameString());
+    }
+  }
+  ASSERT_EQ(2, matchedNames.size());
+
+  ForwardTranslator forwardTranslator;
+  Workspace workspace = forwardTranslator.translateModel(model);
+
+  // (outside, inside) face solar absorptances of each matched surface's single layer
+  std::set<std::pair<double, double>> faceSolarAbsorptances;
+  std::set<std::string> constructionNames;
+  for (const auto& name : matchedNames) {
+    SCOPED_TRACE(name);
+    auto surfaceObject_ = workspace.getObjectByTypeAndName(IddObjectType::BuildingSurface_Detailed, name);
+    ASSERT_TRUE(surfaceObject_);
+    auto constructionName_ = surfaceObject_->getString(BuildingSurface_DetailedFields::ConstructionName, false, true);
+    ASSERT_TRUE(constructionName_);
+    constructionNames.insert(*constructionName_);
+
+    auto constructionObject_ = workspace.getObjectByTypeAndName(IddObjectType::Construction, *constructionName_);
+    ASSERT_TRUE(constructionObject_);
+    ASSERT_EQ(1u, constructionObject_->numExtensibleGroups());  // A single layer
+    auto materialName_ = constructionObject_->extensibleGroups().front().getString(ConstructionExtensibleFields::Layer);
+    ASSERT_TRUE(materialName_);
+    auto materialObject_ = workspace.getObjectByTypeAndName(IddObjectType::Material, *materialName_);
+    ASSERT_TRUE(materialObject_);
+    auto solarOutside_ = materialObject_->getDouble(MaterialFields::SolarAbsorptance);
+    auto solarInside_ = materialObject_->getDouble(MaterialFields::SolarAbsorptanceInsideFace);
+    ASSERT_TRUE(solarOutside_);
+    ASSERT_TRUE(solarInside_);
+    faceSolarAbsorptances.insert({*solarOutside_, *solarInside_});
+
+    auto thermalOutside_ = materialObject_->getDouble(MaterialFields::ThermalAbsorptance);
+    auto thermalInside_ = materialObject_->getDouble(MaterialFields::ThermalAbsorptanceInsideFace);
+    ASSERT_TRUE(thermalOutside_);
+    ASSERT_TRUE(thermalInside_);
+    EXPECT_EQ((*solarOutside_ == 0.75) ? 0.9 : 0.85, *thermalOutside_);
+    EXPECT_EQ((*solarOutside_ == 0.75) ? 0.85 : 0.9, *thermalInside_);
+  }
+  // One side has the construction, the other its reverse, with the material turned around
+  EXPECT_EQ(2, constructionNames.size());
+  EXPECT_EQ(1, constructionNames.count(interiorWallConstruction.nameString()));
+  EXPECT_EQ((std::set<std::pair<double, double>>{{0.75, 0.6}, {0.6, 0.75}}), faceSolarAbsorptances);
 }
 
 TEST_F(EnergyPlusFixture, ForwardTranslator_Surface_ExcludeSpaceTranslation) {

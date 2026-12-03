@@ -36,6 +36,8 @@
 #include "../AirGap.hpp"
 #include "../StandardOpaqueMaterial.hpp"
 #include "../StandardOpaqueMaterial_Impl.hpp"
+#include "../MasslessOpaqueMaterial.hpp"
+#include "../MasslessOpaqueMaterial_Impl.hpp"
 #include "../StandardGlazing.hpp"
 #include "../Space.hpp"
 #include "../Space_Impl.hpp"
@@ -965,4 +967,161 @@ TEST_F(ModelFixture, Construction_NumLayers) {
       }
     }
   }
+}
+
+TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_SingleLayer) {
+  // A single layer construction is turned around when reversed: with different inside and outside face absorptances, it is not symmetric, and its
+  // reverse uses a copy of the material with the face absorptances swapped
+  Model model;
+
+  StandardOpaqueMaterial material(model, "Rough", 0.1, 0.5, 800.0, 1000.0);
+  material.setName("Gypsum");
+  EXPECT_TRUE(material.setThermalAbsorptance(0.9));
+  EXPECT_TRUE(material.setSolarAbsorptance(0.75));
+  EXPECT_TRUE(material.setThermalAbsorptanceInsideFace(0.85));
+  EXPECT_TRUE(material.setSolarAbsorptanceInsideFace(0.6));
+  // Visible absorptance inside face is left blank: it is equal to the outside face one
+
+  Construction construction(std::vector<OpaqueMaterial>{material});
+  EXPECT_FALSE(construction.isSymmetric());
+  EXPECT_FALSE(construction.reverseEqualLayers(construction));
+
+  Construction reversed = construction.reverseConstruction();
+  EXPECT_NE(construction.handle(), reversed.handle());
+  EXPECT_EQ(2, model.getConcreteModelObjects<Construction>().size());
+  EXPECT_EQ(2, model.getConcreteModelObjects<StandardOpaqueMaterial>().size());
+
+  ASSERT_EQ(1, reversed.numLayers());
+  auto flipped_ = reversed.layers()[0].optionalCast<StandardOpaqueMaterial>();
+  ASSERT_TRUE(flipped_);
+  EXPECT_NE(material.handle(), flipped_->handle());
+  EXPECT_EQ("Gypsum Reversed", flipped_->nameString());
+  EXPECT_EQ(0.85, flipped_->thermalAbsorptance());
+  EXPECT_EQ(0.6, flipped_->solarAbsorptance());
+  EXPECT_EQ(material.visibleAbsorptance(), flipped_->visibleAbsorptance());
+  EXPECT_EQ(0.9, flipped_->thermalAbsorptanceInsideFace());
+  EXPECT_EQ(0.75, flipped_->solarAbsorptanceInsideFace());
+  EXPECT_FALSE(flipped_->isVisibleAbsorptanceInsideFaceDefaulted());  // always entered, even when equal to the outside face
+  EXPECT_EQ(material.visibleAbsorptance(), flipped_->visibleAbsorptanceInsideFace());
+  EXPECT_EQ(material.roughness(), flipped_->roughness());
+  EXPECT_EQ(material.thickness(), flipped_->thickness());
+  EXPECT_EQ(material.conductivity(), flipped_->conductivity());
+  EXPECT_EQ(material.density(), flipped_->density());
+  EXPECT_EQ(material.specificHeat(), flipped_->specificHeat());
+
+  EXPECT_FALSE(reversed.isSymmetric());
+  EXPECT_TRUE(construction.reverseEqualLayers(reversed));
+  EXPECT_TRUE(reversed.reverseEqualLayers(construction));
+
+  // Reversing again finds the existing objects instead of making new ones
+  EXPECT_EQ(construction.handle(), reversed.reverseConstruction().handle());
+  EXPECT_EQ(reversed.handle(), construction.reverseConstruction().handle());
+  EXPECT_EQ(2, model.getConcreteModelObjects<Construction>().size());
+  EXPECT_EQ(2, model.getConcreteModelObjects<StandardOpaqueMaterial>().size());
+
+  // An existing construction using an equal flipped material is found, even if it is not the one that was made by reverseConstruction
+  StandardOpaqueMaterial flipped = *flipped_;
+  reversed.remove();
+  Construction reversed2(std::vector<OpaqueMaterial>{flipped});
+  EXPECT_EQ(reversed2.handle(), construction.reverseConstruction().handle());
+
+  // Once the faces are the same, the construction is symmetric again
+  material.resetThermalAbsorptanceInsideFace();
+  EXPECT_FALSE(construction.isSymmetric());
+  EXPECT_TRUE(material.setSolarAbsorptanceInsideFace(material.solarAbsorptance()));  // explicitly entered but equal
+  EXPECT_TRUE(construction.isSymmetric());
+  EXPECT_EQ(construction.handle(), construction.reverseConstruction().handle());
+}
+
+TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_SymmetricMaterial) {
+  // Materials without distinct inside face absorptances are unaffected
+  Model model;
+
+  StandardOpaqueMaterial material(model);
+  Construction construction(std::vector<OpaqueMaterial>{material});
+  EXPECT_TRUE(construction.isSymmetric());
+  EXPECT_EQ(construction.handle(), construction.reverseConstruction().handle());
+
+  StandardOpaqueMaterial inner(model);
+  Construction construction2(std::vector<OpaqueMaterial>{material, inner});
+  EXPECT_FALSE(construction2.isSymmetric());
+  Construction reversed2 = construction2.reverseConstruction();
+  ASSERT_EQ(2, reversed2.numLayers());
+  EXPECT_EQ(inner.handle(), reversed2.layers()[0].handle());
+  EXPECT_EQ(material.handle(), reversed2.layers()[1].handle());
+  EXPECT_EQ(2, model.getConcreteModelObjects<StandardOpaqueMaterial>().size());
+
+  // A distinct material with equal properties is not considered the same material
+  auto copy = material.clone(model).cast<StandardOpaqueMaterial>();
+  Construction construction3(std::vector<OpaqueMaterial>{material, copy});
+  EXPECT_FALSE(construction3.isSymmetric());
+}
+
+TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_MultipleLayers) {
+  Model model;
+
+  StandardOpaqueMaterial outer(model);
+  StandardOpaqueMaterial middle(model);
+  StandardOpaqueMaterial inner(model);
+  EXPECT_TRUE(inner.setSolarAbsorptanceInsideFace(0.3));
+  // Inside face absorptances of a middle layer are not exposed, they do not matter
+  EXPECT_TRUE(middle.setSolarAbsorptanceInsideFace(0.2));
+
+  Construction construction(std::vector<OpaqueMaterial>{outer, middle, inner});
+  EXPECT_FALSE(construction.isSymmetric());
+
+  Construction reversed = construction.reverseConstruction();
+  ASSERT_EQ(3, reversed.numLayers());
+  std::vector<Material> layers = reversed.layers();
+  EXPECT_NE(inner.handle(), layers[0].handle());
+  auto flippedInner = layers[0].cast<StandardOpaqueMaterial>();
+  EXPECT_EQ(0.3, flippedInner.solarAbsorptance());
+  EXPECT_EQ(inner.solarAbsorptance(), flippedInner.solarAbsorptanceInsideFace());
+  EXPECT_EQ(middle.handle(), layers[1].handle());
+  EXPECT_EQ(outer.handle(), layers[2].handle());
+  EXPECT_EQ(4, model.getConcreteModelObjects<StandardOpaqueMaterial>().size());
+  EXPECT_EQ(construction.handle(), reversed.reverseConstruction().handle());
+
+  // The same face asymmetric material on both sides: both are turned around, using the same flipped material
+  Construction palindrome(std::vector<OpaqueMaterial>{inner, middle, inner});
+  EXPECT_FALSE(palindrome.isSymmetric());
+  Construction reversedPalindrome = palindrome.reverseConstruction();
+  layers = reversedPalindrome.layers();
+  ASSERT_EQ(3, layers.size());
+  EXPECT_EQ(flippedInner.handle(), layers[0].handle());
+  EXPECT_EQ(middle.handle(), layers[1].handle());
+  EXPECT_EQ(flippedInner.handle(), layers[2].handle());
+  EXPECT_EQ(4, model.getConcreteModelObjects<StandardOpaqueMaterial>().size());
+
+  // A material on one side and its flipped copy on the other is symmetric
+  Construction symmetric(std::vector<OpaqueMaterial>{inner, middle, flippedInner});
+  EXPECT_TRUE(symmetric.isSymmetric());
+  EXPECT_EQ(symmetric.handle(), symmetric.reverseConstruction().handle());
+}
+
+TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_Massless) {
+  Model model;
+
+  MasslessOpaqueMaterial material(model, "Smooth", 0.5);
+  EXPECT_TRUE(material.setThermalAbsorptanceInsideFace(0.5));
+  EXPECT_TRUE(material.setVisibleAbsorptanceInsideFace(0.4));
+
+  Construction construction(std::vector<OpaqueMaterial>{material});
+  EXPECT_FALSE(construction.isSymmetric());
+
+  Construction reversed = construction.reverseConstruction();
+  ASSERT_EQ(1, reversed.numLayers());
+  auto flipped = reversed.layers()[0].cast<MasslessOpaqueMaterial>();
+  EXPECT_NE(material.handle(), flipped.handle());
+  EXPECT_EQ(0.5, flipped.thermalAbsorptance().get());
+  EXPECT_EQ(0.4, flipped.visibleAbsorptance().get());
+  EXPECT_EQ(material.solarAbsorptance().get(), flipped.solarAbsorptance().get());
+  EXPECT_EQ(material.thermalAbsorptance().get(), flipped.thermalAbsorptanceInsideFace().get());
+  EXPECT_EQ(material.visibleAbsorptance().get(), flipped.visibleAbsorptanceInsideFace().get());
+  EXPECT_FALSE(flipped.isSolarAbsorptanceInsideFaceDefaulted());  // always entered, even when equal to the outside face
+  EXPECT_EQ(material.solarAbsorptance().get(), flipped.solarAbsorptanceInsideFace().get());
+  EXPECT_EQ(material.thermalResistance(), flipped.thermalResistance());
+
+  EXPECT_EQ(construction.handle(), reversed.reverseConstruction().handle());
+  EXPECT_EQ(2, model.getConcreteModelObjects<MasslessOpaqueMaterial>().size());
 }
