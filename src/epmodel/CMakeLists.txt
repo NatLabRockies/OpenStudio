@@ -526,6 +526,9 @@ set(${target_name}_src
   ModelObject/HeatBalanceAlgorithm.hpp
   ModelObject/HeatBalanceAlgorithm_Impl.hpp
   ModelObject/HeatBalanceAlgorithm.cpp
+  ModelObject/IlluminanceMap.hpp
+  ModelObject/IlluminanceMap_Impl.hpp
+  ModelObject/IlluminanceMap.cpp
   ModelObject/InsideSurfaceConvectionAlgorithm.hpp
   ModelObject/InsideSurfaceConvectionAlgorithm_Impl.hpp
   ModelObject/InsideSurfaceConvectionAlgorithm.cpp
@@ -3423,6 +3426,7 @@ set(${target_name}_test_src
   test/HVACTemplateZoneVRF_GTest.cpp
   test/HVACTemplateZoneWaterToAirHeatPump_GTest.cpp
   test/HybridModelZone_GTest.cpp
+  test/IlluminanceMap_GTest.cpp
   test/IndoorLivingWall_GTest.cpp
   test/InfraredTransparentMaterial_GTest.cpp
   test/InsideSurfaceConvectionAlgorithm_GTest.cpp

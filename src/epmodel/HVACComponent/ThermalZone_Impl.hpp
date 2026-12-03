@@ -18,6 +18,7 @@ namespace epmodel {
 
   class AirLoopHVAC;
   class HVACComponent;
+  class IlluminanceMap;
   class Node;
   class ZoneHVACEquipmentConnections;
   class ZoneHVACEquipmentList;
@@ -221,6 +222,9 @@ namespace epmodel {
 
       std::string densityBasis() const;
       bool setDensityBasis(const std::string& densityBasis);
+
+      boost::optional<IlluminanceMap> illuminanceMap() const;
+      bool setIlluminanceMap(const IlluminanceMap& illuminanceMap);
 
       double fractionofZoneControlledbyPrimaryDaylightingControl() const;
       bool isFractionofZoneControlledbyPrimaryDaylightingControlDefaulted() const;

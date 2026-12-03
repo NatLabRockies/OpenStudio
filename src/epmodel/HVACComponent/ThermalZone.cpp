@@ -20,6 +20,8 @@
 #include "Splitter/AirLoopHVACSupplyPlenum_Impl.hpp"
 #include "ResourceObject/DesignSpecificationOutdoorAir.hpp"
 #include "ResourceObject/DesignSpecificationOutdoorAir_Impl.hpp"
+#include "ModelObject/IlluminanceMap.hpp"
+#include "ModelObject/IlluminanceMap_Impl.hpp"
 #include "Model.hpp"
 #include "Node.hpp"
 #include "SizingZone.hpp"
@@ -616,6 +618,14 @@ namespace epmodel {
 
   bool ThermalZone::setDensityBasis(const std::string& densityBasis) {
     return getImpl<detail::ThermalZone_Impl>()->setDensityBasis(densityBasis);
+  }
+
+  boost::optional<IlluminanceMap> ThermalZone::illuminanceMap() const {
+    return getImpl<detail::ThermalZone_Impl>()->illuminanceMap();
+  }
+
+  bool ThermalZone::setIlluminanceMap(const IlluminanceMap& illuminanceMap) {
+    return getImpl<detail::ThermalZone_Impl>()->setIlluminanceMap(illuminanceMap);
   }
 
   double ThermalZone::fractionofZoneControlledbyPrimaryDaylightingControl() const {
@@ -1550,6 +1560,10 @@ namespace epmodel {
 
     std::vector<openstudio::IdfObject> ThermalZone_Impl::remove() {
       resetZoneControlHumidistat();
+      // EnergyPlus rejects an illuminance map without a zone or space
+      if (auto illuminanceMap = this->illuminanceMap()) {
+        illuminanceMap->remove();
+      }
       return ModelObject_Impl::remove();
     }
 
@@ -3273,6 +3287,27 @@ namespace epmodel {
       }
 
       return group->getDouble(openstudio::Daylighting_ControlsExtensibleFields::FractionofLightsControlledbyReferencePoint, false);
+    }
+
+    boost::optional<IlluminanceMap> ThermalZone_Impl::illuminanceMap() const {
+      const auto zone = getObject<openstudio::epmodel::ThermalZone>();
+      // Like Model, the zone only has the map that is linked to it, not the maps located on its spaces
+      for (const auto& illuminanceMap : model().getConcreteModelObjects<IlluminanceMap>()) {
+        if (!illuminanceMap.space() && (illuminanceMap.thermalZone() == zone)) {
+          return illuminanceMap;
+        }
+      }
+      return boost::none;
+    }
+
+    bool ThermalZone_Impl::setIlluminanceMap(const IlluminanceMap& illuminanceMap) {
+      const auto zone = getObject<openstudio::epmodel::ThermalZone>();
+      // Like Model, the map must be in a space of this zone
+      if ((illuminanceMap.model() != model()) || (illuminanceMap.thermalZone() != zone)) {
+        return false;
+      }
+      // Model's ForwardTranslator writes the map on the zone
+      return illuminanceMap.getImpl<IlluminanceMap_Impl>()->setThermalZone(zone);
     }
 
     double ThermalZone_Impl::fractionofZoneControlledbyPrimaryDaylightingControl() const {

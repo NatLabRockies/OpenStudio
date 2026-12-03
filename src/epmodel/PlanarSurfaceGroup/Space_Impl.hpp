@@ -75,6 +75,8 @@ namespace epmodel {
 
       void doCanonicalize(LoadContext& context) override;
 
+      std::vector<openstudio::IdfObject> remove() override;
+
       std::vector<Surface> surfaces() const;
 
       void unmatchSurfaces();

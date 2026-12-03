@@ -453,6 +453,7 @@
 #include "ModelObject/ConvergenceLimits_Impl.hpp"
 #include "ModelObject/PerformancePrecisionTradeoffs_Impl.hpp"
 #include "ModelObject/HeatBalanceAlgorithm_Impl.hpp"
+#include "ModelObject/IlluminanceMap_Impl.hpp"
 #include "scaffolds/HybridModelZone_Impl.hpp"
 #include "scaffolds/IndoorLivingWall_Impl.hpp"
 #include "AirToAirComponent/HeatExchangerAirToAirSensibleAndLatent_Impl.hpp"
@@ -2061,6 +2062,7 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Output_Diagnostics, OutputDiagnostics_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Output_EnergyManagementSystem, OutputEnergyManagementSystem_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Output_EnvironmentalImpactFactors, OutputEnvironmentalImpactFactors_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::Output_IlluminanceMap, IlluminanceMap_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Output_JSON, OutputJSON_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Output_Meter, OutputMeter_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Output_Meter_Cumulative, OutputMeterCumulative_Impl);
@@ -3028,6 +3030,7 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Output_Diagnostics, OutputDiagnostics_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Output_EnergyManagementSystem, OutputEnergyManagementSystem_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Output_EnvironmentalImpactFactors, OutputEnvironmentalImpactFactors_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::Output_IlluminanceMap, IlluminanceMap_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Output_JSON, OutputJSON_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Output_Meter, OutputMeter_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Output_Meter_Cumulative, OutputMeterCumulative_Impl);

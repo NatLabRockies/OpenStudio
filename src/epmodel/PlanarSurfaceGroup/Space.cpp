@@ -35,6 +35,8 @@
 #include "SizingZone_Impl.hpp"
 #include "HVACComponent/ThermalZone.hpp"
 #include "HVACComponent/ThermalZone_Impl.hpp"
+#include "ModelObject/IlluminanceMap.hpp"
+#include "ModelObject/IlluminanceMap_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/core/StringHelpers.hpp>
@@ -1140,6 +1142,17 @@ namespace epmodel {
         result.addPoints(surface.vertices());
       }
       return result;
+    }
+
+    std::vector<openstudio::IdfObject> Space_Impl::remove() {
+      // EnergyPlus rejects an illuminance map without a zone or space
+      const auto space = getObject<openstudio::epmodel::Space>();
+      for (auto& illuminanceMap : model().getConcreteModelObjects<IlluminanceMap>()) {
+        if (illuminanceMap.space() == space) {
+          illuminanceMap.remove();
+        }
+      }
+      return PlanarSurfaceGroup_Impl::remove();
     }
 
     void Space_Impl::doCanonicalize(LoadContext& context) {

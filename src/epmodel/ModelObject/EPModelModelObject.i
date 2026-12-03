@@ -50,6 +50,7 @@ EPMODELOBJECT_WRAP(SurfacePropertySurroundingSurfaces, <epmodel/ModelObject/Surf
 EPMODELOBJECT_WRAP(DaylightingDeviceLightWell, <epmodel/ModelObject/DaylightingDeviceLightWell.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(DaylightingDeviceShelf, <epmodel/ModelObject/DaylightingDeviceShelf.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(DaylightingDeviceTubular, <epmodel/ModelObject/DaylightingDeviceTubular.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(IlluminanceMap, <epmodel/ModelObject/IlluminanceMap.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AirflowNetworkDistributionComponentDuct, <epmodel/ModelObject/AirflowNetworkDistributionComponentDuct.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AirflowNetworkDistributionDuctViewFactors, <epmodel/ModelObject/AirflowNetworkDistributionDuctViewFactors.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AirflowNetworkMultiZoneExternalNode, <epmodel/ModelObject/AirflowNetworkMultiZoneExternalNode.hpp>, 0, 1)

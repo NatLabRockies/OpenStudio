@@ -68,6 +68,7 @@
 #include "LayeredConstruction/Construction.hpp"
 #include "Loop/AirLoopHVAC.hpp"
 #include "ModelObject/BuildingStory.hpp"
+#include "ModelObject/IlluminanceMap.hpp"
 #include "ModelObject/OutputVariable.hpp"
 #include "ModelObject/SpaceType.hpp"
 #include "OpaqueMaterial/AirGap.hpp"
@@ -112,7 +113,6 @@
 #include <utilities/idf/WorkspaceExtensibleGroup.hpp>
 #include <utilities/idd/Daylighting_Controls_FieldEnums.hxx>
 #include <utilities/idd/Daylighting_ReferencePoint_FieldEnums.hxx>
-#include <utilities/idd/Output_IlluminanceMap_FieldEnums.hxx>
 #include <utilities/idd/Shading_Zone_Detailed_FieldEnums.hxx>
 #include <utilities/sql/SqlFileEnums.hpp>
 #include <utilities/time/Time.hpp>
@@ -432,12 +432,9 @@ namespace epmodel {
       OS_ASSERT(!overhang.pushExtensibleGroup({toString(point.x()), toString(point.y()), toString(point.z())}).empty());
     }
 
-    // TODO: no DaylightingControl / IlluminanceMap / GlareSensor wrappers yet. Meanwhile, create the objects Model's ForwardTranslator writes for
-    //   DaylightingControl daylightingControl(model); setSpace(space2); setPosition(Point3d(5, 5, 1.1));
-    //   thermalZone.setPrimaryDaylightingControl(daylightingControl); thermalZone.setFractionofZoneControlledbyPrimaryDaylightingControl(0.25);
-    //   IlluminanceMap illuminanceMap(model); setSpace(space2); origin (1, 1, 1.1), X / Y length 8; thermalZone.setIlluminanceMap(illuminanceMap);
-    // and set them through the ThermalZone projections. Space 2 has an X origin of 10, so its coordinates are shifted by 10 in the zone.
-    // The GlareSensor is only used by Radiance, the ForwardTranslator does not write it.
+    // TODO: no DaylightingControl / GlareSensor wrappers yet. Meanwhile, create the objects Model's ForwardTranslator writes for the
+    // DaylightingControl, and set them through the ThermalZone projections. Space 2 has an X origin of 10, so its coordinates are shifted by 10
+    // in the zone. The GlareSensor is only used by Radiance, the ForwardTranslator does not write it.
 #if 0
     bool test = false;
 
@@ -450,19 +447,6 @@ namespace epmodel {
     test = thermalZone.setPrimaryDaylightingControl(daylightingControl);
     OS_ASSERT(test);
     thermalZone.setFractionofZoneControlledbyPrimaryDaylightingControl(0.25);
-
-    // add illuminance map to space2
-    IlluminanceMap illuminanceMap(model);
-    illuminanceMap.setSpace(space2);
-    illuminanceMap.setOriginXCoordinate(1);
-    illuminanceMap.setXLength(8);
-    illuminanceMap.setOriginYCoordinate(1);
-    illuminanceMap.setYLength(8);
-    illuminanceMap.setOriginZCoordinate(1.1);
-
-    // hook illuminanceMap up to zone
-    test = thermalZone.setIlluminanceMap(illuminanceMap);
-    OS_ASSERT(test);
 
     // add a glare sensor to center of space2
     GlareSensor glareSensor(model);
@@ -492,24 +476,21 @@ namespace epmodel {
       OS_ASSERT(thermalZone.setPrimaryDaylightingControlYCoordinate(5));
       OS_ASSERT(thermalZone.setPrimaryDaylightingControlZCoordinate(1.1));
       OS_ASSERT(thermalZone.setFractionofZoneControlledbyPrimaryDaylightingControl(0.25));
-
-      // add illuminance map to space2
-      openstudio::IdfObject illuminanceMapObject(openstudio::IddObjectType::Output_IlluminanceMap);
-      OS_ASSERT(illuminanceMapObject.setName("Illuminance Map 1"));
-      auto illuminanceMap = model.addObject(illuminanceMapObject);
-      OS_ASSERT(illuminanceMap);
-      OS_ASSERT(illuminanceMap->setPointer(openstudio::Output_IlluminanceMapFields::ZoneorSpaceName, thermalZone.handle()));
-
-      OS_ASSERT(thermalZone.setIlluminanceMapOriginXCoordinate(11));
-      OS_ASSERT(thermalZone.setIlluminanceMapXLength(8));
-      OS_ASSERT(thermalZone.setIlluminanceMapOriginYCoordinate(1));
-      OS_ASSERT(thermalZone.setIlluminanceMapYLength(8));
-      OS_ASSERT(thermalZone.setIlluminanceMapOriginZCoordinate(1.1));
-      // Model's IlluminanceMap defaults to 10 grid points, E+ to 2
-      OS_ASSERT(thermalZone.setIlluminanceMapNumberofXGridPoints(10));
-      OS_ASSERT(thermalZone.setIlluminanceMapNumberofYGridPoints(10));
     }
 #endif
+
+    // add illuminance map to space2
+    IlluminanceMap illuminanceMap(model);
+    OS_ASSERT(illuminanceMap.setSpace(space2));
+    // Model's origin is relative to Space 2 (1, 1, 1.1): EPModel spaces have no origin, so it is in zone coordinates
+    OS_ASSERT(illuminanceMap.setOriginXCoordinate(11));
+    OS_ASSERT(illuminanceMap.setXLength(8));
+    OS_ASSERT(illuminanceMap.setOriginYCoordinate(1));
+    OS_ASSERT(illuminanceMap.setYLength(8));
+    OS_ASSERT(illuminanceMap.setOriginZCoordinate(1.1));
+
+    // hook illuminanceMap up to zone
+    OS_ASSERT(thermalZone.setIlluminanceMap(illuminanceMap));
 
     // add a desk to space 2
 #if 0

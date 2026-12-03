@@ -20,6 +20,7 @@ namespace epmodel {
 
   class AirLoopHVAC;
   class HVACComponent;
+  class IlluminanceMap;
   class Model;
   class Node;
   class SizingZone;
@@ -43,7 +44,9 @@ namespace epmodel {
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::ThermalZone</code>.
-   * <b>Not yet available: broad space/geometry and equipment convenience methods, airflow-network and multi-air-loop helpers, and SQL autosized-result methods such as <code>airVolume()</code>, <code>spaces()</code>, <code>airLoopHVACs()</code>, <code>equipmentInCoolingOrder()</code>, <code>autosizedCoolingDesignLoad()</code>, and <code>disconnect()</code>. Added: explicit accessors for EnergyPlus zone-sizing, ventilation, infiltration, daylighting-field, and zone-mixing data.</b>
+   * <b>Not yet available:</b> broad space/geometry and equipment convenience methods, airflow-network and multi-air-loop helpers, and SQL autosized-result methods such as <code>airVolume()</code>, <code>spaces()</code>, <code>airLoopHVACs()</code>, <code>equipmentInCoolingOrder()</code>, <code>autosizedCoolingDesignLoad()</code>, and <code>disconnect()</code>. <code>resetIlluminanceMap()</code>, since an EnergyPlus map must stay on a zone or space.
+   * <b>Changed:</b> <code>setIlluminanceMap()</code> moves the map from its Space to this zone, as Model's ForwardTranslator writes it, and fails when the zone already has another map instead of replacing it. <code>illuminanceMap()</code> only returns a map located on the zone itself. Removing the zone removes that map.
+   * <b>Added:</b> explicit accessors for EnergyPlus zone-sizing, ventilation, infiltration, daylighting-field, and zone-mixing data.
    *
    * \par Known limitations
    * Some Model companion objects, including daylighting and design-specification objects, are represented through zone-level projections rather than standalone public EPModel wrappers.
@@ -231,6 +234,10 @@ namespace epmodel {
     static std::vector<std::string> densityBasisValues();
     std::string densityBasis() const;
     bool setDensityBasis(const std::string& densityBasis);
+
+    boost::optional<IlluminanceMap> illuminanceMap() const;
+    /** The map must be in a Space of this zone, or already on it. */
+    bool setIlluminanceMap(const IlluminanceMap& illuminanceMap);
 
     double fractionofZoneControlledbyPrimaryDaylightingControl() const;
     bool isFractionofZoneControlledbyPrimaryDaylightingControlDefaulted() const;
