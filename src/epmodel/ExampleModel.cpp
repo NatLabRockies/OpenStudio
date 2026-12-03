@@ -695,10 +695,6 @@ namespace epmodel {
     setpointMMA3.addToNode(heatingCoilOutletNode);
     setpointMMA4.addToNode(evapOutletNode);
 
-    // TODO: outputVariableNames not wrapped
-    // TODO: OutputMeter interface not finished at all
-
-#if 0
     // add some example variables
     for (const std::string& variableName : thermalZone.outputVariableNames()) {
       OutputVariable(variableName, model);
@@ -714,6 +710,8 @@ namespace epmodel {
       break;
     }
 
+    // TODO: OutputMeter interface not finished at all
+#if 0
     // add some meters
     OutputMeter electricityMeter(model);
     electricityMeter.setFuelType(FuelType(FuelType::Electricity));
