@@ -356,6 +356,27 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingWaterToAirHeatPumpEquationFit_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Electricity Rate",
+                                                   "Heating Coil Heating Rate",
+                                                   "Heating Coil Sensible Heating Rate",
+                                                   "Heating Coil Source Side Heat Transfer Rate",
+                                                   "Heating Coil Part Load Ratio",
+                                                   "Heating Coil Runtime Fraction",
+                                                   "Heating Coil Air Mass Flow Rate",
+                                                   "Heating Coil Air Inlet Temperature",
+                                                   "Heating Coil Air Inlet Humidity Ratio",
+                                                   "Heating Coil Air Outlet Temperature",
+                                                   "Heating Coil Air Outlet Humidity Ratio",
+                                                   "Heating Coil Source Side Mass Flow Rate",
+                                                   "Heating Coil Source Side Inlet Temperature",
+                                                   "Heating Coil Source Side Outlet Temperature",
+                                                   "Heating Coil Electricity Energy",
+                                                   "Heating Coil Heating Energy",
+                                                   "Heating Coil Source Side Heat Transfer Energy"};
+      return result;
+    }
+
     unsigned CoilHeatingWaterToAirHeatPumpEquationFit_Impl::airInletPort() const {
       return openstudio::Coil_Heating_WaterToAirHeatPump_EquationFitFields::AirInletNodeName;
     }

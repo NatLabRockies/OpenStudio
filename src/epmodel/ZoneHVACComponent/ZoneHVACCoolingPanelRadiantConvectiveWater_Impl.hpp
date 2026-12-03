@@ -32,6 +32,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~ZoneHVACCoolingPanelRadiantConvectiveWater_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       unsigned inletPort() const override;
       unsigned outletPort() const override;
       bool addToThermalZone(ThermalZone& thermalZone) override;

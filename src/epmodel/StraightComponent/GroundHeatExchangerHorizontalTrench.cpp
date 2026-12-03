@@ -362,6 +362,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& GroundHeatExchangerHorizontalTrench_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Ground Heat Exchanger Mass Flow Rate", "Ground Heat Exchanger Inlet Temperature",
+                                                   "Ground Heat Exchanger Outlet Temperature", "Ground Heat Exchanger Fluid Heat Transfer Rate"};
+      return result;
+    }
+
     unsigned GroundHeatExchangerHorizontalTrench_Impl::inletPort() const {
       return openstudio::GroundHeatExchanger_HorizontalTrenchFields::InletNodeName;
     }

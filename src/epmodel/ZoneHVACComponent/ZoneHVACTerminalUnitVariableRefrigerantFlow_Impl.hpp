@@ -31,6 +31,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~ZoneHVACTerminalUnitVariableRefrigerantFlow_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       Schedule terminalUnitAvailabilityschedule() const;
       bool setTerminalUnitAvailabilityschedule(Schedule& schedule);
 

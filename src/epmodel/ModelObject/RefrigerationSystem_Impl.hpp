@@ -23,6 +23,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~RefrigerationSystem_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       // Schema Alignment Notes (Impl): Transfer load lists lack simple scalar fields beyond Name, so they are
       // generated through Refrigeration:TransferLoadList (name only) objects derived from secondary system and cascade
       // condenser references rather than dedicated scalars in this impl.

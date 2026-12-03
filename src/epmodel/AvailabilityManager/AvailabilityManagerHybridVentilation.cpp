@@ -128,6 +128,17 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AvailabilityManagerHybridVentilation_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Availability Manager Hybrid Ventilation Control Mode",
+                                                   "Availability Manager Hybrid Ventilation Control Status",
+                                                   "Hybrid Ventilation Control HVAC System Operation Elapsed Time",
+                                                   "Hybrid Ventilation Control Natural Ventilation Elapsed Time",
+                                                   "Hybrid Ventilation Operative Temperature",
+                                                   "Hybrid Ventilation Lower Limit Operative Temperature",
+                                                   "Hybrid Ventilation Upper Limit Operative Temperature"};
+      return result;
+    }
+
     bool AvailabilityManagerHybridVentilation_Impl::useWeatherFileRainIndicators() const {
       const auto value = getString(openstudio::AvailabilityManager_HybridVentilationFields::UseWeatherFileRainIndicators, true);
       OS_ASSERT(value);

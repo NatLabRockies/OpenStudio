@@ -114,6 +114,19 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationCompressor_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // TODO: Implement checks
+        // THE FOLLOWING OUTPUTS ARE AVAILABLE FOR SYSTEMS THAT SERVE CASES AND/OR WALKINS:
+        "Refrigeration Compressor Electricity Rate", "Refrigeration Compressor Electricity Energy", "Refrigeration Compressor Heat Transfer Rate",
+        "Refrigeration Compressor Heat Transfer Energy", "Refrigeration Compressor Run Time Fraction",
+        // THE FOLLOWING OUTPUTS ARE AVAILABLE FOR SYSTEMS THAT SERVE AIR CHILLERS:
+        "Refrigeration Air Chiller System Compressor Electricity Rate", "Refrigeration Air Chiller System Compressor Electricity Energy",
+        "Refrigeration Air Chiller System Compressor Heat Transfer Rate", "Refrigeration Air Chiller System Compressor Heat Transfer Energy",
+        "Refrigeration Chiller Compressor Run TimeFraction"};
+      return result;
+    }
+
     boost::optional<double> RefrigerationCompressor_Impl::ratedSuperheat() const {
       return getDouble(Refrigeration_CompressorFields::RatedSuperheat, true);
     }

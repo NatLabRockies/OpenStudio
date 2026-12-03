@@ -21,6 +21,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~ElectricLoadCenterDistribution_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       // Schema Alignment Notes:
       // - ElectricLoadCenter:Generators is represented through ElectricLoadCenterDistribution + Generator objects.
       // - Extensible generator-list fields are relationship-like and intentionally out of scalar scaffold scope.

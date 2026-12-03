@@ -199,6 +199,36 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& OtherEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Other Equipment Fuel Rate",
+        "Other Equipment Fuel Energy",
+        "Other Equipment Radiant Heating Energy",
+        "Other Equipment Radiant Heating Rate",
+        "Other Equipment Convective Heating Energy",
+        "Other Equipment Convective Heating Rate",
+        "Other Equipment Latent Gain Energy",
+        "Other Equipment Latent Gain Rate",
+        "Other Equipment Lost Heat Energy",
+        "Other Equipment Lost Heat Rate",
+        "Other Equipment Total Heating Energy",
+        "Other Equipment Total Heating Rate"
+
+        // Reported in ThermalZone
+        //"Zone Other Equipment Radiant Heating Energy",
+        //"Zone Other Equipment Radiant Heating Rate",
+        //"Zone Other Equipment Convective Heating Energy",
+        //"Zone Other Equipment Convective Heating Rate",
+        //"Zone Other Equipment Latent Gain Energy",
+        //"Zone Other Equipment Latent Gain Rate",
+        //"Zone Other Equipment Lost Heat Energy",
+        //"Zone Other Equipment Lost Heat Rate",
+        //"Zone Other Equipment Total Heating Energy",
+        //"Zone Other Equipment Total Heating Rate"
+      };
+      return result;
+    }
+
     std::string OtherEquipment_Impl::designLevelCalculationMethod() const {
       const auto value = getString(openstudio::OtherEquipmentFields::DesignLevelCalculationMethod, true);
       OS_ASSERT(value);

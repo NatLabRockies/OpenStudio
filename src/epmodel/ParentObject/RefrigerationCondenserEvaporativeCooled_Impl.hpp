@@ -28,6 +28,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~RefrigerationCondenserEvaporativeCooled_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double ratedEffectiveTotalHeatRejectionRate() const;
       bool setRatedEffectiveTotalHeatRejectionRate(double ratedEffectiveTotalHeatRejectionRate);
 

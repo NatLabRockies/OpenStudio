@@ -160,6 +160,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& HotWaterEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Hot Water Equipment District Heating Rate",
+        "Hot Water Equipment District Heating Energy",
+        "Hot Water Equipment Radiant Heating Energy",
+        "Hot Water Equipment Radiant Heating Rate",
+        "Hot Water Equipment Convective Heating Energy",
+        "Hot Water Equipment Convective Heating Rate",
+        "Hot Water Equipment Latent Gain Energy",
+        "Hot Water Equipment Latent Gain Rate",
+        "Hot Water Equipment Lost Heat Energy",
+        "Hot Water Equipment Lost Heat Rate",
+        "Hot Water Equipment Total Heating Energy",
+        "Hot Water Equipment Total Heating Rate"
+
+        // Reported in ThermalZone
+        //"Zone Hot Water Equipment District Heating Rate",
+        //"Zone Hot Water Equipment District Heating Energy",
+        //"Zone Hot Water Equipment Radiant Heating Energy",
+        //"Zone Hot Water Equipment Radiant Heating Rate",
+        //"Zone Hot Water Equipment Convective Heating Energy",
+        //"Zone Hot Water Equipment Convective Heating Rate",
+        //"Zone Hot Water Equipment Latent Gain Energy",
+        //"Zone Hot Water Equipment Latent Gain Rate",
+        //"Zone Hot Water Equipment Lost Heat Energy",
+        //"Zone Hot Water Equipment Lost Heat Rate",
+        //"Zone Hot Water Equipment Total Heating Energy",
+        //"Zone Hot Water Equipment Total Heating Rate"
+      };
+      return result;
+    }
+
     std::string HotWaterEquipment_Impl::designLevelCalculationMethod() const {
       const auto value = getString(openstudio::HotWaterEquipmentFields::DesignLevelCalculationMethod, true);
       OS_ASSERT(value);

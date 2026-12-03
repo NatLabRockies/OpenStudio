@@ -23,6 +23,8 @@ namespace epmodel {
       using StraightComponent_Impl::StraightComponent_Impl;
       virtual ~SwimmingPoolIndoor_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       bool addToNode(Node& node) override;
       unsigned inletPort() const override;
       unsigned outletPort() const override;

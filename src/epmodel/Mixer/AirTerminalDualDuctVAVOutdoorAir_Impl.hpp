@@ -19,6 +19,8 @@ namespace epmodel {
       using Mixer_Impl::Mixer_Impl;
       virtual ~AirTerminalDualDuctVAVOutdoorAir_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       unsigned outletPort() const override;
       unsigned inletPort(unsigned branchIndex) const override;
       bool addToNode(openstudio::epmodel::Node& node) override;

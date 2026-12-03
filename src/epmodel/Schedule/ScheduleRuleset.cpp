@@ -154,6 +154,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ScheduleRuleset_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Schedule Value"};
+      return result;
+    }
+
     std::vector<ScheduleRule> ScheduleRuleset_Impl::scheduleRules() const {
       auto result = getObject<ModelObject>().getModelObjectSources<ScheduleRule>(ScheduleRule::iddObjectType());
       std::sort(result.begin(), result.end(),

@@ -27,6 +27,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~ControllerOutdoorAir_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<openstudio::epmodel::Schedule> minimumOutdoorAirSchedule() const;
       bool setMinimumOutdoorAirSchedule(openstudio::epmodel::Schedule& schedule);
       void resetMinimumOutdoorAirSchedule();

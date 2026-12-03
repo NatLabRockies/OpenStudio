@@ -626,6 +626,33 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ThermalStorageChilledWaterStratified_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result = []() {
+        std::vector<std::string> val = {"Chilled Water Thermal Storage Tank Temperature",
+                                        "Chilled Water Thermal Storage Tank Final Tank Temperature",
+                                        "Chilled Water Thermal Storage Tank Heat Gain Rate",
+                                        "Chilled Water Thermal Storage Tank Heat Gain Energy",
+                                        "Chilled Water Thermal Storage Tank Use Side Mass Flow Rate",
+                                        "Chilled Water Thermal Storage Tank Use Side Inlet Temperature",
+                                        "Chilled Water Thermal Storage Tank Use Side Outlet Temperature",
+                                        "Chilled Water Thermal Storage Tank Use Side Heat Transfer Rate",
+                                        "Chilled Water Thermal Storage Tank Use Side Heat Transfer Energy",
+                                        "Chilled Water Thermal Storage Tank Source Side Mass Flow Rate",
+                                        "Chilled Water Thermal Storage Tank Source Side Inlet Temperature",
+                                        "Chilled Water Thermal Storage Tank Source Side Outlet Temperature",
+                                        "Chilled Water Thermal Storage Tank Source Side Heat Transfer Rate",
+                                        "Chilled Water Thermal Storage Tank Source Side Heat Transfer Energy"};
+        // TODO: This should really be a check on whether the node is defined...
+        for (int i = 1; i <= 12; ++i) {
+          val.push_back("Chilled Water Thermal Storage Tank Temperature Node " + std::to_string(i));
+          val.push_back("Chilled Water Thermal Storage Tank Final Temperature Node " + std::to_string(i));
+        }
+        return val;
+      }();
+
+      return result;
+    }
+
     void ThermalStorageChilledWaterStratified_Impl::doCanonicalize(LoadContext& context) {
       WaterToWaterComponent_Impl::doCanonicalize(context);
 

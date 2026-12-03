@@ -49,6 +49,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AvailabilityManagerScheduledOff_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Availability Manager Scheduled Off Control Status"};
+      return result;
+    }
+
     openstudio::epmodel::Schedule AvailabilityManagerScheduledOff_Impl::schedule() const {
       auto schedule = getObject<ModelObject>().getModelObjectTarget<openstudio::epmodel::Schedule>(
         openstudio::AvailabilityManager_ScheduledOffFields::ScheduleName);

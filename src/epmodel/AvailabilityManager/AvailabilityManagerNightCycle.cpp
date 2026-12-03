@@ -121,6 +121,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AvailabilityManagerNightCycle_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Availability Manager Night Cycle Control Status"};
+      return result;
+    }
+
     boost::optional<openstudio::epmodel::AirLoopHVAC> AvailabilityManagerNightCycle_Impl::airLoopHVAC() const {
       auto owner = loop();
       if (!owner) {

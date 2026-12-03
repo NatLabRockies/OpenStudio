@@ -574,6 +574,43 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoolingTowerSingleSpeed_Impl::outputVariableNames() const {
+      // Until this changes, static
+      static const std::vector<std::string> result{
+
+        // Common Variables
+        "Cooling Tower Fan Electricity Rate", "Cooling Tower Fan Electricity Energy", "Cooling Tower Heat Transfer Rate",
+        "Cooling Tower Inlet Temperature", "Cooling Tower Outlet Temperature", "Cooling Tower Mass Flow Rate", "Cooling Tower Bypass Fraction",
+        "Cooling Tower Fan Cycling Ratio", "Cooling Tower Operating Cells Count",
+
+        // When Mains Water is used
+        "Cooling Tower Make Up Water Volume Flow Rate", "Cooling Tower Make Up Water Volume", "Cooling Tower Make Up Mains Water Volume",
+
+        // When storage tank water is used:
+        // Supply Water Storage Tank Name isn't implemented in OpenStudio
+        // TODO: Revisit if need be
+        //"Cooling Tower Make Up Water Volume Flow Rate",
+        //"Cooling Tower Make Up Water Volume",
+        //"Cooling Tower Storage Tank Water Volume Flow Rate",
+        //"Cooling Tower Storage Tank Water Volume",
+        //"Cooling Tower Starved Storage Tank Water Volume Flow Rate",
+        //"Cooling Tower Starved Storage Tank Water Volume",
+        //"Cooling Tower Make Up Mains Water Volume",
+        //"Cooling Tower Water Evaporation Volume Flow Rate",
+        //"Cooling Tower Water Evaporation Volume",
+        //"Cooling Tower Water Drift Volume Flow Rate",
+        //"Cooling Tower Water Drift Volume",
+        //"Cooling Tower Water Blowdown Volume Flow Rate",
+        //"Cooling Tower Water Blowdown Volume",
+
+        // if specified
+        // TODO: @DLM: the return type of this method needs to change to std::vector<std::string> in ModelObject
+        // if (this->basinHeaterCapacity() > 0) {
+        "Cooling Tower Basin Heater Electricity Rate", "Cooling Tower Basin Heater Electric Energy"};
+
+      return result;
+    }
+
     unsigned CoolingTowerSingleSpeed_Impl::inletPort() const {
       return openstudio::CoolingTower_SingleSpeedFields::WaterInletNodeName;
     }

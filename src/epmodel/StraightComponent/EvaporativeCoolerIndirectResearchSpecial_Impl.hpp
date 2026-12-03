@@ -26,6 +26,8 @@ namespace epmodel {
       EvaporativeCoolerIndirectResearchSpecial_Impl(const EvaporativeCoolerIndirectResearchSpecial_Impl& other, Model_Impl* model, bool keepHandle);
       virtual ~EvaporativeCoolerIndirectResearchSpecial_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<std::string> setName(const std::string& newName, bool checkValidity) override;
       bool addToNode(Node& node) override;
       std::vector<IdfObject> remove() override;

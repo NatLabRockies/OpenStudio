@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~AvailabilityManagerHighTemperatureTurnOn_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double temperature() const;
       bool setTemperature(double temperature);
     };

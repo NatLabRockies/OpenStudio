@@ -24,6 +24,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~ZoneVentilationWindandStackOpenArea_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       unsigned inletPort() const override;
       unsigned outletPort() const override;
       boost::optional<ThermalZone> thermalZone() const override;

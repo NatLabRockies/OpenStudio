@@ -21,6 +21,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~RefrigerationCompressor_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<double> ratedSuperheat() const;
       bool setRatedSuperheat(double ratedSuperheat);
       void resetRatedSuperheat();

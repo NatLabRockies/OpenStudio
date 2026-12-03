@@ -18,6 +18,14 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& SurfacePropertyOtherSideConditionsModel_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Surface Other Side Conditions Modeled Convection Air Temperature",
+                                                   "Surface Other Side Conditions Modeled Convection Heat Transfer Coefficient",
+                                                   "Surface Other Side Conditions Modeled Radiation Temperature",
+                                                   "Surface Other Side Conditions Modeled Radiation Heat Transfer Coefficient"};
+      return result;
+    }
+
     std::string SurfacePropertyOtherSideConditionsModel_Impl::typeOfModeling() const {
       auto value = getString(SurfaceProperty_OtherSideConditionsModelFields::TypeofModeling, true);
       OS_ASSERT(value);

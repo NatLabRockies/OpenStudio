@@ -236,6 +236,15 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& GeneratorWindTurbine_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Generator Produced AC Electricity Rate",       "Generator Produced AC Electricity Energy",
+                                                   "Generator Turbine Local Wind Speed",           "Generator Turbine Local Air Density",
+                                                   "Generator Turbine Power Coefficient",          "Generator Turbine Tip Speed Ratio",
+                                                   "Generator Turbine Chordal Component Velocity", "Generator Turbine Normal Component Velocity",
+                                                   "Generator Turbine Relative Flow Velocity",     "Generator Turbine Attack Angle"};
+      return result;
+    }
+
     std::string GeneratorWindTurbine_Impl::rotorType() const {
       const auto value = getString(openstudio::Generator_WindTurbineFields::RotorType, true);
       OS_ASSERT(value);

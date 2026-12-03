@@ -484,6 +484,19 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingDXSingleSpeed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Heating Rate",
+                                                   "Heating Coil Heating Energy",
+                                                   "Heating Coil Electricity Rate",
+                                                   "Heating Coil Electricity Energy",
+                                                   "Heating Coil Defrost Electricity Rate",
+                                                   "Heating Coil Defrost Electricity Energy",
+                                                   "Heating Coil Crankcase Heater Electricity Rate",
+                                                   "Heating Coil Crankcase Heater Electricity Energy",
+                                                   "Heating Coil Runtime Fraction"};
+      return result;
+    }
+
     namespace {
 
       bool isAutosized(const ModelObject_Impl& impl, int fieldIndex) {

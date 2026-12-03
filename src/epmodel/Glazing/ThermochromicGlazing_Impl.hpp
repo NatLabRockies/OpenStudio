@@ -18,6 +18,8 @@ namespace epmodel {
      public:
       using Glazing_Impl::Glazing_Impl;
       virtual ~ThermochromicGlazing_Impl() override = default;
+
+      const std::vector<std::string>& outputVariableNames() const override;
     };
 
   }  // namespace detail

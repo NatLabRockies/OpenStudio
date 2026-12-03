@@ -93,6 +93,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AirTerminalSingleDuctConstantVolumeNoReheat_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Zone Air Terminal Sensible Heating Energy", "Zone Air Terminal Sensible Cooling Energy",
+                                                   "Zone Air Terminal Sensible Heating Rate", "Zone Air Terminal Sensible Cooling Rate"};
+      return result;
+    }
+
     unsigned AirTerminalSingleDuctConstantVolumeNoReheat_Impl::inletPort() const {
       return AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::AirInletNodeName;
     }

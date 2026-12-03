@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ExteriorWaterEquipment_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double multiplier() const;
       bool isMultiplierDefaulted() const;
       bool setMultiplier(double multiplier);

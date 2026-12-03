@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~AvailabilityManagerNightVentilation_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       // ventilationTemperatureDifference
       double ventilationTemperatureDifference() const;
       bool setVentilationTemperatureDifference(double ventilationTemperatureDifference);

@@ -452,6 +452,20 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACPackagedTerminalHeatPump_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone Packaged Terminal Heat Pump Total Heating Rate",     "Zone Packaged Terminal Heat Pump Total Heating Energy",
+        "Zone Packaged Terminal Heat Pump Total Cooling Rate",     "Zone Packaged Terminal Heat Pump Total Cooling Energy",
+        "Zone Packaged Terminal Heat Pump Sensible Heating Rate",  "Zone Packaged Terminal Heat Pump Sensible Heating Energy",
+        "Zone Packaged Terminal Heat Pump Sensible Cooling Rate",  "Zone Packaged Terminal Heat Pump Sensible Cooling Energy",
+        "Zone Packaged Terminal Heat Pump Latent Heating Rate",    "Zone Packaged Terminal Heat Pump Latent Heating Energy",
+        "Zone Packaged Terminal Heat Pump Latent Cooling Rate",    "Zone Packaged Terminal Heat Pump Latent Cooling Energy",
+        "Zone Packaged Terminal Heat Pump Electricity Rate",       "Zone Packaged Terminal Heat Pump Electricity Energy",
+        "Zone Packaged Terminal Heat Pump Fan Part Load Ratio",    "Zone Packaged Terminal Heat Pump Compressor Part Load Ratio",
+        "Zone Packaged Terminal Heat Pump Fan Availability Status"};
+      return result;
+    }
+
     std::vector<ModelObject> ZoneHVACPackagedTerminalHeatPump_Impl::children() const {
       std::vector<ModelObject> result;
       if (auto child = getObject<ModelObject>().getTarget(ZoneHVAC_PackagedTerminalHeatPumpFields::SupplyAirFanName)) {

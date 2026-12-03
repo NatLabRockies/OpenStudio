@@ -52,6 +52,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AvailabilityManagerDifferentialThermostat_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Availability Manager Differential Thermostat Control Status"};
+      return result;
+    }
+
     double AvailabilityManagerDifferentialThermostat_Impl::temperatureDifferenceOnLimit() const {
       const auto value = getDouble(openstudio::AvailabilityManager_DifferentialThermostatFields::TemperatureDifferenceOnLimit, true);
       OS_ASSERT(value);

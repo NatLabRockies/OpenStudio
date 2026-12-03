@@ -362,6 +362,23 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ControllerOutdoorAir_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{// TODO: Note that the key value for these outputs is the AirLoopHVAC name,
+                                                   // not the name of the Controller:OutdoorAir.
+                                                   "Air System Outdoor Air Economizer Status",
+                                                   "Air System Outdoor Air Heat Recovery Bypass Status",
+                                                   "Air System Outdoor Air Heat Recovery Bypass Heating Coil Activity Status",
+                                                   "Air System Outdoor Air Heat Recovery Bypass Minimum Outdoor Air Mixed Air Temperature",
+                                                   "Air System Outdoor Air High Humidity Control Status",
+                                                   "Air System Outdoor Air Flow Fraction",
+                                                   "Air System Outdoor Air Minimum Flow Fraction",
+                                                   "Air System Outdoor Air Mass Flow Rate",
+                                                   "Air System Mixed Air Mass Flow Rate",
+                                                   "Air System Outdoor Air Maximum Flow Fraction",
+                                                   "Air System Outdoor Air Mechanical Ventilation Requested Mass Flow Rate"};
+      return result;
+    }
+
     namespace {
 
       boost::optional<openstudio::epmodel::AirLoopHVACOutdoorAirSystem>

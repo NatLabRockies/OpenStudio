@@ -30,6 +30,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~ZoneHVACUnitHeater_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<ModelObject> children() const override;
       std::vector<IdfObject> remove() override;
       unsigned inletPort() const override;

@@ -26,6 +26,8 @@ namespace epmodel {
       using WaterToWaterComponent_Impl::WaterToWaterComponent_Impl;
       virtual ~ThermalStorageChilledWaterStratified_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       void doCanonicalize(LoadContext& context) override;
       std::vector<ModelObject> children() const override;
       std::vector<IdfObject> remove() override;

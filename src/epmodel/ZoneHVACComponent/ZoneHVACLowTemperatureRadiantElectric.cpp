@@ -38,6 +38,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACLowTemperatureRadiantElectric_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Zone Radiant HVAC Electricity Rate", "Zone Radiant HVAC Electricity Energy",
+                                                   "Zone Radiant HVAC Heating Energy", "Zone Radiant HVAC Heating Rate"};
+      return result;
+    }
+
     using SurfaceFields = openstudio::BuildingSurface_DetailedFields;
     using SurfaceVertexFields = openstudio::BuildingSurface_DetailedExtensibleFields;
 

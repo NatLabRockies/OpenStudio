@@ -374,6 +374,28 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AirTerminalSingleDuctConstantVolumeFourPipeBeam_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // These apply to all AirTerminals
+        "Zone Air Terminal Sensible Heating Energy",
+        "Zone Air Terminal Sensible Heating Rate",
+        "Zone Air Terminal Sensible Cooling Energy",
+        "Zone Air Terminal Sensible Cooling Rate",
+
+        // Object specific output variables
+        "Zone Air Terminal Beam Sensible Cooling Rate",
+        "Zone Air Terminal Beam Sensible Cooling Energy",
+        "Zone Air Terminal Beam Sensible Heating Rate",
+        "Zone Air Terminal Beam Sensible Heating Energy",
+        "Zone Air Terminal Primary Air Sensible Cooling Rate",
+        "Zone Air Terminal Primary Air Sensible Cooling Energy",
+        "Zone Air Terminal Primary Air Sensible Heating Rate",
+        "Zone Air Terminal Primary Air Sensible Heating Energy",
+        "Zone Air Terminal Primary Air Flow Rate",
+      };
+      return result;
+    }
+
     boost::optional<ZoneHVACAirDistributionUnit> AirTerminalSingleDuctConstantVolumeFourPipeBeam_Impl::zoneHVACAirDistributionUnit() const {
       auto terminal = getObject<openstudio::epmodel::ModelObject>();
       for (const auto& source : terminal.getSources(openstudio::IddObjectType::ZoneHVAC_AirDistributionUnit)) {

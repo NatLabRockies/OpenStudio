@@ -245,6 +245,26 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ThermalStorageIceDetailed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Ice Thermal Storage Cooling Rate",
+                                                   "Ice Thermal Storage Change Fraction",
+                                                   "Ice Thermal Storage End Fraction",
+                                                   "Ice Thermal Storage Mass Flow Rate",
+                                                   "Ice Thermal Storage Bypass Mass Flow Rate",
+                                                   "Ice Thermal Storage Tank Mass Flow Rate",
+                                                   "Ice Thermal Storage Fluid Inlet Temperature",
+                                                   "Ice Thermal Storage Blended Outlet Temperature",
+                                                   "Ice Thermal Storage Tank Outlet Temperature",
+                                                   "Ice Thermal Storage Cooling Discharge Rate",
+                                                   "Ice Thermal Storage Cooling Discharge Energy",
+                                                   "Ice Thermal Storage Cooling Charge Rate",
+                                                   "Ice Thermal Storage Cooling Charge Energy",
+                                                   "Ice Thermal Storage Ancillary Electricity Rate",
+                                                   "Ice Thermal Storage Ancillary Electricity Energy",
+                                                   "Ice Thermal Storage On Coil Fraction"};
+      return result;
+    }
+
     unsigned ThermalStorageIceDetailed_Impl::inletPort() const {
       return openstudio::ThermalStorage_Ice_DetailedFields::InletNodeName;
     }

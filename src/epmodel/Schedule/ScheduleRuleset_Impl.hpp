@@ -22,6 +22,8 @@ namespace epmodel {
       using Schedule_Impl::Schedule_Impl;
       virtual ~ScheduleRuleset_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<ScheduleRule> scheduleRules() const;
       bool setScheduleRulePriorityOrder(ScheduleRule& scheduleRule, unsigned priorityOrder);
       std::vector<int> getActiveRuleIndices(const openstudio::Date& startDate, const openstudio::Date& endDate) const;

@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ElectricLoadCenterStorageSimple_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double radiativeFractionforZoneHeatGains() const;
       bool isRadiativeFractionforZoneHeatGainsDefaulted() const;
       bool setRadiativeFractionforZoneHeatGains(double radiativeFractionforZoneHeatGains);

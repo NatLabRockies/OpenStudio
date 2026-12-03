@@ -380,6 +380,33 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ChillerElectricASHRAE205_Impl::outputVariableNames() const {
+      static std::vector<std::string> result{"Chiller Part Load Ratio",
+                                             "Chiller Cycling Ratio",
+                                             "Minimum Part Load Ratio",
+                                             "Chiller Electricity Rate",
+                                             "Chiller Electricity Energy",
+                                             "Chiller Evaporator Cooling Rate",
+                                             "Chiller Evaporator Cooling Energy",
+                                             "Chiller Evaporator Inlet Temperature",
+                                             "Chiller Evaporator Outlet Temperature",
+                                             "Chiller Evaporator Mass Flow Rate",
+                                             "Chiller Condenser Heat Transfer Rate",
+                                             "Chiller Condenser Heat Transfer Energy",
+                                             "Chiller COP",
+                                             "Chiller Condenser Inlet Temperature",
+                                             "Chiller Condenser Outlet Temperature",
+                                             "Chiller Condenser Mass Flow Rate",
+                                             "Chiller Effective Heat Rejection Temperature",
+                                             "Chiller Zone Heat Gain Rate",
+                                             "Chiller Zone Heat Gain Energy",
+                                             "Oil Cooler Heat Transfer Rate",
+                                             "Oil Cooler Heat Transfer Energy",
+                                             "Auxiliary Heat Transfer Rate",
+                                             "Auxiliary Heat Transfer Energy"};
+      return result;
+    }
+
     std::string ChillerElectricASHRAE205_Impl::performanceInterpolationMethod() const {
       const auto value = getString(openstudio::Chiller_Electric_ASHRAE205Fields::PerformanceInterpolationMethod, true);
       OS_ASSERT(value);

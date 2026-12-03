@@ -46,6 +46,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AvailabilityManagerLowTemperatureTurnOff_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Availability Manager Low Temperature Turn Off Control Status"};
+      return result;
+    }
+
     /** @name Temperature Accessors */
     //@{
     double AvailabilityManagerLowTemperatureTurnOff_Impl::temperature() const {

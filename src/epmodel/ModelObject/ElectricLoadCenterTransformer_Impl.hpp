@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ElectricLoadCenterTransformer_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string transformerUsage() const;
       bool isTransformerUsageDefaulted() const;
       bool setTransformerUsage(const std::string& transformerUsage);

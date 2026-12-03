@@ -21,6 +21,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~ChillerHeaterPerformanceElectricEIR_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<double> referenceCoolingModeEvaporatorCapacity() const;
       bool isReferenceCoolingModeEvaporatorCapacityAutosized() const;
       bool setReferenceCoolingModeEvaporatorCapacity(double referenceCoolingModeEvaporatorCapacity);

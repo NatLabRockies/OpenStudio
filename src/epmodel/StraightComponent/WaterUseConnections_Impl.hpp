@@ -26,6 +26,8 @@ namespace epmodel {
       using StraightComponent_Impl::StraightComponent_Impl;
       virtual ~WaterUseConnections_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<std::string> drainWaterHeatExchangerTypeValues() const;
       std::vector<std::string> drainWaterHeatExchangerDestinationValues() const;
 

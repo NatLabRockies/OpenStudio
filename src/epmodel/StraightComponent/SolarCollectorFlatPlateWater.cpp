@@ -64,6 +64,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& SolarCollectorFlatPlateWater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Solar Collector Incident Angle Modifier", "Solar Collector Efficiency",
+                                                   "Solar Collector Heat Transfer Rate",      "Solar Collector Heat Gain Rate",
+                                                   "Solar Collector Heat Loss Rate",          "Solar Collector Heat Transfer Energy"};
+      return result;
+    }
+
     std::vector<ModelObject> SolarCollectorFlatPlateWater_Impl::children() const {
       return {solarCollectorPerformance()};
     }

@@ -87,6 +87,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ConstructionWithInternalSource_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Surface Internal Source Location Temperature",
+                                                   "Surface Internal User Specified Location Temperature"};
+      return result;
+    }
+
     // Source present after layer number accessors
     int ConstructionWithInternalSource_Impl::sourcePresentAfterLayerNumber() const {
       const auto value = getInt(openstudio::ConstructionProperty_InternalHeatSourceFields::ThermalSourcePresentAfterLayerNumber, true);

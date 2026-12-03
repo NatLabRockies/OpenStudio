@@ -256,6 +256,21 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& EvaporativeCoolerDirectResearchSpecial_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Evaporative Cooler Electricity Rate", "Evaporative Cooler Stage Effectiveness", "Evaporative Cooler Electricity Energy",
+        "Evaporative Cooler Water Volume", "Evaporative Cooler Mains Water Volume"
+
+        // Doc doesn't specify, but 95% sure this is only
+        // If Supply Water Storage Tank Name is specified:
+        // TODO: if storage tank gets implemented
+        //"Evaporative Cooler Storage Tank Water Volume",
+        //"Evaporative Cooler Starved Water Volume",
+        //"Evaporative Cooler Starved Mains Water Volume"
+      };
+      return result;
+    }
+
     bool EvaporativeCoolerDirectResearchSpecial_Impl::addToNode(Node& node) {
       if (node.airLoopHVACOutdoorAirSystem()) {
         if (StraightComponent_Impl::addToNode(node)) {

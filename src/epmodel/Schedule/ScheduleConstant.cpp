@@ -40,6 +40,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ScheduleConstant_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Schedule Value"};
+      return result;
+    }
+
     unsigned ScheduleConstant_Impl::scheduleTypeLimitsFieldIndex() const {
       return openstudio::Schedule_ConstantFields::ScheduleTypeLimitsName;
     }

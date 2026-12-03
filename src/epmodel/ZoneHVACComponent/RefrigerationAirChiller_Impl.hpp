@@ -24,6 +24,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~RefrigerationAirChiller_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string capacityRatingType() const;
       bool setCapacityRatingType(const std::string& capacityRatingType);
 

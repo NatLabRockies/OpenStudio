@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~GeneratorMicroTurbine_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double referenceElectricalPowerOutput() const;
       bool setReferenceElectricalPowerOutput(double referenceElectricalPowerOutput);
 

@@ -89,6 +89,21 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CurveFunctionalPressureDrop_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{// Curve Input 1: MassFlow
+                                                   "Performance Curve Input Variable 1 Value",
+
+                                                   // Curve Input 2: Density
+                                                   "Performance Curve Input Variable 2 Value",
+
+                                                   // Curve Input 3: Velocity
+                                                   "Performance Curve Input Variable 3 Value",
+
+                                                   // Curve Output: the resultant value
+                                                   "Performance Curve Output Value"};
+      return result;
+    }
+
     double CurveFunctionalPressureDrop_Impl::diameter() const {
       const auto value = getDouble(openstudio::Curve_Functional_PressureDropFields::Diameter, true);
       OS_ASSERT(value);

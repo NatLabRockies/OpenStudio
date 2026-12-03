@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~AvailabilityManagerOptimumStart_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string controlType() const;
       bool setControlType(const std::string& controlType);
 

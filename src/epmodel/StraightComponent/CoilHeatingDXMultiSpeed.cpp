@@ -223,6 +223,28 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingDXMultiSpeed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Heating Coil Total Heating Rate",
+        "Heating Coil Total Heating Energy",
+        "Heating Coil Electricity Rate",
+        "Heating Coil Electricity Energy",
+        "Heating Coil Defrost Electricity Rate",
+        "Heating Coil Defrost Electricity Energy",
+        "Heating Coil Defrost Gas Rate",
+        "Heating Coil Defrost Gas Energy",
+        "Heating Coil Crankcase Heater Electricity Rate",
+        "Heating Coil Crankcase Heater Electricity Energy",
+        "Heating Coil Runtime Fraction"
+        // TODO: Implement this
+        // If Fuel Type is not Electricity:
+        // "Heating Coil <Fuel Type> Rate",
+        // "Heating Coil <Fuel Type> Energy"
+
+      };
+      return result;
+    }
+
     unsigned CoilHeatingDXMultiSpeed_Impl::inletPort() const {
       return openstudio::Coil_Heating_DX_MultiSpeedFields::AirInletNodeName;
     }

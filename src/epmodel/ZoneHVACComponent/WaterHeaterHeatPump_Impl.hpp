@@ -28,6 +28,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~WaterHeaterHeatPump_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<Schedule> availabilitySchedule() const;
       bool setAvailabilitySchedule(Schedule& schedule);
       void resetAvailabilitySchedule();

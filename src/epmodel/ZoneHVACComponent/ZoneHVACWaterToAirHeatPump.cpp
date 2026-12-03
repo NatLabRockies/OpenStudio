@@ -463,6 +463,20 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACWaterToAirHeatPump_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone Water to Air Heat Pump Total Heating Rate",     "Zone Water to Air Heat Pump Total Heating Energy",
+        "Zone Water to Air Heat Pump Total Cooling Rate",     "Zone Water to Air Heat Pump Total Cooling Energy",
+        "Zone Water to Air Heat Pump Sensible Heating Rate",  "Zone Water to Air Heat Pump Sensible Heating Energy",
+        "Zone Water to Air Heat Pump Sensible Cooling Rate",  "Zone Water to Air Heat Pump Sensible Cooling Energy",
+        "Zone Water to Air Heat Pump Latent Heating Rate",    "Zone Water to Air Heat Pump Latent Heating Energy",
+        "Zone Water to Air Heat Pump Latent Cooling Rate",    "Zone Water to Air Heat Pump Latent Cooling Energy",
+        "Zone Water to Air Heat Pump Electricity Rate",       "Zone Water to Air Heat Pump Electricity Energy",
+        "Zone Water to Air Heat Pump Fan Part Load Ratio",    "Zone Water to Air Heat Pump Compressor Part Load Ratio",
+        "Zone Water to Air Heat Pump Fan Availability Status"};
+      return result;
+    }
+
     Schedule ZoneHVACWaterToAirHeatPump_Impl::availabilitySchedule() const {
       auto value = getObject<ModelObject>().getModelObjectTarget<Schedule>(ZoneHVAC_WaterToAirHeatPumpFields::AvailabilityScheduleName);
       OS_ASSERT(value);

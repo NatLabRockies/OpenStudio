@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~AvailabilityManagerDifferentialThermostat_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       // Temperature Difference On Limit accessors
       double temperatureDifferenceOnLimit() const;
       bool setTemperatureDifferenceOnLimit(double temperatureDifferenceOnLimit);

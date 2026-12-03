@@ -24,6 +24,8 @@ namespace epmodel {
       using WaterToWaterComponent_Impl::WaterToWaterComponent_Impl;
       virtual ~HeatExchangerFluidToFluid_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       unsigned supplyInletPort() const override;
       unsigned supplyOutletPort() const override;
       unsigned demandInletPort() const override;

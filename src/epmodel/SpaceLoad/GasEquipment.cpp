@@ -176,6 +176,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& GasEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Gas Equipment NaturalGas Rate",
+        "Gas Equipment NaturalGas Energy",
+        "Gas Equipment Radiant Heating Energy",
+        "Gas Equipment Convective Heating Energy",
+        "Gas Equipment Latent Gain Energy",
+        "Gas Equipment Lost Heat Energy",
+        "Gas Equipment Total Heating Energy",
+        "Gas Equipment Radiant Heating Rate",
+        "Gas Equipment Convective Heating Rate",
+        "Gas Equipment Latent Gain Rate",
+        "Gas Equipment Lost Heat Rate",
+        "Gas Equipment Total Heating Rate"
+
+        // Reported in ThermalZone
+        //"Zone Gas Equipment NaturalGas Rate",
+        //"Zone Gas Equipment NaturalGas Energy",
+        //"Zone Gas Equipment Radiant Heating Energy",
+        //"Zone Gas Equipment Radiant Heating Rate",
+        //"Zone Gas Equipment Convective Heating Energy",
+        //"Zone Gas Equipment Convective Heating Rate",
+        //"Zone Gas Equipment Latent Gain Energy",
+        //"Zone Gas Equipment Latent Gain Rate",
+        //"Zone Gas Equipment Lost Heat Energy",
+        //"Zone Gas Equipment Lost Heat Rate",
+        //"Zone Gas Equipment Total Heating Energy",
+        //"Zone Gas Equipment Total Heating Rate"
+      };
+      return result;
+    }
+
     std::string GasEquipment_Impl::designLevelCalculationMethod() const {
       const auto value = getString(openstudio::GasEquipmentFields::DesignLevelCalculationMethod, true);
       OS_ASSERT(value);

@@ -99,6 +99,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneAirMassFlowConservation_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Zone Infiltration Air Mass Flow Balance Status",
+                                                   "Zone Mass Balance Infiltration Air Mass Flow Rate"};
+      return result;
+    }
+
     std::string ZoneAirMassFlowConservation_Impl::adjustZoneMixingandReturnForAirMassFlowBalance() const {
       const auto value = getString(openstudio::ZoneAirMassFlowConservationFields::AdjustZoneMixingandReturnForAirMassFlowBalance, true);
       OS_ASSERT(value);

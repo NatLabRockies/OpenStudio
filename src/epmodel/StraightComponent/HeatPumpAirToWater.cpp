@@ -310,6 +310,68 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& HeatPumpAirToWater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Heat Pump Part Load Ratio in Heating Mode",
+        "Heat Pump Cycling Ratio in Heating Mode",
+        "Heat Pump Load Side Heat Transfer Rate in Heating Mode",
+        "Heat Pump Load Side Heat Transfer Energy in Heating Mode",
+        "Heat Pump Source Side Heat Transfer Rate in Heating Mode",
+        "Heat Pump Source Side Heat Transfer Energy in Heating Mode",
+        "Heat Pump Load Side Inlet Temperature in Heating Mode",
+        "Heat Pump Load Side Outlet Temperature in Heating Mode",
+        "Heat Pump Source Side Inlet Temperature in Heating Mode",
+        "Heat Pump Source Side Outlet Temperature in Heating Mode",
+        "Heat Pump Electricity Rate in Heating Mode",
+        "Heat Pump Electricity Energy in Heating Mode",
+        "Heat Pump Load Due To Defrost",
+        "Heat Pump Fractional Defrost Time",
+        "Heat Pump Defrost Electricity Rate",
+        "Heat Pump Defrost Electricity Energy",
+        "Heat Pump Load Side Mass Flow Rate in Heating Mode",
+        "Heat Pump Source Side Mass Flow Rate in Heating Mode",
+        "Heat Pump Total Heating Rate",
+        "Heat Pump Number Of Heating Unit On",
+        "Heat Pump Speed Level in Heating Mode",
+        "Heat Pump Speed Ratio in Heating Mode",
+        "Heat Pump Air Flow Rate in Heating Mode",
+        "Heat Pump Inlet Air Temperature in Heating Mode",
+        "Heat Pump Outlet Air Temperature in Heating Mode",
+        "Heat Pump Capacity Temperature Modifier in Heating Mode",
+        "Heat Pump EIR Temperature Modifier in Heating Mode",
+        "Heat Pump EIR PLR Modifier in Heating Mode",
+        "Heat Pump Crankcase Heater Electricity Rate",
+        "Heat Pump Crankcase Heater Electricity Energy",
+        "Heat Pump Heating COP",
+        "Heat Pump Part Load Ratio in Cooling Mode",
+        "Heat Pump Cycling Ratio in Cooling Mode",
+        "Heat Pump Load Side Heat Transfer Rate in Cooling Mode",
+        "Heat Pump Load Side Heat Transfer Energy in Cooling Mode",
+        "Heat Pump Source Side Heat Transfer Rate in Cooling Mode",
+        "Heat Pump Source Side Heat Transfer Energy in Cooling Mode",
+        "Heat Pump Load Side Inlet Temperature in Cooling Mode",
+        "Heat Pump Load Side Outlet Temperature in Cooling Mode",
+        "Heat Pump Source Side Inlet Temperature in Cooling Mode",
+        "Heat Pump Source Side Outlet Temperature in Cooling Mode",
+        "Heat Pump Electricity Rate in Cooling Mode",
+        "Heat Pump Electricity Energy in Cooling Mode",
+        "Heat Pump Load Side Mass Flow Rate in Cooling Mode",
+        "Heat Pump Source Side Mass Flow Rate in Cooling Mode",
+        "Heat Pump Total Cooling Rate",
+        "Heat Pump Number Of Cooling Unit On",
+        "Heat Pump Speed Level in Cooling Mode",
+        "Heat Pump Speed Ratio in Cooling Mode",
+        "Heat Pump Air Flow Rate in Cooling Mode",
+        "Heat Pump Inlet Air Temperature in Cooling Mode",
+        "Heat Pump Outlet Air Temperature in Cooling Mode",
+        "Heat Pump Capacity Temperature Modifier in Cooling Mode",
+        "Heat Pump EIR Temperature Modifier in Cooling Mode",
+        "Heat Pump EIR PLR Modifier in Cooling Mode",
+        "Heat Pump Cooling COP",
+      };
+      return result;
+    }
+
     unsigned HeatPumpAirToWater_Impl::inletPort() const {
       return openstudio::HeatPump_AirToWaterFields::AirInletNodeName;
     }

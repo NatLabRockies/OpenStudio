@@ -225,6 +225,40 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& BoilerSteam_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Boiler Heating Rate", "Boiler Heating Energy", "Boiler Steam Inlet Temperature", "Boiler Steam Outlet Temperature", "Boiler Mass Flow Rate",
+
+        // One of the following blocks will be applicable based on fuel type:
+        // TODO: DLM: the return type of this method needs to change to std::vector<std::string> in ModelObject
+        // until then, make this include all possible outputVariableNames for class regardless of fuelType
+        // std::string fuelType = this->fuelType(,
+        // if (fuelType == "Electricity") {
+        "Boiler Electricity Rate", "Boiler Electricity Energy",
+        // } else if (fuelType == "NaturalGas") {
+        "Boiler NaturalGas Rate", "Boiler NaturalGas Energy",
+        // } else if (fuelType == "Propane") {
+        "Boiler Propane Rate", "Boiler Propane Energy",
+        // } else if (fuelType == "FuelOilNo1") {
+        "Boiler FuelOilNo1 Rate", "Boiler FuelOilNo1 Energy",
+        // } else if (fuelType == "FuelOilNo2") {
+        "Boiler FuelOilNo2 Rate", "Boiler FuelOilNo2 Energy",
+        // } else if (fuelType == "Coal") {
+        "Boiler Coal Rate", "Boiler Coal Energy",
+        // } else if (fuelType == "Diesel") {
+        "Boiler Diesel Rate", "Boiler Diesel Energy",
+        // } else if (fuelType == "Gasoline") {
+        "Boiler Gasoline Rate", "Boiler Gasoline Energy",
+        // } else if (fuelType == "OtherFuel1") {
+        "Boiler OtherFuel1 Rate", "Boiler OtherFuel1 Energy",
+        // } else if (fuelType == "OtherFuel2") {
+        "Boiler OtherFuel2 Rate", "Boiler OtherFuel2 Energy"
+        // }
+
+      };
+      return result;
+    }
+
     unsigned BoilerSteam_Impl::inletPort() const {
       return openstudio::Boiler_SteamFields::WaterInletNodeName;
     }

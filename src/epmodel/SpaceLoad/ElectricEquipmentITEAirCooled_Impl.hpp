@@ -19,6 +19,8 @@ namespace epmodel {
       using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~ElectricEquipmentITEAirCooled_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string cPUEndUseSubcategory() const;
       bool isCPUEndUseSubcategoryDefaulted() const;
       bool setCPUEndUseSubcategory(const std::string& cPUEndUseSubcategory);

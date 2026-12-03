@@ -21,6 +21,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~RefrigerationGasCoolerAirCooled_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string gasCoolerFanSpeedControlType() const;
       bool isGasCoolerFanSpeedControlTypeDefaulted() const;
       bool setGasCoolerFanSpeedControlType(const std::string& gasCoolerFanSpeedControlType);

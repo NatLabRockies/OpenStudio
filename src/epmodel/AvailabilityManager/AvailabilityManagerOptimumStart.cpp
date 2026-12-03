@@ -132,6 +132,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AvailabilityManagerOptimumStart_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Availability Manager Optimum Start Control Status",
+                                                   "Availability Manager Optimum Start Time Before Occupancy"};
+      return result;
+    }
+
     std::string AvailabilityManagerOptimumStart_Impl::controlType() const {
       const auto value = getString(openstudio::AvailabilityManager_OptimumStartFields::ControlType, true);
       OS_ASSERT(value);

@@ -247,6 +247,21 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilWaterHeatingDesuperheater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{// TODO: scraped from I/O ref, but should double check here... (gut feeling (c) JM)
+                                                   "Water Heater Part Load Ratio",
+                                                   "Water Heater Heating Rate",
+                                                   "Water Heater Heating Energy",
+                                                   "Water Heater Pump Electricity Rate",
+                                                   "Water Heater Pump Electricity Energy",
+                                                   "Water Heater Heat Reclaim Efficiency Modifier Multiplier",
+                                                   "Water Heater On Cycle Parasitic Electricity Rate",
+                                                   "Water Heater On Cycle Parasitic Electricity Energy",
+                                                   "Water Heater Off Cycle Parasitic Electricity Rate",
+                                                   "Water Heater Off Cycle Parasitic Electricity Energy"};
+      return result;
+    }
+
     unsigned CoilWaterHeatingDesuperheater_Impl::inletPort() const {
       return openstudio::Coil_WaterHeating_DesuperheaterFields::WaterInletNodeName;
     }

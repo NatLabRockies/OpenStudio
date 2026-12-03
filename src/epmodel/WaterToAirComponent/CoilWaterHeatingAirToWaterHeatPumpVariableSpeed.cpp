@@ -254,6 +254,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilWaterHeatingAirToWaterHeatPumpVariableSpeed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Cooling Coil Electricity Energy",
+        "Cooling Coil Sensible Cooling Energy",
+        "Cooling Coil Latent Cooling Energy",
+        "Cooling Coil Water Side Heat Transfer Energy",
+        "Cooling Coil Cooling Energy",
+        "Cooling Coil Water Heating Electricity Rate",
+        "Cooling Coil Total Cooling Rate",
+        "Cooling Coil Sensible Cooling Rate",
+        "Cooling Coil Latent Cooling Rate",
+        "Cooling Coil Total Water Heating Rate",
+        "Cooling Coil Part Load Ratio",
+        "Cooling Coil Runtime Fraction",
+        "Cooling Coil Air Mass Flow Rate",
+        "Cooling Coil Air Inlet Temperature",
+        "Cooling Coil Air Inlet Humidity Ratio",
+        "Cooling Coil Air Outlet Temperature",
+        "Cooling Coil Air Outlet Humidity Ratio",
+        "Cooling Coil Water Mass Flow Rate",
+        "Cooling Coil Water Inlet Temperature",
+        "Cooling Coil Water Outlet Temperature",
+        "Cooling Coil Crankcase Heater Electricity Rate",
+        "Cooling Coil Crankcase Heater Electricity Energy",
+        "Cooling Coil Upper Speed Level",
+        "Cooling Coil Neighboring Speed Levels Ratio",
+        "Cooling Coil Water Heating Pump Electricity Rate",
+        "Cooling Coil Water Heating Pump Electricity Energy",
+      };
+      return result;
+    }
+
     namespace {
 
       using Fields = openstudio::Coil_WaterHeating_AirToWaterHeatPump_VariableSpeedFields;

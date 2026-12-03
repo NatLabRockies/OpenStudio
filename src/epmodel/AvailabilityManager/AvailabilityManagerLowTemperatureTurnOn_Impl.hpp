@@ -21,6 +21,8 @@ namespace epmodel {
       using AvailabilityManager_Impl::AvailabilityManager_Impl;
       virtual ~AvailabilityManagerLowTemperatureTurnOn_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<openstudio::epmodel::Node> sensorNode() const;
       bool setSensorNode(const openstudio::epmodel::Node& node);
       void resetSensorNode();

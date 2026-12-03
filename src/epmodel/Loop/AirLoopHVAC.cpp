@@ -421,6 +421,13 @@ namespace epmodel {
 namespace openstudio {
 namespace epmodel {
   namespace detail {
+
+    const std::vector<std::string>& AirLoopHVAC_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Air System Simulation Cycle On Off Status", "HVAC System Solver Iteration Count",
+                                                   "Air System Solver Iteration Count",         "Air System Simulation Maximum Iteration Count",
+                                                   "Air System Simulation Iteration Count",     "Air System Component Model Simulation Calls"};
+      return result;
+    }
     namespace {
       boost::optional<ZoneHVACAirDistributionUnit> airDistributionUnitForZoneEquipment(const ModelObject& equipment) {
         if (auto airDistributionUnit = equipment.optionalCast<ZoneHVACAirDistributionUnit>()) {

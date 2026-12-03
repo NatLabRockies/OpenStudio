@@ -21,6 +21,8 @@ namespace epmodel {
       using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~People_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string clothingInsulationCalculationMethod() const;
       bool setClothingInsulationCalculationMethod(const std::string& clothingInsulationCalculationMethod);
       std::vector<std::string> clothingInsulationCalculationMethodValues() const;

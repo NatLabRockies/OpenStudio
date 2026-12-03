@@ -66,6 +66,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ExteriorWaterEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Exterior WaterEquipment Electric Power", "Exterior WaterEquipment Electric Energy"};
+      return result;
+    }
+
     double ExteriorWaterEquipment_Impl::multiplier() const {
       if (const auto value = getDouble(openstudio::Exterior_WaterEquipmentFields::DesignLevel, true)) {
         return *value;

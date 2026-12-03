@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~RefrigerationCondenserCascade_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double ratedCondensingTemperature() const;
       bool setRatedCondensingTemperature(double ratedCondensingTemperature);
 

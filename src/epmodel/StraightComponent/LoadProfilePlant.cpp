@@ -181,6 +181,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& LoadProfilePlant_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Plant Load Profile Mass Flow Rate", "Plant Load Profile Heat Transfer Rate",
+                                                   "Plant Load Profile Heat Transfer Energy", "Plant Load Profile Heating Energy",
+                                                   "Plant Load Profile Cooling Energy"};
+      return result;
+    }
+
     unsigned LoadProfilePlant_Impl::inletPort() const {
       return LoadProfile_PlantFields::InletNodeName;
     }

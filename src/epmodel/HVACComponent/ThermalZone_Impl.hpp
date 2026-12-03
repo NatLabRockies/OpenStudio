@@ -38,6 +38,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ThermalZone_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       // Schema Alignment Notes:
       // - Field Mapping: Mirrors the EnergyPlus `ZoneHVAC:EquipmentConnections` object that tracks a zone's inlet/return nodes and linked equipment list.
       // - ForwardTranslator Evidence: `ForwardTranslateThermalZone::translateThermalZone` emits the same connections object so this helper keeps the

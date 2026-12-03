@@ -24,6 +24,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~RefrigerationSecondarySystem_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string circulatingFluidName() const;
       bool setCirculatingFluidName(const std::string& circulatingFluidName);
 

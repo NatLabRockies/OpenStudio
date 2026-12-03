@@ -112,6 +112,31 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& WaterUseConnections_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Water Use Connections Hot Water Mass Flow Rate",
+                                                   "Water Use Connections Cold Water Mass Flow Rate",
+                                                   "Water Use Connections Total Mass Flow Rate",
+                                                   "Water Use Connections Drain Water Mass Flow Rate",
+                                                   "Water Use Connections Heat Recovery Mass Flow Rate",
+                                                   "Water Use Connections Hot Water Volume Flow Rate",
+                                                   "Water Use Connections Cold Water Volume Flow Rate",
+                                                   "Water Use Connections Total Volume Flow Rate",
+                                                   "Water Use Connections Hot Water Volume",
+                                                   "Water Use Connections Cold Water Volume",
+                                                   "Water Use Connections Total Volume",
+                                                   "Water Use Connections Hot Water Temperature",
+                                                   "Water Use Connections Cold Water Temperature",
+                                                   "Water Use Connections Drain Water Temperature",
+                                                   "Water Use Connections Return Water Temperature",
+                                                   "Water Use Connections Waste Water Temperature",
+                                                   "Water Use Connections Heat Recovery Water Temperature",
+                                                   "Water Use Connections Heat Recovery Effectiveness",
+                                                   "Water Use Connections Heat Recovery Rate",
+                                                   "Water Use Connections Heat Recovery Energy",
+                                                   "Water Use Connections Plant Hot Water Energy"};
+      return result;
+    }
+
     boost::optional<Schedule> WaterUseConnections_Impl::hotWaterSupplyTemperatureSchedule() const {
       return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::WaterUse_ConnectionsFields::HotWaterSupplyTemperatureScheduleName);
     }

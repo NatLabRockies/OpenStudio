@@ -26,6 +26,8 @@ namespace epmodel {
       HeatExchangerAirToAirSensibleAndLatent_Impl(const HeatExchangerAirToAirSensibleAndLatent_Impl& other, Model_Impl* model, bool keepHandle);
       virtual ~HeatExchangerAirToAirSensibleAndLatent_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       Schedule availabilitySchedule() const;
       bool setAvailabilitySchedule(Schedule& schedule);
 

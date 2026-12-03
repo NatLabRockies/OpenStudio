@@ -254,6 +254,26 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilSystemIntegratedHeatPumpAirSource_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Integrated Heat Pump Air Loop Mass Flow Rate",
+                                                   "Integrated Heat Pump Condenser Water Mass Flow Rate",
+                                                   "Integrated Heat Pump Air Total Cooling Rate",
+                                                   "Integrated Heat Pump Air Heating Rate",
+                                                   "Integrated Heat Pump Water Heating Rate",
+                                                   "Integrated Heat Pump Electricity Rate",
+                                                   "Integrated Heat Pump Air Latent Cooling Rate",
+                                                   "Integrated Heat Pump Source Heat Transfer Rate",
+                                                   "Integrated Heat Pump COP",
+                                                   "Integrated Heat Pump Electricity Energy",
+                                                   "Integrated Heat Pump Air Total Cooling Energy",
+                                                   "Integrated Heat Pump Air Heating Energy",
+                                                   "Integrated Heat Pump Water Heating Energy",
+                                                   "Integrated Heat Pump Air Latent Cooling Energy",
+                                                   "Integrated Heat Pump Source Heat Transfer Energy"};
+
+      return result;
+    }
+
     unsigned CoilSystemIntegratedHeatPumpAirSource_Impl::inletPort() const {
       // EnergyPlus CoilSystem:IntegratedHeatPump:AirSource has no direct inlet/outlet node fields.
       return 0;

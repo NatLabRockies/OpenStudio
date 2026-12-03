@@ -18,6 +18,8 @@ namespace epmodel {
       using Schedule_Impl::Schedule_Impl;
       virtual ~ScheduleConstant_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double value() const;
       bool setValue(double value);
 

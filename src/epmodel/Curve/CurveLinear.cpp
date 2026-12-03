@@ -137,6 +137,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CurveLinear_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Performance Curve Output Value", "Performance Curve Input Variable 1 Value"};
+      return result;
+    }
+
     double CurveLinear_Impl::coefficient1Constant() const {
       const auto value = getDouble(openstudio::Curve_LinearFields::Coefficient1Constant, true);
       OS_ASSERT(value);

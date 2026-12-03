@@ -24,6 +24,8 @@ namespace epmodel {
       using StraightComponent_Impl::StraightComponent_Impl;
       virtual ~FanVariableVolume_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       unsigned inletPort() const override;
       unsigned outletPort() const override;
       bool addToNode(Node& node) override;

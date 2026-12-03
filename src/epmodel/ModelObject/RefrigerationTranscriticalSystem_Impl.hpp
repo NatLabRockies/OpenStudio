@@ -23,6 +23,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~RefrigerationTranscriticalSystem_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double receiverPressure() const;
       bool isReceiverPressureDefaulted() const;
       bool setReceiverPressure(double receiverPressure);

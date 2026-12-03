@@ -29,6 +29,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACBaseboardRadiantConvectiveWater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Baseboard Total Heating Rate",        "Baseboard Convective Heating Rate",
+                                                   "Baseboard Radiant Heating Rate",      "Baseboard Total Heating Energy",
+                                                   "Baseboard Convective Heating Energy", "Baseboard Radiant Heating Energy"};
+      return result;
+    }
+
     // These companion coils are transient views over parent-owned storage, so they
     // still need a stable model-level identity while the parent exists. We key that
     // identity off the parent handle instead of the parent display name so a rename

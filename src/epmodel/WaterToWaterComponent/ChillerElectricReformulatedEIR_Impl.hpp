@@ -26,6 +26,8 @@ namespace epmodel {
       using WaterToWaterComponent_Impl::WaterToWaterComponent_Impl;
       virtual ~ChillerElectricReformulatedEIR_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       bool addToNode(Node& node) override;
       bool addToTertiaryNode(Node& node) override;
       bool removeFromSecondaryPlantLoop() override;

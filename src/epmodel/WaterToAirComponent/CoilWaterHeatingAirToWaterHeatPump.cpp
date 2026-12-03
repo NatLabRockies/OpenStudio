@@ -452,6 +452,27 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilWaterHeatingAirToWaterHeatPump_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // As of EnergyPlus version 8.4.0 this object maps to Coil:WaterHeating:AirToWaterHeatPump:Pumped in idf format.
+        // TODO: Make sure this is right (it's Cooling, I expected Heating...)
+        // Taken from the I/O for v 8.7
+        "Cooling Coil Total Cooling Rate",
+        "Cooling Coil Total Cooling Energy",
+        "Cooling Coil Sensible Cooling Rate",
+        "Cooling Coil Sensible Cooling Energy",
+        "Cooling Coil Latent Cooling Rate",
+        "Cooling Coil Latent Cooling Energy",
+        "Cooling Coil Runtime Fraction",
+        "DX Cooling Coil Crankcase Heater Electricity Rate",
+        "Cooling Coil Crankcase Heater Electricity Energy",
+        "Cooling Coil Total Water Heating Rate",
+        "Cooling Coil Total Water Heating Energy",
+        "Cooling Coil Water Heating Electricity Rate",
+        "Cooling Coil Water Heating Electricity Energy"};
+      return result;
+    }
+
     Schedule CoilWaterHeatingAirToWaterHeatPump_Impl::availabilitySchedule() const {
       auto schedule = getObject<ModelObject>().getModelObjectTarget<Schedule>(
         openstudio::Coil_WaterHeating_AirToWaterHeatPump_PumpedFields::AvailabilityScheduleName);

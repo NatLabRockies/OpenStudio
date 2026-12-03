@@ -13,6 +13,16 @@
 namespace openstudio {
 namespace epmodel {
 
+  namespace detail {
+
+    const std::vector<std::string>& SurfacePropertyGroundSurfaces_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Surfaces Property Ground Surfaces Average Temperature",
+                                                   "Surfaces Property Ground Surfaces Average Reflectance"};
+      return result;
+    }
+
+  }  // namespace detail
+
   SurfacePropertyGroundSurfaces::SurfacePropertyGroundSurfaces(const Model& model)
     : ModelObject(SurfacePropertyGroundSurfaces::iddObjectType(), model) {}
 

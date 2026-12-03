@@ -160,6 +160,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& SteamEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Steam Equipment District Heating Rate",
+        "Steam Equipment District Heating Energy",
+        "Steam Equipment Radiant Heating Energy",
+        "Steam Equipment Radiant Heating Rate",
+        "Steam Equipment Convective Heating Energy",
+        "Steam Equipment Convective Heating Rate",
+        "Steam Equipment Latent Gain Energy",
+        "Steam Equipment Latent Gain Rate",
+        "Steam Equipment Lost Heat Energy",
+        "Steam Equipment Lost Heat Rate",
+        "Steam Equipment Total Heating Energy",
+        "Steam Equipment Total Heating Rate"
+
+        // Reported in ThermalZone
+        //"Zone Steam Equipment District Heating Rate",
+        //"Zone Steam Equipment District Heating Energy",
+        //"Zone Steam Equipment Radiant Heating Energy",
+        //"Zone Steam Equipment Radiant Heating Rate",
+        //"Zone Steam Equipment Convective Heating Energy",
+        //"Zone Steam Equipment Convective Heating Rate",
+        //"Zone Steam Equipment Latent Gain Energy",
+        //"Zone Steam Equipment Latent Gain Rate",
+        //"Zone Steam Equipment Lost Heat Energy",
+        //"Zone Steam Equipment Lost Heat Rate",
+        //"Zone Steam Equipment Total Heating Energy",
+        //"Zone Steam Equipment Total Heating Rate"
+      };
+      return result;
+    }
+
     std::string SteamEquipment_Impl::designLevelCalculationMethod() const {
       const auto value = getString(openstudio::SteamEquipmentFields::DesignLevelCalculationMethod, true);
       OS_ASSERT(value);

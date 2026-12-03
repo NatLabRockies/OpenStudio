@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~SurfacePropertyOtherSideConditionsModel_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string typeOfModeling() const;
       bool isTypeOfModelingDefaulted() const;
 

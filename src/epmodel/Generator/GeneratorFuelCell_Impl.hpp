@@ -18,6 +18,8 @@ namespace epmodel {
      public:
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~GeneratorFuelCell_Impl() override = default;
+
+      const std::vector<std::string>& outputVariableNames() const override;
     };
 
   }  // namespace detail

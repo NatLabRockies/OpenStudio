@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~OutputEnvironmentalImpactFactors_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string reportingFrequency() const;
 
       bool setReportingFrequency(const std::string& reportingFrequency);

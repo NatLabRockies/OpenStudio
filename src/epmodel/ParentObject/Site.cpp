@@ -138,6 +138,21 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& Site_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Site Outdoor Air Drybulb Temperature",
+                                                   "Site Outdoor Air Wetbulb Temperature",
+                                                   "Site Direct Solar Radiation Rate per Area",
+                                                   "Site Diffuse Solar Radiation Rate per Area",
+                                                   "Site Exterior Beam Normal Illuminance",
+                                                   "Site Exterior Horizontal Beam Illuminance",
+                                                   "Site Exterior Horizontal Sky Illuminance",
+                                                   "Site Beam Solar Radiation Luminous Efficacy",
+                                                   "Site Sky Diffuse Solar Radiation Luminous Efficacy",
+                                                   "Site Daylighting Model Sky Clearness",
+                                                   "Site Daylighting Model Sky Brightness"};
+      return result;
+    }
+
     namespace {
 
       boost::optional<openstudio::epmodel::Building> optionalBuildingForSite(const openstudio::epmodel::Model& model) {

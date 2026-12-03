@@ -16,6 +16,21 @@
 namespace openstudio {
 namespace epmodel {
 
+  namespace detail {
+
+    const std::vector<std::string>& RefrigerationSubcoolerLiquidSuction_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{// TODO: implement checks
+                                                   // FOR SUBCOOLERS ON SYSTEMS SERVING CASES AND/OR WALKINS:
+                                                   "Refrigeration System Liquid Suction Subcooler Heat Transfer Rate",
+                                                   "Refrigeration System Liquid Suction Subcooler Heat Transfer Energy",
+                                                   // FOR SUBCOOLERS ON SYSTEMS SERVING AIR CHILLERS:
+                                                   "Refrigeration Air Chiller System Liquid Suction Subcooler Heat Transfer Rate",
+                                                   "Refrigeration Air Chiller System Liquid Suction Subcooler Heat Transfer Energy"};
+      return result;
+    }
+
+  }  // namespace detail
+
   namespace {
     std::shared_ptr<detail::RefrigerationSubcoolerLiquidSuction_Impl> makeLiquidSuctionImpl(const Model& model) {
       auto modelImpl = model.getImpl<detail::Model_Impl>();

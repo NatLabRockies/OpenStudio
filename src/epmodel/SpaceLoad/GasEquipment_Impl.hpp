@@ -21,6 +21,8 @@ namespace epmodel {
       using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~GasEquipment_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string designLevelCalculationMethod() const;
       bool isDesignLevelCalculationMethodDefaulted() const;
       bool setDesignLevelCalculationMethod(const std::string& designLevelCalculationMethod);

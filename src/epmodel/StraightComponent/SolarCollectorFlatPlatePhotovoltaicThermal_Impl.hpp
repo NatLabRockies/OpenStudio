@@ -19,6 +19,8 @@ namespace epmodel {
       using StraightComponent_Impl::StraightComponent_Impl;
       virtual ~SolarCollectorFlatPlatePhotovoltaicThermal_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       // Schema Alignment Notes:
       // - API: The model counterpart abstracts inlet/outlet node naming, while E+ has air and water node field pairs.
       // - Field Mapping: inletPort/outletPort select the air or water node pair based on ThermalWorkingFluidType, and addToNode updates that field

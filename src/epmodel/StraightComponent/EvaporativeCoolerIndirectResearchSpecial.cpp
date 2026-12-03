@@ -290,6 +290,25 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& EvaporativeCoolerIndirectResearchSpecial_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Evaporative Cooler Total Stage Effectiveness",
+        "Evaporative Cooler Part Load Ratio",
+        "Evaporative Cooler Dewpoint Bound Status",
+        "Evaporative Cooler Operating Mode Satus",
+        "Evaporative Cooler Electricity Energy",
+        "Evaporative Cooler Electricity Rate"
+
+        // Doc doesn't specify, but 95% sure this is only
+        // If Supply Water Storage Tank Name is specified:
+        // TODO: if storage tank gets implemented
+        //"Evaporative Cooler Storage Tank Water Volume",
+        //"Evaporative Cooler Starved Water Volume",
+        //"Evaporative Cooler Starved Mains Water Volume"
+      };
+      return result;
+    }
+
     EvaporativeCoolerIndirectResearchSpecial_Impl::EvaporativeCoolerIndirectResearchSpecial_Impl(const IdfObject& idfObject, Model_Impl* model,
                                                                                                  bool keepHandle)
       : StraightComponent_Impl(idfObject, model, keepHandle) {

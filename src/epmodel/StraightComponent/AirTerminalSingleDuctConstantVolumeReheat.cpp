@@ -371,6 +371,17 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AirTerminalSingleDuctConstantVolumeReheat_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // These apply to all AirTerminals
+        "Zone Air Terminal Sensible Heating Energy", "Zone Air Terminal Sensible Heating Rate", "Zone Air Terminal Sensible Cooling Energy",
+        "Zone Air Terminal Sensible Cooling Rate"
+
+        // No specific output for this terminal
+      };
+      return result;
+    }
+
     boost::optional<ZoneHVACAirDistributionUnit> AirTerminalSingleDuctConstantVolumeReheat_Impl::zoneHVACAirDistributionUnit() const {
       auto terminal = getObject<openstudio::epmodel::ModelObject>();
       for (const auto& source : terminal.getSources(openstudio::IddObjectType::ZoneHVAC_AirDistributionUnit)) {

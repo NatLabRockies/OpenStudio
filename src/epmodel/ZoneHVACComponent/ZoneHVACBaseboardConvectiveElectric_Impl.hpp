@@ -21,6 +21,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~ZoneHVACBaseboardConvectiveElectric_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       void doCanonicalize(LoadContext& context) override;
 
       Schedule availabilitySchedule() const;

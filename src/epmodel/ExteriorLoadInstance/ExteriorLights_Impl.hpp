@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ExteriorLights_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string controlOption() const;
       bool isControlOptionDefaulted() const;
       bool setControlOption(const std::string& controlOption);

@@ -510,6 +510,33 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationCase_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Refrigeration Case Evaporator Total Cooling Rate", "Refrigeration Case Evaporator Total Cooling Energy",
+        "Refrigeration Case Evaporator Sensible Cooling Rate", "Refrigeration Case Evaporator Sensible Cooling Energy",
+        "Refrigeration Case Evaporator Latent Cooling Rate", "Refrigeration Case Evaporator Latent Cooling Energy",
+        "Refrigeration Case Zone Sensible Cooling Rate", "Refrigeration Case Zone Sensible Cooling Energy",
+        "Refrigeration Case Zone Sensible Heating Rate", "Refrigeration Case Zone Sensible Heating Energy", "Refrigeration Case Zone Latent Rate",
+        "Refrigeration Case Zone Latent Energy", "Refrigeration Case Return Air Sensible Cooling Rate",
+        "Refrigeration Case Return Air Sensible Cooling Energy", "Refrigeration Case Return Air Sensible Heating Rate",
+        "Refrigeration Case Return Air Sensible Heating Energy", "Refrigeration Case Return Air Latent Rate",
+        "Refrigeration Case Return Air Latent Energy", "Refrigeration Case Evaporator Fan Electricity Rate",
+        "Refrigeration Case Evaporator Fan Electricity Energy", "Refrigeration Case Lighting Electricity Rate",
+        "Refrigeration Case Lighting Electricity Energy", "Refrigeration Case Latent Credit Curve Value",
+
+        // TODO: implement tests
+
+        // If case defrost type is Electric, Hot-Gas, or Hot-Brine with Temperature Termination
+        "Refrigeration Case Defrost Energy Correction Curve Value",
+        // If anti-sweat heater control type is not equal to None:
+        "Refrigeration Case Anti Sweat Electricity Rate", "Refrigeration Case Anti Sweat Electricity Energy",
+        // If case defrost type is Electric or Electric with Temperature Termination:
+        "Refrigeration Case Defrost Electricity Rate", "Refrigeration Case Defrost Electricity Energy"
+
+      };
+      return result;
+    }
+
     boost::optional<Schedule> RefrigerationCase_Impl::availabilitySchedule() const {
       return getObject<ModelObject>().getModelObjectTarget<Schedule>(Refrigeration_CaseFields::AvailabilityScheduleName);
     }

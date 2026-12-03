@@ -27,6 +27,8 @@ namespace epmodel {
       using HVACComponent_Impl::HVACComponent_Impl;
       virtual ~AirConditionerVariableRefrigerantFlowFluidTemperatureControlHR_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<IdfObject> remove() override;
 
       Schedule availabilitySchedule() const;

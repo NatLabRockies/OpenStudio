@@ -20,6 +20,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~RefrigerationCondenserAirCooled_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double ratedSubcoolingTemperatureDifference() const;
       bool isRatedSubcoolingTemperatureDifferenceDefaulted() const;
       bool setRatedSubcoolingTemperatureDifference(double ratedSubcoolingTemperatureDifference);

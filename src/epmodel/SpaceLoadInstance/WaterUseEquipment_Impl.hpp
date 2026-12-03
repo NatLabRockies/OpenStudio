@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~WaterUseEquipment_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string endUseSubcategory() const;
       bool isEndUseSubcategoryDefaulted() const;
       bool setEndUseSubcategory(const std::string& endUseSubcategory);

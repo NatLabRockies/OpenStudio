@@ -142,6 +142,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CurveRectangularHyperbola1_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Performance Curve Output Value", "Performance Curve Input Variable 1 Value"};
+      return result;
+    }
+
     double CurveRectangularHyperbola1_Impl::coefficient1C1() const {
       const auto value = getDouble(openstudio::Curve_RectangularHyperbola1Fields::Coefficient1C1, true);
       OS_ASSERT(value);

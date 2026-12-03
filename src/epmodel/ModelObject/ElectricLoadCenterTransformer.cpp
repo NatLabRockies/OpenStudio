@@ -279,6 +279,24 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ElectricLoadCenterTransformer_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Transformer Efficiency",
+                                                   "Transformer Input Electricity Rate",
+                                                   "Transformer Input Electricity Energy",
+                                                   "Transformer Output Electricity Rate",
+                                                   "Transformer Output Electricity Energy",
+                                                   "Transformer No Load Loss Rate",
+                                                   "Transformer No Load Loss Energy",
+                                                   "Transformer Load Loss Rate",
+                                                   "Transformer Load Loss Energy",
+                                                   "Transformer Thermal Loss Rate",
+                                                   "Transformer Thermal Loss Energy",
+                                                   "Transformer Distribution Electricity Loss Energy",
+                                                   "Transformer Cogeneration Electricity Loss Energy",
+                                                   "Transformer Conversion Electricity Loss Energy"};
+      return result;
+    }
+
     std::string ElectricLoadCenterTransformer_Impl::transformerUsage() const {
       const auto value = getString(openstudio::ElectricLoadCenter_TransformerFields::TransformerUsage, true);
       OS_ASSERT(value);

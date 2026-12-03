@@ -23,6 +23,8 @@ namespace epmodel {
       using AvailabilityManager_Impl::AvailabilityManager_Impl;
       virtual ~AvailabilityManagerNightCycle_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<std::string> controlTypeValues() const;
       std::vector<std::string> cyclingRunTimeControlTypeValues() const;
 

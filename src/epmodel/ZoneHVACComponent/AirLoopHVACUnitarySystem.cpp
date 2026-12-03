@@ -787,6 +787,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AirLoopHVACUnitarySystem_Impl::outputVariableNames() const {
+      // TODO: make this non static, and do implement the test cases below
+      static const std::vector<std::string> result{
+        "Unitary System Fan Part Load Ratio", "Unitary System Compressor Part Load Ratio", "Unitary System Total Cooling Rate",
+        "Unitary System Total Heating Rate", "Unitary System Sensible Cooling Rate", "Unitary System Sensible Heating Rate",
+        "Unitary System Latent Cooling Rate", "Unitary System Latent Heating Rate", "Unitary System Ancillary Electricity Rate",
+
+        // Load based and SingleZoneVAV control outputs
+        "Unitary System Predicted Sensible Load to Setpoint Heat Transfer Rate",
+        "Unitary System Predicted Moisture Load to Setpoint Heat Transfer Rate",
+
+        // Two speed coil outputs
+        "Unitary System Cycling Ratio", "Unitary System Compressor Speed Ratio",
+
+        // Multi speed coil outputs
+        "Unitary System DX Coil Cycling Ratio", "Unitary System DX Coil Speed Ratio", "Unitary System DX Coil Speed Level",
+        "Unitary System Electricity Rate", "Unitary System Electricity Energy", "Unitary System Cooling Ancillary Electricity Energy",
+        "Unitary System Heating Ancillary Electricity Energy",
+
+        // Multi speed coil outputs(If heat recovery is specified)
+        "Unitary System Heat Recovery Rate", "Unitary System Heat Recovery Inlet Temperature", "Unitary System Heat Recovery Outlet Temperature",
+        "Unitary System Heat Recovery Fluid Mass Flow Rate", "Unitary System Heat Recovery Energy",
+
+        // Variable speed coils
+        "Unitary System Requested Sensible Cooling Rate", "Unitary System Requested Latent Cooling Rate",
+
+        // Water to air heat pump outputs
+        "Unitary System Requested Sensible Cooling Rate", "Unitary System Requested Latent Cooling Rate", "Unitary System Requested Heating Rate",
+        "Unitary System Water Coil Cycling Ratio", "Unitary System Water Coil Speed Ratio", "Unitary System Water Coil Speed Level"};
+      return result;
+    }
+
     unsigned AirLoopHVACUnitarySystem_Impl::inletPort() const {
       return openstudio::AirLoopHVAC_UnitarySystemFields::AirInletNodeName;
     }

@@ -28,6 +28,8 @@ namespace epmodel {
       using WaterToAirComponent_Impl::WaterToAirComponent_Impl;
       virtual ~CoilWaterHeatingAirToWaterHeatPumpVariableSpeed_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       unsigned airInletPort() const override;
       unsigned airOutletPort() const override;
       unsigned waterInletPort() const override;

@@ -126,6 +126,14 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ElectricLoadCenterStorageSimple_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Electric Storage Simple Charge State", "Electric Storage Charge Power",
+                                                   "Electric Storage Charge Energy",       "Electric Storage Production Decrement Energy",
+                                                   "Electric Storage Discharge Power",     "Electric Storage Discharge Energy",
+                                                   "Electric Storage Thermal Loss Rate",   "Electric Storage Thermal Loss Energy"};
+      return result;
+    }
+
     double ElectricLoadCenterStorageSimple_Impl::radiativeFractionforZoneHeatGains() const {
       if (const auto value = getDouble(openstudio::ElectricLoadCenter_Storage_SimpleFields::RadiativeFractionforZoneHeatGains, true)) {
         return *value;

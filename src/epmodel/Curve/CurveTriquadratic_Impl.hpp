@@ -21,6 +21,8 @@ namespace epmodel {
       using Curve_Impl::Curve_Impl;
       virtual ~CurveTriquadratic_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<double> coefficient1Constant() const;
       bool setCoefficient1Constant(boost::optional<double> coefficient1Constant);
       void resetCoefficient1Constant();

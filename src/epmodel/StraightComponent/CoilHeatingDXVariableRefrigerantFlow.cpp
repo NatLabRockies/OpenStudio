@@ -140,6 +140,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingDXVariableRefrigerantFlow_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Total Heating Rate", "Heating Coil Total Heating Energy",
+                                                   "Heating Coil Runtime Fraction"};
+      return result;
+    }
+
     unsigned CoilHeatingDXVariableRefrigerantFlow_Impl::inletPort() const {
       return openstudio::Coil_Heating_DX_VariableRefrigerantFlowFields::CoilAirInletNode;
     }

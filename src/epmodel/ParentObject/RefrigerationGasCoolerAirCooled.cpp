@@ -19,6 +19,18 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationGasCoolerAirCooled_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Refrigeration Transcritical System Gas Cooler Heat Transfer Rate",
+                                                   "Refrigeration Transcritical System Gas Cooler Heat Transfer Energy",
+                                                   "Refrigeration Transcritical System Gas Cooler Fan Electricity Rate",
+                                                   "Refrigeration Transcritical System Gas Cooler Fan Electricity Energy",
+                                                   "Refrigeration Transcritical System Gas Cooler Outlet Temperature",
+                                                   "Refrigeration Transcritical System Gas Cooler Outlet Pressure",
+                                                   "Refrigeration Transcritical System Gas Cooler Defrost Recovered Heat Transfer Rate",
+                                                   "Refrigeration Transcritical System Gas Cooler Defrost Recovered Heat Transfer Energy"};
+      return result;
+    }
+
     std::string RefrigerationGasCoolerAirCooled_Impl::gasCoolerFanSpeedControlType() const {
       boost::optional<std::string> value = getString(Refrigeration_GasCooler_AirCooledFields::GasCoolerFanSpeedControlType, true);
       OS_ASSERT(value);

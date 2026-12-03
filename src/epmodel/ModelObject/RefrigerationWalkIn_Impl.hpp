@@ -23,6 +23,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~RefrigerationWalkIn_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double ratedCoilCoolingCapacity() const;
       bool setRatedCoilCoolingCapacity(double ratedCoilCoolingCapacity);
 

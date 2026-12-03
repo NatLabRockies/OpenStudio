@@ -61,6 +61,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AvailabilityManagerNightVentilation_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Availability Manager Night Ventilation Control Status"};
+      return result;
+    }
+
     // ventilationTemperatureDifference
     double AvailabilityManagerNightVentilation_Impl::ventilationTemperatureDifference() const {
       const auto value = getDouble(openstudio::AvailabilityManager_NightVentilationFields::VentilationTemperatureDifference, true);

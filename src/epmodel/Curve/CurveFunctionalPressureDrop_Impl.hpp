@@ -19,6 +19,8 @@ namespace epmodel {
       using Curve_Impl::Curve_Impl;
       virtual ~CurveFunctionalPressureDrop_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double diameter() const;
       bool setDiameter(double diameter);
 

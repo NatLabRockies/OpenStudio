@@ -22,6 +22,8 @@ namespace epmodel {
      public:
       using StraightComponent_Impl::StraightComponent_Impl;
       virtual ~RefrigerationCondenserWaterCooled_Impl() override = default;
+
+      const std::vector<std::string>& outputVariableNames() const override;
       RefrigerationCondenserWaterCooled_Impl(const RefrigerationCondenserWaterCooled_Impl&) = delete;
       RefrigerationCondenserWaterCooled_Impl(RefrigerationCondenserWaterCooled_Impl&&) = delete;
       RefrigerationCondenserWaterCooled_Impl& operator=(const RefrigerationCondenserWaterCooled_Impl&) = delete;

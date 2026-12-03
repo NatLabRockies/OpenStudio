@@ -528,6 +528,17 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACFourPipeFanCoil_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Fan Coil Heating Rate",          "Fan Coil Heating Energy",
+                                                   "Fan Coil Total Cooling Rate",    "Fan Coil Total Cooling Energy",
+                                                   "Fan Coil Sensible Cooling Rate", "Fan Coil Sensible Cooling Energy",
+                                                   "Fan Coil Fan Electricity Rate",  "Fan Coil Fan Electricity Energy",
+                                                   "Fan Coil Runtime Fraction",      "Fan Coil Fan Speed Level",
+                                                   "Fan Coil Part Load Ratio",       "Fan Coil Availability Status",
+                                                   "Fan Coil Part Load Ratio",       "Fan Coil Speed Ratio"};
+      return result;
+    }
+
     std::vector<ModelObject> ZoneHVACFourPipeFanCoil_Impl::children() const {
       std::vector<ModelObject> result;
       if (auto fan = getObject<ModelObject>().getModelObjectTarget<HVACComponent>(ZoneHVAC_FourPipeFanCoilFields::SupplyAirFanName)) {

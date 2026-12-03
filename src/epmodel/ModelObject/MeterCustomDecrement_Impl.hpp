@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~MeterCustomDecrement_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<std::string> fuelTypeValues() const;
 
       boost::optional<std::string> fuelType() const;

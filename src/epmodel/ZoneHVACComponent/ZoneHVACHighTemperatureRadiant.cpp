@@ -75,6 +75,13 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACHighTemperatureRadiant_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Zone Radiant HVAC Heating Rate",     "Zone Radiant HVAC Heating Energy",
+                                                   "Zone Radiant HVAC NaturalGas Rate",  "Zone Radiant HVAC NaturalGas Energy",
+                                                   "Zone Radiant HVAC Electricity Rate", "Zone Radiant HVAC Electricity Energy"};
+      return result;
+    }
+
     boost::optional<Schedule> ZoneHVACHighTemperatureRadiant_Impl::availabilitySchedule() const {
       return getObject<ModelObject>().getModelObjectTarget<Schedule>(ZoneHVAC_HighTemperatureRadiantFields::AvailabilityScheduleName);
     }

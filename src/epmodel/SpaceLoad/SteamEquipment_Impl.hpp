@@ -21,6 +21,8 @@ namespace epmodel {
       using SpaceLoad_Impl::SpaceLoad_Impl;
       virtual ~SteamEquipment_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<std::string> designLevelCalculationMethodValues() const;
 
       std::string designLevelCalculationMethod() const;

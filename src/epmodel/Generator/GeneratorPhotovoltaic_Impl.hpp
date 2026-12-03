@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~GeneratorPhotovoltaic_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string heatTransferIntegrationMode() const;
       bool isHeatTransferIntegrationModeDefaulted() const;
       bool setHeatTransferIntegrationMode(const std::string& heatTransferIntegrationMode);

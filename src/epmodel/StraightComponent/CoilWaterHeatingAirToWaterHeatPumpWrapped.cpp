@@ -294,6 +294,25 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilWaterHeatingAirToWaterHeatPumpWrapped_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{// TODO: make sure this is right (cooling, not heating)
+                                                   // Taken directly from the I/O for E+ 8.7
+                                                   "Cooling Coil Total Cooling Rate",
+                                                   "Cooling Coil Total Cooling Energy",
+                                                   "Cooling Coil Sensible Cooling Rate",
+                                                   "Cooling Coil Sensible Cooling Energy",
+                                                   "Cooling Coil Latent Cooling Rate",
+                                                   "Cooling Coil Latent Cooling Energy",
+                                                   "Cooling Coil Runtime Fraction",
+                                                   "DX Cooling Coil Crankcase Heater Electricity Rate",
+                                                   "Cooling Coil Crankcase Heater Electricity Energy",
+                                                   "Cooling Coil Total Water Heating Rate",
+                                                   "Cooling Coil Total Water Heating Energy",
+                                                   "Cooling Coil Water Heating Electricity Rate",
+                                                   "Cooling Coil Water Heating Electricity Energy"};
+      return result;
+    }
+
     unsigned CoilWaterHeatingAirToWaterHeatPumpWrapped_Impl::inletPort() const {
       return openstudio::Coil_WaterHeating_AirToWaterHeatPump_WrappedFields::EvaporatorAirInletNodeName;
     }

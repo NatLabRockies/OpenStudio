@@ -36,6 +36,16 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACEnergyRecoveryVentilator_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone Ventilator Electricity Rate",        "Zone Ventilator Electricity Energy",      "Zone Ventilator Total Cooling Rate",
+        "Zone Ventilator Total Cooling Energy",    "Zone Ventilator Total Heating Rate",      "Zone Ventilator Total Heating Energy",
+        "Zone Ventilator Sensible Cooling Rate",   "Zone Ventilator Sensible Cooling Energy", "Zone Ventilator Sensible Heating Rate",
+        "Zone Ventilator Sensible Heating Energy", "Zone Ventilator Latent Cooling Rate",     "Zone Ventilator Latent Cooling Energy",
+        "Zone Ventilator Latent Heating Rate",     "Zone Ventilator Latent Heating Energy",   "Zone Ventilator Supply Fan Availability Status"};
+      return result;
+    }
+
     namespace {
 
       // This family owns a paired supply and exhaust path: outdoor air through

@@ -763,6 +763,255 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ThermalZone_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+
+        /*
+       * Zone Thermal Output
+       */
+
+        // Outdoor
+        "Zone Outdoor Air Drybulb Temperature", "Zone Outdoor Air Wetbulb Temperature", "Zone Outdoor Air Wind Speed",
+
+        // Internal
+        "Zone Total Internal Radiant Heating Energy", "Zone Total Internal Radiant Heating Rate",
+        "Zone Total Internal Visible Radiation Heating Energy", "Zone Total Internal Visible Radiation Heating Rate",
+        "Zone Total Internal Convective Heating Energy", "Zone Total Internal Convective Heating Rate", "Zone Total Internal Latent Gain Energy",
+        "Zone Total Internal Latent Gain Rate", "Zone Total Internal Total Heating Energy", "Zone Total Internal Total Heating Rate",
+
+        // Temperatures and RH
+        "Zone Mean Air Temperature",  // Zone level
+        "Zone Air Temperature",       // HVAC level
+        "Zone Mean Air Dewpoint Temperature", "Zone Mean Radiant Temperature", "Zone Standard Mean Radiant Temperature", "Zone Operative Temperature",
+        "Zone Air Humidity Ratio", "Zone Air Relative Humidity",
+
+        // Heat Balance
+        "Zone Air Heat Balance Internal Convective Heat Gain Rate", "Zone Air Heat Balance Surface Convection Rate",
+        "Zone Air Heat Balance Interzone Air Transfer Rate", "Zone Air Heat Balance Outdoor Air Transfer Rate",
+        "Zone Air Heat Balance System Air Transfer Rate", "Zone Air Heat Balance System Convective Heat Gain Rate",
+        "Zone Air Heat Balance Air Energy Storage Rate", "Zone Air Heat Balance Deviation Rate",
+
+        // Air System
+        "Zone Air System Sensible Heating Energy", "Zone Air System Sensible Cooling Energy", "Zone Air System Sensible Heating Rate",
+        "Zone Air System Sensible Cooling Rate",
+
+        /*
+       * Zone Outputs from LOADS: Equipment, People, Lights
+       */
+
+        // TODO:: All of this section should be dynamic (if no ElectricEquipment, don't propose the output...)
+
+        // Electric Equipment
+        "Zone Electric Equipment Electricity Rate", "Zone Electric Equipment Electricity Energy", "Zone Electric Equipment Radiant Heating Energy",
+        "Zone Electric Equipment Radiant Heating Rate", "Zone Electric Equipment Convective Heating Energy",
+        "Zone Electric Equipment Convective Heating Rate", "Zone Electric Equipment Latent Gain Energy", "Zone Electric Equipment Latent Gain Rate",
+        "Zone Electric Equipment Lost Heat Energy", "Zone Electric Equipment Lost Heat Rate", "Zone Electric Equipment Total Heating Energy",
+        "Zone Electric Equipment Total Heating Rate",
+
+        // Gas Equipment
+        "Zone Gas Equipment NaturalGas Rate", "Zone Gas Equipment NaturalGas Energy", "Zone Gas Equipment Radiant Heating Energy",
+        "Zone Gas Equipment Radiant Heating Rate", "Zone Gas Equipment Convective Heating Energy", "Zone Gas Equipment Convective Heating Rate",
+        "Zone Gas Equipment Latent Gain Energy", "Zone Gas Equipment Latent Gain Rate", "Zone Gas Equipment Lost Heat Energy",
+        "Zone Gas Equipment Lost Heat Rate", "Zone Gas Equipment Total Heating Energy", "Zone Gas Equipment Total Heating Rate",
+
+        // HotWater Equipment
+        "Zone Hot Water Equipment District Heating Rate", "Zone Hot Water Equipment District Heating Energy",
+        "Zone Hot Water Equipment Radiant Heating Energy", "Zone Hot Water Equipment Radiant Heating Rate",
+        "Zone Hot Water Equipment Convective Heating Energy", "Zone Hot Water Equipment Convective Heating Rate",
+        "Zone Hot Water Equipment Latent Gain Energy", "Zone Hot Water Equipment Latent Gain Rate", "Zone Hot Water Equipment Lost Heat Energy",
+        "Zone Hot Water Equipment Lost Heat Rate", "Zone Hot Water Equipment Total Heating Energy", "Zone Hot Water Equipment Total Heating Rate",
+
+        // IT Equipment
+        "Zone ITE Adjusted Return Air Temperature ", "Zone ITE CPU Electricity Rate ", "Zone ITE Fan Electricity Rate ",
+        "Zone ITE UPS Electricity Rate ", "Zone ITE CPU Electricity Rate at Design Inlet Conditions ",
+        "Zone ITE Fan Electricity Rate at Design Inlet Conditions ", "Zone ITE UPS Heat Gain to Zone Rate ", "Zone ITE Total Heat Gain to Zone Rate ",
+        "Zone ITE CPU Electricity Energy ", "Zone ITE Fan Electricity Energy ", "Zone ITE UPS Electricity Energy ",
+        "Zone ITE CPU Electricity Energy at Design Inlet Conditions ", "Zone ITE Fan Electricity Energy at Design Inlet Conditions ",
+        "Zone ITE UPS Heat Gain to Zone Energy ", "Zone ITE Total Heat Gain to Zone Energy ", "Zone ITE Standard Density Air Volume Flow Rate ",
+        "Zone ITE Air Mass Flow Rate ", "Zone ITE Average Supply Heat Index ", "Zone ITE Any Air Inlet Operating Range Exceeded Time ",
+        "Zone ITE Any Air Inlet Dry-Bulb Temperature Above Operating Range Time ",
+        "Zone ITE Any Air Inlet Dry-Bulb Temperature Below Operating Range Time ",
+        "Zone ITE Any Air Inlet Dewpoint Temperature Above Operating Range Time ",
+        "Zone ITE Any Air Inlet Dewpoint Temperature Below Operating Range Time ",
+        "Zone ITE Any Air Inlet Relative Humidity Above Operating Range Time ",
+        "Zone ITE Any Air Inlet Relative Humidity Below Operating Range Time ",
+
+        // Lights
+        // TODO: if zone.spaces.select{|s| s.lights.size > 0}.size > 0
+        "Zone Lights Electricity Rate", "Zone Lights Radiant Heating Energy", "Zone Lights Radiant Heating Rate",
+        "Zone Lights Visible Radiation Heating Energy", "Zone Lights Visible Radiation Heating Rate", "Zone Lights Convective Heating Energy",
+        "Zone Lights Convective Heating Rate", "Zone Lights Return Air Heating Energy", "Zone Lights Return Air Heating Rate",
+        "Zone Lights Total Heating Energy", "Zone Lights Total Heating Rate", "Zone Lights Electricity Energy",
+
+        // OtherEquipment
+        "Zone Other Equipment Radiant Heating Energy", "Zone Other Equipment Radiant Heating Rate", "Zone Other Equipment Convective Heating Energy",
+        "Zone Other Equipment Convective Heating Rate", "Zone Other Equipment Latent Gain Energy", "Zone Other Equipment Latent Gain Rate",
+        "Zone Other Equipment Lost Heat Energy", "Zone Other Equipment Lost Heat Rate", "Zone Other Equipment Total Heating Energy",
+        "Zone Other Equipment Total Heating Rate",
+
+        // People
+        "Zone People Occupant Count", "Zone People Radiant Heating Energy", "Zone People Radiant Heating Rate",
+        "Zone People Convective Heating Energy", "Zone People Convective Heating Rate", "Zone People Sensible Heating Energy",
+        "Zone People Sensible Heating Rate", "Zone People Latent Gain Energy", "Zone People Latent Gain Rate", "Zone People Total Heating Energy",
+        "Zone People Total Heating Rate",
+
+        // TODO: check if has thermal comfort enabled
+        // Ruby pseudo code...
+        //zone.spaces.each do |s|
+        //next if s.people.size == 0
+        //s.people.each do |p|
+        //pd = p.peopleDefinition
+        //next if pd.numThermalComfortModelTypes == 0
+        //for i in (0..pd.numThermalComfortModelTypes-1)
+        //t = pd.getThermalComfortModelType(i)
+        //if t in ["Fanger", "Pierce", "KSU", "AdaptiveASH55", "AdaptiveCEN15251"]
+        //puts t
+        //end
+        //end
+        //end
+        //end
+        // JM: Not sure which model outputs these, maybe all
+        "Zone Thermal Comfort Mean Radiant Temperature", "Zone Thermal Comfort Operative Temperature",
+        "Zone Thermal Comfort Clothing Surface Temperature",
+        // if Fanger
+        "Zone Thermal Comfort Fanger Model PMV", "Zone Thermal Comfort Fanger Model PPD",
+        // if Pierce
+        "Zone Thermal Comfort Pierce Model Effective Temperature PMV", "Zone Thermal Comfort Pierce Model Standard Effective Temperature PMV",
+        "Zone Thermal Comfort Pierce Model Discomfort Index", "Zone Thermal Comfort Pierce Model Thermal Sensation Index",
+        // if KSU
+        "Zone Thermal Comfort KSU Model Thermal Sensation Index",
+        // if AdaptiveASH55
+        "Zone Thermal Comfort ASHRAE 55 Adaptive Model 80% Acceptability Status",
+        "Zone Thermal Comfort ASHRAE 55 Adaptive Model 90% Acceptability Status",
+        "Zone Thermal Comfort ASHRAE 55 Adaptive Model Running Average Outdoor Air Temperature",
+        "Zone Thermal Comfort ASHRAE 55 Adaptive Model Temperature",
+        // if AdaptiveCEN15251
+        "Zone Thermal Comfort CEN 15251 Adaptive Model Category I Status", "Zone Thermal Comfort CEN 15251 Adaptive Model Category II Status",
+        "Zone Thermal Comfort CEN 15251 Adaptive Model Category III Status",
+        "Zone Thermal Comfort CEN 15251 Adaptive Model Running Average Outdoor Air Temperature",
+        "Zone Thermal Comfort CEN 15251 Adaptive Model Temperature",
+
+        // Steam Equipment
+        "Zone Steam Equipment District Heating Rate", "Zone Steam Equipment District Heating Energy", "Zone Steam Equipment Radiant Heating Energy",
+        "Zone Steam Equipment Radiant Heating Rate", "Zone Steam Equipment Convective Heating Energy", "Zone Steam Equipment Convective Heating Rate",
+        "Zone Steam Equipment Latent Gain Energy", "Zone Steam Equipment Latent Gain Rate", "Zone Steam Equipment Lost Heat Energy",
+        "Zone Steam Equipment Lost Heat Rate", "Zone Steam Equipment Total Heating Energy", "Zone Steam Equipment Total Heating Rate",
+
+        /*
+       * Zone Outputs from Daylighting Controls
+       */
+
+        "Daylighting Lighting Power Multiplier",
+
+        // DLM: this is a static list so no dynamic
+        //if (primaryDaylightingControl()){
+        "Daylighting Reference Point 1 Illuminance", "Daylighting Reference Point 1 Glare Index",
+        "Daylighting Reference Point 1 Glare Index Setpoint Exceeded Time",
+        "Daylighting Reference Point 1 Daylight Illuminance Setpoint Exceeded Time",
+        //}
+
+        //if (secondaryDaylightingControl()){
+        "Daylighting Reference Point 2 Illuminance", "Daylighting Reference Point 2 Glare Index",
+        "Daylighting Reference Point 2 Glare Index Setpoint Exceeded Time",
+        "Daylighting Reference Point 2 Daylight Illuminance Setpoint Exceeded Time",
+        //}
+
+        /*
+       * Zone Outputs from Surfaces
+       */
+
+        // Opaque
+        // Output variables applicable to opaque heat transfer surfaces (FLOOR, WALL, ROOF, DOOR).
+        // if Output:Diagnostics is used
+        //"Zone Opaque Surface Inside Face Conduction",
+        //"Zone Opaque Surface Inside Faces Total Conduction Heat Gain Rate",
+        //"Zone Opaque Surface Inside Faces Total Conduction Heat Loss Rate",
+        //"Zone Opaque Surface Inside Faces Total Conduction Heat Gain Energy",
+        //"Zone Opaque Surface Inside Faces Total Conduction Heat Loss Energy",
+        //"Zone Opaque Surface Outside Face Conduction",
+        //"Zone Opaque Surface Outside Face Conduction Gain",
+        //"Zone Opaque Surface Outside Face Conduction Loss",
+
+        // Window
+        "Zone Windows Total Transmitted Solar Radiation Rate", "Zone Windows Total Transmitted Solar Radiation Energy",
+
+        "Zone Windows Total Heat Gain Rate", "Zone Windows Total Heat Gain Energy", "Zone Windows Total Heat Loss Rate",
+        "Zone Windows Total Heat Loss Energy",
+
+        "Zone Exterior Windows Total Transmitted Beam Solar Radiation Rate", "Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy",
+        "Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Rate",
+        "Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Energy",
+
+        "Zone Interior Windows Total Transmitted Beam Solar Radiation Rate", "Zone Interior Windows Total Transmitted Beam Solar Radiation Energy",
+        "Zone Interior Windows Total Transmitted Diffuse Solar Radiation Rate",
+        "Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy",
+
+        /*
+       * Zone Outputs from other
+       */
+
+        // Infiltration
+        // If infiltration is used
+        "Zone Infiltration Sensible Heat Loss Energy", "Zone Infiltration Sensible Heat Gain Energy", "Zone Infiltration Latent Heat Loss Energy",
+        "Zone Infiltration Latent Heat Gain Energy", "Zone Infiltration Total Heat Loss Energy", "Zone Infiltration Total Heat Gain Energy",
+        "Zone Infiltration Current Density Volume Flow Rate", "Zone Infiltration Standard Density Volume Flow Rate",
+        "Zone Infiltration Current Density Volume", "Zone Infiltration Standard Density Volume", "Zone Infiltration Mass",
+        "Zone Infiltration Mass Flow Rate", "Zone Infiltration Current Density Air Change Rate", "Zone Infiltration Outdoor Density Volume Flow Rate",
+        "Zone Infiltration Standard Density Air Change Rate", "Zone Infiltration Outdoor Density Air Change Rate",
+
+        // ZoneVentilation:DesignFlowRate
+        "Zone Ventilation Sensible Heat Loss Energy", "Zone Ventilation Sensible Heat Gain Energy", "Zone Ventilation Latent Heat Loss Energy",
+        "Zone Ventilation Latent Heat Gain Energy", "Zone Ventilation Total Heat Loss Energy", "Zone Ventilation Total Heat Gain Energy",
+        "Zone Ventilation Current Density Volume Flow Rate", "Zone Ventilation Standard Density Volume Flow Rate",
+        "Zone Ventilation Current Density Volume", "Zone Ventilation Standard Density Volume", "Zone Ventilation Mass",
+        "Zone Ventilation Mass Flow Rate", "Zone Ventilation Current Density Air Change Rate", "Zone Ventilation Fan Electricity Energy",
+        "Zone Ventilation Air Inlet Temperature", "Zone Ventilation Outdoor Density Volume Flow Rate",
+        "Zone Ventilation Standard Density Air Change Rate", "Zone Ventilation Outdoor Density Air Change Rate",
+
+        "Zone Predicted Sensible Load to Setpoint Heat Transfer Rate", "Zone Predicted Sensible Load to Heating Setpoint Heat Transfer Rate",
+        "Zone Predicted Sensible Load to Cooling Setpoint Heat Transfer Rate", "Zone Predicted Moisture Load Moisture Transfer Rate",
+        "Zone Predicted Moisture Load to Humidifying Setpoint Moisture Transfer Rate",
+        "Zone Predicted Moisture Load to Dehumidifying Setpoint Moisture Transfer Rate",
+
+        "Zone Thermostat Control Type", "Zone Thermostat Heating Setpoint Temperature", "Zone Thermostat Cooling Setpoint Temperature",
+
+        "Zone Mechanical Ventilation No Load Heat Removal Energy", "Zone Mechanical Ventilation Cooling Load Increase Energy",
+        "Zone Mechanical Ventilation Cooling Load Increase Energy Due to Overheating Energy",
+        "Zone Mechanical Ventilation Cooling Load Decrease Energy", "Zone Mechanical Ventilation No Load Heat Addition Energy",
+        "Zone Mechanical Ventilation No Load Heat Removal Energy", "Zone Mechanical Ventilation Cooling Load Increase Energy",
+        "Zone Mechanical Ventilation Cooling Load Increase Energy Due to Overheating Energy",
+        "Zone Mechanical Ventilation Cooling Load Decrease Energy", "Zone Mechanical Ventilation No Load Heat Addition Energy",
+        "Zone Mechanical Ventilation Heating Load Increase Energy",
+        "Zone Mechanical Ventilation Heating Load Increase Energy Due to Overcooling Energy",
+        "Zone Mechanical Ventilation Heating Load Decrease Energy", "Zone Mechanical Ventilation Mass Flow Rate", "Zone Mechanical Ventilation Mass",
+        "Zone Mechanical Ventilation Standard Density Volume Flow Rate", "Zone Mechanical Ventilation Standard Density Volume",
+        "Zone Mechanical Ventilation Current Density Volume Flow Rate", "Zone Mechanical Ventilation Current Density Volume",
+        "Zone Mechanical Ventilation Air Changes per Hour",
+
+        // ZoneContaminantAirBalance
+        // The following output variables are available when Carbon Dioxide Concentration = Yes.
+        "Zone Air CO2 Internal Gain Volume Flow Rate", "Zone Air CO2 Concentration",
+        // The following output variable is available when Generic Contaminant Concentration = Yes.
+        "Zone Generic Air Contaminant Generation Volume Flow Rate", "Zone Air Generic Air Contaminant Concentration",
+
+        // Refrigeration:AirChiller
+        // TODO: implement test to see if AirChiller.
+        "Refrigeration Zone Air Chiller Sensible Cooling Rate", "Refrigeration Zone Air Chiller Sensible Cooling Energy",
+        "Refrigeration Zone Air Chiller Heating Rate", "Refrigeration Zone Air Chiller Heating Energy",
+        "Refrigeration Zone Air Chiller Latent Cooling Rate", "Refrigeration Zone Air Chiller Latent Cooling Energy",
+        "Refrigeration Zone Air Chiller Total Cooling Rate", "Refrigeration Zone Air Chiller Total Cooling Energy",
+        "Refrigeration Zone Air Chiller Water Removed Mass Flow Rate",
+
+        // RefrigerationWalkin
+        // TODO: test
+        "Refrigeration Walk In Zone Sensible Cooling Rate", "Refrigeration Walk In Zone Sensible Cooling Energy",
+        "Refrigeration Walk In Zone Sensible Heating Rate", "Refrigeration Walk In Zone Sensible Heating Energy",
+        "Refrigeration Walk In Zone Latent Rate", "Refrigeration Walk In Zone Latent Energy"
+
+      };
+      return result;
+    }
+
     namespace {
 
       // TODO: Numerous anonymous helper functions are "sus"

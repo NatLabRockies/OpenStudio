@@ -202,6 +202,14 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ElectricLoadCenterDistribution_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Electric Load Center Requested Electricity Rate",
+                                                   "Electric Load Center Produced Electricity Rate",
+                                                   "Electric Load Center Produced Electricity Energy", "Electric Load Center Produced Thermal Rate",
+                                                   "Electric Load Center Produced Thermal Energy"};
+      return result;
+    }
+
     // Schema Alignment Notes:
     // - This implementation intentionally omits ElectricLoadCenter:Generators extensible-group field accessors.
     // - Forward translation maps generator-list fields through Generator objects attached to ElectricLoadCenterDistribution.

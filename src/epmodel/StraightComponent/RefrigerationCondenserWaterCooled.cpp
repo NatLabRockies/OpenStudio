@@ -238,6 +238,27 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationCondenserWaterCooled_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // TODO: Implement checks
+        // FOR CONDENSERS COOLING SYSTEMS SERVING CASES AND/OR WALKINS:
+        "Refrigeration System Condenser Heat Transfer Rate", "Refrigeration System Condenser Heat Transfer Energy",
+        "Refrigeration System Condenser Total Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Heat Recovered for Non-Refrigeration Purposes Energy",
+        "Refrigeration System Condenser Defrost Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Defrost Recovered Heat Transfer Energy", "Refrigeration System Condenser Water Mass Flow Rate",
+        // FOR CONDENSERS COOLING SYSTEMS SERVING AIR CHILLERS:
+        "Refrigeration Air Chiller System Condenser Heat Transfer Rate", "Refrigeration Air Chiller System Condenser Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Total Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Fluid Mass Flow Rate"};
+      return result;
+    }
+
     unsigned RefrigerationCondenserWaterCooled_Impl::inletPort() const {
       return Refrigeration_Condenser_WaterCooledFields::WaterInletNodeName;
     }

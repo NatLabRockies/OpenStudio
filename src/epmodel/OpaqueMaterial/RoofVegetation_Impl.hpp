@@ -22,6 +22,8 @@ namespace epmodel {
       using OpaqueMaterial_Impl::OpaqueMaterial_Impl;
       virtual ~RoofVegetation_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double heightofPlants() const;
       bool isHeightofPlantsDefaulted() const;
       bool setHeightofPlants(double heightofPlants);

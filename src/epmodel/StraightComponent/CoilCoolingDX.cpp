@@ -156,6 +156,23 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilCoolingDX_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Cooling Coil Total Cooling Rate",
+                                                   "Cooling Coil Total Cooling Energy",
+                                                   "Cooling Coil Sensible Cooling Rate",
+                                                   "Cooling Coil Sensible Cooling Energy",
+                                                   "Cooling Coil Latent Cooling Rate",
+                                                   "Cooling Coil Latent Cooling Energy",
+                                                   "Cooling Coil Electricity Rate",
+                                                   "Cooling Coil Electricity Energy",
+                                                   "Cooling Coil Runtime Fraction",
+                                                   "SubcoolReheat Cooling Coil Operation Mode",
+                                                   "SubcoolReheat Cooling Coil Operation Mode Ratio",
+                                                   "SubcoolReheat Cooling Coil Recovered Heat Energy Rate",
+                                                   "SubcoolReheat Cooling Coil Recovered Heat Energy"};
+      return result;
+    }
+
     unsigned CoilCoolingDX_Impl::inletPort() const {
       return openstudio::Coil_Cooling_DXFields::EvaporatorInletNodeName;
     }

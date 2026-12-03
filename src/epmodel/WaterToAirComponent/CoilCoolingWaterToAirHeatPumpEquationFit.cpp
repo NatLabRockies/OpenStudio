@@ -529,6 +529,28 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilCoolingWaterToAirHeatPumpEquationFit_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Cooling Coil Electricity Rate",
+                                                   "Cooling Coil Total Cooling Rate",
+                                                   "Cooling Coil Sensible Cooling Rate",
+                                                   "Cooling Coil Source Side Heat Transfer Rate",
+                                                   "Cooling Coil Part Load Ratio",
+                                                   "Cooling Coil Air Mass Flow Rate",
+                                                   "Cooling Coil Air Inlet Temperature",
+                                                   "Cooling Coil Air Inlet Humidity Ratio",
+                                                   "Cooling Coil Air Outlet Temperature",
+                                                   "Cooling Coil Air Outlet Humidity Ratio",
+                                                   "Cooling Coil Source Side Mass Flow Rate",
+                                                   "Cooling Coil Source Side Inlet Temperature",
+                                                   "Cooling Coil Source Side Outlet Temperature",
+                                                   "Cooling Coil Electricity Energy",
+                                                   "Cooling Coil Total Cooling Energy",
+                                                   "Cooling Coil Sensible Cooling Energy",
+                                                   "Cooling Coil Latent Cooling Energy",
+                                                   "Cooling Coil Source Side Heat Transfer Energy"};
+      return result;
+    }
+
     unsigned CoilCoolingWaterToAirHeatPumpEquationFit_Impl::airInletPort() const {
       return openstudio::Coil_Cooling_WaterToAirHeatPump_EquationFitFields::AirInletNodeName;
     }

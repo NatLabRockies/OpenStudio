@@ -25,6 +25,8 @@ namespace epmodel {
       using Curve_Impl::Curve_Impl;
       virtual ~TableLookup_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string normalizationMethod() const;
       bool setNormalizationMethod(const std::string& normalizationMethod);
 

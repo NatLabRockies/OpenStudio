@@ -159,6 +159,19 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilCoolingDXVariableRefrigerantFlow_Impl::outputVariableNames() const {
+      // static for now, need to change if storage tank is implemented
+      static const std::vector<std::string> result{
+        "Cooling Coil Total Cooling Rate",      "Cooling Coil Total Cooling Energy", "Cooling Coil Sensible Cooling Rate",
+        "Cooling Coil Sensible Cooling Energy", "Cooling Coil Latent Cooling Rate",  "Cooling Coil Latent Cooling Energy",
+        "Cooling Coil Runtime Fraction"
+        // Storage tank isn't implemented
+        // "Cooling Coil Condensate Volume Flow Rate",
+        // "Cooling Coil Condensate Volume"
+      };
+      return result;
+    }
+
     Schedule CoilCoolingDXVariableRefrigerantFlow_Impl::availabilitySchedule() const {
       auto value =
         getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::Coil_Cooling_DX_VariableRefrigerantFlowFields::AvailabilityScheduleName);

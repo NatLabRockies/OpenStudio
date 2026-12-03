@@ -273,6 +273,15 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACUnitVentilator_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone Unit Ventilator Heating Rate",         "Zone Unit Ventilator Heating Energy",         "Zone Unit Ventilator Total Cooling Rate",
+        "Zone Unit Ventilator Total Cooling Energy", "Zone Unit Ventilator Sensible Cooling Rate",  "Zone Unit Ventilator Sensible Cooling Energy",
+        "Zone Unit Ventilator Fan Electricity Rate", "Zone Unit Ventilator Fan Electricity Energy", "Zone Unit Ventilator Fan Availability Status",
+        "Zone Unit Ventilator Fan Part Load Ratio"};
+      return result;
+    }
+
     std::vector<ModelObject> ZoneHVACUnitVentilator_Impl::children() const {
       std::vector<ModelObject> result;
       if (auto supplyFan = getObject<ModelObject>().getModelObjectTarget<ModelObject>(ZoneHVAC_UnitVentilatorFields::SupplyAirFanName)) {

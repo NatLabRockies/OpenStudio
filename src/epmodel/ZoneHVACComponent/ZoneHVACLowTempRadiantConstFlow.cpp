@@ -49,6 +49,28 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACLowTempRadiantConstFlow_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Zone Radiant HVAC Heating Rate",
+                                                   "Zone Radiant HVAC Heating Energy",
+                                                   "Zone Radiant HVAC Cooling Rate",
+                                                   "Zone Radiant HVAC Cooling Energy",
+                                                   "Zone Radiant HVAC Mass Flow Rate",
+                                                   "Zone Radiant HVAC Injection Mass Flow Rate",
+                                                   "Zone Radiant HVAC Recirculation Mass Flow Rate",
+                                                   "Zone Radiant HVAC Inlet Temperature",
+                                                   "Zone Radiant HVAC Outlet Temperature",
+                                                   "Zone Radiant HVAC Pump Inlet Temperature",
+                                                   "Zone Radiant HVAC Pump Electricity Rate",
+                                                   "Zone Radiant HVAC Pump Electricity Energy",
+                                                   "Zone Radiant HVAC Pump Mass Flow Rate",
+                                                   "Zone Radiant HVAC Pump Fluid Heat Gain Rate",
+                                                   "Zone Radiant HVAC Pump Fluid Heat Gain Energy",
+                                                   "Zone Radiant HVAC Moisture Condensation Time",
+                                                   "Zone Radiant HVAC Cooling Fluid Heat Transfer Energy",
+                                                   "Zone Radiant HVAC Heating Fluid Heat Transfer Energy"};
+      return result;
+    }
+
     constexpr const char* kDefaultFluidtoRadiantSurfaceHeatTransferModel = "ConvectionOnly";
     constexpr const char* kDefaultTemperatureControlType = "MeanAirTemperature";
     constexpr double kDefaultHydronicTubingInsideDiameter = 0.013;

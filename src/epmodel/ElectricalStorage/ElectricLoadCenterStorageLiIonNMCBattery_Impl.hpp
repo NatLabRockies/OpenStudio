@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ElectricLoadCenterStorageLiIonNMCBattery_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double radiativeFraction() const;
       bool setRadiativeFraction(double radiativeFraction);
 

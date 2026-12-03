@@ -190,6 +190,53 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingGas_Impl::outputVariableNames() const {
+      // TODO: static until return of ModelObject is changed
+      static const std::vector<std::string> result{
+        // Common variables
+        "Heating Coil Air Heating Energy", "Heating Coil Air Heating Rate",
+
+        // This is the parasitic electric load associated with the coil operation, such as an inducer fan
+        "Heating Coil Electricity Energy", "Heating Coil Electricity Rate",
+
+        "Heating Coil Runtime Fraction",
+
+        // As of E+ 8;6, this maps to Coil:Heating:Fuel
+        // Fuel type specific
+        // TODO: DLM: the return type of this method needs to change to std::vector<std::string> in ModelObject
+        // until then, make this include all possible outputVariableNames for class regardless of fuelType
+        // std::string fuelType = this->fuelType();
+        // => ["NaturalGas", "Propane", "Diesel", "Gasoline", "Coal", "FuelOilNo1", "FuelOilNo2", "OtherFuel1", "OtherFuel2"]
+        //         "Heating Coil <Fuel Type> Energy",
+        // if (fuelType == "NaturalGas") {
+        "Heating Coil NaturalGas Energy", "Heating Coil NaturalGas Rate", "Heating Coil Ancillary NaturalGas Energy",
+        "Heating Coil Ancillary NaturalGas Rate",
+        // } else if (fuelType == "Propane") {
+        "Heating Coil Propane Energy", "Heating Coil Propane Rate", "Heating Coil Ancillary Propane Energy", "Heating Coil Ancillary Propane Rate",
+        // } else if (fuelType == "FuelOilNo1") {
+        "Heating Coil FuelOilNo1 Energy", "Heating Coil FuelOilNo1 Rate", "Heating Coil Ancillary FuelOilNo1 Energy",
+        "Heating Coil Ancillary FuelOilNo1 Rate",
+        // } else if (fuelType == "FuelOilNo2") {
+        "Heating Coil FuelOilNo2 Energy", "Heating Coil FuelOilNo2 Rate", "Heating Coil Ancillary FuelOilNo2 Energy",
+        "Heating Coil Ancillary FuelOilNo2 Rate",
+        // } else if (fuelType == "Diesel") {
+        "Heating Coil Diesel Energy", "Heating Coil Diesel Rate", "Heating Coil Ancillary Diesel Energy", "Heating Coil Ancillary Diesel Rate",
+        // } else if (fuelType == "Gasoline") {
+        "Heating Coil Gasoline Energy", "Heating Coil Gasoline Rate", "Heating Coil Ancillary Gasoline Energy",
+        "Heating Coil Ancillary Gasoline Rate",
+        // } else if (fuelType == "Coal") {
+        "Heating Coil Coal Energy", "Heating Coil Coal Rate", "Heating Coil Ancillary Coal Energy", "Heating Coil Ancillary Coal Rate",
+        // } else if (fuelType == "OtherFuel1") {
+        "Heating Coil OtherFuel1 Energy", "Heating Coil OtherFuel1 Rate", "Heating Coil Ancillary OtherFuel1 Energy",
+        "Heating Coil Ancillary OtherFuel1 Rate",
+        // } else if (fuelType == "OtherFuel2") {
+        "Heating Coil OtherFuel2 Energy", "Heating Coil OtherFuel2 Rate", "Heating Coil Ancillary OtherFuel2 Energy",
+        "Heating Coil Ancillary OtherFuel2 Rate"
+        // }
+      };
+      return result;
+    }
+
     unsigned CoilHeatingGas_Impl::inletPort() const {
       return openstudio::Coil_Heating_FuelFields::AirInletNodeName;
     }

@@ -18,6 +18,8 @@ namespace epmodel {
      public:
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~SurfacePropertyGroundSurfaces_Impl() override = default;
+
+      const std::vector<std::string>& outputVariableNames() const override;
     };
 
   }  // namespace detail

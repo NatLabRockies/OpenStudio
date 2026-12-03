@@ -98,6 +98,14 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& PlantComponentTemperatureSource_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Plant Temperature Source Component Mass Flow Rate",     "Plant Temperature Source Component Inlet Temperature",
+        "Plant Temperature Source Component Outlet Temperature", "Plant Temperature Source Component Source Temperature",
+        "Plant Temperature Source Component Heat Transfer Rate", "Plant Temperature Source Component Heat Transfer Energy"};
+      return result;
+    }
+
     unsigned PlantComponentTemperatureSource_Impl::inletPort() const {
       return openstudio::PlantComponent_TemperatureSourceFields::InletNode;
     }

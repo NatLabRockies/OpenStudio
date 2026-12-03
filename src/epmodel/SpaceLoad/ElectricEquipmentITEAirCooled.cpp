@@ -88,6 +88,75 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ElectricEquipmentITEAirCooled_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // IT Equipment
+        "ITE CPU Electricity Rate ",
+        "ITE Fan Electricity Rate ",
+        "ITE UPS Electricity Rate ",
+        "ITE CPU Electricity Rate at Design Inlet Conditions ",
+        "ITE Fan Electricity Rate at Design Inlet Conditions ",
+        "ITE UPS Heat Gain to Zone Rate ",
+        "ITE Total Heat Gain to Zone Rate ",
+        "ITE CPU Electricity Energy ",
+        "ITE Fan Electricity Energy ",
+        "ITE UPS Electricity Energy ",
+        "ITE CPU Electricity Energy at Design Inlet Conditions ",
+        "ITE Fan Electricity Energy at Design Inlet Conditions ",
+        "ITE UPS Heat Gain to Zone Energy ",
+        "ITE Total Heat Gain to Zone Energy ",
+        "ITE Standard Density Air Volume Flow Rate ",
+        "ITE Current Density Air Volume Flow Rate ",
+        "ITE Air Mass Flow Rate ",
+        "ITE Air Inlet Dry-Bulb Temperature ",
+        "ITE Air Inlet Dewpoint Temperature ",
+        "ITE Air Inlet Relative Humidity ",
+        "ITE Air Outlet Dry-Bulb Temperature ",
+        "ITE Supply Heat Index ",
+        "ITE Air Inlet Operating Range Exceeded Time ",
+        "ITE Air Inlet Dry-Bulb Temperature Above Operating Range Time ",
+        "ITE Air Inlet Dry-Bulb Temperature Below Operating Range Time ",
+        "ITE Air Inlet Dewpoint Temperature Above Operating Range Time ",
+        "ITE Air Inlet Dewpoint Temperature Below Operating Range Time ",
+        "ITE Air Inlet Relative Humidity Above Operating Range Time ",
+        "ITE Air Inlet Relative Humidity Below Operating Range Time ",
+        "ITE Air Inlet Dry-Bulb Temperature Difference Above Operating Range ",
+        "ITE Air Inlet Dry-Bulb Temperature Difference Below Operating Range ",
+        "ITE Air Inlet Dewpoint Temperature Difference Above Operating Range ",
+        "ITE Air Inlet Dewpoint Temperature Difference Below Operating Range ",
+        "ITE Air Inlet Relative Humidity Difference Above Operating Range ",
+        "ITE Air Inlet Relative Humidity Difference Below Operating Range "
+
+        // Reported in ThermalZone
+        //"Zone ITE Adjusted Return Air Temperature ",
+        //"Zone ITE CPU Electricity Rate ",
+        //"Zone ITE Fan Electricity Rate ",
+        //"Zone ITE UPS Electricity Rate ",
+        //"Zone ITE CPU Electricity Rate at Design Inlet Conditions ",
+        //"Zone ITE Fan Electricity Rate at Design Inlet Conditions ",
+        //"Zone ITE UPS Heat Gain to Zone Rate ",
+        //"Zone ITE Total Heat Gain to Zone Rate ",
+        //"Zone ITE CPU Electricity Energy ",
+        //"Zone ITE Fan Electricity Energy ",
+        //"Zone ITE UPS Electricity Energy ",
+        //"Zone ITE CPU Electricity Energy at Design Inlet Conditions ",
+        //"Zone ITE Fan Electricity Energy at Design Inlet Conditions ",
+        //"Zone ITE UPS Heat Gain to Zone Energy ",
+        //"Zone ITE Total Heat Gain to Zone Energy ",
+        //"Zone ITE Standard Density Air Volume Flow Rate ",
+        //"Zone ITE Air Mass Flow Rate ",
+        //"Zone ITE Average Supply Heat Index ",
+        //"Zone ITE Any Air Inlet Operating Range Exceeded Time ",
+        //"Zone ITE Any Air Inlet Dry-Bulb Temperature Above Operating Range Time ",
+        //"Zone ITE Any Air Inlet Dry-Bulb Temperature Below Operating Range Time ",
+        //"Zone ITE Any Air Inlet Dewpoint Temperature Above Operating Range Time ",
+        //"Zone ITE Any Air Inlet Dewpoint Temperature Below Operating Range Time ",
+        //"Zone ITE Any Air Inlet Relative Humidity Above Operating Range Time ",
+        //"Zone ITE Any Air Inlet Relative Humidity Below Operating Range Time "
+      };
+      return result;
+    }
+
     std::string ElectricEquipmentITEAirCooled_Impl::cPUEndUseSubcategory() const {
       const auto value = getString(openstudio::ElectricEquipment_ITE_AirCooledFields::CPUEndUseSubcategory, true);
       OS_ASSERT(value);

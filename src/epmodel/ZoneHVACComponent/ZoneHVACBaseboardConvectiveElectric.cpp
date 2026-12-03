@@ -77,6 +77,12 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACBaseboardConvectiveElectric_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Baseboard Total Heating Rate", "Baseboard Total Heating Energy", "Baseboard Electricity Energy",
+                                                   "Baseboard Electricity Rate"};
+      return result;
+    }
+
     void ZoneHVACBaseboardConvectiveElectric_Impl::doCanonicalize(LoadContext& context) {
       auto owner = getObject<ModelObject>();
       constexpr auto field = openstudio::ZoneHVAC_Baseboard_Convective_ElectricFields::AvailabilityScheduleName;

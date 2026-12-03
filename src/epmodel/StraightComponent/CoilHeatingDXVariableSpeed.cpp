@@ -271,6 +271,31 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingDXVariableSpeed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Electricity Rate",
+                                                   "Heating Coil Heating Rate",
+                                                   "Heating Coil Sensible Heating Rate",
+                                                   "Heating Coil Source Side Heat Transfer Rate",
+                                                   "Heating Coil Part Load Ratio",
+                                                   "Heating Coil Runtime Fraction",
+                                                   "Heating Coil Air Mass Flow Rate",
+                                                   "Heating Coil Air Inlet Temperature",
+                                                   "Heating Coil Air Inlet Humidity Ratio",
+                                                   "Heating Coil Air Outlet Temperature",
+                                                   "Heating Coil Air Outlet Humidity Ratio",
+                                                   "Heating Coil Upper Speed Level",
+                                                   "Heating Coil Neighboring Speed Levels Ratio",
+                                                   "VSAirtoAirHP Recoverable Waste Heat",
+                                                   "Heating Coil Electricity Energy",
+                                                   "Heating Coil Heating Energy",
+                                                   "Heating Coil Source Side Heat Transfer Energy",
+                                                   "Heating Coil Defrost Electricity Rate",
+                                                   "Heating Coil Defrost Electricity Energy",
+                                                   "Heating Coil Crankcase Heater Electricity Rate",
+                                                   "Heating Coil Crankcase Heater Electricity Energy"};
+      return result;
+    }
+
     namespace {
 
       bool isAutosized(const ModelObject_Impl& impl, int fieldIndex) {

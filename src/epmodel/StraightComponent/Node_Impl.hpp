@@ -31,6 +31,8 @@ namespace epmodel {
       Node_Impl(const Node_Impl& other, Model_Impl* model, bool keepHandle);
       virtual ~Node_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<AirLoopHVAC> airLoopHVAC() const override;
       boost::optional<PlantLoop> plantLoop() const override;
       boost::optional<AirLoopHVACOutdoorAirSystem> airLoopHVACOutdoorAirSystem() const override;

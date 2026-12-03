@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~SurfacePropertyOtherSideCoefficients_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<double> combinedConvectiveRadiativeFilmCoefficient() const;
       bool setCombinedConvectiveRadiativeFilmCoefficient(double combinedConvectiveRadiativeFilmCoefficient);
       void resetCombinedConvectiveRadiativeFilmCoefficient();

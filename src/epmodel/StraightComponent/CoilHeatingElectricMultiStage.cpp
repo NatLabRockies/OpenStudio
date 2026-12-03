@@ -60,6 +60,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingElectricMultiStage_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Heating Energy", "Heating Coil Heating Rate", "Heating Coil Electric Consumption",
+                                                   "Heating Coil Electricity Rate"};
+      return result;
+    }
+
     unsigned CoilHeatingElectricMultiStage_Impl::inletPort() const {
       return openstudio::Coil_Heating_Electric_MultiStageFields::AirInletNodeName;
     }

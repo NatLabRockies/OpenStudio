@@ -226,6 +226,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CurveBiquadratic_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Performance Curve Output Value", "Performance Curve Input Variable 1 Value",
+                                                   "Performance Curve Input Variable 2 Value"};
+      return result;
+    }
+
     double CurveBiquadratic_Impl::coefficient1Constant() const {
       const auto value = getDouble(openstudio::Curve_BiquadraticFields::Coefficient1Constant, true);
       OS_ASSERT(value);

@@ -94,6 +94,15 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ElectricLoadCenterStorageConverter_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Converter AC to DC Efficiency",        "Converter AC Input Electricity Rate",         "Converter AC Input Electricity Energy",
+        "Converter DC Output Electricity Rate", "Converter DC Output Electricity Energy",      "Converter Electricity Loss Rate",
+        "Converter Electricity Loss Energy",    "Converter Electricity Loss Decrement Energy", "Converter Thermal Loss Rate",
+        "Converter Thermal Loss Energy",        "Converter Ancillary AC Electricity Rate",     "Converter Ancillary AC Electricity Energy"};
+      return result;
+    }
+
     std::string ElectricLoadCenterStorageConverter_Impl::powerConversionEfficiencyMethod() const {
       const auto value = getString(openstudio::ElectricLoadCenter_Storage_ConverterFields::PowerConversionEfficiencyMethod, true);
       OS_ASSERT(value);

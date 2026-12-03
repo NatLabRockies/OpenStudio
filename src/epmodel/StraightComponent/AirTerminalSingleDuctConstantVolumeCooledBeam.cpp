@@ -327,6 +327,23 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AirTerminalSingleDuctConstantVolumeCooledBeam_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{// These apply to all AirTerminals
+                                                   "Zone Air Terminal Sensible Heating Energy",
+                                                   "Zone Air Terminal Sensible Heating Rate",
+                                                   "Zone Air Terminal Sensible Cooling Energy",
+                                                   "Zone Air Terminal Sensible Cooling Rate",
+
+                                                   "Zone Air Terminal Beam Sensible Cooling Energy",
+                                                   "Zone Air Terminal Beam Sensible Cooling Rate",
+                                                   "Zone Air Terminal Supply Air Sensible Cooling Energy",
+                                                   "Zone Air Terminal Supply Air Sensible Cooling Rate",
+                                                   "Zone Air Terminal Supply Air Sensible Heating Energy",
+                                                   "Zone Air Terminal Supply Air Sensible Heating Rate",
+                                                   "Zone Air Terminal Beam Chilled Water Energy"};
+      return result;
+    }
+
     std::string AirTerminalSingleDuctConstantVolumeCooledBeam_Impl::cooledBeamType() const {
       const auto value = getString(openstudio::OS_AirTerminal_SingleDuct_ConstantVolume_CooledBeamFields::CooledBeamType, true);
       OS_ASSERT(value);

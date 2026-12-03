@@ -291,6 +291,22 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& HeatPumpWaterToWaterEquationFitHeating_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Water to Water Heat Pump Electricity Energy",
+                                                   "Water to Water Heat Pump Load Side Heat Transfer Energy",
+                                                   "Water to Water Heat Pump Source Side Heat Transfer Energy",
+                                                   "Water to Water Heat Pump Electricity Rate",
+                                                   "Water to Water Heat Pump Load Side Heat Transfer Rate",
+                                                   "Water to Water Heat Pump Source Side Heat Transfer Rate",
+                                                   "Water to Water Heat Pump Load Side Outlet Temperature",
+                                                   "Water to Water Heat Pump Load Side Inlet Temperature",
+                                                   "Water to Water Heat Pump Source Side Outlet Temperature",
+                                                   "Water to Water Heat Pump Source Side Inlet Temperature",
+                                                   "Water to Water Heat Pump Load Side Mass Flow Rate",
+                                                   "Water to Water Heat Pump Source Side Mass Flow Rate"};
+      return result;
+    }
+
     boost::optional<double> HeatPumpWaterToWaterEquationFitHeating_Impl::referenceLoadSideFlowRate() const {
       return getDouble(openstudio::HeatPump_WaterToWater_EquationFit_HeatingFields::ReferenceLoadSideFlowRate, true);
     }

@@ -18,6 +18,8 @@ namespace epmodel {
      public:
       using RefrigerationSubcooler_Impl::RefrigerationSubcooler_Impl;
       virtual ~RefrigerationSubcoolerLiquidSuction_Impl() override = default;
+
+      const std::vector<std::string>& outputVariableNames() const override;
     };
 
   }  // namespace detail

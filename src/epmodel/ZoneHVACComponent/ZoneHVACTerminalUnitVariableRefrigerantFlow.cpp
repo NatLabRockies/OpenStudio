@@ -766,6 +766,20 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACTerminalUnitVariableRefrigerantFlow_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone VRF Air Terminal Total Cooling Rate",       "Zone VRF Air Terminal Total Cooling Energy",
+        "Zone VRF Air Terminal Sensible Cooling Rate",    "Zone VRF Air Terminal Sensible Cooling Energy",
+        "Zone VRF Air Terminal Latent Cooling Rate",      "Zone VRF Air Terminal Latent Cooling Energy",
+        "Zone VRF Air Terminal Total Heating Rate",       "Zone VRF Air Terminal Total Heating Energy",
+        "Zone VRF Air Terminal Sensible Heating Rate",    "Zone VRF Air Terminal Sensible Heating Energy",
+        "Zone VRF Air Terminal Latent Heating Rate",      "Zone VRF Air Terminal Latent Heating Energy",
+        "Zone VRF Air Terminal Cooling Electricity Rate", "Zone VRF Air Terminal Cooling Electricity Energy",
+        "Zone VRF Air Terminal Heating Electricity Rate", "Zone VRF Air Terminal Heating Electricity Energy",
+        "Zone VRF Air Terminal Fan Availability Status"};
+      return result;
+    }
+
     Schedule ZoneHVACTerminalUnitVariableRefrigerantFlow_Impl::terminalUnitAvailabilityschedule() const {
       auto schedule = getObject<ModelObject>().getModelObjectTarget<Schedule>(
         ZoneHVAC_TerminalUnit_VariableRefrigerantFlowFields::TerminalUnitAvailabilitySchedule);

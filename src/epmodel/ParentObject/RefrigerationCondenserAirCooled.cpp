@@ -19,6 +19,28 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationCondenserAirCooled_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // TODO: implement checks
+        // FOR CONDENSERS COOLING SYSTEMS SERVING CASES AND/OR WALKINS:
+        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electricity Energy",
+        "Refrigeration System Condenser Heat Transfer Rate", "Refrigeration System Condenser Heat Transfer Energy",
+        "Refrigeration System Condenser Total Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Heat Recovered for Non-Refrigeration Purposes Energy",
+        "Refrigeration System Condenser Defrost Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Defrost Recovered Heat Transfer Energy",
+        // FOR CONDENSERS COOLING SYSTEMS SERVING AIR CHILLERS:
+        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electric Consumption",
+        "Refrigeration Air Chiller System Condenser Heat Transfer Rate", "Refrigeration Air Chiller System Condenser Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Total Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Energy"};
+      return result;
+    }
+
     double RefrigerationCondenserAirCooled_Impl::ratedSubcoolingTemperatureDifference() const {
       boost::optional<double> value = getDouble(Refrigeration_Condenser_AirCooledFields::RatedSubcoolingTemperatureDifference, true);
       OS_ASSERT(value);

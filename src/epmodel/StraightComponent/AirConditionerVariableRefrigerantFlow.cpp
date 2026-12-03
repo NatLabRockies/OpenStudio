@@ -715,6 +715,43 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AirConditionerVariableRefrigerantFlow_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "VRF Heat Pump Total Cooling Rate", "VRF Heat Pump Total Heating Rate", "VRF Heat Pump Cooling COP", "VRF Heat Pump Heating COP",
+        "VRF Heat Pump COP", "VRF Heat Pump Part Load Ratio", "VRF Heat Pump Runtime Fraction", "VRF Heat Pump Cycling Ratio",
+        "VRF Heat Pump Operating Mode", "VRF Heat Pump Condenser Inlet Temperature", "VRF Heat Pump Maximum Capacity Cooling Rate",
+        "VRF Heat Pump Maximum Capacity Heating Rate", "VRF Heat Pump Crankcase Heater Electricity Rate",
+        "VRF Heat Pump Crankcase Heater Electricity Energy", "VRF Heat Pump Terminal Unit Heating Load Rate",
+        "VRF Heat Pump Terminal Unit Cooling Load Rate",
+
+        // TODO: add proper tests once the ModelObject return type is changed.
+        // For now include all
+        // Heat Recovery:
+        "VRF Heat Pump Heat Recovery Status Change Multiplier", "VRF Heat Pump Simultaneous Cooling and Heating Efficiency",
+        // Evap-cooled:
+        "VRF Heat Pump Evaporative Condenser Water Use Volume", "VRF Heat Pump Evaporative Condenser Pump Electricity Rate",
+        "VRF Heat Pump Evaporative Condenser Pump Electricity Energy", "VRF Heat Pump Basin Heater Electricity Rate",
+        "VRF Heat Pump Basin Heater Electricity Energy", "VRF Heat Pump Heat Recovery Status Change Multiplier",
+        // Water-cooled:
+        "VRF Heat Pump Condenser Outlet Temperature", "VRF Heat Pump Condenser Mass Flow Rate", "VRF Heat Pump Condenser Heat Transfer Energy",
+        "VRF Heat Pump Condenser Heat Transfer Rate",
+        // Electric Fuel type (default):
+        "VRF Heat Pump Cooling Electricity Rate", "VRF Heat Pump Cooling Electricity Energy", "VRF Heat Pump Heating Electricity Rate",
+        "VRF Heat Pump Heating Electricity Energy",
+        // Electric defrost always used for Defrost Strategy = Resistive regardless of fuel type
+        "VRF Heat Pump Defrost Electricity Rate", "VRF Heat Pump Defrost Electricity Energy"
+        // Alternate Fuel types (e.g., FuelType = NaturalGas):
+        //"VRF Heat Pump Cooling <FuelType> Rate",
+        //"VRF Heat Pump Cooling <FuelType> Energy",
+        //"VRF Heat Pump Heating <FuelType> Rate",
+        //"VRF Heat Pump Heating <FuelType> Energy",
+        //"VRF Heat Pump Defrost <FuelType> Rate",
+        //"VRF Heat Pump Defrost <FuelType> Energy",
+
+      };
+      return result;
+    }
+
     Schedule AirConditionerVariableRefrigerantFlow_Impl::availabilitySchedule() const {
       auto schedule =
         getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::AirConditioner_VariableRefrigerantFlowFields::AvailabilityScheduleName);

@@ -72,6 +72,17 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& DistrictHeatingWater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "District Heating Water Energy",
+        "District Heating Water Rate",
+        "District Heating Water Inlet Temperature",
+        "District Heating Water Outlet Temperature",
+        "District Heating Water Mass Flow Rate",
+      };
+      return result;
+    }
+
     bool DistrictHeatingWater_Impl::addToNode(Node& node) {
       if (auto plant = node.plantLoop()) {
         if (plant->supplyComponent(node.handle())) {

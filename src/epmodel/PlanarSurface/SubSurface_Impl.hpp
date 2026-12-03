@@ -25,6 +25,8 @@ namespace epmodel {
       using PlanarSurface_Impl::PlanarSurface_Impl;
       virtual ~SubSurface_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       virtual bool setVertices(const std::vector<Point3d>& vertices) override;
 
       boost::optional<ConstructionBase> construction() const override;

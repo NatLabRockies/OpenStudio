@@ -160,6 +160,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ElectricEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Electric Equipment Electricity Rate",
+        "Electric Equipment Electricity Energy",
+        "Electric Equipment Radiant Heating Energy",
+        "Electric Equipment Radiant Heating Rate",
+        "Electric Equipment Convective Heating Energy",
+        "Electric Equipment Convective Heating Rate",
+        "Electric Equipment Latent Gain Energy",
+        "Electric Equipment Latent Gain Rate",
+        "Electric Equipment Lost Heat Energy",
+        "Electric Equipment Lost Heat Rate",
+        "Electric Equipment Total Heating Energy",
+        "Electric Equipment Total Heating Rate"
+
+        // Reported in ThermalZone
+        //"Zone Electric Equipment Electricity Rate",
+        //"Zone Electric Equipment Electricity Energy",
+        //"Zone Electric Equipment Radiant Heating Energy",
+        //"Zone Electric Equipment Radiant Heating Rate",
+        //"Zone Electric Equipment Convective Heating Energy",
+        //"Zone Electric Equipment Convective Heating Rate",
+        //"Zone Electric Equipment Latent Gain Energy",
+        //"Zone Electric Equipment Latent Gain Rate",
+        //"Zone Electric Equipment Lost Heat Energy",
+        //"Zone Electric Equipment Lost Heat Rate",
+        //"Zone Electric Equipment Total Heating Energy",
+        //"Zone Electric Equipment Total Heating Rate"
+      };
+      return result;
+    }
+
     std::string ElectricEquipment_Impl::designLevelCalculationMethod() const {
       const auto value = getString(openstudio::ElectricEquipmentFields::DesignLevelCalculationMethod, true);
       OS_ASSERT(value);

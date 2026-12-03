@@ -21,6 +21,8 @@ namespace epmodel {
       using AvailabilityManager_Impl::AvailabilityManager_Impl;
       virtual ~AvailabilityManagerScheduledOff_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       openstudio::epmodel::Schedule schedule() const;
       bool setSchedule(openstudio::epmodel::Schedule& schedule);
       void doCanonicalize(LoadContext& context) override;

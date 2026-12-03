@@ -335,6 +335,20 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACPackagedTerminalAirConditioner_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone Packaged Terminal Air Conditioner Total Heating Rate",     "Zone Packaged Terminal Air Conditioner Total Heating Energy",
+        "Zone Packaged Terminal Air Conditioner Total Cooling Rate",     "Zone Packaged Terminal Air Conditioner Total Cooling Energy",
+        "Zone Packaged Terminal Air Conditioner Sensible Heating Rate",  "Zone Packaged Terminal Air Conditioner Sensible Heating Energy",
+        "Zone Packaged Terminal Air Conditioner Sensible Cooling Rate",  "Zone Packaged Terminal Air Conditioner Sensible Cooling Energy",
+        "Zone Packaged Terminal Air Conditioner Latent Heating Rate",    "Zone Packaged Terminal Air Conditioner Latent Heating Energy",
+        "Zone Packaged Terminal Air Conditioner Latent Cooling Rate",    "Zone Packaged Terminal Air Conditioner Latent Cooling Energy",
+        "Zone Packaged Terminal Air Conditioner Electricity Rate",       "Zone Packaged Terminal Air Conditioner Electricity Energy",
+        "Zone Packaged Terminal Air Conditioner Fan Part Load Ratio",    "Zone Packaged Terminal Air Conditioner Compressor Part Load Ratio",
+        "Zone Packaged Terminal Air Conditioner Fan Availability Status"};
+      return result;
+    }
+
     Schedule ZoneHVACPackagedTerminalAirConditioner_Impl::availabilitySchedule() const {
       auto value = getObject<ModelObject>().getModelObjectTarget<Schedule>(ZoneHVAC_PackagedTerminalAirConditionerFields::AvailabilityScheduleName);
       OS_ASSERT(value);

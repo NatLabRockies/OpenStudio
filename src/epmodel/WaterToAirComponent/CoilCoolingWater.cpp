@@ -409,6 +409,18 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilCoolingWater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Cooling Coil Total Cooling Energy",
+                                                   "Cooling Coil Sensible Cooling Energy",
+                                                   "Cooling Coil Total Cooling Rate",
+                                                   "Cooling Coil Sensible Cooling Rate",
+                                                   "Cooling Coil Wetted Area Fraction",
+                                                   "Cooling Coil Condensate Volume Flow Rate",
+                                                   "Cooling Coil Source Side Heat Transfer Energy",
+                                                   "Cooling Coil Condensate Volume"};
+      return result;
+    }
+
     unsigned CoilCoolingWater_Impl::airInletPort() const {
       return openstudio::Coil_Cooling_WaterFields::AirInletNodeName;
     }

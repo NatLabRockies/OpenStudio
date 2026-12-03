@@ -85,6 +85,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& GeneratorPhotovoltaic_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Generator Produced DC Electricity Rate", "Generator Produced DC Electricity Energy",
+                                                   "Generator PV Cell Temperature",          "Generator PV Short Circuit Current",
+                                                   "Generator PV Open Circuit Voltage",      "Generator PV Array Efficiency"};
+      return result;
+    }
+
     std::string GeneratorPhotovoltaic_Impl::heatTransferIntegrationMode() const {
       if (const auto value = getString(openstudio::Generator_PhotovoltaicFields::HeatTransferIntegrationMode, false)) {
         if (!value->empty()) {

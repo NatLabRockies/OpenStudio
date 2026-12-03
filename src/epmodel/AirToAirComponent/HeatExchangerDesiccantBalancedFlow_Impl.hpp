@@ -24,6 +24,8 @@ namespace epmodel {
       HeatExchangerDesiccantBalancedFlow_Impl(const HeatExchangerDesiccantBalancedFlow_Impl& other, Model_Impl* model, bool keepHandle);
       virtual ~HeatExchangerDesiccantBalancedFlow_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<ModelObject> children() const override;
       std::vector<IdfObject> remove() override;
 

@@ -196,6 +196,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& FluidCoolerSingleSpeed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Cooling Tower Fan Electricity Rate", "Cooling Tower Fan Electricity Energy",
+                                                   "Cooling Tower Heat Transfer Rate",   "Cooling Tower Inlet Temperature",
+                                                   "Cooling Tower Outlet Temperature",   "Cooling Tower Mass Flow Rate"};
+      return result;
+    }
+
     unsigned FluidCoolerSingleSpeed_Impl::inletPort() const {
       return openstudio::FluidCooler_SingleSpeedFields::WaterInletNodeName;
     }

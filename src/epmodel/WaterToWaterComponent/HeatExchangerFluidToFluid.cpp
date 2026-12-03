@@ -291,6 +291,20 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& HeatExchangerFluidToFluid_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Fluid Heat Exchanger Heat Transfer Rate",
+                                                   "Fluid Heat Exchanger Heat Transfer Energy",
+                                                   "Fluid Heat Exchanger Loop Supply Side Mass Flow Rate",
+                                                   "Fluid Heat Exchanger Loop Supply Side Inlet Temperature",
+                                                   "Fluid Heat Exchanger Loop Supply Side Outlet Temperature",
+                                                   "Fluid Heat Exchanger Loop Demand Side Mass Flow Rate",
+                                                   "Fluid Heat Exchanger Loop Demand Side Inlet Temperature",
+                                                   "Fluid Heat Exchanger Loop Demand Side Outlet Temperature",
+                                                   "Fluid Heat Exchanger Operation Status",
+                                                   "Fluid Heat Exchanger Effectiveness"};
+      return result;
+    }
+
     boost::optional<Schedule> HeatExchangerFluidToFluid_Impl::availabilitySchedule() const {
       return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::HeatExchanger_FluidToFluidFields::AvailabilityScheduleName);
     }

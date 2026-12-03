@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ElectricLoadCenterInverterSimple_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       boost::optional<double> radiativeFraction() const;
       bool setRadiativeFraction(double radiativeFraction);
       void resetRadiativeFraction();

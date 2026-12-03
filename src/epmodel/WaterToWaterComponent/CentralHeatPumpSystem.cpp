@@ -87,6 +87,29 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CentralHeatPumpSystem_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Chiller Heater System Cooling Electricity Rate",
+                                                   "Chiller Heater System Cooling Electricity Energy",
+                                                   "Chiller Heater System Heating Electricity Rate",
+                                                   "Chiller Heater System Heating Electricity Energy",
+                                                   "Chiller Heater System Cooling Rate",
+                                                   "Chiller Heater System Cooling Energy",
+                                                   "Chiller Heater System Heating Rate",
+                                                   "Chiller Heater System Heating Energy",
+                                                   "Chiller Heater System Source Heat Transfer Rate",
+                                                   "Chiller Heater System Source Heat Transfer Energy",
+                                                   "Chiller Heater System Cooling Inlet Temperature",
+                                                   "Chiller Heater System Cooling Outlet Temperature",
+                                                   "Chiller Heater System Cooling Mass Flow Rate",
+                                                   "Chiller Heater System Heating Inlet Temperature",
+                                                   "Chiller Heater System Heating Outlet Temperature",
+                                                   "Chiller Heater System Heating Mass Flow Rate",
+                                                   "Chiller Heater System Source Inlet Temperature",
+                                                   "Chiller Heater System Source Outlet Temperature",
+                                                   "Chiller Heater System Source Mass Flow Rate"};
+      return result;
+    }
+
     double CentralHeatPumpSystem_Impl::ancillaryPower() const {
       const auto value = getDouble(openstudio::CentralHeatPumpSystemFields::AncillaryPower, true);
       OS_ASSERT(value);

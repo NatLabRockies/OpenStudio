@@ -120,6 +120,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingElectric_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Air Heating Energy", "Heating Coil Air Heating Rate",
+                                                   "Heating Coil Electricity Energy", "Heating Coil Electricity Rate"};
+      return result;
+    }
+
     namespace {
 
       bool isAutosized(const ModelObject_Impl& impl, int fieldIndex) {

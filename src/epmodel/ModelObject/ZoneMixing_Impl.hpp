@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ZoneMixing_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string designFlowRateCalculationMethod() const;
 
       boost::optional<double> designFlowRate() const;

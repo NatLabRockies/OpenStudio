@@ -227,6 +227,27 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneVentilationWindandStackOpenArea_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result;
+      // Not appropriate: all variables reported at the zone level
+      //result.push_back("Zone Ventilation Sensible Heat Loss Energy");
+      //result.push_back("Zone Ventilation Sensible Heat Gain Energy");
+      //result.push_back("Zone Ventilation Latent Heat Loss Energy");
+      //result.push_back("Zone Ventilation Latent Heat Gain Energy");
+      //result.push_back("Zone Ventilation Total Heat Loss Energy");
+      //result.push_back("Zone Ventilation Total Heat Gain Energy");
+      //result.push_back("Zone Ventilation Current Density Volume Flow Rate");
+      //result.push_back("Zone Ventilation Standard Density Volume Flow Rate");
+      //result.push_back("Zone Ventilation Current Density Volume");
+      //result.push_back("Zone Ventilation Standard Density Volume");
+      //result.push_back("Zone Ventilation Mass");
+      //result.push_back("Zone Ventilation Mass Flow Rate");
+      //result.push_back("Zone Ventilation Current Density Air Change Rate");
+      //result.push_back("Zone Ventilation Fan Electricity Energy");
+      //result.push_back("Zone Ventilation Air Inlet Temperature");
+      return result;
+    }
+
     void ZoneVentilationWindandStackOpenArea_Impl::doCanonicalize(LoadContext& context) {
       auto owner = getObject<ModelObject>();
       constexpr auto field = openstudio::ZoneVentilation_WindandStackOpenAreaFields::OpeningAreaFractionScheduleName;

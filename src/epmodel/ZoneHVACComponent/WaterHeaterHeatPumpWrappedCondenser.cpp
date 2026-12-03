@@ -491,6 +491,14 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& WaterHeaterHeatPumpWrappedCondenser_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Water Heater Compressor Part Load Ratio", "Water Heater On Cycle Ancillary Electricity Rate",
+                                                   "Water Heater On Cycle Ancillary Electricity Energy",
+                                                   "Water Heater Off Cycle Ancillary Electricity Rate",
+                                                   "Water Heater Off Cycle Ancillary Electricity Energy"};
+      return result;
+    }
+
     boost::optional<Schedule> WaterHeaterHeatPumpWrappedCondenser_Impl::availabilitySchedule() const {
       return getObject<ModelObject>().getModelObjectTarget<Schedule>(WaterHeater_HeatPump_WrappedCondenserFields::AvailabilityScheduleName);
     }

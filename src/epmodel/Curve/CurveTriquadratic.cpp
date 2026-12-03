@@ -129,6 +129,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CurveTriquadratic_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Performance Curve Output Value", "Performance Curve Input Variable 1 Value",
+                                                   "Performance Curve Input Variable 2 Value", "Performance Curve Input Variable 3 Value"};
+      return result;
+    }
+
 #define CURVE_TRIQUADRATIC_OPTIONAL_DOUBLE_FIELD_MAPPINGS(X)                                  \
   X(coefficient1Constant, Coefficient1Constant)                                               \
   X(coefficient2xPOW2, Coefficient2x_POW_2)                                                   \

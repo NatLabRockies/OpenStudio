@@ -461,6 +461,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilCoolingDXSingleSpeed_Impl::outputVariableNames() const {
+      // TODO: static for now
+      static const std::vector<std::string> result{
+        "Cooling Coil Total Cooling Rate", "Cooling Coil Total Cooling Energy", "Cooling Coil Sensible Cooling Rate",
+        "Cooling Coil Sensible Cooling Energy", "Cooling Coil Latent Cooling Rate", "Cooling Coil Latent Cooling Energy",
+        "Cooling Coil Electricity Rate", "Cooling Coil Electricity Energy", "Cooling Coil Runtime Fraction",
+
+        // condenserType = [AirCooled, EvaporativelyCooled]
+        // if (this->condenserType() == "EvaporativelyCooled") {
+        "Cooling Coil Condenser Inlet Temperature", "Cooling Coil Evaporative Condenser Water Volume",
+        "Cooling Coil Evaporative Condenser Pump Electricity Rate", "Cooling Coil Evaporative Condenser Pump Electricity Energy",
+        "Cooling Coil Basin Heater Electricity Rate", "Cooling Coil Basin Heater Electricity Energy",
+        "Cooling Coil Evaporative Condenser Mains Supply Water Volume"
+        // }
+
+        // Storage tank isn't implemented
+        // if has storage tank:
+        // "Cooling Coil Condensate Volume Flow Rate",
+        // "Cooling Coil Condensate Volume",
+        //
+
+        // If not part of AirLoopHVAC:UnitaryHeatPump:AirToAir
+        // (if part of a heat pump, crankcase heater is reported only for the heating coil):
+        // if ( !this->containingHVACComponent().empty() ) {
+        // "Cooling Coil Crankcase Heater Electricity Rate",
+        // "Cooling Coil Crankcase Heater Electricity Energy",
+        // }
+
+      };
+      return result;
+    }
+
     unsigned CoilCoolingDXSingleSpeed_Impl::inletPort() const {
       return openstudio::Coil_Cooling_DX_SingleSpeedFields::AirInletNodeName;
     }

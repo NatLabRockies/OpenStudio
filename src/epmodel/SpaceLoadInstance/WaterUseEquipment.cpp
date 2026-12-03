@@ -68,6 +68,26 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& WaterUseEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Water Use Equipment Hot Water Mass Flow Rate", "Water Use Equipment Cold Water Mass Flow Rate", "Water Use Equipment Total Mass Flow Rate",
+        "Water Use Equipment Hot Water Volume Flow Rate", "Water Use Equipment Cold Water Volume Flow Rate",
+        "Water Use Equipment Total Volume Flow Rate", "Water Use Equipment Hot Water Volume", "Water Use Equipment Cold Water Volume",
+        "Water Use Equipment Total Volume", "Water Use Equipment Mains Water Volume", "Water Use Equipment Hot Water Temperature",
+        "Water Use Equipment Cold Water Temperature", "Water Use Equipment Target Water Temperature", "Water Use Equipment Mixed Water Temperature",
+        "Water Use Equipment Drain Water Temperature", "Water Use Equipment Heating Rate", "Water Use Equipment Heating Energy",
+
+        // The Key is the name of the Water Use Equipment, not the zone,
+        // so it's appropriate to report it here rather than the ThermalZone
+        // cf EnergyPlus/WaterUse.cc
+        "Water Use Equipment Zone Sensible Heat Gain Rate", "Water Use Equipment Zone Sensible Heat Gain Energy",
+        "Water Use Equipment Zone Latent Gain Rate", "Water Use Equipment Zone Latent Gain Energy",
+        "Water Use Equipment Zone Moisture Gain Mass Flow Rate", "Water Use Equipment Zone Moisture Gain Mass"
+
+      };
+      return result;
+    }
+
     std::string WaterUseEquipment_Impl::endUseSubcategory() const {
       const auto value = getString(openstudio::WaterUse_EquipmentFields::EndUseSubcategory, true);
       OS_ASSERT(value);

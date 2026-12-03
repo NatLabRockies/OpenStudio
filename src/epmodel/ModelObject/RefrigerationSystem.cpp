@@ -164,6 +164,58 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationSystem_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // TODO: Implement checks
+        // THE FOLLOWING OUTPUTS ARE AVAILABLE FOR SYSTEMS THAT SERVE CASES AND/OR WALKINS:
+        "Refrigeration System Total Compressor Electricity Rate", "Refrigeration System Total Compressor Electricity Energy",
+        "Refrigeration System Average Compressor COP", "Refrigeration System Total Compressor Heat Transfer Rate",
+        "Refrigeration System Total Compressor Heat Transfer Energy", "Refrigeration System Total Cases and Walk Ins Heat Transfer Rate",
+        "Refrigeration System Total Cases and Walk Ins Heat Transfer Energy", "Refrigeration System Total Transferred Load Heat Transfer Rate",
+        "Refrigeration System Total Transferred Load Heat Transfer Energy", "Refrigeration System Total Suction Pipe Heat Gain Rate",
+        "Refrigeration System Total Suction Pipe Heat Gain Energy", "Refrigeration System Net Rejected Heat Transfer Rate",
+        "Refrigeration System Net Rejected Heat Transfer Energy", "Refrigeration System Estimated Refrigerant Inventory Mass",
+        "Refrigeration System Liquid Suction Subcooler Heat Transfer Rate", "Refrigeration System Liquid Suction Subcooler Heat Transfer Energy",
+        "Refrigeration System Estimated Refrigerant Inventory", "Refrigeration System Estimated Refrigerant Mass Flow Rate",
+        "Refrigeration System Condensing Temperature", "Refrigeration System Evaporating Temperature",
+        "Refrigeration System Suction Pipe Suction Temperature", "Refrigeration System Thermostatic Expansion Valve Liquid Temperature",
+        "Refrigeration System Estimated High Stage Refrigerant Mass Flow Rate", "Refrigeration System Total High Stage Compressor Electricity Energy",
+        "Refrigeration System Total High Stage Compressor Electricity Rate", "Refrigeration System Total High Stage Compressor Heat Transfer Energy",
+        "Refrigeration System Total High Stage Compressor Heat Transfer Rate",
+        "Refrigeration System Total Low and High Stage Compressor Electricity Energy",
+        "Refrigeration System Total Low Stage Compressor Electricity Energy", "Refrigeration System Total Low Stage Compressor Electricity Rate",
+        "Refrigeration System Total Low Stage Compressor Heat Transfer Energy", "Refrigeration System Total Low Stage Compressor Heat Transfer Rate",
+        "Refrigeration System Estimated Low Stage Refrigerant Mass Flow Rate",
+        // THE FOLLOWING OUTPUTS ARE AVAILABLE FOR SYSTEMS THAT SERVE AIR CHILLERS:
+        "Refrigeration Air Chiller System Total Compressor Electricity Rate", "Refrigeration Air Chiller System Total Compressor Electricity Energy",
+        "Refrigeration Air Chiller System Average Compressor COP", "Refrigeration Air Chiller System Total Compressor Heat Transfer Rate",
+        "Refrigeration Air Chiller System Total Compressor Heat Transfer Energy",
+        "Refrigeration Air Chiller System Total Air Chiller Heat Transfer Rate",
+        "Refrigeration Air Chiller System Total Case and Walk In Heat Transfer Energy",
+        "Refrigeration Air Chiller System Total Transferred Load Heat Transfer Rate",
+        "Refrigeration Air Chiller System Total Transferred Load Heat Transfer Energy",
+        "Refrigeration Air Chiller System Total Suction Pipe Heat Gain Rate", "Refrigeration Air Chiller System Total Suction Pipe Heat Gain Energy",
+        "Refrigeration Air Chiller System Net Rejected Heat Transfer Rate", "Refrigeration Air Chiller System Net Rejected Heat Transfer Energy",
+        "Refrigeration Air Chiller System Liquid Suction Subcooler Heat Transfer Rate",
+        "Refrigeration Air Chiller System Liquid Suction Subcooler Heat Transfer Energy",
+        "Refrigeration Air Chiller System Estimated Refrigerant Inventory Mass",
+        "Refrigeration Air Chiller System Estimated Refrigerant Mass Flow Rate", "Refrigeration Air Chiller System Intercooler Temperature",
+        "Refrigeration Air Chiller System Intercooler Pressure", "Refrigeration Air Chiller System Condensing Temperature",
+        "Refrigeration Air Chiller System Evaporating Temperature", "Refrigeration Air Chiller System Suction Temperature",
+        "Refrigeration Air Chiller System TXV Liquid Temperature", "Refrigeration Air Chiller System Estimated High Stage Refrigerant Mass Flow Rate",
+        "Refrigeration Air Chiller System Total High Stage Compressor Electricity Energy",
+        "Refrigeration Air Chiller System Total High Stage Compressor Electricity Rate",
+        "Refrigeration Air Chiller System Total High Stage Compressor Heat Transfer Energy",
+        "Refrigeration Air Chiller System Total High Stage Compressor Heat Transfer Rate",
+        "Refrigeration Air Chiller System Total Low and High Stage Compressor Electricity Energy",
+        "Refrigeration Air Chiller System Total Low Stage Compressor Electricity Energy",
+        "Refrigeration Air Chiller System Total Low Stage Compressor Electricity Rate",
+        "Refrigeration Air Chiller System Total Low Stage Compressor Heat Transfer Energy",
+        "Refrigeration Air Chiller System Total Low Stage Compressor Heat Transfer Rate",
+        "Refrigeration Air Chiller System Estimated Low Stage Refrigerant Mass Flow Rate"};
+      return result;
+    }
+
     double RefrigerationSystem_Impl::minimumCondensingTemperature() const {
       auto value = getDouble(openstudio::Refrigeration_SystemFields::MinimumCondensingTemperature, true);
       OS_ASSERT(value);

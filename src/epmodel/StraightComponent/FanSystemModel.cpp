@@ -331,6 +331,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& FanSystemModel_Impl::outputVariableNames() const {
+
+      static const std::vector<std::string> results{"Fan Electricity Rate", "Fan Rise in Air Temperature", "Fan Electricity Energy",
+                                                    "Fan Air Mass Flow Rate"};
+      return results;
+    }
+
     unsigned FanSystemModel_Impl::inletPort() const {
       return openstudio::Fan_SystemModelFields::AirInletNodeName;
     }

@@ -129,6 +129,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& PipeIndoor_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Pipe Fluid Heat Transfer Rate", "Pipe Ambient Heat Transfer Rate", "Pipe Fluid Heat Transfer Energy", "Pipe Ambient Heat Transfer Energy",
+        "Pipe Mass Flow Rate",           "Pipe Inlet Temperature",          "Pipe Outlet Temperature",         "Pipe Volume Flow Rate"};
+      return result;
+    }
+
     std::vector<std::string> PipeIndoor_Impl::environmentTypeValues() const {
       return openstudio::epmodel::PipeIndoor::environmentTypeValues();
     }

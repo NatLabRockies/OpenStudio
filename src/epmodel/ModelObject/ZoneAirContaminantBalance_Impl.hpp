@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ZoneAirContaminantBalance_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       bool carbonDioxideConcentration() const;
       bool isCarbonDioxideConcentrationDefaulted() const;
       bool setCarbonDioxideConcentration(bool carbonDioxideConcentration);

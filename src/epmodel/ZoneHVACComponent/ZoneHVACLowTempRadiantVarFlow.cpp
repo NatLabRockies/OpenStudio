@@ -49,6 +49,15 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACLowTempRadiantVarFlow_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Zone Radiant HVAC Heating Rate",         "Zone Radiant HVAC Heating Energy",
+                                                   "Zone Radiant HVAC Cooling Rate",         "Zone Radiant HVAC Cooling Energy",
+                                                   "Zone Radiant HVAC Mass Flow Rate",       "Zone Radiant HVAC Inlet Temperature",
+                                                   "Zone Radiant HVAC Outlet Temperature",   "Zone Radiant HVAC Moisture Condensation Time",
+                                                   "Zone Radiant HVAC Heating Fluid Energy", "Zone Radiant HVAC Cooling Fluid Energy"};
+      return result;
+    }
+
     constexpr const char* kDefaultFluidtoRadiantSurfaceHeatTransferModel = "ConvectionOnly";
     constexpr double kDefaultHydronicTubingInsideDiameter = 0.013;
     constexpr double kDefaultHydronicTubingOutsideDiameter = 0.016;

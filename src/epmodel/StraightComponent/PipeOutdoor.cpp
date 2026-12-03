@@ -89,6 +89,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& PipeOutdoor_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Pipe Fluid Heat Transfer Rate", "Pipe Fluid Heat Transfer Energy", "Pipe Mass Flow Rate",
+                                                   "Pipe Inlet Temperature",        "Pipe Outlet Temperature",         "Pipe Volume Flow Rate"};
+      return result;
+    }
+
     bool PipeOutdoor_Impl::addToNode(Node& node) {
       if (node.plantLoop()) {
         return StraightComponent_Impl::addToNode(node);

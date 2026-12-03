@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ElectricLoadCenterInverterPVWatts_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double dcToACSizeRatio() const;
       bool setDCToACSizeRatio(double dcToACSizeRatio);
       bool isDCToACSizeRatioDefaulted() const;

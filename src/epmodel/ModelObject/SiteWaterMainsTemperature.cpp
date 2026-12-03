@@ -94,6 +94,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& SiteWaterMainsTemperature_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result;
+      // Not appropriate
+      //SetupOutputVariable( "Site Mains Water Temperature [C]", WaterMainsTemp, "Zone", "Average", "Environment" );
+      return result;
+    }
+
     std::string SiteWaterMainsTemperature_Impl::calculationMethod() const {
       const auto value = getString(openstudio::Site_WaterMainsTemperatureFields::CalculationMethod, true);
       OS_ASSERT(value);

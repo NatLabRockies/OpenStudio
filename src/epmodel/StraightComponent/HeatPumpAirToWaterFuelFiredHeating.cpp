@@ -505,6 +505,20 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& HeatPumpAirToWaterFuelFiredHeating_Impl::outputVariableNames() const {
+      static std::vector<std::string> result{"Fuel-fired Absorption HeatPump Load Side Heat Transfer Rate",
+                                             "Fuel-fired Absorption HeatPump Load Side Heat Transfer Energy",
+                                             "Fuel-fired Absorption HeatPump Inlet Temperature",
+                                             "Fuel-fired Absorption HeatPump Outlet Temperature",
+                                             "Fuel-fired Absorption HeatPump Fuel Rate",
+                                             "Fuel-fired Absorption HeatPump Electricity Rate",
+                                             "Fuel-fired Absorption HeatPump Fuel Energy",
+                                             "Fuel-fired Absorption HeatPump Electricity Energy",
+                                             "Fuel-fired Absorption HeatPump Mass Flow Rate",
+                                             "Fuel-fired Absorption HeatPump Volumetric Flow Rate"};
+      return result;
+    }
+
     unsigned HeatPumpAirToWaterFuelFiredHeating_Impl::inletPort() const {
       return openstudio::HeatPump_AirToWater_FuelFired_HeatingFields::WaterInletNodeName;
     }

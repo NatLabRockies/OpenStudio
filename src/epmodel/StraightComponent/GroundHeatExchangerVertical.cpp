@@ -304,6 +304,16 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& GroundHeatExchangerVertical_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Ground Heat Exchanger Average Borehole Temperature",
+                                                   "Ground Heat Exchanger Heat Transfer Rate",
+                                                   "Ground Heat Exchanger Inlet Temperature",
+                                                   "Ground Heat Exchanger Outlet Temperature",
+                                                   "Ground Heat Exchanger Mass Flow Rate",
+                                                   "Ground Heat Exchanger Average Fluid Temperature"};
+      return result;
+    }
+
     unsigned GroundHeatExchangerVertical_Impl::inletPort() const {
       return 0;
     }

@@ -61,6 +61,21 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& SolarCollectorIntegralCollectorStorage_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Solar Collector Storage Water Temperature",
+                                                   "Solar Collector Absorber Plate Temperature",
+                                                   "Solar Collector Overall Top Heat Loss Coefficient",
+                                                   "Solar Collector Thermal Efficiency",
+                                                   "Solar Collector Storage Heat Transfer Rate",
+                                                   "Solar Collector Storage Heat Transfer Energy",
+                                                   "Solar Collector Heat Transfer Rate",
+                                                   "Solar Collector Heat Transfer Energy",
+                                                   "Solar Collector Skin Heat Transfer Rate",
+                                                   "Solar Collector Skin Heat Transfer Energy",
+                                                   "Solar Collector Transmittance Absorptance Product"};
+      return result;
+    }
+
     unsigned SolarCollectorIntegralCollectorStorage_Impl::inletPort() const {
       return openstudio::SolarCollector_IntegralCollectorStorageFields::InletNodeName;
     }

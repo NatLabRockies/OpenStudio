@@ -491,6 +491,43 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& AirConditionerVariableRefrigerantFlowFluidTemperatureControl_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"VRF Heat Pump Total Cooling Rate",
+                                                   "VRF Heat Pump Total Heating Rate",
+                                                   "VRF Heat Pump Cooling Electricity Rate",
+                                                   "VRF Heat Pump Cooling Electricity Energy",
+                                                   "VRF Heat Pump Heating Electricity Rate",
+                                                   "VRF Heat Pump Heating Electricity Energy",
+                                                   "VRF Heat Pump Cooling COP",
+                                                   "VRF Heat Pump Heating COP",
+                                                   "VRF Heat Pump COP",
+                                                   "VRF Heat Pump Compressor Electricity Rate",
+                                                   "VRF Heat Pump Outdoor Unit Fan Power",
+                                                   "VRF Heat Pump Compressor Rotating Speed",
+                                                   "VRF Heat Pump Indoor Unit Evaporating Temperature",
+                                                   "VRF Heat Pump Outdoor Unit Condensing Temperature",
+                                                   "VRF Heat Pump Indoor Unit Condensing Temperature",
+                                                   "VRF Heat Pump Outdoor Unit Evaporating Temperature",
+                                                   "VRF Heat Pump Cooling Capacity at Max Compressor Speed",
+                                                   "VRF Heat Pump Heating Capacity at Max Compressor Speed",
+                                                   "VRF Heat Pump Indoor Unit Piping Correction for Cooling",
+                                                   "VRF Heat Pump Indoor Unit Piping Correction for Heating",
+                                                   "VRF Heat Pump Outdoor Unit Evaporator Heat Extract Rate",
+                                                   "VRF Heat Pump Outdoor Unit Condenser Heat Release Rate",
+                                                   "VRF Heat Pump Defrost Electricity Rate",
+                                                   "VRF Heat Pump Defrost Electricity Energy",
+                                                   "VRF Heat Pump Part Load Ratio",
+                                                   "VRF Heat Pump Runtime Fraction",
+                                                   "VRF Heat Pump Cycling Ratio",
+                                                   "VRF Heat Pump Operating Mode",
+                                                   "VRF Heat Pump Condenser Inlet Temperature",
+                                                   "VRF Heat Pump Crankcase Heater Electricity Rate",
+                                                   "VRF Heat Pump Crankcase Heater Electricity Energy",
+                                                   "VRF Heat Pump Terminal Unit Cooling Load Rate",
+                                                   "VRF Heat Pump Terminal Unit Heating Load Rate"};
+      return result;
+    }
+
     void AirConditionerVariableRefrigerantFlowFluidTemperatureControl_Impl::createDefaultPerformance() {
       const auto systemName = nameString();
 

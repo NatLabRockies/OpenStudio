@@ -23,6 +23,26 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationSecondarySystem_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // TODO: implement checks
+        // FOR SECONDARY SYSTEMS SERVING CASES AND/OR WALKINS:
+        "Refrigeration Secondary Loop Pump Electricity Rate", "Refrigeration Secondary Loop Pump Electricity Energy",
+        "Refrigeration Secondary Loop Load Heat Transfer Rate", "Refrigeration Secondary Loop Load Heat Transfer Energy",
+        "Refrigeration Secondary Loop Total Heat Transfer Rate", "Refrigeration Secondary Loop Total Heat Transfer Energy",
+        "Refrigeration Secondary Loop Estimated Refrigerant Inventory Mass", "Refrigeration Secondary Loop Pipe Heat Gain Rate",
+        "Refrigeration Secondary Loop Pipe Heat Gain Energy", "Refrigeration Secondary Loop Receiver Heat Gain Rate",
+        "Refrigeration Secondary Loop Receiver Heat Gain Energy",
+        // FOR SECONDARY SYSTEMS SERVING AIR CHILLERS:
+        "Refrigeration Air Chiller Secondary Loop Pump Electricity Rate", "Refrigeration Air Chiller Secondary Loop Pump Electricity Energy",
+        "Refrigeration Air Chiller Secondary Loop Load Heat Transfer Rate", "Refrigeration Air Chiller Secondary Loop Load Heat Transfer Energy",
+        "Refrigeration Air Chiller Secondary Loop Total Heat Transfer Rate", "Refrigeration Air Chiller Secondary Loop Total Heat Transfer Energy",
+        "Refrigeration Air Chiller Secondary Loop Estimated Refrigerant Inventory Mass", "Refrigeration Air Chiller Secondary Loop Volume Flow Rate",
+        "Refrigeration Air Chiller Secondary Loop Pipe Heat Gain Rate", "Refrigeration Air Chiller Secondary Loop Pipe Heat Gain Energy",
+        "Refrigeration Air Chiller Secondary Loop Receiver Heat Gain Rate", "Refrigeration Air Chiller Secondary Loop Receiver Heat Gain Energy"};
+      return result;
+    }
+
     std::string RefrigerationSecondarySystem_Impl::circulatingFluidName() const {
       const auto value = getString(Refrigeration_SecondarySystemFields::CirculatingFluidName, true);
       OS_ASSERT(value);

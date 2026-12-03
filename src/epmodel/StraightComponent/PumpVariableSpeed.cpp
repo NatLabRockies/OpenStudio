@@ -432,6 +432,21 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& PumpVariableSpeed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Pump Electricity Rate", "Pump Electricity Energy", "Pump Shaft Power", "Pump Fluid Heat Gain Rate", "Pump Fluid Heat Gain Energy",
+        "Pump Outlet Temperature", "Pump Mass Flow Rate", "Pump Operating Pumps Count",
+
+        // The Key is the Pump, not the zone, so it's right to report here
+        // EnergyPlus/Pumps.cc::GetPumpInput()
+        // TODO: Implement this check and make not static above once ModelObject return type has changed
+        //if (! p.zone().empty() ) {
+        "Pump Zone Total Heating Rate", "Pump Zone Total Heating Energy", "Pump Zone Convective Heating Rate", "Pump Zone Radiative Heating Rate"
+        // }
+      };
+      return result;
+    }
+
     unsigned PumpVariableSpeed_Impl::inletPort() const {
       return openstudio::Pump_VariableSpeedFields::InletNodeName;
     }

@@ -18,6 +18,8 @@ namespace epmodel {
       using LayeredConstruction_Impl::LayeredConstruction_Impl;
       virtual ~ConstructionWithInternalSource_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       int sourcePresentAfterLayerNumber() const;
       bool setSourcePresentAfterLayerNumber(int sourcePresentAfterLayerNumber);
 

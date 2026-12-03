@@ -222,6 +222,33 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationWalkIn_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Refrigeration Walk In Evaporator Total Cooling Rate", "Refrigeration Walk In Evaporator Total Cooling Energy",
+        "Refrigeration Walk In Evaporator Sensible Cooling Rate", "Refrigeration Walk In Evaporator Sensible Cooling Energy",
+        "Refrigeration Walk In Evaporator Latent Cooling Rate", "Refrigeration Walk In Evaporator Latent Cooling Energy",
+        "Refrigeration Walk In Ancillary Electricity Rate", "Refrigeration Walk In Ancillary Electricity Energy",
+        "Refrigeration Walk In Fan Electricity Rate", "Refrigeration Walk In Fan Electricity Energy",
+        "Refrigeration Walk In Lighting Electricity Rate", "Refrigeration Walk In Lighting Electricity Energy",
+        "Refrigeration Walk In Heater Electricity Rate", "Refrigeration Walk In Heater Electricity Energy",
+
+        // TODO: Implement checks
+        // Report only for WalkIns using electric defrost
+        "Refrigeration Walk In Defrost Electricity Rate", "Refrigeration Walk In Defrost Electricity Energy"
+
+        // Reported in ThermalZone
+        // Report for each Zone exchanging energy with the WalkIn
+        //"Refrigeration Walk In Zone Sensible Cooling Rate",
+        //"Refrigeration Walk In Zone Sensible Cooling Energy",
+        //"Refrigeration Walk In Zone Sensible Heating Rate",
+        //"Refrigeration Walk In Zone Sensible Heating Energy",
+        //"Refrigeration Walk In Zone Latent Rate",
+        //"Refrigeration Walk In Zone Latent Energy"
+
+      };
+      return result;
+    }
+
     double RefrigerationWalkIn_Impl::ratedCoilCoolingCapacity() const {
       auto value = getDouble(openstudio::Refrigeration_WalkInFields::RatedCoilCoolingCapacity, true);
       OS_ASSERT(value);

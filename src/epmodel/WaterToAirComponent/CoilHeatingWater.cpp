@@ -261,6 +261,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingWater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Heating Energy", "Heating Coil Source Side Heat Transfer Energy",
+                                                   "Heating Coil Heating Rate", "Heating Coil U Factor Times Area Value"};
+      return result;
+    }
+
     unsigned CoilHeatingWater_Impl::airInletPort() const {
       return openstudio::Coil_Heating_WaterFields::AirInletNodeName;
     }

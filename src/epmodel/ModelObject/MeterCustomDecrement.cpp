@@ -60,6 +60,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& MeterCustomDecrement_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result;
+      //LOG(Info, "Meter:Custom does not produce any output variables.");
+      return result;
+    }
+
     boost::optional<std::string> MeterCustomDecrement_Impl::fuelType() const {
       if (isEmpty(openstudio::Meter_CustomDecrementFields::ResourceType)) {
         return boost::none;

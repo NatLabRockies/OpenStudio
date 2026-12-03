@@ -72,6 +72,17 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& DistrictCooling_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "District Cooling Water Rate",
+        "District Cooling Water Energy",
+        "District Cooling Water Inlet Temperature",
+        "District Cooling Water Outlet Temperature",
+        "District Cooling Water Mass Flow Rate",
+      };
+      return result;
+    }
+
     unsigned DistrictCooling_Impl::inletPort() const {
       return openstudio::DistrictCoolingFields::ChilledWaterInletNodeName;
     }

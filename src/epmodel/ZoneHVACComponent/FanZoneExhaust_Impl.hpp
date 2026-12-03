@@ -25,6 +25,8 @@ namespace epmodel {
       using ZoneHVACComponent_Impl::ZoneHVACComponent_Impl;
       virtual ~FanZoneExhaust_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       bool addToThermalZone(ThermalZone& thermalZone) override;
       void removeFromThermalZone() override;
       unsigned inletPort() const override;

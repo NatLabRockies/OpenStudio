@@ -26,6 +26,37 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationCondenserEvaporativeCooled_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electric Consumption",
+
+        // TODO: Implement checks
+        // FOR CONDENSERS COOLING SYSTEMS SERVING CASES AND/OR WALKINS:
+        "Refrigeration System Condenser Heat Transfer Rate", "Refrigeration System Condenser Heat Transfer Energy",
+        "Refrigeration System Condenser Total Recovered Heat Transfer Rate", "Refrigeration System Condenser Total Recovered Heat Transfer Energy",
+        "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Energy",
+        "Refrigeration System Condenser Defrost Recovered Heat Transfer Rate",
+        "Refrigeration System Condenser Defrost Recovered Heat Transfer Energy", "Refrigeration System Condenser Pump Electricity Rate",
+        "Refrigeration System Condenser Pump Electricity Energy", "Refrigeration System Condenser Basin Heater Electricity Rate",
+        "Refrigeration System Condenser Basin Heater Electricity Energy", "Refrigeration System Condenser Evaporated Water Volume Flow Rate",
+        "Refrigeration System Condenser Evaporated Water Volume",
+        // FOR CONDENSERS COOLING SYSTEMS SERVING AIR CHILLERS:
+        "Refrigeration Air Chiller System Condenser Heat Transfer Rate", "Refrigeration Air Chiller System Condenser Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Total Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Total Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Rate",
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Pump Electricity Rate", "Refrigeration Air Chiller System Condenser Pump Electricity Energy",
+        "Refrigeration Air Chiller System Condenser Basin Heater Electricity Rate",
+        "Refrigeration Air Chiller System Condenser Basin Heater Electricity Energy",
+        "Refrigeration Air Chiller System Condenser Evaporated Water Volume Flow Rate",
+        "Refrigeration Air Chiller System Condenser Evaporated Water Volume"};
+      return result;
+    }
+
     double RefrigerationCondenserEvaporativeCooled_Impl::ratedEffectiveTotalHeatRejectionRate() const {
       boost::optional<double> value = getDouble(Refrigeration_Condenser_EvaporativeCooledFields::RatedEffectiveTotalHeatRejectionRate, true);
       OS_ASSERT(value);

@@ -95,6 +95,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ExteriorFuelEquipment_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Exterior FuelEquipment Electric Power", "Exterior FuelEquipment Electric Energy"};
+      return result;
+    }
+
     std::string ExteriorFuelEquipment_Impl::fuelType() const {
       const auto value = getString(openstudio::Exterior_FuelEquipmentFields::FuelUseType, true);
       OS_ASSERT(value);

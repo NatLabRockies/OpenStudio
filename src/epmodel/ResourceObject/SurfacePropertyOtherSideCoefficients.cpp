@@ -18,6 +18,11 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& SurfacePropertyOtherSideCoefficients_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Surface Other Side Coefficients Exterior Air Drybulb Temperature"};
+      return result;
+    }
+
     boost::optional<double> SurfacePropertyOtherSideCoefficients_Impl::combinedConvectiveRadiativeFilmCoefficient() const {
       return getDouble(SurfaceProperty_OtherSideCoefficientsFields::CombinedConvective_RadiativeFilmCoefficient, true);
     }

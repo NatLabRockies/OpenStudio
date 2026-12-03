@@ -54,6 +54,11 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ScheduleCompact_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Schedule Value"};
+      return result;
+    }
+
     unsigned ScheduleCompact_Impl::scheduleTypeLimitsFieldIndex() const {
       return openstudio::Schedule_CompactFields::ScheduleTypeLimitsName;
     }

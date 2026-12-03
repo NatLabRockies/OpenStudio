@@ -227,6 +227,38 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& Lights_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Lights Electricity Rate",
+        "Lights Radiant Heat Gain",
+        "Lights Radiant Heating Rate",
+        "Lights Visible Radiation Heating Energy",
+        "Lights Visible Radiation Heating Rate",
+        "Lights Convective Heating Energy",
+        "Lights Convective Heating Rate",
+        "Lights Return Air Heating Energy",
+        "Lights Return Air Heating Rate",
+        "Lights Total Heating Energy",
+        "Lights Total Heating Rate",
+        "Lights Electricity Energy"
+
+        // Reported in ThermalZone
+        //"Zone Lights Electricity Rate",
+        //"Zone Lights Radiant Heating Energy",
+        //"Zone Lights Radiant Heating Rate",
+        //"Zone Lights Visible Radiation Heating Energy",
+        //"Zone Lights Visible Radiation Heating Rate",
+        //"Zone Lights Convective Heating Energy",
+        //"Zone Lights Convective Heating Rate",
+        //"Zone Lights Return Air Heating Energy",
+        //"Zone Lights Return Air Heating Rate",
+        //"Zone Lights Total Heating Energy",
+        //"Zone Lights Total Heating Rate",
+        //"Zone Lights Electricity Energy"
+      };
+      return result;
+    }
+
     std::string Lights_Impl::designLevelCalculationMethod() const {
       const auto value = getString(openstudio::LightsFields::DesignLevelCalculationMethod, true);
       OS_ASSERT(value);

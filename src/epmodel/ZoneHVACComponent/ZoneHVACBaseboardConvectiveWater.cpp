@@ -27,6 +27,14 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACBaseboardConvectiveWater_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Baseboard Total Heating Rate",       "Baseboard Total Heating Energy",    "Baseboard Hot Water Energy",
+        "Baseboard Hot Water Mass Flow Rate", "Baseboard Air Mass Flow Rate",      "Baseboard Air Inlet Temperature",
+        "Baseboard Air Outlet Temperature",   "Baseboard Water Inlet Temperature", "Baseboard Water Outlet Temperature"};
+      return result;
+    }
+
     // These companion coils are transient views over parent-owned storage, so they
     // still need a stable model-level identity while the parent exists. We key
     // that identity off the parent handle instead of the parent display name so a

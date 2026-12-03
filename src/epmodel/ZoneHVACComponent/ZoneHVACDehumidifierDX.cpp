@@ -182,6 +182,28 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneHVACDehumidifierDX_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone Dehumidifier Sensible Heating Rate",
+        "Zone Dehumidifier Sensible Heating Energy",
+        "Zone Dehumidifier Removed Water Mass Flow Rate",
+        "Zone Dehumidifier Removed Water Mass",
+        "Zone Dehumidifier Electricity Rate",
+        "Zone Dehumidifier Electricity Energy",
+        "Zone Dehumidifier Off Cycle Parasitic Electricity Rate",
+        "Zone Dehumidifier Off Cycle Parasitic Electricity Energy",
+        "Zone Dehumidifier Part Load Ratio",
+        "Zone Dehumidifier Runtime Fraction",
+        "Zone Dehumidifier Outlet Air Temperature"
+        // If Condensate Collection Water Storage Tank Name is specified:
+        // Not implemented for now
+        // TODO: change if it becomes implemented, and change the "static" above
+        // "Zone Dehumidifier Condensate Volume Flow Rate",
+        // "Zone Dehumidifier Condensate Volume"
+      };
+      return result;
+    }
+
     std::vector<ModelObject> ZoneHVACDehumidifierDX_Impl::children() const {
       std::vector<ModelObject> result;
       if (auto const waterRemovalCurve =

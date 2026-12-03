@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ZoneAirMassFlowConservation_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string adjustZoneMixingandReturnForAirMassFlowBalance() const;
       bool isAdjustZoneMixingandReturnForAirMassFlowBalanceDefaulted() const;
       bool setAdjustZoneMixingandReturnForAirMassFlowBalance(const std::string& adjustZoneMixingandReturnForAirMassFlowBalance);

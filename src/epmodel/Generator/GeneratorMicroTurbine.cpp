@@ -237,6 +237,28 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& GeneratorMicroTurbine_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Generator Produced AC Electricity Rate", "Generator Produced AC Electricity Energy", "Generator LHV Basis Electric Efficiency",
+        // <FuelType>
+        "Generator NaturalGas HHV Basis Rate", "Generator NaturalGas HHV Basis Energy", "Generator NaturalGas Mass Flow Rate",
+
+        "Generator Propane HHV Basis Rate", "Generator Propane HHV Basis Energy", "Generator Propane Mass Flow Rate",
+        // </FuelType>
+        "Generator Fuel HHV Basis Rate", "Generator Fuel HHV Basis Energy",
+
+        // These are part of Generator:MicroTurbine:HeatRecovery
+        // "Generator Produced Thermal Rate",
+        // "Generator Produced Thermal Energy",
+        // "Generator Thermal Efficiency LHV Basis",
+        // "Generator Heat Recovery Inlet Temperature",
+        // "Generator Heat Recovery Outlet Temperature",
+        // "Generator Heat Recovery Water Mass Flow Rate",
+        "Generator Standby Electricity Rate", "Generator Standby Electric Energy", "Generator Ancillary Electricity Rate",
+        "Generator Ancillary Electricity Energy", "Generator Exhaust Air Mass Flow Rate", "Generator Exhaust Air Temperature"};
+      return result;
+    }
+
     double GeneratorMicroTurbine_Impl::referenceElectricalPowerOutput() const {
       const auto value = getDouble(openstudio::Generator_MicroTurbineFields::ReferenceElectricalPowerOutput, true);
       OS_ASSERT(value);

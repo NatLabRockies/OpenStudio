@@ -483,6 +483,33 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& EvaporativeFluidCoolerTwoSpeed_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Cooling Tower Fan Electricity Rate",
+        "Cooling Tower Fan Electricity Energy",
+        "Cooling Tower Heat Transfer Rate",
+        "Cooling Tower Inlet Temperature",
+        "Cooling Tower Outlet Temperature",
+        "Cooling Tower Mass Flow Rate",
+        "Cooling Tower Make Up Water Volume Flow Rate",
+        "Cooling Tower Make Up Water Volume",
+        "Cooling Tower Water Evaporation Volume Flow Rate",
+        "Cooling Tower Water Evaporation Volume",
+        "Cooling Tower Water Drift Volume Flow Rate",
+        "Cooling Tower Water Drift Volume",
+        "Cooling Tower Water Blowdown Volume Flow Rate",
+        "Cooling Tower Water Blowdown Volume",
+        "Cooling Tower Make Up Mains Water Volume"
+        // If Supply Water Storage Tank Name is specified:
+        // TODO: storage tank not implemented for now
+        //"Cooling Tower Storage Tank Water Volume Flow Rate",
+        //"Cooling Tower Storage Tank Water Volume",
+        //"Cooling Tower Starved Storage Tank Water Volume Flow Rate",
+        //"Cooling Tower Starved Storage Tank Water Volume"
+      };
+      return result;
+    }
+
     unsigned EvaporativeFluidCoolerTwoSpeed_Impl::inletPort() const {
       return openstudio::EvaporativeFluidCooler_TwoSpeedFields::WaterInletNodeName;
     }

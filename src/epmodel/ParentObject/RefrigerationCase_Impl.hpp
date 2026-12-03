@@ -22,6 +22,8 @@ namespace epmodel {
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~RefrigerationCase_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double ratedAmbientTemperature() const;
       bool isRatedAmbientTemperatureDefaulted() const;
       bool setRatedAmbientTemperature(double ratedAmbientTemperature);

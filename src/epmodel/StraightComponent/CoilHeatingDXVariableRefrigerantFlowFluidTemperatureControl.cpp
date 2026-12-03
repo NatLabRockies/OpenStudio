@@ -110,6 +110,12 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& CoilHeatingDXVariableRefrigerantFlowFluidTemperatureControl_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{"Heating Coil Heating Rate", "Heating Coil Heating Energy", "Heating Coil Runtime Fraction",
+                                                   "Heating Coil VRF Condensing Temperature", "Heating Coil VRF Subcooling Degrees"};
+      return result;
+    }
+
     Schedule CoilHeatingDXVariableRefrigerantFlowFluidTemperatureControl_Impl::availabilitySchedule() const {
       auto value = getObject<ModelObject>().getModelObjectTarget<Schedule>(
         openstudio::Coil_Heating_DX_VariableRefrigerantFlow_FluidTemperatureControlFields::AvailabilitySchedule);

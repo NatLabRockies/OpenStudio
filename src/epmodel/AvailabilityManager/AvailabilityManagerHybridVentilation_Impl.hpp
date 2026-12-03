@@ -19,6 +19,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~AvailabilityManagerHybridVentilation_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       bool useWeatherFileRainIndicators() const;
       bool setUseWeatherFileRainIndicators(bool useWeatherFileRainIndicators);
 

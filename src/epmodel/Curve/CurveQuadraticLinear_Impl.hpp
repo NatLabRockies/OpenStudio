@@ -21,6 +21,8 @@ namespace epmodel {
       using Curve_Impl::Curve_Impl;
       virtual ~CurveQuadraticLinear_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::vector<std::string> validInputUnitTypeforXValues() const;
       std::vector<std::string> validInputUnitTypeforYValues() const;
       std::vector<std::string> validOutputUnitTypeValues() const;

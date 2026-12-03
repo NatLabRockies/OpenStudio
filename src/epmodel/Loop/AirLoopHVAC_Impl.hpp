@@ -44,6 +44,8 @@ namespace epmodel {
      public:
       using Loop_Impl::Loop_Impl;
       virtual ~AirLoopHVAC_Impl() override = default;
+
+      const std::vector<std::string>& outputVariableNames() const override;
       boost::optional<double> designSupplyAirFlowRate() const;
       bool isDesignSupplyAirFlowRateAutosized() const;
       bool setDesignSupplyAirFlowRate(double designSupplyAirFlowRate);

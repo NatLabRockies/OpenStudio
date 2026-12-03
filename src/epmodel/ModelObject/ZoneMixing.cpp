@@ -96,6 +96,27 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneMixing_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Zone Mixing Volume",
+        "Zone Mixing Current Density Air Volume Flow Rate",
+        "Zone Mixing Standard Density Air Volume Flow Rate",
+        "Zone Mixing Mass",
+        "Zone Mixing Mass Flow Rate",
+        "Zone Mixing Sensible Heat Loss Energy",
+        "Zone Mixing Sensible Heat Gain Energy",
+        "Zone Mixing Latent Heat Loss Energy",
+        "Zone Mixing Latent Heat Gain Energy",
+        "Zone Mixing Total Heat Loss Energy",
+        "Zone Mixing Total Heat Gain Energy"
+        // DLM: these are not working yet
+        // https://github.com/NREL/EnergyPlus/issues/5042
+        //"Zone Mixing Receiving Air Mass Flow Rate",
+        //"Zone Mixing Source Air Mass Flow Rate",
+      };
+      return result;
+    }
+
     std::string ZoneMixing_Impl::designFlowRateCalculationMethod() const {
       const auto value = getString(openstudio::ZoneMixingFields::DesignFlowRateCalculationMethod, true);
       OS_ASSERT(value);

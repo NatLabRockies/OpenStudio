@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~ExteriorFuelEquipment_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string fuelType() const;
       bool setFuelType(const std::string& fuelType);
 

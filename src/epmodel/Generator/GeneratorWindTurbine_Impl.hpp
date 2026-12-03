@@ -21,6 +21,8 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~GeneratorWindTurbine_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       std::string rotorType() const;
       bool setRotorType(const std::string& rotorType);
 

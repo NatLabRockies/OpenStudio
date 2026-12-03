@@ -64,6 +64,15 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ElectricLoadCenterInverterPVWatts_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        "Inverter DC to AC Efficiency",        "Inverter DC Input Electricity Rate",        "Inverter DC Input Electricity Energy",
+        "Inverter AC Output Electricity Rate", "Inverter AC Output Electricity Energy",     "Inverter Conversion Loss Power",
+        "Inverter Conversion Loss Energy",     "Inverter Conversion Loss Decrement Energy", "Inverter Thermal Loss Rate",
+        "Inverter Thermal Loss Energy",        "Inverter Ancillary AC Electricity Rate",    "Inverter Ancillary AC Electricity Energy"};
+      return result;
+    }
+
     double ElectricLoadCenterInverterPVWatts_Impl::dcToACSizeRatio() const {
       const auto value = getDouble(openstudio::ElectricLoadCenter_Inverter_PVWattsFields::DCtoACSizeRatio, true);
       OS_ASSERT(value);

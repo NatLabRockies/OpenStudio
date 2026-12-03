@@ -154,6 +154,13 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& FanZoneExhaust_Impl::outputVariableNames() const {
+      static const std::vector<std::string> results{
+        "Fan Electricity Rate",   "Fan Rise in Air Temperature",       "Fan Heat Gain to Air",           "Fan Electricity Energy",
+        "Fan Air Mass Flow Rate", "Fan Unbalanced Air Mass Flow Rate", "Fan Balanced Air Mass Flow Rate"};
+      return results;
+    }
+
     bool FanZoneExhaust_Impl::addToThermalZone(ThermalZone& thermalZone) {
       if (thermalZone.model() != model()) {
         return false;

@@ -21,6 +21,8 @@ namespace epmodel {
       using Curve_Impl::Curve_Impl;
       virtual ~CurveCubic_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double coefficient1Constant() const;
       bool setCoefficient1Constant(double coefficient1Constant);
 

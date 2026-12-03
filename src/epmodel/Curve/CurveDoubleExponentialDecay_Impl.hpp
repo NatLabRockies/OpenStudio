@@ -21,6 +21,8 @@ namespace epmodel {
       using Curve_Impl::Curve_Impl;
       virtual ~CurveDoubleExponentialDecay_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       double coefficient1C1() const;
       bool setCoefficient1C1(double coefficient1C1);
 

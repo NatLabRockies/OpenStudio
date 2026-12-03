@@ -118,6 +118,18 @@ namespace epmodel {
 
   namespace detail {
 
+    const std::vector<std::string>& RefrigerationCondenserCascade_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+        // TODO implement checks and make sure there aren't any other variables
+        // FOR CONDENSERS COOLING SYSTEMS SERVING CASES AND/OR WALKINS:
+        "Refrigeration System Condenser Heat Transfer Rate", "Refrigeration System Condenser Heat Transfer Energy",
+        // FOR CONDENSERS COOLING SYSTEMS SERVING AIR CHILLERS:
+        "Refrigeration Air Chiller System Condenser Heat Transfer Rate", "Refrigeration Air Chiller System Condenser Heat Transfer Energy"
+
+      };
+      return result;
+    }
+
     double RefrigerationCondenserCascade_Impl::ratedCondensingTemperature() const {
       const auto value = getDouble(Refrigeration_Condenser_CascadeFields::RatedCondensingTemperature, true);
       OS_ASSERT(value);

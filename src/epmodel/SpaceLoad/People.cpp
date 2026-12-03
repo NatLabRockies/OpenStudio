@@ -84,6 +84,49 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& People_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result{
+
+        "People Occupant Count",          "People Radiant Heating Energy",  "People Radiant Heating Rate",  "People Convective Heating Energy",
+        "People Convective Heating Rate", "People Sensible Heating Energy", "People Sensible Heating Rate", "People Latent Gain Energy",
+        "People Latent Gain Rate",        "People Total Heating Energy",    "People Total Heating Rate",    "People Air Temperature",
+        "People Air Relative Humidity"
+
+        // Reported in ThermalZone
+        //"Zone People Occupant Count",
+        //"Zone People Radiant Heating Energy",
+        //"Zone People Radiant Heating Rate",
+        //"Zone People Convective Heating Energy",
+        //"Zone People Convective Heating Rate",
+        //"Zone People Sensible Heating Energy",
+        //"Zone People Sensible Heating Rate",
+        //"Zone People Latent Gain Energy",
+        //"Zone People Latent Gain Rate",
+        //"Zone People Total Heating Energy",
+        //"Zone People Total Heating Rate",
+        //"Zone Thermal Comfort Mean Radiant Temperature",
+        //"Zone Thermal Comfort Operative Temperature",
+        //"Zone Thermal Comfort Fanger Model PMV",
+        //"Zone Thermal Comfort Fanger Model PPD",
+        //"Zone Thermal Comfort Clothing Surface Temperature",
+        //"Zone Thermal Comfort Pierce Model Effective Temperature PMV",
+        //"Zone Thermal Comfort Pierce Model Standard Effective Temperature PMV",
+        //"Zone Thermal Comfort Pierce Model Discomfort Index",
+        //"Zone Thermal Comfort Pierce Model Thermal Sensation Index",
+        //"Zone Thermal Comfort KSU Model Thermal Sensation Index",
+        //"Zone Thermal Comfort ASHRAE 55 Adaptive Model 80% Acceptability Status",
+        //"Zone Thermal Comfort ASHRAE 55 Adaptive Model 90% Acceptability Status",
+        //"Zone Thermal Comfort ASHRAE 55 Adaptive Model Running Average Outdoor Air Temperature",
+        //"Zone Thermal Comfort ASHRAE 55 Adaptive Model Temperature",
+        //"Zone Thermal Comfort CEN 15251 Adaptive Model Category I Status",
+        //"Zone Thermal Comfort CEN 15251 Adaptive Model Category II Status",
+        //"Zone Thermal Comfort CEN 15251 Adaptive Model Category III Status",
+        //"Zone Thermal Comfort CEN 15251 Adaptive Model Running Average Outdoor Air Temperature",
+        //"Zone Thermal Comfort CEN 15251 Adaptive Model Temperature"
+      };
+      return result;
+    }
+
     std::string People_Impl::clothingInsulationCalculationMethod() const {
       const auto value = getString(openstudio::PeopleFields::ClothingInsulationCalculationMethod, true);
       OS_ASSERT(value);

@@ -86,6 +86,18 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    const std::vector<std::string>& ZoneAirContaminantBalance_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result;
+      // Reported in ThermalZone
+      // The following output variables are available when Carbon Dioxide Concentration = Yes.
+      //result.push_back("Zone Air CO2 Internal Gain Volume Flow Rate");
+      //result.push_back("Zone Air CO2 Concentration");
+      // The following output variable is available when Generic Contaminant Concentration = Yes.
+      //result.push_back("Zone Generic Air Contaminant Generation Volume Flow Rate");
+      //result.push_back("Zone Air Generic Air Contaminant Concentration");
+      return result;
+    }
+
     bool ZoneAirContaminantBalance_Impl::carbonDioxideConcentration() const {
       return getBooleanFieldValue(*this, openstudio::ZoneAirContaminantBalanceFields::CarbonDioxideConcentration);
     }

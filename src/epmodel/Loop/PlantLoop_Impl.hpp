@@ -46,6 +46,8 @@ namespace epmodel {
       using Loop_Impl::Loop_Impl;
       virtual ~PlantLoop_Impl() override = default;
 
+      const std::vector<std::string>& outputVariableNames() const override;
+
       openstudio::epmodel::Node supplyInletNode() const override;
       openstudio::epmodel::Node supplyOutletNode() const override;
       std::vector<openstudio::epmodel::Node> supplyOutletNodes() const override;
