@@ -14,6 +14,7 @@
 #include "../../utilities/core/Logger.hpp"
 #include <boost/optional.hpp>
 #include <string>
+#include <vector>
 namespace openstudio {
 class IdfObject;
 namespace epmodel {
@@ -34,6 +35,10 @@ namespace epmodel {
       virtual ~ModelObject_Impl() override = default;
 
       openstudio::epmodel::Model model() const;
+
+      // Concrete types that report EnergyPlus output variables override this. The default is an empty list.
+      virtual const std::vector<std::string>& outputVariableNames() const;
+
       void canonicalize(LoadContext& context);
 
       // Node field helpers follow one simple rule: if we hand a Node back to

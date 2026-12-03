@@ -15,6 +15,7 @@
 #include <boost/optional.hpp>
 
 #include <memory>
+#include <string>
 #include <vector>
 
 namespace openstudio {
@@ -113,6 +114,9 @@ namespace epmodel {
     bool operator!=(const ModelObject& other) const;
 
     boost::optional<double> getAutosizedValue(const std::string& valueName, const std::string& units) const;
+
+    /** Return the EnergyPlus output variable names this object can report. */
+    const std::vector<std::string>& outputVariableNames() const;
 
    protected:
     using ImplType = detail::ModelObject_Impl;

@@ -60,6 +60,10 @@ namespace epmodel {
     return getImpl<detail::ModelObject_Impl>()->getAutosizedValue(valueName, units);
   }
 
+  const std::vector<std::string>& ModelObject::outputVariableNames() const {
+    return getImpl<detail::ModelObject_Impl>()->outputVariableNames();
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
@@ -516,6 +520,11 @@ namespace epmodel {
       LOG_FREE(Debug, "openstudio.epmodel.ModelObject",
                "The autosized value query for '" << valueNameAndUnits << "' of '" << sqlName << "' returned no value.");
       return boost::none;
+    }
+
+    const std::vector<std::string>& ModelObject_Impl::outputVariableNames() const {
+      static const std::vector<std::string> result;
+      return result;
     }
 
     boost::optional<double> ModelObject_Impl::getAutosizedValue(const std::string& valueName, const std::string& units,
