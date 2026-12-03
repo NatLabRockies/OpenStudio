@@ -240,6 +240,7 @@ TEST_F(EPModelFixture, ElectricEquipmentITEAirCooledInstance_DefaultConstructor)
   ElectricEquipmentITEAirCooledInstance instance(definition);
 
   EXPECT_EQ(ElectricEquipmentITEAirCooledInstance::iddObjectType(), instance.iddObject().type());
+  EXPECT_EQ("Electric Equipment ITE Air Cooled 1", instance.nameString());
   EXPECT_EQ(definition, instance.electricEquipmentITEAirCooledDefinition());
   EXPECT_EQ(definition.cast<SpaceLoadDefinition>(), instance.definition());
   EXPECT_FALSE(instance.designPowerInputSchedule());

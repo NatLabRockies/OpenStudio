@@ -42,7 +42,8 @@ namespace epmodel {
    * <code>airflowNetworkDistributionNode()</code> and
    * <code>getAirflowNetworkDistributionNode()</code> convenience methods.
    * <b>Changed:</b> the dual-duct insertion rule is limited to the common branch
-   * described above.
+   * described above. The controller-taking constructor throws if the controller
+   * cannot be set, where Model ignores the failure.
    *
    * \par Known limitations
    * Controller and outdoor-air equipment relationships are exposed through the
@@ -53,6 +54,9 @@ namespace epmodel {
   {
    public:
     explicit AirLoopHVACOutdoorAirSystem(const Model& model);
+
+    /// Constructs with the given Controller:OutdoorAir instead of a default one. Throws if the controller cannot be set.
+    explicit AirLoopHVACOutdoorAirSystem(const Model& model, const ControllerOutdoorAir& controller);
 
     virtual ~AirLoopHVACOutdoorAirSystem() override = default;
     AirLoopHVACOutdoorAirSystem(const AirLoopHVACOutdoorAirSystem& other) = default;
@@ -99,6 +103,9 @@ namespace epmodel {
     friend class Model;
 
     explicit AirLoopHVACOutdoorAirSystem(std::shared_ptr<detail::AirLoopHVACOutdoorAirSystem_Impl> impl);
+
+   private:
+    REGISTER_LOGGER("openstudio.epmodel.AirLoopHVACOutdoorAirSystem");
   };
 
 }  // namespace epmodel

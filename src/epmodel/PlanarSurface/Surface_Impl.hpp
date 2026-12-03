@@ -14,6 +14,7 @@ namespace openstudio {
 namespace epmodel {
 
   class ConstructionBase;
+  class PlanarSurfaceGroup;
   class Space;
   class SubSurface;
   class Surface;
@@ -69,6 +70,7 @@ namespace epmodel {
       // Helpers
       std::vector<SubSurface> subSurfaces() const;
 
+      virtual boost::optional<PlanarSurfaceGroup> planarSurfaceGroup() const override;
       virtual boost::optional<Space> space() const override;
       virtual bool subtractFromGrossArea() const override;
       bool setSpace(const Space& space);

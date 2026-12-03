@@ -39,6 +39,7 @@ namespace epmodel {
    *
    * \par Important behavior
    * Enabling ideal air loads removes active air-loop attachment. Zone-level ventilation, outdoor-air, and daylighting accessors project fields from EnergyPlus companion objects.
+   * A new ThermalZone is named "Thermal Zone N" like in Model.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::ThermalZone</code>.

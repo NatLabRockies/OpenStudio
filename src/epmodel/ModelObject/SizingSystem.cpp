@@ -25,6 +25,7 @@ namespace epmodel {
 
     OS_ASSERT(impl->setAirLoopHVAC(airLoopHVAC));
 
+    // NOTE: [model-parity-override] Central Heating Maximum System Air Flow Ratio: Model 0.3, E+ default autosize
     OS_ASSERT(setCentralHeatingMaximumSystemAirFlowRatio(0.3));
     OS_ASSERT(setPreheatDesignTemperature(7.0));
     OS_ASSERT(setPreheatDesignHumidityRatio(0.008));
@@ -34,6 +35,7 @@ namespace epmodel {
     OS_ASSERT(setCentralHeatingDesignSupplyAirTemperature(16.7));
     OS_ASSERT(setAllOutdoorAirinCooling(true));
     OS_ASSERT(setAllOutdoorAirinHeating(true));
+    // NOTE: [model-parity-override] Central Cooling Design Supply Air Humidity Ratio: Model 0.0085, E+ default 0.008
     OS_ASSERT(setCentralCoolingDesignSupplyAirHumidityRatio(0.0085));
     OS_ASSERT(setZoneMaximumOutdoorAirFraction(1.0));
     OS_ASSERT(setCoolingSupplyAirFlowRatePerFloorArea(9.9676501E-3));

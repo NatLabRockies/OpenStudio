@@ -8,6 +8,10 @@ set(${target_name}_src
   Model_Impl.hpp
   Model.cpp
   TestFailurePoint.hpp
+  ExampleModel.hpp
+  ExampleModel.cpp
+  HVACTemplates.hpp
+  HVACTemplates.cpp
 
   AirflowNetworkLinkage/AirflowNetworkDistributionLinkage.hpp
   AirflowNetworkLinkage/AirflowNetworkDistributionLinkage_Impl.hpp
@@ -60,6 +64,9 @@ set(${target_name}_src
   AvailabilityManager/AvailabilityManagerScheduledOff.hpp
   AvailabilityManager/AvailabilityManagerScheduledOff_Impl.hpp
   AvailabilityManager/AvailabilityManagerScheduledOff.cpp
+  AvailabilityManager/AvailabilityManagerScheduled.hpp
+  AvailabilityManager/AvailabilityManagerScheduled_Impl.hpp
+  AvailabilityManager/AvailabilityManagerScheduled.cpp
   AvailabilityManager/AvailabilityManagerScheduledOn.hpp
   AvailabilityManager/AvailabilityManagerScheduledOn_Impl.hpp
   AvailabilityManager/AvailabilityManagerScheduledOn.cpp
@@ -513,6 +520,9 @@ set(${target_name}_src
   ModelObject/GeneratorFuelSupply.hpp
   ModelObject/GeneratorFuelSupply_Impl.hpp
   ModelObject/GeneratorFuelSupply.cpp
+  ModelObject/GlobalGeometryRules.hpp
+  ModelObject/GlobalGeometryRules_Impl.hpp
+  ModelObject/GlobalGeometryRules.cpp
   ModelObject/HeatBalanceAlgorithm.hpp
   ModelObject/HeatBalanceAlgorithm_Impl.hpp
   ModelObject/HeatBalanceAlgorithm.cpp
@@ -1302,9 +1312,6 @@ set(${target_name}_src
   scaffolds/GlazedDoorInterzone.hpp
   scaffolds/GlazedDoorInterzone_Impl.hpp
   scaffolds/GlazedDoorInterzone.cpp
-  scaffolds/GlobalGeometryRules.hpp
-  scaffolds/GlobalGeometryRules_Impl.hpp
-  scaffolds/GlobalGeometryRules.cpp
   scaffolds/GroundHeatExchangerPond.hpp
   scaffolds/GroundHeatExchangerPond_Impl.hpp
   scaffolds/GroundHeatExchangerPond.cpp
@@ -3058,6 +3065,7 @@ set(${target_name}_test_src
   test/AvailabilityManagerLowTemperatureTurnOn_GTest.cpp
   test/AvailabilityManagerOptimumStart_GTest.cpp
   test/AvailabilityManagerScheduledOff_GTest.cpp
+  test/AvailabilityManagerScheduled_GTest.cpp
   test/AvailabilityManagerScheduledOn_GTest.cpp
   test/Blind_GTest.cpp
   test/BoilerHotWater_GTest.cpp

@@ -32,9 +32,12 @@ namespace epmodel {
     OS_ASSERT(setCrankcaseHeaterCapacity(0.0));
     OS_ASSERT(setMaximumOutdoorDryBulbTemperatureforCrankcaseHeaterOperation(10.0));
     OS_ASSERT(setMaximumOutdoorDryBulbTemperatureforDefrostOperation(5.0));
+    // NOTE: [model-parity-override] Defrost Strategy: Model Resistive, E+ default ReverseCycle
     OS_ASSERT(setDefrostStrategy("Resistive"));
+    // NOTE: [model-parity-override] Defrost Control: Model OnDemand, E+ default Timed
     OS_ASSERT(setDefrostControl("OnDemand"));
     OS_ASSERT(setDefrostTimePeriodFraction(0.058333));
+    // NOTE: [model-parity-override] Resistive Defrost Heater Capacity: Model autosize, E+ default 0.0
     autosizeResistiveDefrostHeaterCapacity();
     OS_ASSERT(setApplyPartLoadFractiontoSpeedsGreaterthan1(false));
     OS_ASSERT(setFuelType("NaturalGas"));

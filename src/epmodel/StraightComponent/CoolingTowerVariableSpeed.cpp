@@ -26,6 +26,7 @@ namespace epmodel {
   CoolingTowerVariableSpeed::CoolingTowerVariableSpeed(const Model& model) : StraightComponent(CoolingTowerVariableSpeed::iddObjectType(), model) {
     OS_ASSERT(getImpl<detail::CoolingTowerVariableSpeed_Impl>());
 
+    // NOTE: [model-parity-override] Model Type: Model CoolToolsCrossFlow, E+ default YorkCalc
     OS_ASSERT(setModelType("CoolToolsCrossFlow"));
     OS_ASSERT(setDesignInletAirWetBulbTemperature(25.5556));
     OS_ASSERT(setDesignApproachTemperature(3.8889));

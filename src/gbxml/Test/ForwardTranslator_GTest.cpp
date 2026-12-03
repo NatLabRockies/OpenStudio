@@ -316,8 +316,8 @@ TEST_F(gbXMLFixture, ForwardTranslator_surfaceType_4001) {
                            << "Error description: " << load_result.description() << "\n"
                            << "Error offset: " << load_result.offset;
 
-  // Now go select the Surface_1, which currently ends up with two surfaceType attributes before fix for #4001
-  pugi::xpath_node surfaceXPath = doc.select_node("//Surface[@id='Surface_1']");
+  // Now go select the Space 1 floor, which currently ends up with two surfaceType attributes before fix for #4001
+  pugi::xpath_node surfaceXPath = doc.select_node("//Surface[@id='Space_1_Floor']");
   ASSERT_TRUE(surfaceXPath);
   pugi::xml_node surfaceNode = surfaceXPath.node();
   EXPECT_EQ(1u, std::count_if(surfaceNode.attributes_begin(), surfaceNode.attributes_end(),
@@ -590,7 +590,7 @@ TEST_F(gbXMLFixture, ForwardTranslator_IDs_Names) {
     }
 
     {
-      auto _obj = model2->getConcreteModelObjectByName<Surface>("Surface_1");
+      auto _obj = model2->getConcreteModelObjectByName<Surface>("Space_1_Floor");
       ASSERT_TRUE(_obj);
       EXPECT_FALSE(_obj->additionalProperties().hasFeature("CADObjectId"));
       ASSERT_FALSE(_obj->additionalProperties().getFeatureAsString("CADObjectId"));
@@ -599,7 +599,7 @@ TEST_F(gbXMLFixture, ForwardTranslator_IDs_Names) {
       ASSERT_TRUE(_obj->additionalProperties().getFeatureAsString("displayName"));
       ASSERT_TRUE(_obj->displayName());
       EXPECT_EQ(_obj->additionalProperties().getFeatureAsString("displayName").get(), _obj->displayName().get());
-      EXPECT_EQ("Surface 1", _obj->displayName().get());
+      EXPECT_EQ("Space 1 Floor", _obj->displayName().get());
       EXPECT_TRUE(_obj->additionalProperties().hasFeature("gbXMLId"));
       ASSERT_TRUE(_obj->additionalProperties().getFeatureAsString("gbXMLId"));
       ASSERT_TRUE(_obj->gbXMLId());
@@ -607,7 +607,7 @@ TEST_F(gbXMLFixture, ForwardTranslator_IDs_Names) {
     }
 
     {
-      auto _obj = model2->getConcreteModelObjectByName<SubSurface>("Sub_Surface_1");
+      auto _obj = model2->getConcreteModelObjectByName<SubSurface>("Space_1_South_Door");
       ASSERT_TRUE(_obj);
       EXPECT_FALSE(_obj->additionalProperties().hasFeature("CADObjectId"));
       ASSERT_FALSE(_obj->additionalProperties().getFeatureAsString("CADObjectId"));
@@ -616,7 +616,7 @@ TEST_F(gbXMLFixture, ForwardTranslator_IDs_Names) {
       ASSERT_TRUE(_obj->additionalProperties().getFeatureAsString("displayName"));
       ASSERT_TRUE(_obj->displayName());
       EXPECT_EQ(_obj->additionalProperties().getFeatureAsString("displayName").get(), _obj->displayName().get());
-      EXPECT_EQ("Sub Surface 1", _obj->displayName().get());
+      EXPECT_EQ("Space 1 South Door", _obj->displayName().get());
       EXPECT_TRUE(_obj->additionalProperties().hasFeature("gbXMLId"));
       ASSERT_TRUE(_obj->additionalProperties().getFeatureAsString("gbXMLId"));
       ASSERT_TRUE(_obj->gbXMLId());
@@ -695,13 +695,13 @@ TEST_F(gbXMLFixture, ForwardTranslator_IDs_Names) {
     EXPECT_TRUE(_space->setDisplayName("Space 1"));
     EXPECT_TRUE(_space->setCADObjectId("1234"));
 
-    auto _surface = model.getConcreteModelObjectByName<Surface>("Surface 1");
+    auto _surface = model.getConcreteModelObjectByName<Surface>("Space 1 Floor");
     ASSERT_TRUE(_surface);
     EXPECT_TRUE(_surface->setGBXMLId("Surface1"));
     EXPECT_TRUE(_surface->setDisplayName("Surface 1"));
     EXPECT_TRUE(_surface->setCADObjectId("1234"));
 
-    auto _subSurface = model.getConcreteModelObjectByName<SubSurface>("Sub Surface 1");
+    auto _subSurface = model.getConcreteModelObjectByName<SubSurface>("Space 1 South Door");
     ASSERT_TRUE(_subSurface);
     EXPECT_TRUE(_subSurface->setGBXMLId("SubSurface1"));
     EXPECT_TRUE(_subSurface->setDisplayName("Sub Surface 1"));
@@ -934,7 +934,7 @@ TEST_F(gbXMLFixture, ForwardTranslator_exposedToSun) {
   std::string exposedToSun;
   std::string expectedExposedToSun;
 
-  pugi::xpath_node surfaceXPath1 = doc.select_node("//Surface[@id='Surface_1']");
+  pugi::xpath_node surfaceXPath1 = doc.select_node("//Surface[@id='Space_1_Floor']");
   ASSERT_TRUE(surfaceXPath1);
   pugi::xml_node surfaceNode1 = surfaceXPath1.node();
   EXPECT_EQ(1u, std::count_if(surfaceNode1.attributes_begin(), surfaceNode1.attributes_end(),
@@ -943,7 +943,7 @@ TEST_F(gbXMLFixture, ForwardTranslator_exposedToSun) {
   expectedExposedToSun = "false";
   EXPECT_EQ(expectedExposedToSun, exposedToSun);
 
-  pugi::xpath_node surfaceXPath2 = doc.select_node("//Surface[@id='Surface_2']");
+  pugi::xpath_node surfaceXPath2 = doc.select_node("//Surface[@id='Space_1_Wall_1']");
   ASSERT_TRUE(surfaceXPath2);
   pugi::xml_node surfaceNode2 = surfaceXPath2.node();
   EXPECT_EQ(1u, std::count_if(surfaceNode2.attributes_begin(), surfaceNode2.attributes_end(),

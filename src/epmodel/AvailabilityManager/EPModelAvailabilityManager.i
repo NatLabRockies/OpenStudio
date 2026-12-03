@@ -17,6 +17,7 @@ EPMODELOBJECT_WRAP(AvailabilityManagerHybridVentilation, <epmodel/AvailabilityMa
 EPMODELOBJECT_WRAP(AvailabilityManagerNightVentilation, <epmodel/AvailabilityManager/AvailabilityManagerNightVentilation.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AvailabilityManagerOptimumStart, <epmodel/AvailabilityManager/AvailabilityManagerOptimumStart.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AvailabilityManagerScheduledOff, <epmodel/AvailabilityManager/AvailabilityManagerScheduledOff.hpp>, 0, 1)
+EPMODELOBJECT_WRAP(AvailabilityManagerScheduled, <epmodel/AvailabilityManager/AvailabilityManagerScheduled.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AvailabilityManagerScheduledOn, <epmodel/AvailabilityManager/AvailabilityManagerScheduledOn.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(AvailabilityManager, <epmodel/AvailabilityManager/AvailabilityManager.hpp>, 0, 0)
 EPMODELOBJECT_WRAP(AvailabilityManagerNightCycle, <epmodel/AvailabilityManager/AvailabilityManagerNightCycle.hpp>, 0, 1)

@@ -55,10 +55,18 @@ namespace epmodel {
       bool setCustomDay2Schedule(const ScheduleDay& schedule);
       void resetCustomDay2Schedule();
 
+      /// Like Model, also sets the limits on the day schedules this ruleset owns.
+      bool setScheduleTypeLimits(const ScheduleTypeLimits& scheduleTypeLimits) override;
+      /// Like Model, also resets the limits on the day schedules this ruleset owns.
+      bool resetScheduleTypeLimits() override;
+
      protected:
       unsigned scheduleTypeLimitsFieldIndex() const override;
 
      private:
+      // The default day, the design/holiday/custom days that are set (not defaulted to the default day), and the rules' days
+      std::vector<ScheduleDay> ownedDaySchedules() const;
+
       REGISTER_LOGGER("openstudio.epmodel.ScheduleRuleset");
     };
 

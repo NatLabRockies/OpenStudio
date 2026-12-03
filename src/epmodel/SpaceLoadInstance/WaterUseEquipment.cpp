@@ -7,6 +7,8 @@
 #include "SpaceLoadInstance/WaterUseEquipment_Impl.hpp"
 
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/IddEnums.hxx>
@@ -47,6 +49,18 @@ namespace epmodel {
     return getImpl<detail::WaterUseEquipment_Impl>()->setPeakFlowRate(peakFlowRate);
   }
 
+  boost::optional<Schedule> WaterUseEquipment::flowRateFractionSchedule() const {
+    return getImpl<detail::WaterUseEquipment_Impl>()->flowRateFractionSchedule();
+  }
+
+  bool WaterUseEquipment::setFlowRateFractionSchedule(Schedule& flowRateFractionSchedule) {
+    return getImpl<detail::WaterUseEquipment_Impl>()->setFlowRateFractionSchedule(flowRateFractionSchedule);
+  }
+
+  void WaterUseEquipment::resetFlowRateFractionSchedule() {
+    getImpl<detail::WaterUseEquipment_Impl>()->resetFlowRateFractionSchedule();
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
@@ -82,6 +96,20 @@ namespace epmodel {
 
     bool WaterUseEquipment_Impl::setPeakFlowRate(double peakFlowRate) {
       return setDouble(openstudio::WaterUse_EquipmentFields::PeakFlowRate, peakFlowRate);
+    }
+
+    boost::optional<Schedule> WaterUseEquipment_Impl::flowRateFractionSchedule() const {
+      return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::WaterUse_EquipmentFields::FlowRateFractionScheduleName);
+    }
+
+    bool WaterUseEquipment_Impl::setFlowRateFractionSchedule(Schedule& schedule) {
+      bool result = setSchedule(openstudio::WaterUse_EquipmentFields::FlowRateFractionScheduleName, "WaterUseEquipment", "Flow Rate Fraction", schedule);
+      return result;
+    }
+
+    void WaterUseEquipment_Impl::resetFlowRateFractionSchedule() {
+      bool result = setString(openstudio::WaterUse_EquipmentFields::FlowRateFractionScheduleName, "");
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

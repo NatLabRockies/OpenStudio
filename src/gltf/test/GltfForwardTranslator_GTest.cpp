@@ -503,7 +503,7 @@ TEST_F(GltfFixture, GltfForwardTranslator_ExampleModel) {
 
   std::vector<GltfUserData> glTFUserDataVector = ft.getUserDataCollection();
   ASSERT_EQ(glTFUserDataVector.size(), 30);
-  boost::optional<GltfUserData> glTFUserData = ft.getUserDataBySurfaceName("Surface 1");
+  boost::optional<GltfUserData> glTFUserData = ft.getUserDataBySurfaceName("Space 1 Floor");
   ASSERT_TRUE(glTFUserData);
   ASSERT_TRUE(glTFUserData->surfaceType() == "Floor");
   ASSERT_TRUE(glTFUserData->constructionMaterialName() == "Construction_Slab");

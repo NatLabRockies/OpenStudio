@@ -12,7 +12,6 @@
 #include "HVACComponent/HVACComponent.hpp"
 #include "ModelObject/ModelObject.hpp"
 #include "Schedule/Schedule.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Schedule/Schedule_Impl.hpp"
 #include "StraightComponent/CoilHeatingWaterBaseboardRadiant.hpp"
 #include "StraightComponent/CoilHeatingWaterBaseboardRadiant_Impl.hpp"
@@ -46,8 +45,7 @@ namespace epmodel {
     OS_ASSERT(impl);
     impl->ensureDesignObject();
 
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
     OS_ASSERT(setFractionRadiant(0.3));
     OS_ASSERT(setFractionofRadiantEnergyIncidentonPeople(0.3));

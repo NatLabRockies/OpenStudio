@@ -20,11 +20,15 @@ namespace epmodel {
     : ModelObject(AvailabilityManagerHybridVentilation::iddObjectType(), model) {
     setUseWeatherFileRainIndicators(true);
     setMaximumWindSpeed(40.0);
+    // NOTE: [model-parity-override] Minimum Outdoor Temperature: Model 20.0, E+ default -100
     setMinimumOutdoorTemperature(20.0);
+    // NOTE: [model-parity-override] Maximum Outdoor Temperature: Model 30.0, E+ default 100
     setMaximumOutdoorTemperature(30.0);
     setMinimumOutdoorEnthalpy(20000.0);
     setMaximumOutdoorEnthalpy(30000.0);
+    // NOTE: [model-parity-override] Minimum Outdoor Dewpoint: Model 15.0, E+ default -100
     setMinimumOutdoorDewpoint(15.0);
+    // NOTE: [model-parity-override] Maximum Outdoor Dewpoint: Model 30.0, E+ default 100
     setMaximumOutdoorDewpoint(30.0);
     setMinimumHVACOperationTime(0.0);
     setMinimumVentilationTime(0.0);

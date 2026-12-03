@@ -12,7 +12,6 @@
 #include "ModelObject/ModelObject_Impl.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "StraightComponent/EvaporativeCoolerDirectResearchSpecial.hpp"
 #include "StraightComponent/EvaporativeCoolerIndirectResearchSpecial.hpp"
 #include "StraightComponent/FanComponentModel.hpp"
@@ -34,8 +33,7 @@ namespace epmodel {
 
   ZoneHVACEvaporativeCoolerUnit::ZoneHVACEvaporativeCoolerUnit(const Model& model)
     : ZoneHVACComponent(ZoneHVACEvaporativeCoolerUnit::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
 
     FanSystemModel supplyAirFan(model);

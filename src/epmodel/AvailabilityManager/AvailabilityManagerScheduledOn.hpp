@@ -27,7 +27,7 @@ namespace epmodel {
    * \epobject{group-system-availability-managers.html#availabilitymanagerscheduledon,AvailabilityManager:ScheduledOn}
    *
    * \par Important behavior
-   * A newly constructed manager creates a constant schedule with value 1.0.
+   * A newly constructed manager uses the model's always-on discrete schedule, like Model.
    * <code>setSchedule()</code> enforces the EnergyPlus Availability schedule
    * type, and loading repairs a missing or unresolved schedule by reconnecting
    * a named schedule or creating a new constant-one schedule.

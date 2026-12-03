@@ -37,18 +37,27 @@ namespace epmodel {
 
     OS_ASSERT(setRatedHeatingCapacity(4000.0));
     OS_ASSERT(setRatedCOP(3.2));
+    // NOTE: [model-parity-override] Rated Sensible Heat Ratio: Model 0.6956, E+ default 0.85
     OS_ASSERT(setRatedSensibleHeatRatio(0.6956));
+    // NOTE: [model-parity-override] Rated Evaporator Inlet Air Dry-Bulb Temperature: Model 29.44, E+ default 19.7
     OS_ASSERT(setRatedEvaporatorInletAirDryBulbTemperature(29.44));
+    // NOTE: [model-parity-override] Rated Evaporator Inlet Air Wet-Bulb Temperature: Model 22.22, E+ default 13.5
     OS_ASSERT(setRatedEvaporatorInletAirWetBulbTemperature(22.22));
+    // NOTE: [model-parity-override] Rated Condenser Inlet Water Temperature: Model 55.72, E+ default 57.5
     OS_ASSERT(setRatedCondenserInletWaterTemperature(55.72));
     autosizeRatedEvaporatorAirFlowRate();
     autosizeRatedCondenserWaterFlowRate();
+    // NOTE: [model-parity-override] Evaporator Fan Power Included in Rated COP: Model No, E+ default Yes
     OS_ASSERT(setEvaporatorFanPowerIncludedinRatedCOP(false));
     OS_ASSERT(setCondenserPumpPowerIncludedinRatedCOP(false));
     OS_ASSERT(setCondenserPumpHeatIncludedinRatedHeatingCapacityandRatedCOP(false));
+    // NOTE: [model-parity-override] Condenser Water Pump Power: Model 150.0, E+ default 0
     OS_ASSERT(setCondenserWaterPumpPower(150.0));
+    // NOTE: [model-parity-override] Fraction of Condenser Pump Heat to Water: Model 0.1, E+ default 0.2
     OS_ASSERT(setFractionofCondenserPumpHeattoWater(0.1));
+    // NOTE: [model-parity-override] Crankcase Heater Capacity: Model 100.0, E+ default 0
     OS_ASSERT(setCrankcaseHeaterCapacity(100.0));
+    // NOTE: [model-parity-override] Maximum Ambient Temperature for Crankcase Heater Operation: Model 5.0, E+ default 10
     OS_ASSERT(setMaximumAmbientTemperatureforCrankcaseHeaterOperation(5.0));
     OS_ASSERT(setEvaporatorAirTemperatureTypeforCurveObjects("WetBulbTemperature"));
 
@@ -68,18 +77,27 @@ namespace epmodel {
 
     OS_ASSERT(setRatedHeatingCapacity(4000.0));
     OS_ASSERT(setRatedCOP(3.2));
+    // NOTE: [model-parity-override] Rated Sensible Heat Ratio: Model 0.6956, E+ default 0.85
     OS_ASSERT(setRatedSensibleHeatRatio(0.6956));
+    // NOTE: [model-parity-override] Rated Evaporator Inlet Air Dry-Bulb Temperature: Model 29.44, E+ default 19.7
     OS_ASSERT(setRatedEvaporatorInletAirDryBulbTemperature(29.44));
+    // NOTE: [model-parity-override] Rated Evaporator Inlet Air Wet-Bulb Temperature: Model 22.22, E+ default 13.5
     OS_ASSERT(setRatedEvaporatorInletAirWetBulbTemperature(22.22));
+    // NOTE: [model-parity-override] Rated Condenser Inlet Water Temperature: Model 55.72, E+ default 57.5
     OS_ASSERT(setRatedCondenserInletWaterTemperature(55.72));
     autosizeRatedEvaporatorAirFlowRate();
     autosizeRatedCondenserWaterFlowRate();
+    // NOTE: [model-parity-override] Evaporator Fan Power Included in Rated COP: Model No, E+ default Yes
     OS_ASSERT(setEvaporatorFanPowerIncludedinRatedCOP(false));
     OS_ASSERT(setCondenserPumpPowerIncludedinRatedCOP(false));
     OS_ASSERT(setCondenserPumpHeatIncludedinRatedHeatingCapacityandRatedCOP(false));
+    // NOTE: [model-parity-override] Condenser Water Pump Power: Model 150.0, E+ default 0
     OS_ASSERT(setCondenserWaterPumpPower(150.0));
+    // NOTE: [model-parity-override] Fraction of Condenser Pump Heat to Water: Model 0.1, E+ default 0.2
     OS_ASSERT(setFractionofCondenserPumpHeattoWater(0.1));
+    // NOTE: [model-parity-override] Crankcase Heater Capacity: Model 100.0, E+ default 0
     OS_ASSERT(setCrankcaseHeaterCapacity(100.0));
+    // NOTE: [model-parity-override] Maximum Ambient Temperature for Crankcase Heater Operation: Model 5.0, E+ default 10
     OS_ASSERT(setMaximumAmbientTemperatureforCrankcaseHeaterOperation(5.0));
     OS_ASSERT(setEvaporatorAirTemperatureTypeforCurveObjects("WetBulbTemperature"));
 

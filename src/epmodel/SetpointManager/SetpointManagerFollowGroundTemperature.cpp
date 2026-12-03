@@ -22,6 +22,7 @@ namespace epmodel {
     OS_ASSERT(impl);
     OS_ASSERT(setControlVariable("Temperature"));
     OS_ASSERT(setOffsetTemperatureDifference(0.0));
+    // NOTE: [model-parity-override] Maximum / Minimum Setpoint Temperature: Model 80 / 10, E+ default blank (0, which pins the setpoint at 0C)
     OS_ASSERT(setMaximumSetpointTemperature(80.0));
     OS_ASSERT(setMinimumSetpointTemperature(10.0));
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
@@ -209,16 +210,19 @@ namespace epmodel {
         (void)value;
       } else {
         OS_ASSERT(setDouble(openstudio::SetpointManager_FollowGroundTemperatureFields::MaximumSetpointTemperature, 80.0));
-        detail::addLoadInfo(context, "Set default Maximum Setpoint Temperature to 80 for SetpointManager:FollowGroundTemperature '"
-                                       + getObject<ModelObject>().nameString() + "'.");
+        // EnergyPlus reads a blank limit as 0, which would pin the setpoint at 0C: repair it, and warn since this changes the results
+        detail::addLoadWarning(context,
+                               "Set blank Maximum Setpoint Temperature (read as 0 by EnergyPlus) to 80 for SetpointManager:FollowGroundTemperature '"
+                                 + getObject<ModelObject>().nameString() + "'.");
       }
 
       if (auto value = getDouble(openstudio::SetpointManager_FollowGroundTemperatureFields::MinimumSetpointTemperature, true)) {
         (void)value;
       } else {
         OS_ASSERT(setDouble(openstudio::SetpointManager_FollowGroundTemperatureFields::MinimumSetpointTemperature, 10.0));
-        detail::addLoadInfo(context, "Set default Minimum Setpoint Temperature to 10 for SetpointManager:FollowGroundTemperature '"
-                                       + getObject<ModelObject>().nameString() + "'.");
+        detail::addLoadWarning(context,
+                               "Set blank Minimum Setpoint Temperature (read as 0 by EnergyPlus) to 10 for SetpointManager:FollowGroundTemperature '"
+                                 + getObject<ModelObject>().nameString() + "'.");
       }
     }
 

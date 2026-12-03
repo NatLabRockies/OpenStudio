@@ -19,6 +19,7 @@ namespace epmodel {
     : ModelObject(AvailabilityManagerNightVentilation::iddObjectType(), model) {
     setVentilationTemperatureDifference(2.0);
     setVentilationTemperatureLowLimit(15.0);
+    // NOTE: [model-parity-override] Night Venting Flow Fraction: Model 0.333, E+ default 1.
     setNightVentingFlowFraction(0.333);
   }
 

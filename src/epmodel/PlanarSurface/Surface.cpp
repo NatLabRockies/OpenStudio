@@ -12,6 +12,7 @@
 
 #include "Model.hpp"
 #include "HVACComponent/ThermalZone.hpp"
+#include "PlanarSurfaceGroup/PlanarSurfaceGroup.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "PlanarSurfaceGroup/Space_Impl.hpp"
 #include "PlanarSurface/SubSurface.hpp"
@@ -36,6 +37,8 @@ namespace openstudio {
 namespace epmodel {
 
   Surface::Surface(const std::vector<Point3d>& vertices, const Model& model) : PlanarSurface(Surface::iddObjectType(), model) {
+    // Name it like Model's Surface instead of the IDD-derived "Building Surface Detailed"
+    setName(model.nextName("Surface", true));
     getImpl<detail::Surface_Impl>()->setVertices(vertices);
   }
 
@@ -401,6 +404,10 @@ namespace epmodel {
 
     void Surface_Impl::autocalculateNumberofVertices() {
       OS_ASSERT(setString(openstudio::BuildingSurface_DetailedFields::NumberofVertices, "Autocalculate"));
+    }
+
+    boost::optional<PlanarSurfaceGroup> Surface_Impl::planarSurfaceGroup() const {
+      return boost::optional<PlanarSurfaceGroup>(this->space());
     }
 
     boost::optional<Space> Surface_Impl::space() const {
@@ -1087,8 +1094,9 @@ namespace epmodel {
             otherSubSurface.setConstruction(*c_);
           }
         }
-        otherSubSurface.setSubSurfaceType(subSurface.subSurfaceType());
+        // Set the surface first, so the explicit type is not re-derived by setSurface
         otherSubSurface.setSurface(otherSurface);
+        otherSubSurface.setSubSurfaceType(subSurface.subSurfaceType());
         otherSubSurface.setAdjacentSubSurface(subSurface);
       }
 

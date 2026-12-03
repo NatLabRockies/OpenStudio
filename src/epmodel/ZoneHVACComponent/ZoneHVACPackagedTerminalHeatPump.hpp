@@ -29,7 +29,7 @@ namespace epmodel {
     class ZoneHVACPackagedTerminalHeatPump_Impl;
   }
 
-/** \brief A packaged terminal heat pump serving a thermal zone.
+  /** \brief A packaged terminal heat pump serving a thermal zone.
  *
  * \par EnergyPlus object
  * \epobject{group-zone-forced-air-units.html#zonehvacpackagedterminalheatpump,ZoneHVAC:PackagedTerminalHeatPump}
@@ -50,6 +50,8 @@ namespace epmodel {
   {
    public:
     explicit ZoneHVACPackagedTerminalHeatPump(const Model& model);
+    ZoneHVACPackagedTerminalHeatPump(const Model& model, Schedule& availabilitySchedule, HVACComponent& supplyAirFan, HVACComponent& heatingCoil,
+                                     HVACComponent& coolingCoil, HVACComponent& supplementalHeatingCoil);
 
     virtual ~ZoneHVACPackagedTerminalHeatPump() override = default;
     ZoneHVACPackagedTerminalHeatPump(const ZoneHVACPackagedTerminalHeatPump& other) = default;
@@ -60,7 +62,6 @@ namespace epmodel {
     static IddObjectType iddObjectType();
     static std::vector<std::string> fanPlacementValues();
     static std::vector<std::string> validFanPlacementValues();
-
 
     unsigned inletPort() const;
     unsigned outletPort() const;
@@ -165,6 +166,9 @@ namespace epmodel {
     friend class openstudio::detail::IdfObject_Impl;
 
     explicit ZoneHVACPackagedTerminalHeatPump(std::shared_ptr<detail::ZoneHVACPackagedTerminalHeatPump_Impl> impl);
+
+   private:
+    REGISTER_LOGGER("openstudio.epmodel.ZoneHVACPackagedTerminalHeatPump");
   };
 
 }  // namespace epmodel

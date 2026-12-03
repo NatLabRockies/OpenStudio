@@ -67,8 +67,7 @@ namespace epmodel {
     FanOnOff fan(model);
     OS_ASSERT(setFan(fan));
 
-    ScheduleConstant availability(model);
-    OS_ASSERT(availability.setValue(1.0));
+    auto availability = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(availability));
 
     ScheduleConstant compressorSetpoint(model);
@@ -103,6 +102,7 @@ namespace epmodel {
     OS_ASSERT(setOnCycleParasiticElectricLoad(0.0));
     OS_ASSERT(setOffCycleParasiticElectricLoad(0.0));
     OS_ASSERT(setParasiticHeatRejectionLocation("Outdoors"));
+    // NOTE: [model-parity-override] Tank Element Control Logic: Model MutuallyExclusive, E+ default Simultaneous
     OS_ASSERT(setTankElementControlLogic("MutuallyExclusive"));
     OS_ASSERT(setControlSensor1Weight(1.0));
   }

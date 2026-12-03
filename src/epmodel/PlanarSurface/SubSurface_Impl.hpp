@@ -62,6 +62,7 @@ namespace epmodel {
       bool setWindowPropertyFrameAndDivider(const WindowPropertyFrameAndDivider& windowPropertyFrameAndDivider);
       void resetWindowPropertyFrameAndDivider();
 
+      virtual boost::optional<PlanarSurfaceGroup> planarSurfaceGroup() const override;
       virtual boost::optional<Space> space() const override;
       virtual bool subtractFromGrossArea() const override;
 

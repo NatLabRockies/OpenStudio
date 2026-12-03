@@ -32,6 +32,7 @@ namespace epmodel {
     auto availability = model.alwaysOnDiscreteSchedule();
     ok = setAvailabilitySchedule(availability);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Nominal Speed Level: Model 1, E+ default 2
     ok = setNominalSpeedLevel(1);
     OS_ASSERT(ok);
     autosizeGrossRatedTotalCoolingCapacityAtSelectedNominalSpeedLevel();

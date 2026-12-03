@@ -28,8 +28,10 @@ namespace epmodel {
     : StraightComponent(CoilCoolingDXTwoStageWithHumidityControlMode::iddObjectType(), model) {
     bool ok = true;
 
+    // NOTE: [model-parity-override] Number of Capacity Stages: Model 2, E+ default 1
     ok = setNumberofCapacityStages(2);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Number of Enhanced Dehumidification Modes: Model 1, E+ default 0
     ok = setNumberofEnhancedDehumidificationModes(1);
     OS_ASSERT(ok);
     ok = setCrankcaseHeaterCapacity(0.0);

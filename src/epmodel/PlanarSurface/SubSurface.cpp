@@ -4,13 +4,14 @@
 ***********************************************************************************************************************/
 
 #include "PlanarSurface/SubSurface.hpp"
-#include "ConstructionBase/ConstructionBase.hpp"
-#include "ConstructionBase/ConstructionBase_Impl.hpp"
 #include "PlanarSurface/SubSurface_Impl.hpp"
 
 #include "Model.hpp"
+#include "ConstructionBase/ConstructionBase.hpp"
+#include "ConstructionBase/ConstructionBase_Impl.hpp"
 #include "PlanarSurface/Surface.hpp"
 #include "PlanarSurface/Surface_Impl.hpp"
+#include "PlanarSurfaceGroup/PlanarSurfaceGroup.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "ResourceObject/WindowPropertyFrameAndDivider.hpp"
 #include "ResourceObject/WindowPropertyFrameAndDivider_Impl.hpp"
@@ -31,6 +32,8 @@ namespace openstudio {
 namespace epmodel {
 
   SubSurface::SubSurface(const std::vector<Point3d>& vertices, const Model& model) : PlanarSurface(SubSurface::iddObjectType(), model) {
+    // Name it like Model's SubSurface instead of the IDD-derived "Fenestration Surface Detailed"
+    setName(model.nextName("Sub Surface", true));
     getImpl<detail::SubSurface_Impl>()->setVertices(vertices);
   }
 
@@ -335,6 +338,10 @@ namespace epmodel {
       return result;
     }
 
+    boost::optional<PlanarSurfaceGroup> SubSurface_Impl::planarSurfaceGroup() const {
+      return boost::optional<PlanarSurfaceGroup>(this->space());
+    }
+
     boost::optional<Space> SubSurface_Impl::space() const {
       if (boost::optional<Surface> surface = this->surface()) {
         return surface->space();
@@ -352,8 +359,10 @@ namespace epmodel {
 
     bool SubSurface_Impl::setSurface(const Surface& surface) {
       bool emptySurface = isEmpty(openstudio::FenestrationSurface_DetailedFields::BuildingSurfaceName);
+      // The type auto-assigned from the tilt alone (no parent surface yet) must be re-derived, e.g. Door vs FixedWindow
+      bool typeIsAutoAssigned = isSubSurfaceTypeDefaulted() || (emptySurface && istringEqual(subSurfaceType(), defaultSubSurfaceType()));
       bool result = setPointer(openstudio::FenestrationSurface_DetailedFields::BuildingSurfaceName, surface.handle());
-      if (result && emptySurface && isSubSurfaceTypeDefaulted()) {
+      if (result && emptySurface && typeIsAutoAssigned) {
         assignDefaultSubSurfaceType();
       }
       return result;

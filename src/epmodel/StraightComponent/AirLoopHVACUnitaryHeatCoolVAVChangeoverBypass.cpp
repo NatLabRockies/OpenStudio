@@ -95,6 +95,7 @@ namespace epmodel {
     OS_ASSERT(setMinimumOutletAirTemperatureDuringCoolingOperation(8.0));
     OS_ASSERT(setMaximumOutletAirTemperatureDuringHeatingOperation(50.0));
     OS_ASSERT(setDehumidificationControlType("None"));
+    // NOTE: [model-parity-override] Minimum Runtime Before Operating Mode Change: Model 0.0, E+ default 0.25
     OS_ASSERT(setMinimumRuntimeBeforeOperatingModeChange(0.0));
 
     // Mirror model default constructor autosize behavior for scalar flow-rate fields.

@@ -26,6 +26,7 @@ class Vector3d;
 namespace epmodel {
 
   class ConstructionBase;
+  class PlanarSurfaceGroup;
   class Space;
 
   namespace detail {
@@ -104,6 +105,21 @@ namespace epmodel {
     /** @name Getters */
     //@{
 
+    /** Returns the construction EnergyPlus uses for this surface. That is the construction named on this surface if any, else the one
+     *  assigned by the ConstructionAssignmentSet of its Space, else by the Building's. For a Surface or SubSurface with an adjacent
+     *  surface, both sides are resolved together, as EnergyPlus does: see \ref constructionWithSearchDistance. */
+    boost::optional<ConstructionBase> construction() const;
+
+    /** Returns this surface's own construction along with where it was found: Explicit if named on this surface, Space if assigned by
+     *  its Space's ConstructionAssignmentSet, Building if assigned by the Building's. The adjacent surface, if any, is not considered. */
+    boost::optional<ConstructionWithSearchDistance> constructionWithSearchDistance() const;
+
+    /// Returns true if this surface does not name a construction, i.e. it is assigned by a ConstructionAssignmentSet, if any.
+    bool isConstructionDefaulted() const;
+
+    /// Returns the containing PlanarSurfaceGroup if available.
+    boost::optional<PlanarSurfaceGroup> planarSurfaceGroup() const;
+
     /// Returns the containing Space if available.
     boost::optional<Space> space() const;
 
@@ -117,24 +133,22 @@ namespace epmodel {
     /// Sets the vertices.
     bool setVertices(const std::vector<Point3d>& vertices);
 
-    /** Returns the construction EnergyPlus uses for this surface. That is the construction named on this surface if any, else the one
-     *  assigned by the ConstructionAssignmentSet of its Space, else by the Building's. For a Surface or SubSurface with an adjacent
-     *  surface, both sides are resolved together, as EnergyPlus does: see \ref constructionWithSearchDistance. */
-    boost::optional<ConstructionBase> construction() const;
-
-    /** Returns this surface's own construction along with where it was found: Explicit if named on this surface, Space if assigned by
-     *  its Space's ConstructionAssignmentSet, Building if assigned by the Building's. The adjacent surface, if any, is not considered. */
-    boost::optional<ConstructionWithSearchDistance> constructionWithSearchDistance() const;
-
-    /// Returns true if this surface does not name a construction, i.e. it is assigned by a ConstructionAssignmentSet, if any.
-    bool isConstructionDefaulted() const;
-
     bool setConstruction(const ConstructionBase& construction);
     void resetConstruction();
 
     //@}
     /** @name Queries */
     //@{
+
+    /** Find PlanarSurfaces within angular range, specified in degrees in the site coordinate system, an unset optional means no limit.
+     *  Values for degrees from North are between 0 and 360 and for degrees tilt they are between 0 and 180.
+     *  Note that maxDegreesFromNorth may be less than minDegreesFromNorth,
+     *  e.g. to search between NorthWest and NorthEast set minDegreesFromNorth = 315 and maxDegreesFromNorth = 45.
+     *  The value of maxDegreesTilt must be greater than or equal to minDegreesTilt.  A tolerance of one degree is applied by default. */
+    static std::vector<PlanarSurface> findPlanarSurfaces(const std::vector<PlanarSurface>& planarSurfaces,
+                                                         boost::optional<double> minDegreesFromNorth, boost::optional<double> maxDegreesFromNorth,
+                                                         boost::optional<double> minDegreesTilt, boost::optional<double> maxDegreesTilt,
+                                                         double tol = 1);
 
     /// Computes the surface's gross area (m^2).
     double grossArea() const;

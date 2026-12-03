@@ -21,7 +21,6 @@
 #include "Model.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "StraightComponent/Node.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -39,12 +38,12 @@ namespace epmodel {
     OS_ASSERT(impl);
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
     impl->canonicalize(context);
-    ScheduleConstant schedule(model);
-    OS_ASSERT(schedule.setValue(1.0));
+    auto schedule = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(schedule));
     autosizeMaximumFlowRate();
     autosizeMinimumFlowRate();
     OS_ASSERT(setFanSizingFactor(1.0));
+    // NOTE: [model-parity-override] Motor Fan Pulley Ratio: Model autosize, E+ default 1.0
     autosizeMotorFanPulleyRatio();
     OS_ASSERT(setBeltSizingFactor(1.0));
     OS_ASSERT(setBeltFractionalTorqueTransition(0.167));
@@ -148,12 +147,12 @@ namespace epmodel {
     OS_ASSERT(impl);
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
     impl->canonicalize(context);
-    ScheduleConstant schedule(model);
-    OS_ASSERT(schedule.setValue(1.0));
+    auto schedule = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(schedule));
     autosizeMaximumFlowRate();
     autosizeMinimumFlowRate();
     OS_ASSERT(setFanSizingFactor(1.0));
+    // NOTE: [model-parity-override] Motor Fan Pulley Ratio: Model autosize, E+ default 1.0
     autosizeMotorFanPulleyRatio();
     OS_ASSERT(setBeltSizingFactor(1.0));
     OS_ASSERT(setBeltFractionalTorqueTransition(0.167));

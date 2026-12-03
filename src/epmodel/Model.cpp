@@ -81,6 +81,7 @@
 #include "AvailabilityManager/AvailabilityManagerHybridVentilation_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerNightVentilation_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerOptimumStart_Impl.hpp"
+#include "AvailabilityManager/AvailabilityManagerScheduled_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerScheduledOff_Impl.hpp"
 #include "AvailabilityManager/AvailabilityManagerScheduledOn_Impl.hpp"
 #include "StraightComponent/AirTerminalSingleDuctConstantVolumeNoReheat_Impl.hpp"
@@ -517,8 +518,8 @@
 #include "scaffolds/SurfacePropertyUnderwater_Impl.hpp"
 #include "ResourceObject/SurfacePropertyOtherSideCoefficients_Impl.hpp"
 #include "ResourceObject/SurfacePropertyOtherSideConditionsModel_Impl.hpp"
-#include "scaffolds/GlobalGeometryRules_Impl.hpp"
-#include "scaffolds/GlobalGeometryRules.hpp"
+#include "ModelObject/GlobalGeometryRules_Impl.hpp"
+#include "ModelObject/GlobalGeometryRules.hpp"
 #include "scaffolds/GeometryTransform_Impl.hpp"
 #include "ModelObject/DaylightingDeviceLightWell_Impl.hpp"
 #include "ModelObject/DaylightingDeviceShelf_Impl.hpp"
@@ -1152,6 +1153,43 @@ namespace epmodel {
     return "Always On Continuous";
   }
 
+  Schedule Model::alwaysOffDiscreteSchedule() const {
+    const auto alwaysOffName = alwaysOffDiscreteScheduleName();
+
+    for (const auto& schedule : getConcreteModelObjects<ScheduleConstant>()) {
+      if (auto candidateName = schedule.name()) {
+        if (openstudio::istringEqual(*candidateName, alwaysOffName) && openstudio::equal<double>(schedule.value(), 0.0)) {
+          if (auto limits = schedule.scheduleTypeLimits()) {
+            if (auto numericType = limits->numericType()) {
+              if (openstudio::istringEqual(*numericType, "Discrete")) {
+                return schedule;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    ScheduleConstant schedule(*this);
+    schedule.setName(alwaysOffName);
+
+    ScheduleTypeLimits limits(*this);
+    limits.setName("OnOff");
+    OS_ASSERT(limits.setNumericType("Discrete"));
+    OS_ASSERT(limits.setUnitType("Availability"));
+    OS_ASSERT(limits.setLowerLimitValue(0.0));
+    OS_ASSERT(limits.setUpperLimitValue(1.0));
+
+    OS_ASSERT(schedule.setScheduleTypeLimits(limits));
+    OS_ASSERT(schedule.setValue(0.0));
+
+    return std::move(schedule);
+  }
+
+  std::string Model::alwaysOffDiscreteScheduleName() const {
+    return "Always Off Discrete";
+  }
+
   // Internal bridge used when wrapping an already-constructed Model_Impl.
   Model::Model(std::shared_ptr<openstudio::epmodel::detail::Model_Impl> impl) : Workspace(std::move(impl)) {}
 
@@ -1205,17 +1243,8 @@ namespace epmodel {
     const auto geometryRules = this->getObjectsByType(GlobalGeometryRules::iddObjectType());
     if (geometryRules.empty()) {
       if (context.repairEnabled()) {
-        GlobalGeometryRules globalGeometryRules(*this);
-        const bool initialized =
-          globalGeometryRules.setStartingVertexPosition("UpperLeftCorner") && globalGeometryRules.setVertexEntryDirection("Counterclockwise")
-          && globalGeometryRules.setCoordinateSystem("Relative") && globalGeometryRules.setDaylightingReferencePointCoordinateSystem("Relative")
-          && globalGeometryRules.setRectangularSurfaceCoordinateSystem("Relative");
-        if (initialized) {
-          detail::addLoadInfo(context, "Created the required GlobalGeometryRules object.");
-        } else {
-          globalGeometryRules.remove();
-          detail::addLoadError(context, "Failed to initialize the required GlobalGeometryRules object.");
-        }
+        getUniqueModelObject<GlobalGeometryRules>();
+        detail::addLoadInfo(context, "Created the required GlobalGeometryRules object.");
       } else {
         detail::addLoadWarning(context, "Model is missing the required GlobalGeometryRules object.");
       }
@@ -1589,6 +1618,7 @@ namespace epmodel {
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightCycle, AvailabilityManagerNightCycle_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightVentilation, AvailabilityManagerNightVentilation_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_OptimumStart, AvailabilityManagerOptimumStart_Impl);
+      REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_Scheduled, AvailabilityManagerScheduled_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOff, AvailabilityManagerScheduledOff_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOn, AvailabilityManagerScheduledOn_Impl);
       REGISTER_NEW_CONSTRUCTOR(IddObjectType::Boiler_HotWater, BoilerHotWater_Impl);
@@ -2551,6 +2581,7 @@ namespace epmodel {
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightCycle, AvailabilityManagerNightCycle_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_NightVentilation, AvailabilityManagerNightVentilation_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_OptimumStart, AvailabilityManagerOptimumStart_Impl);
+      REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_Scheduled, AvailabilityManagerScheduled_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOff, AvailabilityManagerScheduledOff_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::AvailabilityManager_ScheduledOn, AvailabilityManagerScheduledOn_Impl);
       REGISTER_COPY_CONSTRUCTOR(IddObjectType::Boiler_HotWater, BoilerHotWater_Impl);

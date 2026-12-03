@@ -32,6 +32,7 @@ namespace epmodel {
     autosizeRatedPowerConsumption();
     OS_ASSERT(setRatedPumpHead(179352.0));
     OS_ASSERT(setMotorEfficiency(0.9));
+    // NOTE: [model-parity-override] Pump Control Type: Model Intermittent, E+ default Continuous
     OS_ASSERT(setPumpControlType("Intermittent"));
     OS_ASSERT(setFractionofMotorInefficienciestoFluidStream(0.0));
     OS_ASSERT(setDesignPowerSizingMethod("PowerPerFlowPerPressure"));

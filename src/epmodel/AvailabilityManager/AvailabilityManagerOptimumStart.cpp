@@ -19,14 +19,17 @@ namespace epmodel {
 
   AvailabilityManagerOptimumStart::AvailabilityManagerOptimumStart(const Model& model)
     : ModelObject(AvailabilityManagerOptimumStart::iddObjectType(), model) {
+    // NOTE: [model-parity-override] Control Type: Model MaximumofZoneList, E+ default ControlZone
     setControlType("MaximumofZoneList");
     setMaximumValueforOptimumStartTime(6.0);
+    // NOTE: [model-parity-override] Control Algorithm: Model AdaptiveTemperatureGradient, E+ default AdaptiveASHRAE
     setControlAlgorithm("AdaptiveTemperatureGradient");
     setConstantTemperatureGradientduringCooling(3.0);
     setConstantTemperatureGradientduringHeating(3.0);
     setInitialTemperatureGradientduringCooling(2.0);
     setInitialTemperatureGradientduringHeating(2.0);
     setConstantStartTime(2.0);
+    // NOTE: [model-parity-override] Number of Previous Days: Model 3, E+ default 2
     setNumberofPreviousDays(3);
   }
 

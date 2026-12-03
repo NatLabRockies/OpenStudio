@@ -28,13 +28,14 @@ namespace epmodel {
     class Building_Impl;
   }
 
-/** \brief Defines building-level geometry and simulation settings.
+  /** \brief Defines building-level geometry and simulation settings.
  *
  * \par EnergyPlus object
  * \epobject{group-simulation-parameters.html#building,Building}
  *
  * \par Important behavior
  * North-axis, terrain, loads-convergence limits, solar-distribution, maximum warmup days, and geometry fields map directly to the EnergyPlus object.
+ * A new Building is named "Building 1" like in Model, instead of leaving the Name blank (EnergyPlus default: NONE).
  *
  * \par OpenStudio Model API
  * The corresponding OpenStudio Model class is <code>openstudio::model::Building</code>. <b>Renamed:</b> <code>defaultConstructionSet()</code>, <code>setDefaultConstructionSet()</code>, and <code>resetDefaultConstructionSet()</code> are <code>constructionAssignmentSet()</code>, <code>setConstructionAssignmentSet()</code>, and <code>resetConstructionAssignmentSet()</code>, matching the EnergyPlus field and the <code>ConstructionAssignmentSet</code> class that replaces <code>DefaultConstructionSet</code>.

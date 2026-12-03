@@ -124,6 +124,19 @@ namespace epmodel {
     impl->canonicalize(context);
   }
 
+  AirLoopHVACOutdoorAirSystem::AirLoopHVACOutdoorAirSystem(const Model& model, const ControllerOutdoorAir& controller)
+    : AirLoopHVACOutdoorAirSystem(model) {
+    // The Model-only ctor canonicalizes, which creates a default Controller:OutdoorAir. Swap in the given one through the public setter so it
+    // gets the usual validation, then remove the default: it is fresh, so it has no Controller:MechanicalVentilation and only our list
+    // referenced it.
+    auto defaultController = getControllerOutdoorAir();
+    if (!setControllerOutdoorAir(controller)) {
+      remove();
+      LOG_AND_THROW("Unable to set " << briefDescription() << "'s Controller:OutdoorAir to " << controller.briefDescription() << ".");
+    }
+    defaultController.remove();
+  }
+
   AirLoopHVACOutdoorAirSystem::AirLoopHVACOutdoorAirSystem(std::shared_ptr<detail::AirLoopHVACOutdoorAirSystem_Impl> impl)
     : HVACComponent(std::move(impl)) {}
 
@@ -1327,7 +1340,7 @@ namespace epmodel {
 
       if (!el) {
         el = openstudio::epmodel::AirLoopHVACOutdoorAirSystemEquipmentList(model());
-        el->setName(oaSystem.nameString() + " equipment list");
+        el->setName(oaSystem.nameString() + " Equipment List");
         OS_ASSERT(oaSystem.setPointer(openstudio::AirLoopHVAC_OutdoorAirSystemFields::OutdoorAirEquipmentListName, el->handle()));
         detail::addLoadInfo(context, "Created missing AirLoopHVAC:OutdoorAirSystem:EquipmentList '" + el->nameString()
                                        + "' for AirLoopHVAC:OutdoorAirSystem '" + oaSystem.nameString() + "'.");
@@ -1340,7 +1353,7 @@ namespace epmodel {
       const auto mixers = subsetCastVector<openstudio::epmodel::OutdoorAirMixer>(el->equipment());
       if (mixers.empty()) {
         mixer = OutdoorAirMixer(model());
-        mixer->setName(oaSystem.nameString() + " mixer");
+        mixer->setName(oaSystem.nameString() + " Outdoor Air Mixer");
         if (dedicated) {
           mixer->getImpl<openstudio::epmodel::detail::OutdoorAirMixer_Impl>()->setTransient(true);
         } else {

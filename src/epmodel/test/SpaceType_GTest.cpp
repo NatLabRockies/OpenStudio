@@ -25,6 +25,7 @@ using namespace openstudio::epmodel;
 TEST_F(EPModelFixture, SpaceType_IsASpaceList) {
   Model model;
   SpaceType spaceType(model);
+  EXPECT_EQ("Space Type 1", spaceType.nameString());
   ASSERT_TRUE(spaceType.setName("Office"));
   EXPECT_EQ(openstudio::IddObjectType(openstudio::IddObjectType::SpaceList), spaceType.iddObject().type());
   EXPECT_TRUE(spaceType.optionalCast<SpaceList>());
@@ -210,4 +211,28 @@ TEST_F(EPModelFixture, SpaceType_SetSpaceTypeKeepsOtherSpaceLists) {
   space.resetSpaceType();
   EXPECT_TRUE(lightsList.spaces().empty());
   EXPECT_EQ(1u, peopleList.spaces().size());
+}
+
+TEST_F(EPModelFixture, SpaceType_BuildingStoryNameIsItsSpaceListName) {
+  Model model;
+  BuildingStory story(model);
+  EXPECT_EQ("Building Story 1", story.nameString());
+  EXPECT_EQ("Building Story 1", story.spaceList().nameString());
+
+  BuildingStory story2(model);
+  EXPECT_EQ("Building Story 2", story2.nameString());
+  EXPECT_EQ("Building Story 2", story2.spaceList().nameString());
+
+  // setName renames the SpaceList, which is what EnergyPlus sees
+  ASSERT_TRUE(story.setName("Level 1"));
+  EXPECT_EQ("Level 1", story.nameString());
+  EXPECT_EQ("Level 1", story.spaceList().nameString());
+
+  // A story found from its SpaceList takes the SpaceList name, without renaming it
+  Space space(model);
+  ASSERT_TRUE(space.setBuildingStory(story));
+  auto found = space.buildingStory();
+  ASSERT_TRUE(found);
+  EXPECT_EQ("Level 1", found->nameString());
+  EXPECT_EQ("Level 1", story.spaceList().nameString());
 }

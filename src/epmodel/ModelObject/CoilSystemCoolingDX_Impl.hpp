@@ -14,6 +14,7 @@ namespace openstudio {
 namespace epmodel {
   class AirLoopHVAC;
   class CoilCoolingDX;
+  class CoilCoolingDXSingleSpeed;
   class CoilCoolingDXTwoSpeed;
   class ModelObject;
   class Node;
@@ -69,8 +70,10 @@ namespace epmodel {
       boost::optional<Node> sensorNode() const;
 
       bool configureForCoolingCoil(CoilCoolingDX& coolingCoil);
+      bool configureForCoolingCoil(CoilCoolingDXSingleSpeed& coolingCoil);
       bool configureForCoolingCoil(CoilCoolingDXTwoSpeed& coolingCoil);
       bool isCoherentForCoolingCoil(const CoilCoolingDX& coolingCoil) const;
+      bool isCoherentForCoolingCoil(const CoilCoolingDXSingleSpeed& coolingCoil) const;
       bool isCoherentForCoolingCoil(const CoilCoolingDXTwoSpeed& coolingCoil) const;
       boost::optional<ModelObject> projectedCoolingCoil() const;
       bool syncCoolingCoilNodes();

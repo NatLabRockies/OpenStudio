@@ -35,6 +35,7 @@ namespace epmodel {
     setSecondaryFanDeltaPressure(124.6);
     setDewpointEffectivenessFactor(0.9);
     setDriftLossFraction(0.0);
+    // NOTE: [model-parity-override] Water Pump Power Sizing Factor: Model 0.1, E+ default 90.0
     setWaterPumpPowerSizingFactor(0.1);
     setSecondaryAirFlowScalingFactor(1.0);
     resetBlowdownConcentrationRatio();

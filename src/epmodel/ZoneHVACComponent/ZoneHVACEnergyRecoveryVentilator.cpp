@@ -19,7 +19,6 @@
 #include "ParentObject/ZoneHVACEnergyRecoveryVentilatorController.hpp"
 #include "ParentObject/ZoneHVACEnergyRecoveryVentilatorController_Impl.hpp"
 #include "Schedule/Schedule.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Schedule/Schedule_Impl.hpp"
 #include "StraightComponent/FanOnOff.hpp"
 #include "StraightComponent/Node.hpp"
@@ -62,8 +61,7 @@ namespace epmodel {
 
   ZoneHVACEnergyRecoveryVentilator::ZoneHVACEnergyRecoveryVentilator(const Model& model)
     : ZoneHVACComponent(ZoneHVACEnergyRecoveryVentilator::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
 
     HeatExchangerAirToAirSensibleAndLatent heatExchanger(model);

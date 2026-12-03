@@ -37,6 +37,10 @@ namespace epmodel {
    * with the model's always-on schedule. Setting a condenser air inlet node
    * maintains its outdoor-air declaration and removes obsolete
    * <code>OutdoorAir:NodeList</code> entries when they are no longer used.
+   * EnergyPlus only accepts this coil inside a parent, so <code>addToNode()</code> places it through a
+   * <code>CoilSystem:Cooling:DX</code> adapter named "<i>coil name</i> CoilSystem", like Model's ForwardTranslator. Air-loop traversal reports
+   * the coil itself; removing or disconnecting the coil also removes or detaches its adapter, and the adapter follows the coil's availability
+   * schedule.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is
@@ -74,8 +78,8 @@ namespace epmodel {
    *   <code>autosizedEvaporativeCondenserPumpRatedPowerConsumption()</code>.
    *
    * \par Known limitations
-   * <code>addToNode()</code> currently supports the air-loop supply path. It
-   * rejects demand-branch nodes and outboard outdoor-air-system nodes.
+   * <code>addToNode()</code> supports the air-loop supply path and dedicated outdoor air systems. It rejects demand-branch nodes and the
+   * outdoor air stream of an ordinary outdoor air system, which the adapter does not support yet.
    */
   class EPMODEL_API CoilCoolingDXSingleSpeed : public StraightComponent
   {
