@@ -71,7 +71,7 @@ namespace model {
         // DLM: the return type of this method needs to change to std::vector<std::string> in ModelObject
         // if specified
         // if (this->basinHeaterCapacity() > 0) {
-        "Cooling Tower Basin Heater Electricity Rate", "Cooling Tower Basin Heater Electric Energy"};
+        "Cooling Tower Basin Heater Electricity Rate", "Cooling Tower Basin Heater Electricity Energy"};
 
       return result;
     }

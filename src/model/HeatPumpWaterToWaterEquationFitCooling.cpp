@@ -42,18 +42,18 @@ namespace model {
       : WaterToWaterComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& HeatPumpWaterToWaterEquationFitCooling_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Water to Water Heat Pump Electricity Energy",
-                                                   "Water to Water Heat Pump Load Side Heat Transfer Energy",
-                                                   "Water to Water Heat Pump Source Side Heat Transfer Energy",
-                                                   "Water to Water Heat Pump Electricity Rate",
-                                                   "Water to Water Heat Pump Load Side Heat Transfer Rate",
-                                                   "Water to Water Heat Pump Source Side Heat Transfer Rate",
-                                                   "Water to Water Heat Pump Load Side Outlet Temperature",
-                                                   "Water to Water Heat Pump Load Side Inlet Temperature",
-                                                   "Water to Water Heat Pump Source Side Outlet Temperature",
-                                                   "Water to Water Heat Pump Source Side Inlet Temperature",
-                                                   "Water to Water Heat Pump Load Side Mass Flow Rate",
-                                                   "Water to Water Heat Pump Source Side Mass Flow Rate"};
+      static const std::vector<std::string> result{"Heat Pump Electricity Energy",
+                                                   "Heat Pump Load Side Heat Transfer Energy",
+                                                   "Heat Pump Source Side Heat Transfer Energy",
+                                                   "Heat Pump Electricity Rate",
+                                                   "Heat Pump Load Side Heat Transfer Rate",
+                                                   "Heat Pump Source Side Heat Transfer Rate",
+                                                   "Heat Pump Load Side Outlet Temperature",
+                                                   "Heat Pump Load Side Inlet Temperature",
+                                                   "Heat Pump Source Side Outlet Temperature",
+                                                   "Heat Pump Source Side Inlet Temperature",
+                                                   "Heat Pump Load Side Mass Flow Rate",
+                                                   "Heat Pump Source Side Mass Flow Rate"};
       return result;
     }
 

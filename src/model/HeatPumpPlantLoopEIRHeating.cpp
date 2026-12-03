@@ -69,7 +69,7 @@ namespace model {
         "Heat Pump Heat Recovery Operation Status",
         "Heat Pump Electricity Energy",
         "Heat Pump Load Due To Defrost",
-        "Heat Pump Fractioal Defrost Time",
+        "Heat Pump Fractional Defrost Time",
         "Heat Pump Defrost Electricity Rate",
         "Heat Pump Defrost Electricity Energy",
       };

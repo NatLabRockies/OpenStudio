@@ -56,8 +56,8 @@ namespace model {
       : StraightComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& CoilHeatingElectric_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Heating Coil Air Heating Energy", "Heating Coil Air Heating Rate",
-                                                   "Heating Coil Electricity Energy", "Heating Coil Electricity Rate"};
+      static const std::vector<std::string> result{"Heating Coil Heating Energy", "Heating Coil Heating Rate", "Heating Coil Electricity Energy",
+                                                   "Heating Coil Electricity Rate"};
       return result;
     }
 

@@ -57,7 +57,7 @@ namespace model {
         "Refrigeration System Condenser Heat Transfer Rate", "Refrigeration System Condenser Heat Transfer Energy",
         "Refrigeration System Condenser Total Recovered Heat Transfer Rate",
         "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Rate",
-        "Refrigeration System Condenser Heat Recovered for Non-Refrigeration Purposes Energy",
+        "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Energy",
         "Refrigeration System Condenser Defrost Recovered Heat Transfer Rate",
         "Refrigeration System Condenser Defrost Recovered Heat Transfer Energy", "Refrigeration System Condenser Water Mass Flow Rate",
         // FOR CONDENSERS COOLING SYSTEMS SERVING AIR CHILLERS:

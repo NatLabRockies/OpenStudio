@@ -44,7 +44,7 @@ namespace model {
 
         // Common variables
         "Boiler Heating Rate", "Boiler Heating Energy", "Boiler Inlet Temperature", "Boiler Outlet Temperature", "Boiler Mass Flow Rate",
-        "Boiler Parasitic Electric Power", "Boiler Ancillary Electricity Energy", "Boiler Part Load Ratio",
+        "Boiler Ancillary Electricity Rate", "Boiler Ancillary Electricity Energy", "Boiler Part Load Ratio",
 
         // Fuel type specific
         // TODO: DLM: the return type of this method needs to change to std::vector<std::string> in ModelObject

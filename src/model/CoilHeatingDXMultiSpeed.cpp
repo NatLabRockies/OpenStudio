@@ -50,14 +50,14 @@ namespace model {
 
     const std::vector<std::string>& CoilHeatingDXMultiSpeed_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
-        "Heating Coil Total Heating Rate",
-        "Heating Coil Total Heating Energy",
+        "Heating Coil Heating Rate",
+        "Heating Coil Heating Energy",
         "Heating Coil Electricity Rate",
         "Heating Coil Electricity Energy",
         "Heating Coil Defrost Electricity Rate",
         "Heating Coil Defrost Electricity Energy",
-        "Heating Coil Defrost Gas Rate",
-        "Heating Coil Defrost Gas Energy",
+        "Heating Coil Defrost NaturalGas Rate",
+        "Heating Coil Defrost NaturalGas Energy",
         "Heating Coil Crankcase Heater Electricity Rate",
         "Heating Coil Crankcase Heater Electricity Energy",
         "Heating Coil Runtime Fraction"

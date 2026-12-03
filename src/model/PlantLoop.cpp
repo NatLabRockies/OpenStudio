@@ -83,8 +83,7 @@ namespace model {
                                                    "Plant Common Pipe Flow Direction Status",
                                                    "Plant Common Pipe Primary Mass Flow Rate",
                                                    "Plant Common Pipe Secondary Mass Flow Rate",
-                                                   "Primary Side Common Pipe Flow Direction",
-                                                   "Secondary Side Common Pipe Flow Direction",
+
                                                    "Plant Common Pipe Primary to Secondary Mass Flow Rate",
                                                    "Plant Common Pipe Secondary to Primary Mass Flow Rate",
                                                    "Plant System Cycle On Off Status",

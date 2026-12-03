@@ -80,7 +80,7 @@ namespace model {
       // TODO: static until return of ModelObject is changed
       static const std::vector<std::string> result{
         // Common variables
-        "Heating Coil Air Heating Energy", "Heating Coil Air Heating Rate",
+        "Heating Coil Heating Energy", "Heating Coil Heating Rate",
 
         // This is the parasitic electric load associated with the coil operation, such as an inducer fan
         "Heating Coil Electricity Energy", "Heating Coil Electricity Rate",

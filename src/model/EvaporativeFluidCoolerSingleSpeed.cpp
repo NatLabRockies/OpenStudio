@@ -65,7 +65,7 @@ namespace model {
         "Cooling Tower Water Evaporation Volume Flow Rate",
         "Cooling Tower Water Evaporation Volume",
         "Cooling Tower Water Drift Volume Flow Rate",
-        "Evaporative Fluid Cooler Water Drift",
+        "Cooling Tower Water Drift Volume",
         "Cooling Tower Water Blowdown Volume Flow Rate",
         "Cooling Tower Water Blowdown Volume",
         "Cooling Tower Make Up Mains Water Volume"

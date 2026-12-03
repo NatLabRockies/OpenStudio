@@ -46,7 +46,20 @@ namespace model {
     }
 
     const std::vector<std::string>& ExteriorFuelEquipment_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Exterior FuelEquipment Electric Power", "Exterior FuelEquipment Electric Energy"};
+      static const std::vector<std::string> result{"Exterior Equipment Fuel Rate",
+                                                   "Exterior Equipment Electricity Energy",
+                                                   "Exterior Equipment NaturalGas Energy",
+                                                   "Exterior Equipment Gasoline Energy",
+                                                   "Exterior Equipment Diesel Energy",
+                                                   "Exterior Equipment Coal Energy",
+                                                   "Exterior Equipment Propane Energy",
+                                                   "Exterior Equipment FuelOilNo1 Energy",
+                                                   "Exterior Equipment FuelOilNo2 Energy",
+                                                   "Exterior Equipment OtherFuel1 Energy",
+                                                   "Exterior Equipment OtherFuel2 Energy",
+                                                   "Exterior Equipment DistrictCooling Energy",
+                                                   "Exterior Equipment DistrictHeatingWater Energy",
+                                                   "Exterior Equipment DistrictHeatingSteam Energy"};
       return result;
     }
 

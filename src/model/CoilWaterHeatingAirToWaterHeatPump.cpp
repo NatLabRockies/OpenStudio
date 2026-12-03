@@ -54,7 +54,7 @@ namespace model {
         "Cooling Coil Latent Cooling Rate",
         "Cooling Coil Latent Cooling Energy",
         "Cooling Coil Runtime Fraction",
-        "DX Cooling Coil Crankcase Heater Electricity Rate",
+        "Cooling Coil Crankcase Heater Electricity Rate",
         "Cooling Coil Crankcase Heater Electricity Energy",
         "Cooling Coil Total Water Heating Rate",
         "Cooling Coil Total Water Heating Energy",

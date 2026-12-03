@@ -61,8 +61,8 @@ namespace model {
       static const std::vector<std::string> result{
         "Generator Produced AC Electricity Rate", "Generator Produced AC Electricity Energy", "Generator Produced Thermal Rate",
         "Generator Produced Thermal Energy", "Generator Fuel HHV Basis Energy", "Generator Fuel HHV Basis Rate", "Generator Fuel LHV Basis Energy",
-        "Generator Fuel Consumption Rate LHV Basis", "FuelCell Heat Loss Rate to Zone", "FuelCell Heat Loss Energy to Zone",
-        "FuelCell Convection Heat Loss Rate to Zone", "FuelCell Radiation Heat Loss Rate to Zone",
+        "Generator Fuel Consumption Rate LHV Basis", "Generator Zone Sensible Heat Transfer Rate", "Generator Zone Sensible Heat Transfer Energy",
+        "Generator Zone Convection Heat Transfer Rate", "Generator Zone Radiation Heat Transfer Rate",
 
         // From FuelSupply object
         "Generator Fuel Compressor Electricity Rate", "Generator Fuel Compressor Electricity Energy", "Generator Fuel Compressor Skin Heat Loss Rate"

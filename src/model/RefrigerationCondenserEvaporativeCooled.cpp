@@ -50,7 +50,7 @@ namespace model {
 
     const std::vector<std::string>& RefrigerationCondenserEvaporativeCooled_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
-        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electric Consumption",
+        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electricity Energy",
 
         // TODO: Implement checks
         // FOR CONDENSERS COOLING SYSTEMS SERVING CASES AND/OR WALKINS:
