@@ -367,16 +367,22 @@ namespace epmodel {
         "Refrigeration Zone Air Chiller Latent Cooling Rate", "Refrigeration Zone Air Chiller Latent Cooling Energy",
         "Refrigeration Zone Air Chiller Water Removed Mass Flow Rate", "Refrigeration Zone Air Chiller Total Electricity Rate",
         "Refrigeration Zone Air Chiller Total Electricity Energy", "Refrigeration Zone Air Chiller Fan Electricity Rate",
-        "Refrigeration Zone Air Chiller Fan Electricity Energy", "Refrigeration Zone Air Chiller Heater Electricity Rate",
-        "Refrigeration Zone Air Chiller Heater Electricity Energy", "Refrigeration Zone Air Chiller Sensible Heat Ratio",
-        "Refrigeration Zone Air Chiller Frost Accumulation Mass", "Refrigeration Zone Air Chiller Zone Total Cooling Rate",
+        "Refrigeration Zone Air Chiller Fan Electric Energy", "Refrigeration Zone Air Chiller Heater Electricity Rate",
+        "Refrigeration Zone Air Chiller Heater Electricity Energy", "Refrigeration Zone Air Chiller Coil Sensible Heat Ratio",
+        "Refrigeration Zone Air Chiller Coil Frost Accumulation Mass", "Refrigeration Zone Air Chiller Zone Total Cooling Rate",
         "Refrigeration Zone Air Chiller Zone Total Cooling Energy", "Refrigeration Zone Air Chiller Zone Sensible Cooling Rate",
         "Refrigeration Zone Air Chiller Zone Sensible Cooling Energy", "Refrigeration Zone Air Chiller Zone Heating Rate",
         "Refrigeration Zone Air Chiller Zone Heating Energy",
 
         // TODO: implement test
         // Report only for Air Chillers using electric defrost
-        "Refrigeration Zone Air Chiller Defrost Electricity Rate", "Refrigeration Zone Air Chiller Defrost Electricity Energy"
+        "Refrigeration Zone Air Chiller Coil Defrost Electricity Rate", "Refrigeration Zone Air Chiller Coil Defrost Electricity Energy",
+        "Refrigeration Zone Air Chiller Coil Latent Cooling Energy", "Refrigeration Zone Air Chiller Coil Latent Cooling Rate",
+        "Refrigeration Zone Air Chiller Coil Sensible Cooling Energy", "Refrigeration Zone Air Chiller Coil Sensible Cooling Rate",
+        "Refrigeration Zone Air Chiller Coil Total Cooling Energy", "Refrigeration Zone Air Chiller Coil Total Cooling Rate",
+        "Refrigeration Zone Air Chiller Coil Water Removed Mass Flow Rate", "Refrigeration Zone Air Chiller Heating Energy",
+        "Refrigeration Zone Air Chiller Heating Rate", "Refrigeration Zone Air Chiller Sensible Heat Transfer Energy",
+        "Refrigeration Zone Air Chiller Sensible Heat Transfer Rate"
 
         // Reported in ThermalZone
         // Report for each Zone exchanging energy with the Air Chiller

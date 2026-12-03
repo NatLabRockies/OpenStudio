@@ -407,20 +407,20 @@ namespace epmodel {
         "Chiller Electricity Rate", "Chiller Electricity Energy", "Chiller Evaporator Cooling Rate", "Chiller Evaporator Cooling Energy",
         "Chiller Evaporator Inlet Temperature", "Chiller Evaporator Outlet Temperature", "Chiller Evaporator Mass Flow Rate",
         "Chiller Condenser Heat Transfer Rate", "Chiller Condenser Heat Transfer Energy", "Chiller Condenser Inlet Temperature",
-        "Chiller Condenser Outlet Temperature", "Chiller Condenser Mass Flow Rate", "Chiller COP", "Chiller Part-Load Ratio", "Chiller Cycling Ratio",
+        "Chiller Condenser Outlet Temperature", "Chiller Condenser Mass Flow Rate", "Chiller COP", "Chiller Part Load Ratio", "Chiller Cycling Ratio",
 
         // TODO: add proper tests once the ModelObject return type is changed.
         // Generator = Hot Water
         //if (this->generatorHeatSourceType() == "HotWater")
         //{
-        "Chiller Source Hot Water Rate", "Chiller Source Hot Water Energy", "Chiller Hot Water Mass Flow Rate",
+        "Chiller Hot Water Consumption Rate", "Chiller Source Hot Water Energy",
         //}
         //
         // Generator = Steam
         // generatorHeatSourceType == 'Steam'
         //if (this->generatorHeatSourceType() == "Steam")
         //{
-        "Chiller Source Steam Rate", "Chiller Source Steam Energy", "Chiller Steam Mass Flow Rate", "Chiller Steam Heat Loss Rate"
+        "Chiller Source Steam Rate", "Chiller Source Steam Energy", "Chiller Steam Heat Loss Rate"
 
       };
       return result;

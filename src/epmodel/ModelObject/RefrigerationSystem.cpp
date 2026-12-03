@@ -176,9 +176,9 @@ namespace epmodel {
         "Refrigeration System Total Suction Pipe Heat Gain Energy", "Refrigeration System Net Rejected Heat Transfer Rate",
         "Refrigeration System Net Rejected Heat Transfer Energy", "Refrigeration System Estimated Refrigerant Inventory Mass",
         "Refrigeration System Liquid Suction Subcooler Heat Transfer Rate", "Refrigeration System Liquid Suction Subcooler Heat Transfer Energy",
-        "Refrigeration System Estimated Refrigerant Inventory", "Refrigeration System Estimated Refrigerant Mass Flow Rate",
-        "Refrigeration System Condensing Temperature", "Refrigeration System Evaporating Temperature",
-        "Refrigeration System Suction Pipe Suction Temperature", "Refrigeration System Thermostatic Expansion Valve Liquid Temperature",
+        "Refrigeration System Estimated Refrigerant Mass Flow Rate", "Refrigeration System Condensing Temperature",
+        "Refrigeration System Evaporating Temperature", "Refrigeration System Suction Pipe Suction Temperature",
+        "Refrigeration System Thermostatic Expansion Valve Liquid Temperature",
         "Refrigeration System Estimated High Stage Refrigerant Mass Flow Rate", "Refrigeration System Total High Stage Compressor Electricity Energy",
         "Refrigeration System Total High Stage Compressor Electricity Rate", "Refrigeration System Total High Stage Compressor Heat Transfer Energy",
         "Refrigeration System Total High Stage Compressor Heat Transfer Rate",
@@ -212,7 +212,8 @@ namespace epmodel {
         "Refrigeration Air Chiller System Total Low Stage Compressor Electricity Rate",
         "Refrigeration Air Chiller System Total Low Stage Compressor Heat Transfer Energy",
         "Refrigeration Air Chiller System Total Low Stage Compressor Heat Transfer Rate",
-        "Refrigeration Air Chiller System Estimated Low Stage Refrigerant Mass Flow Rate"};
+        "Refrigeration Air Chiller System Estimated Low Stage Refrigerant Mass Flow Rate", "Refrigeration System Intercooler Pressure",
+        "Refrigeration System Intercooler Temperature"};
       return result;
     }
 

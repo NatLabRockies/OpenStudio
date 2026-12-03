@@ -290,7 +290,7 @@ namespace epmodel {
 
         // Common variables
         "Boiler Heating Rate", "Boiler Heating Energy", "Boiler Inlet Temperature", "Boiler Outlet Temperature", "Boiler Mass Flow Rate",
-        "Boiler Parasitic Electric Power", "Boiler Ancillary Electricity Energy", "Boiler Part Load Ratio",
+        "Boiler Ancillary Electricity Rate", "Boiler Ancillary Electricity Energy", "Boiler Part Load Ratio",
 
         // Fuel type specific
         // TODO: DLM: the return type of this method needs to change to std::vector<std::string> in ModelObject
@@ -315,7 +315,13 @@ namespace epmodel {
         // } else if (fuelType == "OtherFuel1") {
         "Boiler OtherFuel1 Rate", "Boiler OtherFuel1 Energy",
         // } else if (fuelType == "OtherFuel2") {
-        "Boiler OtherFuel2 Rate", "Boiler OtherFuel2 Energy"
+        "Boiler OtherFuel2 Rate", "Boiler OtherFuel2 Energy", "Boiler Ancillary Coal Energy", "Boiler Ancillary Coal Rate",
+        "Boiler Ancillary Diesel Energy", "Boiler Ancillary Diesel Rate", "Boiler Ancillary FuelOilNo1 Energy", "Boiler Ancillary FuelOilNo1 Rate",
+        "Boiler Ancillary FuelOilNo2 Energy", "Boiler Ancillary FuelOilNo2 Rate", "Boiler Ancillary Gasoline Energy",
+        "Boiler Ancillary Gasoline Rate", "Boiler Ancillary NaturalGas Energy", "Boiler Ancillary NaturalGas Rate",
+        "Boiler Ancillary OtherFuel1 Energy", "Boiler Ancillary OtherFuel1 Rate", "Boiler Ancillary OtherFuel2 Energy",
+        "Boiler Ancillary OtherFuel2 Rate", "Boiler Ancillary Propane Energy", "Boiler Ancillary Propane Rate", "Boiler Coefficient of Performance",
+        "Boiler Efficiency"
         // }
       };
       return result;

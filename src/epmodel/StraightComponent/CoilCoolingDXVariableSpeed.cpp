@@ -314,7 +314,7 @@ namespace epmodel {
                                                    "Cooling Coil Air Outlet Humidity Ratio",
                                                    "Cooling Coil Upper Speed Level",
                                                    "Cooling Coil Neighboring Speed Levels Ratio",
-                                                   "VSAirtoAirHP Recoverable Waste Heat",
+                                                   "Cooling Coil Recoverable Heat Transfer Rate",
                                                    "Cooling Coil Electricity Energy",
                                                    "Cooling Coil Total Cooling Energy",
                                                    "Cooling Coil Sensible Cooling Energy",
@@ -330,7 +330,8 @@ namespace epmodel {
                                                    "Cooling Coil Evaporative Condenser Pump Electricity Rate",
                                                    "Cooling Coil Evaporative Condenser Pump Electricity Energy",
                                                    "Cooling Coil Basin Heater Electricity Rate",
-                                                   "Cooling Coil Basin Heater Electricity Energy"};
+                                                   "Cooling Coil Basin Heater Electricity Energy",
+                                                   "Cooling Coil Latent Cooling Rate"};
       return result;
     }
 

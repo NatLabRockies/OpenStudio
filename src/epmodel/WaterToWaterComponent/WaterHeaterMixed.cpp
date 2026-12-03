@@ -714,7 +714,7 @@ namespace epmodel {
         "Water Heater Source Side Heat Transfer Energy", "Water Heater Off Cycle Parasitic Tank Heat Transfer Rate",
         "Water Heater Off Cycle Parasitic Tank Heat Transfer Energy", "Water Heater On Cycle Parasitic Tank Heat Transfer Rate",
         "Water Heater On Cycle Parasitic Tank Heat Transfer Energy", "Water Heater Total Demand Heat Transfer Rate",
-        "Water Heater Total Demand Energy", "Water Heater Heating Rate", "Water Heater Heating Energy",
+        "Water Heater Total Demand Heat Transfer Energy", "Water Heater Heating Rate", "Water Heater Heating Energy",
         "Water Heater Unmet Demand Heat Transfer Rate", "Water Heater Unmet Demand Heat Transfer Energy", "Water Heater Venting Heat Transfer Rate",
         "Water Heater Venting Heat Transfer Energy", "Water Heater Net Heat Transfer Rate", "Water Heater Net Heat Transfer Energy",
         "Water Heater Cycle On Count", "Water Heater Runtime Fraction", "Water Heater Part Load Ratio", "Water Heater Electricity Rate",
@@ -728,7 +728,7 @@ namespace epmodel {
         // until then, make this include all possible outputVariableNames for class regardless of fuelType
         // std::string fuelType = this->fuelType();
         // if (fuelType == "Electricity") {
-        "Water Heater Electricity Rate", "Water Heater Electricity Energy",
+        "Water Heater Electricity Energy",
         // } else if (fuelType == "NaturalGas") {
         "Water Heater NaturalGas Rate", "Water Heater NaturalGas Energy",
         // } else if (fuelType == "Propane") {
@@ -755,7 +755,8 @@ namespace epmodel {
         //"Water Heater On Cycle Parasitic <Fuel Type> Rate",
         // "Water Heater On Cycle Parasitic <Fuel Type> Energy",
         //
-        "Water Heater Water Volume Flow Rate", "Water Heater Water Volume"
+        "Water Heater Water Volume Flow Rate", "Water Heater Water Volume", "Water Heater Mains Water Volume",
+        "Water Heater Off Cycle Parasitic Electricity Rate", "Water Heater On Cycle Parasitic Electricity Rate"
 
       };
       return result;

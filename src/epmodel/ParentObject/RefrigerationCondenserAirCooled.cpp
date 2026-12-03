@@ -27,17 +27,20 @@ namespace epmodel {
         "Refrigeration System Condenser Heat Transfer Rate", "Refrigeration System Condenser Heat Transfer Energy",
         "Refrigeration System Condenser Total Recovered Heat Transfer Rate",
         "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Rate",
-        "Refrigeration System Condenser Heat Recovered for Non-Refrigeration Purposes Energy",
+        "Refrigeration System Condenser Non Refrigeration Recovered Heat Transfer Energy",
         "Refrigeration System Condenser Defrost Recovered Heat Transfer Rate",
         "Refrigeration System Condenser Defrost Recovered Heat Transfer Energy",
         // FOR CONDENSERS COOLING SYSTEMS SERVING AIR CHILLERS:
-        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electric Consumption",
+
         "Refrigeration Air Chiller System Condenser Heat Transfer Rate", "Refrigeration Air Chiller System Condenser Heat Transfer Energy",
         "Refrigeration Air Chiller System Condenser Total Recovered Heat Transfer Rate",
         "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Rate",
         "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Energy",
         "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Rate",
-        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Energy"};
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Fan Electricity Energy", "Refrigeration Air Chiller System Condenser Fan Electricity Rate",
+        "Refrigeration Air Chiller System Condenser Total Recovered Heat Transfer Energy",
+        "Refrigeration System Condenser Total Recovered Heat Transfer Energy"};
       return result;
     }
 

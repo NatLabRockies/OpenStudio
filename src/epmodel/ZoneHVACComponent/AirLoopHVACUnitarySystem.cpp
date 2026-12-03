@@ -799,7 +799,6 @@ namespace epmodel {
         "Unitary System Predicted Moisture Load to Setpoint Heat Transfer Rate",
 
         // Two speed coil outputs
-        "Unitary System Cycling Ratio", "Unitary System Compressor Speed Ratio",
 
         // Multi speed coil outputs
         "Unitary System DX Coil Cycling Ratio", "Unitary System DX Coil Speed Ratio", "Unitary System DX Coil Speed Level",
@@ -814,8 +813,9 @@ namespace epmodel {
         "Unitary System Requested Sensible Cooling Rate", "Unitary System Requested Latent Cooling Rate",
 
         // Water to air heat pump outputs
-        "Unitary System Requested Sensible Cooling Rate", "Unitary System Requested Latent Cooling Rate", "Unitary System Requested Heating Rate",
-        "Unitary System Water Coil Cycling Ratio", "Unitary System Water Coil Speed Ratio", "Unitary System Water Coil Speed Level"};
+        "Unitary System Requested Heating Rate", "Unitary System Water Coil Cycling Ratio", "Unitary System Water Coil Speed Ratio",
+        "Unitary System Water Coil Speed Level", "Unitary System Cooling Coil Load Sensible Heat Ratio", "Unitary System Part Load Ratio",
+        "Unitary System Zone Load Sensible Heat Ratio"};
       return result;
     }
 

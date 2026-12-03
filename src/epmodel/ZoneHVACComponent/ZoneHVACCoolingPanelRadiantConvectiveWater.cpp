@@ -35,10 +35,11 @@ namespace epmodel {
   namespace detail {
 
     const std::vector<std::string>& ZoneHVACCoolingPanelRadiantConvectiveWater_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Cooling Panel Total Cooling Rate",        "Cooling Panel Total System Cooling Rate",
-                                                   "Cooling Panel Convective Cooling Rate",   "Cooling Panel Radiant Cooling Rate",
-                                                   "Cooling Panel Total Cooling Energy",      "Cooling Panel Total System Cooling Energy",
-                                                   "Cooling Panel Convective Cooling Energy", "Cooling Panel Radiant Cooling Energy"};
+      static const std::vector<std::string> result{
+        "Cooling Panel Total Cooling Rate",        "Cooling Panel Total System Cooling Rate", "Cooling Panel Convective Cooling Rate",
+        "Cooling Panel Radiant Cooling Rate",      "Cooling Panel Total Cooling Energy",      "Cooling Panel Total System Cooling Energy",
+        "Cooling Panel Convective Cooling Energy", "Cooling Panel Radiant Cooling Energy",    "Cooling Panel Water Inlet Temperature",
+        "Cooling Panel Water Mass Flow Rate",      "Cooling Panel Water Outlet Temperature"};
       return result;
     }
 

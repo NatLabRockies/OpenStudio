@@ -119,11 +119,11 @@ namespace epmodel {
         // TODO: Implement checks
         // THE FOLLOWING OUTPUTS ARE AVAILABLE FOR SYSTEMS THAT SERVE CASES AND/OR WALKINS:
         "Refrigeration Compressor Electricity Rate", "Refrigeration Compressor Electricity Energy", "Refrigeration Compressor Heat Transfer Rate",
-        "Refrigeration Compressor Heat Transfer Energy", "Refrigeration Compressor Run Time Fraction",
+        "Refrigeration Compressor Heat Transfer Energy", "Refrigeration Compressor Runtime Fraction",
         // THE FOLLOWING OUTPUTS ARE AVAILABLE FOR SYSTEMS THAT SERVE AIR CHILLERS:
         "Refrigeration Air Chiller System Compressor Electricity Rate", "Refrigeration Air Chiller System Compressor Electricity Energy",
         "Refrigeration Air Chiller System Compressor Heat Transfer Rate", "Refrigeration Air Chiller System Compressor Heat Transfer Energy",
-        "Refrigeration Chiller Compressor Run TimeFraction"};
+        "Refrigeration Air Chiller System Compressor Runtime Fraction"};
       return result;
     }
 

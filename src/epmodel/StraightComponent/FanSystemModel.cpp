@@ -333,8 +333,8 @@ namespace epmodel {
 
     const std::vector<std::string>& FanSystemModel_Impl::outputVariableNames() const {
 
-      static const std::vector<std::string> results{"Fan Electricity Rate", "Fan Rise in Air Temperature", "Fan Electricity Energy",
-                                                    "Fan Air Mass Flow Rate"};
+      static const std::vector<std::string> results{"Fan Electricity Rate",   "Fan Rise in Air Temperature", "Fan Electricity Energy",
+                                                    "Fan Air Mass Flow Rate", "Fan Heat Gain to Air",        "Fan Runtime Fraction"};
       return results;
     }
 

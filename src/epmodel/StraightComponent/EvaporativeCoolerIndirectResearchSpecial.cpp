@@ -295,7 +295,7 @@ namespace epmodel {
         "Evaporative Cooler Total Stage Effectiveness",
         "Evaporative Cooler Part Load Ratio",
         "Evaporative Cooler Dewpoint Bound Status",
-        "Evaporative Cooler Operating Mode Satus",
+        "Evaporative Cooler Operating Mode Status",
         "Evaporative Cooler Electricity Energy",
         "Evaporative Cooler Electricity Rate"
 

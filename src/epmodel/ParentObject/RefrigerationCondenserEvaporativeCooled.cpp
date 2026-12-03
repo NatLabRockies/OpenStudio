@@ -28,7 +28,7 @@ namespace epmodel {
 
     const std::vector<std::string>& RefrigerationCondenserEvaporativeCooled_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
-        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electric Consumption",
+        "Refrigeration System Condenser Fan Electricity Rate", "Refrigeration System Condenser Fan Electricity Energy",
 
         // TODO: Implement checks
         // FOR CONDENSERS COOLING SYSTEMS SERVING CASES AND/OR WALKINS:
@@ -53,7 +53,8 @@ namespace epmodel {
         "Refrigeration Air Chiller System Condenser Basin Heater Electricity Rate",
         "Refrigeration Air Chiller System Condenser Basin Heater Electricity Energy",
         "Refrigeration Air Chiller System Condenser Evaporated Water Volume Flow Rate",
-        "Refrigeration Air Chiller System Condenser Evaporated Water Volume"};
+        "Refrigeration Air Chiller System Condenser Evaporated Water Volume", "Refrigeration Air Chiller System Condenser Fan Electricity Energy",
+        "Refrigeration Air Chiller System Condenser Fan Electricity Rate"};
       return result;
     }
 

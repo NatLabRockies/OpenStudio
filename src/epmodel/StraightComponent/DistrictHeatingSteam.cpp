@@ -73,9 +73,9 @@ namespace epmodel {
   namespace detail {
 
     const std::vector<std::string>& DistrictHeatingSteam_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{
-        "District Heating Hot Water Rate",    "District Heating Hot Water Energy",   "District Heating Rate",
-        "District Heating Inlet Temperature", "District Heating Outlet Temperature", "District Heating Mass Flow Rate"};
+      static const std::vector<std::string> result{"District Heating Steam Rate", "District Heating Steam Energy",
+                                                   "District Heating Steam Inlet Temperature", "District Heating Steam Outlet Temperature",
+                                                   "District Heating Steam Mass Flow Rate"};
       return result;
     }
 

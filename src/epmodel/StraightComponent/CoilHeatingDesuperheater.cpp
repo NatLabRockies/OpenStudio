@@ -115,16 +115,8 @@ namespace epmodel {
   namespace detail {
 
     const std::vector<std::string>& CoilHeatingDesuperheater_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Heating Coil Rate",
-                                                   "Heating Coil Energy",
-                                                   "Heating Coil Electricity Rate",
-                                                   "Heating Coil Electric Consumption",
-                                                   "Heating Coil Runtime Fraction",
-                                                   "Heating Coil Air Heating Rate",
-                                                   "Heating Coil Air Heating Energy",
-                                                   "Heating Coil Electricity Rate",
-                                                   "Heating Coil Electricity Energy",
-                                                   "Heating Coil Runtime Fraction"};
+      static const std::vector<std::string> result{"Heating Coil Heating Rate", "Heating Coil Heating Energy", "Heating Coil Electricity Rate",
+                                                   "Heating Coil Electricity Energy", "Heating Coil Runtime Fraction"};
       return result;
     }
 

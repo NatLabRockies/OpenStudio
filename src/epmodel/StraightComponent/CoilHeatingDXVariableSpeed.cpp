@@ -285,7 +285,7 @@ namespace epmodel {
                                                    "Heating Coil Air Outlet Humidity Ratio",
                                                    "Heating Coil Upper Speed Level",
                                                    "Heating Coil Neighboring Speed Levels Ratio",
-                                                   "VSAirtoAirHP Recoverable Waste Heat",
+                                                   "Heating Coil Recoverable Heat Transfer Rate",
                                                    "Heating Coil Electricity Energy",
                                                    "Heating Coil Heating Energy",
                                                    "Heating Coil Source Side Heat Transfer Energy",

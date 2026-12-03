@@ -162,9 +162,11 @@ namespace epmodel {
     const std::vector<std::string>& CoilCoolingDXVariableRefrigerantFlow_Impl::outputVariableNames() const {
       // static for now, need to change if storage tank is implemented
       static const std::vector<std::string> result{
-        "Cooling Coil Total Cooling Rate",      "Cooling Coil Total Cooling Energy", "Cooling Coil Sensible Cooling Rate",
-        "Cooling Coil Sensible Cooling Energy", "Cooling Coil Latent Cooling Rate",  "Cooling Coil Latent Cooling Energy",
-        "Cooling Coil Runtime Fraction"
+        "Cooling Coil Total Cooling Rate",         "Cooling Coil Total Cooling Energy",
+        "Cooling Coil Sensible Cooling Rate",      "Cooling Coil Sensible Cooling Energy",
+        "Cooling Coil Latent Cooling Rate",        "Cooling Coil Latent Cooling Energy",
+        "Cooling Coil Runtime Fraction",           "Cooling Coil Condensate Volume",
+        "Cooling Coil Condensate Volume Flow Rate"
         // Storage tank isn't implemented
         // "Cooling Coil Condensate Volume Flow Rate",
         // "Cooling Coil Condensate Volume"

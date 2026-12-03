@@ -254,8 +254,10 @@ namespace epmodel {
         // "Generator Heat Recovery Inlet Temperature",
         // "Generator Heat Recovery Outlet Temperature",
         // "Generator Heat Recovery Water Mass Flow Rate",
-        "Generator Standby Electricity Rate", "Generator Standby Electric Energy", "Generator Ancillary Electricity Rate",
-        "Generator Ancillary Electricity Energy", "Generator Exhaust Air Mass Flow Rate", "Generator Exhaust Air Temperature"};
+        "Generator Standby Electricity Rate", "Generator Standby Electricity Energy", "Generator Ancillary Electricity Rate",
+        "Generator Ancillary Electricity Energy", "Generator Exhaust Air Mass Flow Rate", "Generator Exhaust Air Temperature",
+        "Generator Heat Recovery Inlet Temperature", "Generator Heat Recovery Outlet Temperature", "Generator Heat Recovery Water Mass Flow Rate",
+        "Generator Produced Thermal Energy", "Generator Produced Thermal Rate", "Generator Thermal Efficiency LHV Basis"};
       return result;
     }
 

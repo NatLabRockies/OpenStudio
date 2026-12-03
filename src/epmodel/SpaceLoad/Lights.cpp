@@ -230,7 +230,7 @@ namespace epmodel {
     const std::vector<std::string>& Lights_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
         "Lights Electricity Rate",
-        "Lights Radiant Heat Gain",
+        "Lights Radiant Heating Energy",
         "Lights Radiant Heating Rate",
         "Lights Visible Radiation Heating Energy",
         "Lights Visible Radiation Heating Rate",

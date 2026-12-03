@@ -822,19 +822,18 @@ namespace epmodel {
         "Zone Hot Water Equipment Lost Heat Rate", "Zone Hot Water Equipment Total Heating Energy", "Zone Hot Water Equipment Total Heating Rate",
 
         // IT Equipment
-        "Zone ITE Adjusted Return Air Temperature ", "Zone ITE CPU Electricity Rate ", "Zone ITE Fan Electricity Rate ",
-        "Zone ITE UPS Electricity Rate ", "Zone ITE CPU Electricity Rate at Design Inlet Conditions ",
-        "Zone ITE Fan Electricity Rate at Design Inlet Conditions ", "Zone ITE UPS Heat Gain to Zone Rate ", "Zone ITE Total Heat Gain to Zone Rate ",
-        "Zone ITE CPU Electricity Energy ", "Zone ITE Fan Electricity Energy ", "Zone ITE UPS Electricity Energy ",
-        "Zone ITE CPU Electricity Energy at Design Inlet Conditions ", "Zone ITE Fan Electricity Energy at Design Inlet Conditions ",
-        "Zone ITE UPS Heat Gain to Zone Energy ", "Zone ITE Total Heat Gain to Zone Energy ", "Zone ITE Standard Density Air Volume Flow Rate ",
-        "Zone ITE Air Mass Flow Rate ", "Zone ITE Average Supply Heat Index ", "Zone ITE Any Air Inlet Operating Range Exceeded Time ",
-        "Zone ITE Any Air Inlet Dry-Bulb Temperature Above Operating Range Time ",
-        "Zone ITE Any Air Inlet Dry-Bulb Temperature Below Operating Range Time ",
-        "Zone ITE Any Air Inlet Dewpoint Temperature Above Operating Range Time ",
-        "Zone ITE Any Air Inlet Dewpoint Temperature Below Operating Range Time ",
-        "Zone ITE Any Air Inlet Relative Humidity Above Operating Range Time ",
-        "Zone ITE Any Air Inlet Relative Humidity Below Operating Range Time ",
+        "Zone ITE Adjusted Return Air Temperature", "Zone ITE CPU Electricity Rate", "Zone ITE Fan Electricity Rate", "Zone ITE UPS Electricity Rate",
+        "Zone ITE CPU Electricity Rate at Design Inlet Conditions", "Zone ITE Fan Electricity Rate at Design Inlet Conditions",
+        "Zone ITE UPS Heat Gain to Zone Rate", "Zone ITE Total Heat Gain to Zone Rate", "Zone ITE CPU Electricity Energy",
+        "Zone ITE Fan Electricity Energy", "Zone ITE UPS Electricity Energy", "Zone ITE CPU Electricity Energy at Design Inlet Conditions",
+        "Zone ITE Fan Electricity Energy at Design Inlet Conditions", "Zone ITE UPS Heat Gain to Zone Energy",
+        "Zone ITE Total Heat Gain to Zone Energy", "Zone ITE Standard Density Air Volume Flow Rate", "Zone ITE Air Mass Flow Rate",
+        "Zone ITE Average Supply Heat Index", "Zone ITE Any Air Inlet Operating Range Exceeded Time",
+        "Zone ITE Any Air Inlet Dry-Bulb Temperature Above Operating Range Time",
+        "Zone ITE Any Air Inlet Dry-Bulb Temperature Below Operating Range Time",
+        "Zone ITE Any Air Inlet Dewpoint Temperature Above Operating Range Time",
+        "Zone ITE Any Air Inlet Dewpoint Temperature Below Operating Range Time",
+        "Zone ITE Any Air Inlet Relative Humidity Above Operating Range Time", "Zone ITE Any Air Inlet Relative Humidity Below Operating Range Time",
 
         // Lights
         // TODO: if zone.spaces.select{|s| s.lights.size > 0}.size > 0
@@ -879,7 +878,7 @@ namespace epmodel {
         "Zone Thermal Comfort Pierce Model Effective Temperature PMV", "Zone Thermal Comfort Pierce Model Standard Effective Temperature PMV",
         "Zone Thermal Comfort Pierce Model Discomfort Index", "Zone Thermal Comfort Pierce Model Thermal Sensation Index",
         // if KSU
-        "Zone Thermal Comfort KSU Model Thermal Sensation Index",
+        "Zone Thermal Comfort KSU Model Thermal Sensation Vote",
         // if AdaptiveASH55
         "Zone Thermal Comfort ASHRAE 55 Adaptive Model 80% Acceptability Status",
         "Zone Thermal Comfort ASHRAE 55 Adaptive Model 90% Acceptability Status",
@@ -933,18 +932,20 @@ namespace epmodel {
         //"Zone Opaque Surface Outside Face Conduction Loss",
 
         // Window
-        "Zone Windows Total Transmitted Solar Radiation Rate", "Zone Windows Total Transmitted Solar Radiation Energy",
+        "Enclosure Windows Total Transmitted Solar Radiation Rate", "Enclosure Windows Total Transmitted Solar Radiation Energy",
 
         "Zone Windows Total Heat Gain Rate", "Zone Windows Total Heat Gain Energy", "Zone Windows Total Heat Loss Rate",
         "Zone Windows Total Heat Loss Energy",
 
-        "Zone Exterior Windows Total Transmitted Beam Solar Radiation Rate", "Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy",
-        "Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Rate",
-        "Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Energy",
+        "Enclosure Exterior Windows Total Transmitted Beam Solar Radiation Rate",
+        "Enclosure Exterior Windows Total Transmitted Beam Solar Radiation Energy",
+        "Enclosure Exterior Windows Total Transmitted Diffuse Solar Radiation Rate",
+        "Enclosure Exterior Windows Total Transmitted Diffuse Solar Radiation Energy",
 
-        "Zone Interior Windows Total Transmitted Beam Solar Radiation Rate", "Zone Interior Windows Total Transmitted Beam Solar Radiation Energy",
-        "Zone Interior Windows Total Transmitted Diffuse Solar Radiation Rate",
-        "Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy",
+        "Enclosure Interior Windows Total Transmitted Beam Solar Radiation Rate",
+        "Enclosure Interior Windows Total Transmitted Beam Solar Radiation Energy",
+        "Enclosure Interior Windows Total Transmitted Diffuse Solar Radiation Rate",
+        "Enclosure Interior Windows Total Transmitted Diffuse Solar Radiation Energy",
 
         /*
        * Zone Outputs from other
@@ -976,13 +977,10 @@ namespace epmodel {
         "Zone Thermostat Control Type", "Zone Thermostat Heating Setpoint Temperature", "Zone Thermostat Cooling Setpoint Temperature",
 
         "Zone Mechanical Ventilation No Load Heat Removal Energy", "Zone Mechanical Ventilation Cooling Load Increase Energy",
-        "Zone Mechanical Ventilation Cooling Load Increase Energy Due to Overheating Energy",
-        "Zone Mechanical Ventilation Cooling Load Decrease Energy", "Zone Mechanical Ventilation No Load Heat Addition Energy",
-        "Zone Mechanical Ventilation No Load Heat Removal Energy", "Zone Mechanical Ventilation Cooling Load Increase Energy",
-        "Zone Mechanical Ventilation Cooling Load Increase Energy Due to Overheating Energy",
-        "Zone Mechanical Ventilation Cooling Load Decrease Energy", "Zone Mechanical Ventilation No Load Heat Addition Energy",
-        "Zone Mechanical Ventilation Heating Load Increase Energy",
-        "Zone Mechanical Ventilation Heating Load Increase Energy Due to Overcooling Energy",
+        "Zone Mechanical Ventilation Cooling Load Increase Due to Overheating Energy", "Zone Mechanical Ventilation Cooling Load Decrease Energy",
+        "Zone Mechanical Ventilation No Load Heat Addition Energy",
+
+        "Zone Mechanical Ventilation Heating Load Increase Energy", "Zone Mechanical Ventilation Heating Load Increase Due to Overcooling Energy",
         "Zone Mechanical Ventilation Heating Load Decrease Energy", "Zone Mechanical Ventilation Mass Flow Rate", "Zone Mechanical Ventilation Mass",
         "Zone Mechanical Ventilation Standard Density Volume Flow Rate", "Zone Mechanical Ventilation Standard Density Volume",
         "Zone Mechanical Ventilation Current Density Volume Flow Rate", "Zone Mechanical Ventilation Current Density Volume",

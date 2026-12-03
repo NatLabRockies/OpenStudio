@@ -127,8 +127,15 @@ namespace epmodel {
 
     const std::vector<std::string>& HumidifierSteamElectric_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
-        "Humidifier Water Volume Flow Rate", "Humidifier Water Volume", "Humidifier Electricity Rate", "Humidifier Electricity Energy",
-        "Humidifier Mains Water Volume"
+        "Humidifier Water Volume Flow Rate",
+        "Humidifier Water Volume",
+        "Humidifier Electricity Rate",
+        "Humidifier Electricity Energy",
+        "Humidifier Mains Water Volume",
+        "Humidifier Starved Storage Tank Water Volume",
+        "Humidifier Starved Storage Tank Water Volume Flow Rate",
+        "Humidifier Storage Tank Water Volume",
+        "Humidifier Storage Tank Water Volume Flow Rate"
 
         // Water Storage Tank Name isn't implemented
         // https://github.com/NREL/EnergyPlus/blob/a5b04d73ecfef706cda7d0543ccad31e7c27087a/src/EnergyPlus/Humidifiers.cc#L471

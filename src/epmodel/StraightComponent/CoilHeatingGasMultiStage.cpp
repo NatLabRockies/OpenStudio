@@ -97,15 +97,11 @@ namespace epmodel {
   namespace detail {
 
     const std::vector<std::string>& CoilHeatingGasMultiStage_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Heating Coil Heating Energy",
-                                                   "Heating Coil Heating Rate",
-                                                   "Heating Coil Gas Consumption",
-                                                   "Heating Coil Gas Consumption Rate",
-                                                   "Heating Coil Electric Consumption",
-                                                   "Heating Coil Electricity Rate",
-                                                   "Heating Coil Runtime Fraction",
-                                                   "Heating Coil Parasitic Gas Consumption",
-                                                   "Heating Coil Parasitic Gas Consumption Rate"};
+      static const std::vector<std::string> result{"Heating Coil Heating Energy",           "Heating Coil Heating Rate",
+                                                   "Heating Coil NaturalGas Energy",        "Heating Coil NaturalGas Rate",
+                                                   "Heating Coil Electricity Energy",       "Heating Coil Electricity Rate",
+                                                   "Heating Coil Runtime Fraction",         "Heating Coil Ancillary NaturalGas Energy",
+                                                   "Heating Coil Ancillary NaturalGas Rate"};
       return result;
     }
 

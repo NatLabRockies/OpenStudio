@@ -67,7 +67,8 @@ namespace epmodel {
   namespace detail {
 
     const std::vector<std::string>& ExteriorWaterEquipment_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Exterior WaterEquipment Electric Power", "Exterior WaterEquipment Electric Energy"};
+      static const std::vector<std::string> result{"Exterior Equipment Water Volume Flow Rate", "Exterior Equipment Water Volume",
+                                                   "Exterior Equipment Mains Water Volume"};
       return result;
     }
 

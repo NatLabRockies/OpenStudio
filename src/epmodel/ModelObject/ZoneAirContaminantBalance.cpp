@@ -87,7 +87,9 @@ namespace epmodel {
   namespace detail {
 
     const std::vector<std::string>& ZoneAirContaminantBalance_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Zone Air CO2 Concentration", "Zone Air CO2 Internal Gain Volume Flow Rate",
+                                                   "Zone Air Generic Air Contaminant Concentration",
+                                                   "Zone Generic Air Contaminant Generation Volume Flow Rate"};
       // Reported in ThermalZone
       // The following output variables are available when Carbon Dioxide Concentration = Yes.
       //result.push_back("Zone Air CO2 Internal Gain Volume Flow Rate");

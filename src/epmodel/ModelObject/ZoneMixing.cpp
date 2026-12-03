@@ -99,8 +99,8 @@ namespace epmodel {
     const std::vector<std::string>& ZoneMixing_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
         "Zone Mixing Volume",
-        "Zone Mixing Current Density Air Volume Flow Rate",
-        "Zone Mixing Standard Density Air Volume Flow Rate",
+        "Zone Mixing Current Density Volume Flow Rate",
+        "Zone Mixing Standard Density Volume Flow Rate",
         "Zone Mixing Mass",
         "Zone Mixing Mass Flow Rate",
         "Zone Mixing Sensible Heat Loss Energy",

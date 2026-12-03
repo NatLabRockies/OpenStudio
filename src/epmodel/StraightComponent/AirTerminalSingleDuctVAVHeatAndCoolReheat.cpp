@@ -184,7 +184,7 @@ namespace epmodel {
                                                    "Zone Air Terminal Sensible Heating Energy", "Zone Air Terminal Sensible Heating Rate",
                                                    "Zone Air Terminal Sensible Cooling Energy", "Zone Air Terminal Sensible Cooling Rate",
 
-                                                   "Zone Air Terminal VAV Damper Position"};
+                                                   "Zone Air Terminal VAV Damper Position",     "Zone Air Terminal Outdoor Air Volume Flow Rate"};
       return result;
     }
 

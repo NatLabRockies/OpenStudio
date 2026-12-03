@@ -527,14 +527,22 @@ namespace epmodel {
                                                    "Plant Common Pipe Flow Direction Status",
                                                    "Plant Common Pipe Primary Mass Flow Rate",
                                                    "Plant Common Pipe Secondary Mass Flow Rate",
-                                                   "Primary Side Common Pipe Flow Direction",
-                                                   "Secondary Side Common Pipe Flow Direction",
+
                                                    "Plant Common Pipe Primary to Secondary Mass Flow Rate",
                                                    "Plant Common Pipe Secondary to Primary Mass Flow Rate",
                                                    "Plant System Cycle On Off Status",
                                                    "Plant Demand Side Loop Pressure Difference",
                                                    "Plant Supply Side Loop Pressure Difference",
-                                                   "Plant Loop Pressure Difference"};
+                                                   "Plant Loop Pressure Difference",
+                                                   "Plant Component Distributed Demand Rate",
+                                                   "Plant Demand Side Lumped Capacitance Excessive Storage Time",
+                                                   "Plant Demand Side Lumped Capacitance Heat Storage Rate",
+                                                   "Plant Demand Side Lumped Capacitance Heat Transport Rate",
+                                                   "Plant Demand Side Lumped Capacitance Temperature",
+                                                   "Plant Supply Side Lumped Capacitance Excessive Storage Time",
+                                                   "Plant Supply Side Lumped Capacitance Heat Storage Rate",
+                                                   "Plant Supply Side Lumped Capacitance Heat Transport Rate",
+                                                   "Plant Supply Side Lumped Capacitance Temperature"};
       return result;
     }
 

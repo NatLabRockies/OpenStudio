@@ -375,7 +375,11 @@ namespace epmodel {
                                                    "Air System Outdoor Air Mass Flow Rate",
                                                    "Air System Mixed Air Mass Flow Rate",
                                                    "Air System Outdoor Air Maximum Flow Fraction",
-                                                   "Air System Outdoor Air Mechanical Ventilation Requested Mass Flow Rate"};
+                                                   "Air System Outdoor Air Mechanical Ventilation Requested Mass Flow Rate",
+                                                   "Air System Outdoor Air Limiting Factor",
+                                                   "Air System Relief Air Heat Transfer Rate",
+                                                   "Air System Relief Air Latent Heat Transfer Rate",
+                                                   "Air System Relief Air Sensible Heat Transfer Rate"};
       return result;
     }
 

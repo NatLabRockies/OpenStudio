@@ -252,7 +252,8 @@ namespace epmodel {
         // } else if (fuelType == "OtherFuel1") {
         "Boiler OtherFuel1 Rate", "Boiler OtherFuel1 Energy",
         // } else if (fuelType == "OtherFuel2") {
-        "Boiler OtherFuel2 Rate", "Boiler OtherFuel2 Energy"
+        "Boiler OtherFuel2 Rate", "Boiler OtherFuel2 Energy", "Boiler Steam Coefficient of Performance", "Boiler Steam Efficiency",
+        "Boiler Steam Mass Flow Rate"
         // }
 
       };

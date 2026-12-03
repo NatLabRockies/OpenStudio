@@ -230,7 +230,7 @@ namespace epmodel {
     const std::vector<std::string>& HeaderedPumpsConstantSpeed_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
         "Pump Electricity Rate", "Pump Electricity Energy", "Pump Shaft Power", "Pump Fluid Heat Gain Rate", "Pump Fluid Heat Gain Energy",
-        "Pump Outlet Temperature", "Pump Mass Flow Rate", "Number of Pumps Operating",
+        "Pump Outlet Temperature", "Pump Mass Flow Rate", "Pump Operating Pumps Count",
         // The Key is the Pump, not the zone, so it's right to report here
         // EnergyPlus/Pumps.cc::GetPumpInput()
         // TODO: Implement this check and make not static above once ModelObject return type has changed

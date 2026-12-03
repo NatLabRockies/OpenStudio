@@ -182,9 +182,9 @@ namespace epmodel {
   namespace detail {
 
     const std::vector<std::string>& LoadProfilePlant_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Plant Load Profile Mass Flow Rate", "Plant Load Profile Heat Transfer Rate",
+      static const std::vector<std::string> result{"Plant Load Profile Mass Flow Rate",       "Plant Load Profile Heat Transfer Rate",
                                                    "Plant Load Profile Heat Transfer Energy", "Plant Load Profile Heating Energy",
-                                                   "Plant Load Profile Cooling Energy"};
+                                                   "Plant Load Profile Cooling Energy",       "Plant Load Profile Steam Outlet Temperature"};
       return result;
     }
 
