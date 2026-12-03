@@ -1001,7 +1001,8 @@ TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_SingleLay
   EXPECT_EQ(material.visibleAbsorptance(), flipped_->visibleAbsorptance());
   EXPECT_EQ(0.9, flipped_->thermalAbsorptanceInsideFace());
   EXPECT_EQ(0.75, flipped_->solarAbsorptanceInsideFace());
-  EXPECT_TRUE(flipped_->isVisibleAbsorptanceInsideFaceDefaulted());
+  EXPECT_FALSE(flipped_->isVisibleAbsorptanceInsideFaceDefaulted());  // always entered, even when equal to the outside face
+  EXPECT_EQ(material.visibleAbsorptance(), flipped_->visibleAbsorptanceInsideFace());
   EXPECT_EQ(material.roughness(), flipped_->roughness());
   EXPECT_EQ(material.thickness(), flipped_->thickness());
   EXPECT_EQ(material.conductivity(), flipped_->conductivity());
@@ -1117,7 +1118,8 @@ TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_Massless)
   EXPECT_EQ(material.solarAbsorptance().get(), flipped.solarAbsorptance().get());
   EXPECT_EQ(material.thermalAbsorptance().get(), flipped.thermalAbsorptanceInsideFace().get());
   EXPECT_EQ(material.visibleAbsorptance().get(), flipped.visibleAbsorptanceInsideFace().get());
-  EXPECT_TRUE(flipped.isSolarAbsorptanceInsideFaceDefaulted());
+  EXPECT_FALSE(flipped.isSolarAbsorptanceInsideFaceDefaulted());  // always entered, even when equal to the outside face
+  EXPECT_EQ(material.solarAbsorptance().get(), flipped.solarAbsorptanceInsideFace().get());
   EXPECT_EQ(material.thermalResistance(), flipped.thermalResistance());
 
   EXPECT_EQ(construction.handle(), reversed.reverseConstruction().handle());

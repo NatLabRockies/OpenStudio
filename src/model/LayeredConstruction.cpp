@@ -160,45 +160,22 @@ namespace model {
       return isFlippedMaterial(material, other);
     }
 
+    // Inside face fields are always entered, even when equal to the outside face ones, so that every swapped value is explicit
     void setFaceAbsorptances(Material& material, const FaceAbsorptances& faces) {
       if (auto m = material.optionalCast<StandardOpaqueMaterial>()) {
         m->setThermalAbsorptance(faces.thermalOutside);
         m->setSolarAbsorptance(faces.solarOutside);
         m->setVisibleAbsorptance(faces.visibleOutside);
-        if (faces.thermalInside == faces.thermalOutside) {
-          m->resetThermalAbsorptanceInsideFace();
-        } else {
-          m->setThermalAbsorptanceInsideFace(faces.thermalInside);
-        }
-        if (faces.solarInside == faces.solarOutside) {
-          m->resetSolarAbsorptanceInsideFace();
-        } else {
-          m->setSolarAbsorptanceInsideFace(faces.solarInside);
-        }
-        if (faces.visibleInside == faces.visibleOutside) {
-          m->resetVisibleAbsorptanceInsideFace();
-        } else {
-          m->setVisibleAbsorptanceInsideFace(faces.visibleInside);
-        }
+        m->setThermalAbsorptanceInsideFace(faces.thermalInside);
+        m->setSolarAbsorptanceInsideFace(faces.solarInside);
+        m->setVisibleAbsorptanceInsideFace(faces.visibleInside);
       } else if (auto m = material.optionalCast<MasslessOpaqueMaterial>()) {
         m->setThermalAbsorptance(faces.thermalOutside);
         m->setSolarAbsorptance(faces.solarOutside);
         m->setVisibleAbsorptance(faces.visibleOutside);
-        if (faces.thermalInside == faces.thermalOutside) {
-          m->resetThermalAbsorptanceInsideFace();
-        } else {
-          m->setThermalAbsorptanceInsideFace(faces.thermalInside);
-        }
-        if (faces.solarInside == faces.solarOutside) {
-          m->resetSolarAbsorptanceInsideFace();
-        } else {
-          m->setSolarAbsorptanceInsideFace(faces.solarInside);
-        }
-        if (faces.visibleInside == faces.visibleOutside) {
-          m->resetVisibleAbsorptanceInsideFace();
-        } else {
-          m->setVisibleAbsorptanceInsideFace(faces.visibleInside);
-        }
+        m->setThermalAbsorptanceInsideFace(faces.thermalInside);
+        m->setSolarAbsorptanceInsideFace(faces.solarInside);
+        m->setVisibleAbsorptanceInsideFace(faces.visibleInside);
       }
     }
 
