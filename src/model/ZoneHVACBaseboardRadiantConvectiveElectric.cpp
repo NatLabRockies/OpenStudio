@@ -45,8 +45,10 @@ namespace model {
       : ZoneHVACComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& ZoneHVACBaseboardRadiantConvectiveElectric_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Baseboard Total Heating Rate", "Baseboard Total Heating Energy", "Baseboard Electricity Energy",
-                                                   "Baseboard Electricity Rate"};
+      static const std::vector<std::string> result{"Baseboard Total Heating Rate",        "Baseboard Total Heating Energy",
+                                                   "Baseboard Electricity Energy",        "Baseboard Electricity Rate",
+                                                   "Baseboard Convective Heating Energy", "Baseboard Convective Heating Rate",
+                                                   "Baseboard Radiant Heating Energy",    "Baseboard Radiant Heating Rate"};
       return result;
     }
 

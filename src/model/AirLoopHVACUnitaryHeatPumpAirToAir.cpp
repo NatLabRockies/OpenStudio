@@ -91,7 +91,9 @@ namespace model {
     }
 
     const std::vector<std::string>& AirLoopHVACUnitaryHeatPumpAirToAir_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Unitary System Compressor Part Load Ratio",
+                                                   "Unitary System Dehumidification Induced Heating Demand Rate",
+                                                   "Unitary System Fan Part Load Ratio"};
       return result;
     }
 

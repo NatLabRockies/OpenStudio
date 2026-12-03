@@ -44,7 +44,24 @@ namespace model {
       : ZoneHVACComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& ZoneVentilationWindandStackOpenArea_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Zone Ventilation Air Inlet Temperature",
+                                                   "Zone Ventilation Current Density Air Change Rate",
+                                                   "Zone Ventilation Current Density Volume",
+                                                   "Zone Ventilation Current Density Volume Flow Rate",
+                                                   "Zone Ventilation Fan Electricity Energy",
+                                                   "Zone Ventilation Latent Heat Gain Energy",
+                                                   "Zone Ventilation Latent Heat Loss Energy",
+                                                   "Zone Ventilation Mass",
+                                                   "Zone Ventilation Mass Flow Rate",
+                                                   "Zone Ventilation Outdoor Density Air Change Rate",
+                                                   "Zone Ventilation Outdoor Density Volume Flow Rate",
+                                                   "Zone Ventilation Sensible Heat Gain Energy",
+                                                   "Zone Ventilation Sensible Heat Loss Energy",
+                                                   "Zone Ventilation Standard Density Air Change Rate",
+                                                   "Zone Ventilation Standard Density Volume",
+                                                   "Zone Ventilation Standard Density Volume Flow Rate",
+                                                   "Zone Ventilation Total Heat Gain Energy",
+                                                   "Zone Ventilation Total Heat Loss Energy"};
       // Not appropriate: all variables reported at the zone level
       //result.push_back("Zone Ventilation Sensible Heat Loss Energy");
       //result.push_back("Zone Ventilation Sensible Heat Gain Energy");

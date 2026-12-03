@@ -44,9 +44,13 @@ namespace model {
       : Generator_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& GeneratorPVWatts_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Generator Produced DC Electricity Rate", "Generator Produced DC Electricity Energy",
-                                                   "Generator PV Cell Temperature",          "Generator PV Short Circuit Current",
-                                                   "Generator PV Open Circuit Voltage",      "Generator PV Array Efficiency"};
+      static const std::vector<std::string> result{"Generator Produced DC Electricity Rate",
+                                                   "Generator Produced DC Electricity Energy",
+                                                   "Generator PV Cell Temperature",
+                                                   "Generator PV Short Circuit Current",
+                                                   "Generator PV Open Circuit Voltage",
+                                                   "Generator PV Array Efficiency",
+                                                   "Shaded Percent"};
       return result;
     }
 

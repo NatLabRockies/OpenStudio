@@ -62,7 +62,10 @@ namespace model {
         "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Rate",
         "Refrigeration Air Chiller System Condenser Non Refrigeration Recovered Heat Transfer Energy",
         "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Rate",
-        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Energy"};
+        "Refrigeration Air Chiller System Condenser Defrost Recovered Heat Transfer Energy",
+        "Refrigeration Air Chiller System Condenser Fan Electricity Energy", "Refrigeration Air Chiller System Condenser Fan Electricity Rate",
+        "Refrigeration Air Chiller System Condenser Total Recovered Heat Transfer Energy",
+        "Refrigeration System Condenser Total Recovered Heat Transfer Energy"};
       return result;
     }
 

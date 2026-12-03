@@ -38,7 +38,9 @@ namespace model {
       : ModelObject_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& ZoneControlContaminantController_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Zone Air CO2 Predicted Load to Setpoint Mass Flow Rate", "Zone Air CO2 Setpoint Concentration",
+                                                   "Zone Generic Air Contaminant Predicted Load to Setpoint Mass Flow Rate",
+                                                   "Zone Generic Air Contaminant Setpoint Concentration"};
       return result;
     }
 

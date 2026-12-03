@@ -75,7 +75,8 @@ namespace model {
         "Refrigeration Air Chiller System Condenser Basin Heater Electricity Rate",
         "Refrigeration Air Chiller System Condenser Basin Heater Electricity Energy",
         "Refrigeration Air Chiller System Condenser Evaporated Water Volume Flow Rate",
-        "Refrigeration Air Chiller System Condenser Evaporated Water Volume"};
+        "Refrigeration Air Chiller System Condenser Evaporated Water Volume", "Refrigeration Air Chiller System Condenser Fan Electricity Energy",
+        "Refrigeration Air Chiller System Condenser Fan Electricity Rate"};
       return result;
     }
 

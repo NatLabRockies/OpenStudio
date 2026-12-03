@@ -98,7 +98,8 @@ namespace model {
                                                    "Cooling Coil Evaporative Condenser Pump Electricity Rate",
                                                    "Cooling Coil Evaporative Condenser Pump Electricity Energy",
                                                    "Cooling Coil Basin Heater Electricity Rate",
-                                                   "Cooling Coil Basin Heater Electricity Energy"};
+                                                   "Cooling Coil Basin Heater Electricity Energy",
+                                                   "Cooling Coil Latent Cooling Rate"};
       return result;
     }
 

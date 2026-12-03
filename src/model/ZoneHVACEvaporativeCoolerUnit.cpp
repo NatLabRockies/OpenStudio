@@ -87,9 +87,12 @@ namespace model {
     }
 
     const std::vector<std::string>& ZoneHVACEvaporativeCoolerUnit_Impl::outputVariableNames() const {
-      static std::vector<std::string> result;
-      if (result.empty()) {
-      }
+      static const std::vector<std::string> result{
+        "Zone Evaporative Cooler Unit Fan Availability Status", "Zone Evaporative Cooler Unit Fan Speed Ratio",
+        "Zone Evaporative Cooler Unit Latent Cooling Energy",   "Zone Evaporative Cooler Unit Latent Cooling Rate",
+        "Zone Evaporative Cooler Unit Latent Heating Energy",   "Zone Evaporative Cooler Unit Latent Heating Rate",
+        "Zone Evaporative Cooler Unit Sensible Cooling Energy", "Zone Evaporative Cooler Unit Sensible Cooling Rate",
+        "Zone Evaporative Cooler Unit Total Cooling Energy",    "Zone Evaporative Cooler Unit Total Cooling Rate"};
       return result;
     }
 

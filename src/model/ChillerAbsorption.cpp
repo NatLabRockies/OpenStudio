@@ -35,7 +35,22 @@ namespace model {
       : WaterToWaterComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& ChillerAbsorption_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Chiller COP",
+                                                   "Chiller Condenser Heat Transfer Energy",
+                                                   "Chiller Condenser Heat Transfer Rate",
+                                                   "Chiller Condenser Inlet Temperature",
+                                                   "Chiller Condenser Mass Flow Rate",
+                                                   "Chiller Condenser Outlet Temperature",
+                                                   "Chiller Electricity Energy",
+                                                   "Chiller Electricity Rate",
+                                                   "Chiller Evaporator Cooling Energy",
+                                                   "Chiller Evaporator Cooling Rate",
+                                                   "Chiller Evaporator Inlet Temperature",
+                                                   "Chiller Evaporator Mass Flow Rate",
+                                                   "Chiller Evaporator Outlet Temperature",
+                                                   "Chiller Source Hot Water Energy",
+                                                   "Chiller Source Steam Energy",
+                                                   "Chiller Source Steam Rate"};
       return result;
     }
 

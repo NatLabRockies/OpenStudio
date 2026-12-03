@@ -42,9 +42,12 @@ namespace model {
       : Mixer_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& AirTerminalDualDuctVAV_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{// These apply to all AirTerminals
-                                                   "Zone Air Terminal Sensible Heating Energy", "Zone Air Terminal Sensible Heating Rate",
-                                                   "Zone Air Terminal Sensible Cooling Energy", "Zone Air Terminal Sensible Cooling Rate"};
+      static const std::vector<std::string> result{
+        // These apply to all AirTerminals
+        "Zone Air Terminal Sensible Heating Energy",        "Zone Air Terminal Sensible Heating Rate",
+        "Zone Air Terminal Sensible Cooling Energy",        "Zone Air Terminal Sensible Cooling Rate",
+        "Zone Air Terminal Outdoor Air Volume Flow Rate",   "Zone Air Terminal Cold Supply Duct Damper Position",
+        "Zone Air Terminal Hot Supply Duct Damper Position"};
       return result;
     }
 

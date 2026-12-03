@@ -72,6 +72,7 @@ namespace model {
         "Heat Pump Fractional Defrost Time",
         "Heat Pump Defrost Electricity Rate",
         "Heat Pump Defrost Electricity Energy",
+        "Thermosiphon Status",
       };
       return result;
     }

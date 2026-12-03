@@ -68,7 +68,11 @@ namespace model {
         "Cooling Tower Water Drift Volume",
         "Cooling Tower Water Blowdown Volume Flow Rate",
         "Cooling Tower Water Blowdown Volume",
-        "Cooling Tower Make Up Mains Water Volume"
+        "Cooling Tower Make Up Mains Water Volume",
+        "Cooling Tower Starved Storage Tank Water Volume",
+        "Cooling Tower Starved Storage Tank Water Volume Flow Rate",
+        "Cooling Tower Storage Tank Water Volume",
+        "Cooling Tower Storage Tank Water Volume Flow Rate"
         // If Supply Water Storage Tank Name is specified:
         // TODO: not implemented for now
         //"Cooling Tower Storage Tank Water Volume Flow Rate",

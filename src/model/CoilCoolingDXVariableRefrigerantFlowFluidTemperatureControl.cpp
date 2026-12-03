@@ -50,7 +50,8 @@ namespace model {
       static const std::vector<std::string> result{
         "Cooling Coil Total Cooling Rate",      "Cooling Coil Total Cooling Energy",        "Cooling Coil Sensible Cooling Rate",
         "Cooling Coil Sensible Cooling Energy", "Cooling Coil Latent Cooling Rate",         "Cooling Coil Latent Cooling Energy",
-        "Cooling Coil Runtime Fraction",        "Cooling Coil VRF Evaporating Temperature", "Cooling Coil VRF Super Heating Degrees"};
+        "Cooling Coil Runtime Fraction",        "Cooling Coil VRF Evaporating Temperature", "Cooling Coil VRF Super Heating Degrees",
+        "Cooling Coil Condensate Volume",       "Cooling Coil Condensate Volume Flow Rate"};
       return result;
     }
 

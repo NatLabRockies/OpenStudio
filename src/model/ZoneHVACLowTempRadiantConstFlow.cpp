@@ -118,7 +118,10 @@ namespace model {
                                                    "Zone Radiant HVAC Pump Fluid Heat Gain Energy",
                                                    "Zone Radiant HVAC Moisture Condensation Time",
                                                    "Zone Radiant HVAC Cooling Fluid Heat Transfer Energy",
-                                                   "Zone Radiant HVAC Heating Fluid Heat Transfer Energy"};
+                                                   "Zone Radiant HVAC Heating Fluid Heat Transfer Energy",
+                                                   "Zone Radiant HVAC Previous Day Average Outdoor Dry-Bulb Temperature",
+                                                   "Zone Radiant HVAC Previous Day Running Mean Outdoor Dry-Bulb Temperature",
+                                                   "Zone Radiant HVAC Running Mean Outdoor Dry-Bulb Temperature"};
       return result;
     }
 

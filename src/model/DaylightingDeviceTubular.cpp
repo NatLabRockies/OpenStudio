@@ -42,7 +42,14 @@ namespace model {
       : ModelObject_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& DaylightingDeviceTubular_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Tubular Daylighting Device Beam Solar Transmittance",
+                                                   "Tubular Daylighting Device Beam Visible Transmittance",
+                                                   "Tubular Daylighting Device Diffuse Solar Transmittance",
+                                                   "Tubular Daylighting Device Diffuse Visible Transmittance",
+                                                   "Tubular Daylighting Device Heat Gain Rate",
+                                                   "Tubular Daylighting Device Heat Loss Rate",
+                                                   "Tubular Daylighting Device Pipe Absorbed Solar Radiation Rate",
+                                                   "Tubular Daylighting Device Transmitted Solar Radiation Rate"};
       return result;
     }
 

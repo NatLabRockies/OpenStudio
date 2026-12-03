@@ -80,7 +80,9 @@ namespace model {
                                                    "Cooling Coil Total Cooling Energy",
                                                    "Cooling Coil Sensible Cooling Energy",
                                                    "Cooling Coil Latent Cooling Energy",
-                                                   "Cooling Coil Source Side Heat Transfer Energy"};
+                                                   "Cooling Coil Source Side Heat Transfer Energy",
+                                                   "Cooling Coil Latent Cooling Rate",
+                                                   "Cooling Coil Runtime Fraction"};
       return result;
     }
 

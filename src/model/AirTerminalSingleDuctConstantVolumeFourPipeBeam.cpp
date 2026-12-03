@@ -78,6 +78,7 @@ namespace model {
         "Zone Air Terminal Primary Air Sensible Heating Rate",
         "Zone Air Terminal Primary Air Sensible Heating Energy",
         "Zone Air Terminal Primary Air Flow Rate",
+        "Zone Air Terminal Outdoor Air Volume Flow Rate",
       };
       return result;
     }

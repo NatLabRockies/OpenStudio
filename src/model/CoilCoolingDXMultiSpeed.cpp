@@ -61,7 +61,9 @@ namespace model {
         "Cooling Coil Condenser Inlet Temperature", "Cooling Coil Evaporative Condenser Water Volume",
         "Cooling Coil Evaporative Condenser Pump Electricity Rate", "Cooling Coil Evaporative Condenser Pump Electricity Energy",
         "Cooling Coil Basin Heater Electricity Rate", "Cooling Coil Basin Heater Electricity Energy",
-        "Cooling Coil Evaporative Condenser Mains Supply Water Volume"
+        "Cooling Coil Evaporative Condenser Mains Supply Water Volume", "Cooling Coil Condensate Volume", "Cooling Coil Condensate Volume Flow Rate",
+        "Cooling Coil Crankcase Heater Electricity Energy", "Cooling Coil Crankcase Heater Electricity Rate", "Cooling Coil Dehumidification Mode",
+        "Cooling Coil Stage 2 Runtime Fraction"
         // }
 
         // Storage tank isn't implemented

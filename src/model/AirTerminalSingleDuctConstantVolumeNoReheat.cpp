@@ -49,7 +49,8 @@ namespace model {
     // Get all output variable names that could be associated with this object.
     const std::vector<std::string>& AirTerminalSingleDuctConstantVolumeNoReheat_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{"Zone Air Terminal Sensible Heating Energy", "Zone Air Terminal Sensible Cooling Energy",
-                                                   "Zone Air Terminal Sensible Heating Rate", "Zone Air Terminal Sensible Cooling Rate"};
+                                                   "Zone Air Terminal Sensible Heating Rate", "Zone Air Terminal Sensible Cooling Rate",
+                                                   "Zone Air Terminal Outdoor Air Volume Flow Rate"};
       return result;
     }
 

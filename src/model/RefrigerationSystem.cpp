@@ -112,7 +112,8 @@ namespace model {
         "Refrigeration Air Chiller System Total Low Stage Compressor Electricity Rate",
         "Refrigeration Air Chiller System Total Low Stage Compressor Heat Transfer Energy",
         "Refrigeration Air Chiller System Total Low Stage Compressor Heat Transfer Rate",
-        "Refrigeration Air Chiller System Estimated Low Stage Refrigerant Mass Flow Rate"};
+        "Refrigeration Air Chiller System Estimated Low Stage Refrigerant Mass Flow Rate", "Refrigeration System Intercooler Pressure",
+        "Refrigeration System Intercooler Temperature"};
       return result;
     }
 

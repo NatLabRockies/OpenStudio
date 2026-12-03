@@ -34,7 +34,8 @@ namespace model {
       : SetpointManager_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& SetpointManagerWarmestTemperatureFlow_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Setpoint Manager Warmest Temperature Critical Zone Number",
+                                                   "Setpoint Manager Warmest Temperature Turndown Flow Fraction"};
       return result;
     }
 

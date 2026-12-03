@@ -102,7 +102,11 @@ namespace model {
                                                    "Zone Ideal Loads Outdoor Air Mass Flow Rate",
                                                    "Zone Ideal Loads Outdoor Air Standard Density Volume Flow Rate",
                                                    "Zone Ideal Loads Supply Air Mass Flow Rate",
-                                                   "Zone Ideal Loads Supply Air Standard Density Volume Flow Rate"};
+                                                   "Zone Ideal Loads Supply Air Standard Density Volume Flow Rate",
+                                                   "Zone Ideal Loads Mixed Air Humidity Ratio",
+                                                   "Zone Ideal Loads Mixed Air Temperature",
+                                                   "Zone Ideal Loads Supply Air Humidity Ratio",
+                                                   "Zone Ideal Loads Supply Air Temperature"};
       return result;
     }
 

@@ -89,7 +89,16 @@ namespace model {
                                                    "Plant System Cycle On Off Status",
                                                    "Plant Demand Side Loop Pressure Difference",
                                                    "Plant Supply Side Loop Pressure Difference",
-                                                   "Plant Loop Pressure Difference"};
+                                                   "Plant Loop Pressure Difference",
+                                                   "Plant Component Distributed Demand Rate",
+                                                   "Plant Demand Side Lumped Capacitance Excessive Storage Time",
+                                                   "Plant Demand Side Lumped Capacitance Heat Storage Rate",
+                                                   "Plant Demand Side Lumped Capacitance Heat Transport Rate",
+                                                   "Plant Demand Side Lumped Capacitance Temperature",
+                                                   "Plant Supply Side Lumped Capacitance Excessive Storage Time",
+                                                   "Plant Supply Side Lumped Capacitance Heat Storage Rate",
+                                                   "Plant Supply Side Lumped Capacitance Heat Transport Rate",
+                                                   "Plant Supply Side Lumped Capacitance Temperature"};
       return result;
     }
 

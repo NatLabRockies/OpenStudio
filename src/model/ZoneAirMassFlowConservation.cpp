@@ -34,7 +34,11 @@ namespace model {
       : ModelObject_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& ZoneAirMassFlowConservation_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result{"Zone Air Mass Balance Infiltration Status", "Zone Air Mass Balance Infiltration Mass Flow Rate"};
+      static const std::vector<std::string> result{
+        "Zone Air Mass Balance Infiltration Status",          "Zone Air Mass Balance Infiltration Mass Flow Rate",
+        "Zone Air Mass Balance Exhaust Mass Flow Rate",       "Zone Air Mass Balance Mixing Receiving Mass Flow Rate",
+        "Zone Air Mass Balance Mixing Source Mass Flow Rate", "Zone Air Mass Balance Return Mass Flow Rate",
+        "Zone Air Mass Balance Supply Mass Flow Rate"};
       return result;
     }
 

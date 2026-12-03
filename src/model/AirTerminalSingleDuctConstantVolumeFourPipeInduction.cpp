@@ -56,7 +56,7 @@ namespace model {
       : StraightComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& AirTerminalSingleDuctConstantVolumeFourPipeInduction_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Zone Air Terminal Outdoor Air Volume Flow Rate"};
       // Not Appropriate: No Specific output for this object
       return result;
     }

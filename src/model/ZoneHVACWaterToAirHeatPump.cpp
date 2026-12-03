@@ -131,15 +131,16 @@ namespace model {
 
     const std::vector<std::string>& ZoneHVACWaterToAirHeatPump_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{
-        "Zone Water to Air Heat Pump Total Heating Rate",     "Zone Water to Air Heat Pump Total Heating Energy",
-        "Zone Water to Air Heat Pump Total Cooling Rate",     "Zone Water to Air Heat Pump Total Cooling Energy",
-        "Zone Water to Air Heat Pump Sensible Heating Rate",  "Zone Water to Air Heat Pump Sensible Heating Energy",
-        "Zone Water to Air Heat Pump Sensible Cooling Rate",  "Zone Water to Air Heat Pump Sensible Cooling Energy",
-        "Zone Water to Air Heat Pump Latent Heating Rate",    "Zone Water to Air Heat Pump Latent Heating Energy",
-        "Zone Water to Air Heat Pump Latent Cooling Rate",    "Zone Water to Air Heat Pump Latent Cooling Energy",
-        "Zone Water to Air Heat Pump Electricity Rate",       "Zone Water to Air Heat Pump Electricity Energy",
-        "Zone Water to Air Heat Pump Fan Part Load Ratio",    "Zone Water to Air Heat Pump Compressor Part Load Ratio",
-        "Zone Water to Air Heat Pump Fan Availability Status"};
+        "Zone Water to Air Heat Pump Total Heating Rate",       "Zone Water to Air Heat Pump Total Heating Energy",
+        "Zone Water to Air Heat Pump Total Cooling Rate",       "Zone Water to Air Heat Pump Total Cooling Energy",
+        "Zone Water to Air Heat Pump Sensible Heating Rate",    "Zone Water to Air Heat Pump Sensible Heating Energy",
+        "Zone Water to Air Heat Pump Sensible Cooling Rate",    "Zone Water to Air Heat Pump Sensible Cooling Energy",
+        "Zone Water to Air Heat Pump Latent Heating Rate",      "Zone Water to Air Heat Pump Latent Heating Energy",
+        "Zone Water to Air Heat Pump Latent Cooling Rate",      "Zone Water to Air Heat Pump Latent Cooling Energy",
+        "Zone Water to Air Heat Pump Electricity Rate",         "Zone Water to Air Heat Pump Electricity Energy",
+        "Zone Water to Air Heat Pump Fan Part Load Ratio",      "Zone Water to Air Heat Pump Compressor Part Load Ratio",
+        "Zone Water to Air Heat Pump Fan Availability Status",  "Unitary System Water Coil Multispeed Fan Cycling Ratio",
+        "Unitary System Water Coil Multispeed Fan Speed Level", "Unitary System Water Coil Multispeed Fan Speed Ratio"};
       return result;
     }
 

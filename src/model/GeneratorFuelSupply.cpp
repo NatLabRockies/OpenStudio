@@ -93,7 +93,8 @@ namespace model {
       : ModelObject_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& GeneratorFuelSupply_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Generator Fuel Compressor Electricity Energy", "Generator Fuel Compressor Electricity Rate",
+                                                   "Generator Fuel Compressor Skin Heat Loss Rate"};
       return result;
     }
 

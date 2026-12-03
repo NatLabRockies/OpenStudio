@@ -105,7 +105,8 @@ namespace model {
         //"Water Heater On Cycle Parasitic <Fuel Type> Rate",
         // "Water Heater On Cycle Parasitic <Fuel Type> Energy",
         //
-        "Water Heater Water Volume Flow Rate", "Water Heater Water Volume"
+        "Water Heater Water Volume Flow Rate", "Water Heater Water Volume", "Water Heater Mains Water Volume",
+        "Water Heater Off Cycle Parasitic Electricity Rate", "Water Heater On Cycle Parasitic Electricity Rate"
 
       };
       return result;

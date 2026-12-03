@@ -86,7 +86,8 @@ namespace model {
 
         // Water to air heat pump outputs
         "Unitary System Requested Heating Rate", "Unitary System Water Coil Cycling Ratio", "Unitary System Water Coil Speed Ratio",
-        "Unitary System Water Coil Speed Level"};
+        "Unitary System Water Coil Speed Level", "Unitary System Cooling Coil Load Sensible Heat Ratio", "Unitary System Part Load Ratio",
+        "Unitary System Zone Load Sensible Heat Ratio"};
       return result;
     }
 

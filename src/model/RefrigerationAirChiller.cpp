@@ -64,7 +64,13 @@ namespace model {
 
         // TODO: implement test
         // Report only for Air Chillers using electric defrost
-        "Refrigeration Zone Air Chiller Coil Defrost Electricity Rate", "Refrigeration Zone Air Chiller Coil Defrost Electricity Energy"
+        "Refrigeration Zone Air Chiller Coil Defrost Electricity Rate", "Refrigeration Zone Air Chiller Coil Defrost Electricity Energy",
+        "Refrigeration Zone Air Chiller Coil Latent Cooling Energy", "Refrigeration Zone Air Chiller Coil Latent Cooling Rate",
+        "Refrigeration Zone Air Chiller Coil Sensible Cooling Energy", "Refrigeration Zone Air Chiller Coil Sensible Cooling Rate",
+        "Refrigeration Zone Air Chiller Coil Total Cooling Energy", "Refrigeration Zone Air Chiller Coil Total Cooling Rate",
+        "Refrigeration Zone Air Chiller Coil Water Removed Mass Flow Rate", "Refrigeration Zone Air Chiller Heating Energy",
+        "Refrigeration Zone Air Chiller Heating Rate", "Refrigeration Zone Air Chiller Sensible Heat Transfer Energy",
+        "Refrigeration Zone Air Chiller Sensible Heat Transfer Rate"
 
         // Reported in ThermalZone
         // Report for each Zone exchanging energy with the Air Chiller

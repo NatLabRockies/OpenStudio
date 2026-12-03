@@ -44,7 +44,25 @@ namespace model {
       : StraightComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& AirLoopHVACUnitaryHeatCoolVAVChangeoverBypass_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Unitary System Air Outlet Setpoint Temperature",
+                                                   "Unitary System Bypass Air Mass Flow Rate",
+                                                   "Unitary System Compressor Part Load Ratio",
+                                                   "Unitary System Electricity Energy",
+                                                   "Unitary System Electricity Rate",
+                                                   "Unitary System Fan Part Load Ratio",
+                                                   "Unitary System Latent Cooling Energy",
+                                                   "Unitary System Latent Cooling Rate",
+                                                   "Unitary System Latent Heating Energy",
+                                                   "Unitary System Latent Heating Rate",
+                                                   "Unitary System Operating Mode Index",
+                                                   "Unitary System Sensible Cooling Energy",
+                                                   "Unitary System Sensible Cooling Rate",
+                                                   "Unitary System Sensible Heating Energy",
+                                                   "Unitary System Sensible Heating Rate",
+                                                   "Unitary System Total Cooling Energy",
+                                                   "Unitary System Total Cooling Rate",
+                                                   "Unitary System Total Heating Energy",
+                                                   "Unitary System Total Heating Rate"};
       return result;
     }
 

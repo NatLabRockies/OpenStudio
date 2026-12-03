@@ -46,7 +46,7 @@ namespace model {
 
     const std::vector<std::string>& CoilHeatingElectricMultiStage_Impl::outputVariableNames() const {
       static const std::vector<std::string> result{"Heating Coil Heating Energy", "Heating Coil Heating Rate", "Heating Coil Electricity Energy",
-                                                   "Heating Coil Electricity Rate"};
+                                                   "Heating Coil Electricity Rate", "Heating Coil Runtime Fraction"};
       return result;
     }
 

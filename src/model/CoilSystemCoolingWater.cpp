@@ -60,9 +60,9 @@ namespace model {
       : StraightComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& CoilSystemCoolingWater_Impl::outputVariableNames() const {
-      static std::vector<std::string> result;
-      if (result.empty()) {
-      }
+      static const std::vector<std::string> result{"Coil System Water Control Status", "Coil System Water Latent Cooling Rate",
+                                                   "Coil System Water Part Load Ratio", "Coil System Water Sensible Cooling Rate",
+                                                   "Coil System Water Total Cooling Rate"};
       return result;
     }
 

@@ -45,9 +45,7 @@ namespace model {
       : ScheduleInterval_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& ScheduleFile_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
-      if (result.empty()) {
-      }
+      static const std::vector<std::string> result{"Schedule Value"};
       return result;
     }
 

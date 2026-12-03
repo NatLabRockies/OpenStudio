@@ -44,7 +44,38 @@ namespace model {
       : SpaceLoad_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& SpaceInfiltrationFlowCoefficient_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Infiltration Current Density Air Change Rate",
+                                                   "Infiltration Current Density Volume",
+                                                   "Infiltration Current Density Volume Flow Rate",
+                                                   "Infiltration Latent Heat Gain Energy",
+                                                   "Infiltration Latent Heat Loss Energy",
+                                                   "Infiltration Mass",
+                                                   "Infiltration Mass Flow Rate",
+                                                   "Infiltration Outdoor Density Air Change Rate",
+                                                   "Infiltration Outdoor Density Volume Flow Rate",
+                                                   "Infiltration Sensible Heat Gain Energy",
+                                                   "Infiltration Sensible Heat Loss Energy",
+                                                   "Infiltration Standard Density Air Change Rate",
+                                                   "Infiltration Standard Density Volume",
+                                                   "Infiltration Standard Density Volume Flow Rate",
+                                                   "Infiltration Total Heat Gain Energy",
+                                                   "Infiltration Total Heat Loss Energy",
+                                                   "Zone Infiltration Current Density Air Change Rate",
+                                                   "Zone Infiltration Current Density Volume",
+                                                   "Zone Infiltration Current Density Volume Flow Rate",
+                                                   "Zone Infiltration Latent Heat Gain Energy",
+                                                   "Zone Infiltration Latent Heat Loss Energy",
+                                                   "Zone Infiltration Mass",
+                                                   "Zone Infiltration Mass Flow Rate",
+                                                   "Zone Infiltration Outdoor Density Air Change Rate",
+                                                   "Zone Infiltration Outdoor Density Volume Flow Rate",
+                                                   "Zone Infiltration Sensible Heat Gain Energy",
+                                                   "Zone Infiltration Sensible Heat Loss Energy",
+                                                   "Zone Infiltration Standard Density Air Change Rate",
+                                                   "Zone Infiltration Standard Density Volume",
+                                                   "Zone Infiltration Standard Density Volume Flow Rate",
+                                                   "Zone Infiltration Total Heat Gain Energy",
+                                                   "Zone Infiltration Total Heat Loss Energy"};
       return result;
     }
 

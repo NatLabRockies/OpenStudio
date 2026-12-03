@@ -37,7 +37,10 @@ namespace model {
 
     // Get all output variable names that could be associated with this object.
     const std::vector<std::string>& DesignDay_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Sizing Period Site Beam Solar Schedule Value", "Sizing Period Site Diffuse Solar Schedule Value",
+                                                   "Sizing Period Site Drybulb Temperature Range Modifier Schedule Value",
+                                                   "Sizing Period Site Humidity Condition Schedule Value",
+                                                   "Sizing Period Site Sky Temperature Schedule Value"};
       return result;
     }
 

@@ -49,7 +49,27 @@ namespace model {
       : StraightComponent_Impl(other, model, keepHandle) {}
 
     const std::vector<std::string>& AirLoopHVACUnitaryHeatPumpAirToAirMultiSpeed_Impl::outputVariableNames() const {
-      static const std::vector<std::string> result;
+      static const std::vector<std::string> result{"Unitary System Ancillary Electricity Rate",
+                                                   "Unitary System Compressor Part Load Ratio",
+                                                   "Unitary System Cooling Ancillary Electricity Energy",
+                                                   "Unitary System DX Coil Cycling Ratio",
+                                                   "Unitary System DX Coil Speed Level",
+                                                   "Unitary System DX Coil Speed Ratio",
+                                                   "Unitary System Electricity Energy",
+                                                   "Unitary System Electricity Rate",
+                                                   "Unitary System Fan Part Load Ratio",
+                                                   "Unitary System Heat Recovery Energy",
+                                                   "Unitary System Heat Recovery Fluid Mass Flow Rate",
+                                                   "Unitary System Heat Recovery Inlet Temperature",
+                                                   "Unitary System Heat Recovery Outlet Temperature",
+                                                   "Unitary System Heat Recovery Rate",
+                                                   "Unitary System Heating Ancillary Electricity Energy",
+                                                   "Unitary System Latent Cooling Rate",
+                                                   "Unitary System Latent Heating Rate",
+                                                   "Unitary System Sensible Cooling Rate",
+                                                   "Unitary System Sensible Heating Rate",
+                                                   "Unitary System Total Cooling Rate",
+                                                   "Unitary System Total Heating Rate"};
       return result;
     }
 
