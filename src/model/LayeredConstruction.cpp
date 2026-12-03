@@ -39,6 +39,8 @@
 #include "../utilities/idf/ValidityReport.hpp"
 #include "../utilities/sql/SqlFile.hpp"
 #include "../utilities/core/Assert.hpp"
+#include "../utilities/idd/IddField.hpp"
+#include "../utilities/idd/IddFieldProperties.hpp"
 
 #include <utilities/idd/OS_Material_FieldEnums.hxx>
 #include <utilities/idd/OS_Material_NoMass_FieldEnums.hxx>
@@ -126,13 +128,19 @@ namespace model {
         if (std::find(skipped.begin(), skipped.end(), i) != skipped.end()) {
           continue;
         }
-        boost::optional<double> d1 = material.getDouble(i, true);
-        boost::optional<double> d2 = candidate.getDouble(i, true);
-        if (d1 && d2) {
-          if (*d1 != *d2) {
-            return false;
+        // Only numeric fields are compared as doubles: getDouble logs an error on a text field such as Roughness
+        boost::optional<IddField> iddField = material.iddObject().getField(i);
+        const bool isNumeric =
+          iddField && ((iddField->properties().type == IddFieldType::RealType) || (iddField->properties().type == IddFieldType::IntegerType));
+        if (isNumeric) {
+          boost::optional<double> d1 = material.getDouble(i, true);
+          boost::optional<double> d2 = candidate.getDouble(i, true);
+          if (d1 && d2) {
+            if (*d1 != *d2) {
+              return false;
+            }
+            continue;
           }
-          continue;
         }
         if (material.getString(i, true, true).value_or("") != candidate.getString(i, true, true).value_or("")) {
           return false;
