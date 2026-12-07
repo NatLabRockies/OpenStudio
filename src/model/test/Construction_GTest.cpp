@@ -1125,3 +1125,60 @@ TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_Massless)
   EXPECT_EQ(construction.handle(), reversed.reverseConstruction().handle());
   EXPECT_EQ(2, model.getConcreteModelObjects<MasslessOpaqueMaterial>().size());
 }
+
+TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_PropertyObjects) {
+  // Phase change and moisture properties are separate objects attached to a material, not material fields. A material is only
+  // considered the flipped equivalent of another if their attached property objects are equal too.
+  Model model;
+
+  StandardOpaqueMaterial material(model, "Rough", 0.1, 0.5, 800.0, 1000.0);
+  material.setName("PCM Board");
+  EXPECT_TRUE(material.setSolarAbsorptanceInsideFace(0.4));
+  const std::vector<TemperatureEnthalpy> pairs{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 18260.0), TemperatureEnthalpy(60.0, 71000.0)};
+  ASSERT_TRUE(material.createMaterialPropertyPhaseChange(pairs));
+
+  // A flipped twin without the phase change properties
+  auto twin = material.clone(model).cast<StandardOpaqueMaterial>();
+  twin.setName("Twin");
+  EXPECT_TRUE(twin.setSolarAbsorptance(material.solarAbsorptanceInsideFace()));
+  EXPECT_TRUE(twin.setSolarAbsorptanceInsideFace(material.solarAbsorptance()));
+  twin.resetMaterialPropertyPhaseChange();
+  ASSERT_FALSE(twin.materialPropertyPhaseChange());
+
+  Construction construction(std::vector<OpaqueMaterial>{material});
+  Construction twinConstruction(std::vector<OpaqueMaterial>{twin});
+  EXPECT_FALSE(construction.reverseEqualLayers(twinConstruction));
+  EXPECT_FALSE(twinConstruction.reverseEqualLayers(construction));
+
+  // The twin is not reused: a new flipped material is made, with a copy of the phase change properties
+  Construction reversed = construction.reverseConstruction();
+  EXPECT_NE(twinConstruction.handle(), reversed.handle());
+  ASSERT_EQ(1, reversed.numLayers());
+  auto flipped = reversed.layers()[0].cast<StandardOpaqueMaterial>();
+  EXPECT_NE(twin.handle(), flipped.handle());
+  EXPECT_EQ("PCM Board Reversed", flipped.nameString());
+  ASSERT_TRUE(flipped.materialPropertyPhaseChange());
+  EXPECT_NE(material.materialPropertyPhaseChange()->handle(), flipped.materialPropertyPhaseChange()->handle());
+  EXPECT_EQ(3, flipped.materialPropertyPhaseChange()->temperatureEnthalpys().size());
+  EXPECT_TRUE(construction.reverseEqualLayers(reversed));
+
+  // Reversing again reuses the flipped material, whose phase change properties are equal
+  Construction construction2(std::vector<OpaqueMaterial>{material});
+  Construction reversed2 = construction2.reverseConstruction();
+  ASSERT_EQ(1, reversed2.numLayers());
+  EXPECT_EQ(flipped.handle(), reversed2.layers()[0].handle());
+  EXPECT_EQ(3, model.getConcreteModelObjects<StandardOpaqueMaterial>().size());
+
+  // The twin with different phase change properties is not a flipped equivalent either
+  ASSERT_TRUE(twin.createMaterialPropertyPhaseChange(
+    std::vector<TemperatureEnthalpy>{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 20000.0), TemperatureEnthalpy(60.0, 71000.0)}));
+  EXPECT_FALSE(construction.reverseEqualLayers(twinConstruction));
+
+  // Nor with equal phase change properties but different other attached properties
+  twin.resetMaterialPropertyPhaseChange();
+  ASSERT_TRUE(twin.createMaterialPropertyPhaseChange(pairs));
+  EXPECT_TRUE(construction.reverseEqualLayers(twinConstruction));
+  ASSERT_TRUE(twin.createMaterialPropertyPhaseChangeHysteresis());
+  EXPECT_FALSE(construction.reverseEqualLayers(twinConstruction));
+  EXPECT_FALSE(twinConstruction.reverseEqualLayers(construction));
+}

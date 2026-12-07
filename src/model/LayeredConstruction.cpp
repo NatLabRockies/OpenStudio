@@ -33,6 +33,8 @@
 #include "StandardOpaqueMaterial_Impl.hpp"
 #include "MasslessOpaqueMaterial.hpp"
 #include "MasslessOpaqueMaterial_Impl.hpp"
+#include "StandardsInformationMaterial.hpp"
+#include "StandardsInformationMaterial_Impl.hpp"
 
 #include "ModelExtensibleGroup.hpp"
 
@@ -47,6 +49,7 @@
 
 #include <algorithm>
 #include <array>
+#include <vector>
 
 namespace openstudio {
 namespace model {
@@ -103,8 +106,91 @@ namespace model {
              && (faces->visibleOutside == faces->visibleInside);
     }
 
+    /** Returns true if objects a and b, of the same type, have equal fields, extensible ones included, except those whose
+     *  index is in skipped. Numeric fields are compared as doubles, so that e.g. "0.9" and "0.90" are equal. */
+    bool equalFields(const ModelObject& a, const ModelObject& b, const std::vector<unsigned>& skipped) {
+      const unsigned numFields = std::max(a.numFields(), b.numFields());
+      for (unsigned i = 0; i < numFields; ++i) {
+        if (std::find(skipped.begin(), skipped.end(), i) != skipped.end()) {
+          continue;
+        }
+        // Only numeric fields are compared as doubles: getDouble logs an error on a text field such as Roughness
+        boost::optional<IddField> iddField = a.iddObject().getField(i);
+        const bool isNumeric =
+          iddField && ((iddField->properties().type == IddFieldType::RealType) || (iddField->properties().type == IddFieldType::IntegerType));
+        if (isNumeric) {
+          boost::optional<double> d1 = a.getDouble(i, true);
+          boost::optional<double> d2 = b.getDouble(i, true);
+          if (d1 && d2) {
+            if (*d1 != *d2) {
+              return false;
+            }
+            continue;
+          }
+        }
+        if (a.getString(i, true, true).value_or("") != b.getString(i, true, true).value_or("")) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    /** The physical property objects attached to a material, such as phase change or moisture penetration depth settings.
+     *  They are separate objects pointing to the material, not material fields. Standards information is only metadata
+     *  and is left out. */
+    std::vector<ModelObject> propertyObjects(const Material& material) {
+      std::vector<ModelObject> result;
+      for (const ModelObject& child : material.children()) {
+        if (!child.optionalCast<StandardsInformationMaterial>()) {
+          result.push_back(child);
+        }
+      }
+      return result;
+    }
+
+    /** Returns true if material and candidate have the same types of property objects attached, with equal fields. The
+     *  handle, the name and the fields pointing to the material itself are not compared. */
+    bool equalPropertyObjects(const Material& material, const Material& candidate) {
+      const std::vector<ModelObject> objects = propertyObjects(material);
+      const std::vector<ModelObject> candidateObjects = propertyObjects(candidate);
+      if (objects.size() != candidateObjects.size()) {
+        return false;
+      }
+
+      for (const ModelObject& object : objects) {
+        // A material has at most one property object of each type
+        auto it = std::find_if(candidateObjects.begin(), candidateObjects.end(),
+                               [&object](const ModelObject& c) { return c.iddObjectType() == object.iddObjectType(); });
+        if (it == candidateObjects.end()) {
+          return false;
+        }
+
+        std::vector<unsigned> skipped;
+        if (boost::optional<unsigned> nameIndex = object.iddObject().nameFieldIndex()) {
+          skipped.push_back(*nameIndex);
+        }
+        for (unsigned i = 0; i < object.numFields(); ++i) {
+          boost::optional<IddField> iddField = object.iddObject().getField(i);
+          if (iddField && (iddField->properties().type == IddFieldType::HandleType)) {
+            skipped.push_back(i);
+          } else if (boost::optional<WorkspaceObject> target = object.getTarget(i)) {
+            if (target->handle() == material.handle()) {
+              skipped.push_back(i);
+            }
+          }
+        }
+
+        if (!equalFields(object, *it, skipped)) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
     /** Returns true if candidate is a distinct material equal to material turned around: same type and properties,
-     *  with its outside face absorptances equal to material's inside face ones and vice versa. */
+     *  with its outside face absorptances equal to material's inside face ones and vice versa. Attached property objects,
+     *  such as phase change, must be equal too. */
     bool isFlippedMaterial(const Material& material, const Material& candidate) {
       if ((material.handle() == candidate.handle()) || (material.iddObjectType() != candidate.iddObjectType())) {
         return false;
@@ -122,32 +208,14 @@ namespace model {
       }
 
       // All other fields, except the handle and name, must match
-      const std::array<unsigned, 6> skipped = faceAbsorptanceFieldIndices(material);
-      const unsigned numFields = std::max(material.numFields(), candidate.numFields());
-      for (unsigned i = 2; i < numFields; ++i) {
-        if (std::find(skipped.begin(), skipped.end(), i) != skipped.end()) {
-          continue;
-        }
-        // Only numeric fields are compared as doubles: getDouble logs an error on a text field such as Roughness
-        boost::optional<IddField> iddField = material.iddObject().getField(i);
-        const bool isNumeric =
-          iddField && ((iddField->properties().type == IddFieldType::RealType) || (iddField->properties().type == IddFieldType::IntegerType));
-        if (isNumeric) {
-          boost::optional<double> d1 = material.getDouble(i, true);
-          boost::optional<double> d2 = candidate.getDouble(i, true);
-          if (d1 && d2) {
-            if (*d1 != *d2) {
-              return false;
-            }
-            continue;
-          }
-        }
-        if (material.getString(i, true, true).value_or("") != candidate.getString(i, true, true).value_or("")) {
-          return false;
-        }
+      const std::array<unsigned, 6> faceFields = faceAbsorptanceFieldIndices(material);
+      std::vector<unsigned> skipped{0, 1};
+      skipped.insert(skipped.end(), faceFields.begin(), faceFields.end());
+      if (!equalFields(material, candidate, skipped)) {
+        return false;
       }
 
-      return true;
+      return equalPropertyObjects(material, candidate);
     }
 
     /** Two materials are reversed equivalents if one is the other turned around. A face symmetric material is only its own
