@@ -144,3 +144,46 @@ TEST_F(ModelFixture, MaterialPropertyPhaseChange_CtorThrow) {
   EXPECT_THROW(MaterialPropertyPhaseChange phaseChange(material), openstudio::Exception);
   EXPECT_TRUE(material.materialPropertyPhaseChange());
 }
+
+// Cloning a material clones the MaterialPropertyPhaseChange too, attached to the new material
+TEST_F(ModelFixture, MaterialPropertyPhaseChange_Clone) {
+  Model model;
+  StandardOpaqueMaterial material(model);
+  boost::optional<MaterialPropertyPhaseChange> property_ = material.createMaterialPropertyPhaseChange();
+  ASSERT_TRUE(property_);
+  EXPECT_TRUE(property_->setTemperatureCoefficientforThermalConductivity(0.05));
+
+  auto materialClone = material.clone(model).cast<StandardOpaqueMaterial>();
+  EXPECT_EQ(2, model.getConcreteModelObjects<MaterialPropertyPhaseChange>().size());
+
+  // Each material has exactly one, its own
+  ASSERT_TRUE(material.materialPropertyPhaseChange());
+  EXPECT_EQ(property_->handle(), material.materialPropertyPhaseChange()->handle());
+  ASSERT_TRUE(materialClone.materialPropertyPhaseChange());
+  auto propertyClone = materialClone.materialPropertyPhaseChange().get();
+  EXPECT_NE(property_->handle(), propertyClone.handle());
+  EXPECT_EQ(materialClone.handle(), propertyClone.material().handle());
+  ASSERT_TRUE(propertyClone.parent());
+  EXPECT_EQ(materialClone.handle(), propertyClone.parent()->handle());
+  EXPECT_EQ(property_->temperatureCoefficientforThermalConductivity(), propertyClone.temperatureCoefficientforThermalConductivity());
+
+  // Into another model
+  Model model2;
+  auto materialClone2 = material.clone(model2).cast<StandardOpaqueMaterial>();
+  EXPECT_EQ(1, model2.getConcreteModelObjects<MaterialPropertyPhaseChange>().size());
+  ASSERT_TRUE(materialClone2.materialPropertyPhaseChange());
+  EXPECT_EQ(materialClone2.handle(), materialClone2.materialPropertyPhaseChange()->material().handle());
+  EXPECT_EQ(property_->temperatureCoefficientforThermalConductivity(), materialClone2.materialPropertyPhaseChange()->temperatureCoefficientforThermalConductivity());
+
+  // A material can only have one: setParent refuses a material that already has one
+  ParentObject parent = materialClone;
+  EXPECT_FALSE(property_->setParent(parent));
+  EXPECT_EQ(material.handle(), property_->material().handle());
+
+  // It can be moved to a material that has none
+  StandardOpaqueMaterial material3(model);
+  ParentObject parent3 = material3;
+  EXPECT_TRUE(property_->setParent(parent3));
+  EXPECT_EQ(material3.handle(), property_->material().handle());
+  EXPECT_FALSE(material.materialPropertyPhaseChange());
+}

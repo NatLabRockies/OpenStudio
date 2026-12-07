@@ -111,3 +111,46 @@ TEST_F(ModelFixture, MaterialPropertyPhaseChangeHysteresis_CtorThrow) {
   EXPECT_THROW(MaterialPropertyPhaseChangeHysteresis phaseChangeHysteresis(material), openstudio::Exception);
   EXPECT_TRUE(material.materialPropertyPhaseChangeHysteresis());
 }
+
+// Cloning a material clones the MaterialPropertyPhaseChangeHysteresis too, attached to the new material
+TEST_F(ModelFixture, MaterialPropertyPhaseChangeHysteresis_Clone) {
+  Model model;
+  StandardOpaqueMaterial material(model);
+  boost::optional<MaterialPropertyPhaseChangeHysteresis> property_ = material.createMaterialPropertyPhaseChangeHysteresis();
+  ASSERT_TRUE(property_);
+  EXPECT_TRUE(property_->setLatentHeatduringtheEntirePhaseChangeProcess(12345.0));
+
+  auto materialClone = material.clone(model).cast<StandardOpaqueMaterial>();
+  EXPECT_EQ(2, model.getConcreteModelObjects<MaterialPropertyPhaseChangeHysteresis>().size());
+
+  // Each material has exactly one, its own
+  ASSERT_TRUE(material.materialPropertyPhaseChangeHysteresis());
+  EXPECT_EQ(property_->handle(), material.materialPropertyPhaseChangeHysteresis()->handle());
+  ASSERT_TRUE(materialClone.materialPropertyPhaseChangeHysteresis());
+  auto propertyClone = materialClone.materialPropertyPhaseChangeHysteresis().get();
+  EXPECT_NE(property_->handle(), propertyClone.handle());
+  EXPECT_EQ(materialClone.handle(), propertyClone.material().handle());
+  ASSERT_TRUE(propertyClone.parent());
+  EXPECT_EQ(materialClone.handle(), propertyClone.parent()->handle());
+  EXPECT_EQ(property_->latentHeatduringtheEntirePhaseChangeProcess(), propertyClone.latentHeatduringtheEntirePhaseChangeProcess());
+
+  // Into another model
+  Model model2;
+  auto materialClone2 = material.clone(model2).cast<StandardOpaqueMaterial>();
+  EXPECT_EQ(1, model2.getConcreteModelObjects<MaterialPropertyPhaseChangeHysteresis>().size());
+  ASSERT_TRUE(materialClone2.materialPropertyPhaseChangeHysteresis());
+  EXPECT_EQ(materialClone2.handle(), materialClone2.materialPropertyPhaseChangeHysteresis()->material().handle());
+  EXPECT_EQ(property_->latentHeatduringtheEntirePhaseChangeProcess(), materialClone2.materialPropertyPhaseChangeHysteresis()->latentHeatduringtheEntirePhaseChangeProcess());
+
+  // A material can only have one: setParent refuses a material that already has one
+  ParentObject parent = materialClone;
+  EXPECT_FALSE(property_->setParent(parent));
+  EXPECT_EQ(material.handle(), property_->material().handle());
+
+  // It can be moved to a material that has none
+  StandardOpaqueMaterial material3(model);
+  ParentObject parent3 = material3;
+  EXPECT_TRUE(property_->setParent(parent3));
+  EXPECT_EQ(material3.handle(), property_->material().handle());
+  EXPECT_FALSE(material.materialPropertyPhaseChangeHysteresis());
+}
