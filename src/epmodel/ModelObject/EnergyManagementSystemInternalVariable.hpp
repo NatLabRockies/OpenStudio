@@ -29,10 +29,10 @@ namespace epmodel {
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::EnergyManagementSystemInternalVariable</code>.
-   * **Not yet available:** Model typed object-target, program-body, and EMS relationship conveniences are not exposed unless declared by this wrapper.
+   * No known public API differences.
    *
    * \par Known limitations
-   * Typed relationship and extensible-list conveniences not represented by the public declarations are unavailable.
+   * No known EPModel-specific limitations.
    */
   class EPMODEL_API EnergyManagementSystemInternalVariable : public ModelObject
   {

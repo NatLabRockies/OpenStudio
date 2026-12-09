@@ -17,6 +17,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Construction;
 
   namespace detail {
     class EnergyManagementSystemConstructionIndexVariable_Impl;
@@ -27,16 +28,23 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-energy-management-system-ems.html#energymanagementsystemconstructionindexvariable,EnergyManagementSystem:ConstructionIndexVariable}
    *
+   * \par Important behavior
+   * The construction is an object reference, so it follows renames of the construction. Like OpenStudio Model, the
+   * constructor that takes only a model also creates a new <code>Construction</code> to refer to.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::EnergyManagementSystemConstructionIndexVariable</code>.
-   * **Not yet available:** Model typed object-target, program-body, and EMS relationship conveniences are not exposed unless declared by this wrapper.
+   * No known public API differences.
    *
    * \par Known limitations
-   * Typed relationship and extensible-list conveniences not represented by the public declarations are unavailable.
+   * Like OpenStudio Model, <code>constructionObject()</code> throws if the field does not name a construction in the
+   * model, as can happen in an imported IDF file.
    */
   class EPMODEL_API EnergyManagementSystemConstructionIndexVariable : public ModelObject
   {
    public:
+    explicit EnergyManagementSystemConstructionIndexVariable(const Model& model, const Construction& construction);
+
     explicit EnergyManagementSystemConstructionIndexVariable(const Model& model);
 
     virtual ~EnergyManagementSystemConstructionIndexVariable() override = default;
@@ -46,6 +54,13 @@ namespace epmodel {
     EnergyManagementSystemConstructionIndexVariable& operator=(EnergyManagementSystemConstructionIndexVariable&&) = default;
 
     static IddObjectType iddObjectType();
+
+    /** @name Construction object accessors */
+    //@{
+    ModelObject constructionObject() const;
+    bool setConstructionObject(const ModelObject& construction);
+    //@}
+
    protected:
     using ImplType = detail::EnergyManagementSystemConstructionIndexVariable_Impl;
 

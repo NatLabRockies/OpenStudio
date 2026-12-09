@@ -11,7 +11,10 @@
 
 #include <utilities/idd/IddEnums.hxx>
 
+#include <boost/optional.hpp>
+
 #include <memory>
+#include <string>
 
 namespace openstudio {
 namespace epmodel {
@@ -27,12 +30,25 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-energy-management-system-ems.html#energymanagementsystemglobalvariable,EnergyManagementSystem:GlobalVariable}
    *
+   * \par Important behavior
+   * The EnergyPlus object has no Name field. <code>name()</code>, <code>nameString()</code> and <code>setName()</code>
+   * read and write the Erl variable name in the first extensible group. <code>setName()</code> replaces spaces with
+   * underscores, and the constructor throws if the variable name contains a space or is empty.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::EnergyManagementSystemGlobalVariable</code>.
-   * **Not yet available:** Model typed object-target, program-body, and EMS relationship conveniences are not exposed unless declared by this wrapper.
+   * **Not yet available:** <code>exportToBCVTB()</code>, <code>isExportToBCVTBDefaulted()</code>,
+   * <code>setExportToBCVTB()</code> and <code>resetExportToBCVTB()</code>; the EnergyPlus object has no such field.
+   * **Changed:** <code>setName()</code> keeps the requested name when another EMS variable already uses it, where
+   * OpenStudio Model adds a numeric suffix.
    *
    * \par Known limitations
-   * Typed relationship and extensible-list conveniences not represented by the public declarations are unavailable.
+   * <code>setName()</code> works through any wrapper, but <code>name()</code> and <code>nameString()</code> return the
+   * Erl variable name only on an <code>EnergyManagementSystemGlobalVariable</code>. Through a generic
+   * <code>WorkspaceObject</code> or <code>ModelObject</code>, for example one returned by <code>Model::objects()</code>,
+   * they return an empty name, and workspace lookups by name such as <code>getObjectByTypeAndName()</code> and
+   * <code>getModelObjectByName()</code> do not find the object. Cast to <code>EnergyManagementSystemGlobalVariable</code>
+   * first. An imported object that declares several Erl variables exposes only the first one as its name.
    */
   class EPMODEL_API EnergyManagementSystemGlobalVariable : public ModelObject
   {
@@ -46,6 +62,14 @@ namespace epmodel {
     EnergyManagementSystemGlobalVariable& operator=(EnergyManagementSystemGlobalVariable&&) = default;
 
     static IddObjectType iddObjectType();
+
+    /** @name Name accessors */
+    //@{
+    /** Returns the Erl variable name. Use these on an EnergyManagementSystemGlobalVariable; see the class notes. */
+    boost::optional<std::string> name(bool returnDefault = false) const;
+    std::string nameString(bool returnDefault = false) const;
+    //@}
+
    protected:
     using ImplType = detail::EnergyManagementSystemGlobalVariable_Impl;
 

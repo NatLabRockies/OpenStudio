@@ -8,10 +8,13 @@
 
 #include "ModelObject_Impl.hpp"
 
-#include <boost/optional.hpp>
+#include <string>
 
 namespace openstudio {
 namespace epmodel {
+
+  class OutputMeter;
+  class OutputVariable;
 
   namespace detail {
 
@@ -21,12 +24,14 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~EnergyManagementSystemSensor_Impl() override = default;
 
-      boost::optional<std::string> keyName() const;
+      std::string keyName() const;
       bool setKeyName(const std::string& keyName);
       void resetKeyName();
 
       std::string outputVariableOrMeterName() const;
       bool setOutputVariableOrMeterName(const std::string& outputVariableOrMeterName);
+      bool setOutputVariable(const OutputVariable& outputVariable);
+      bool setOutputMeter(const OutputMeter& outputMeter);
     };
 
   }  // namespace detail

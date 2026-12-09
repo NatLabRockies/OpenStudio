@@ -11,14 +11,14 @@
 
 #include <utilities/idd/IddEnums.hxx>
 
-#include <boost/optional.hpp>
-
 #include <memory>
 
 namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class OutputMeter;
+  class OutputVariable;
 
   namespace detail {
     class EnergyManagementSystemSensor_Impl;
@@ -31,15 +31,32 @@ namespace epmodel {
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::EnergyManagementSystemSensor</code>.
-   * **Not yet available:** Model typed object-target, program-body, and EMS relationship conveniences are not exposed unless declared by this wrapper.
+   * **Not yet available:** <code>outputVariable()</code> and <code>outputMeter()</code>. EnergyPlus matches a sensor
+   * to output by variable or meter name and key, and several <code>Output:Variable</code> objects can match, so there
+   * is no single object to return.
+   * **Changed:** the <code>OutputVariable</code> and <code>OutputMeter</code> constructors, <code>setOutputVariable()</code>
+   * and <code>setOutputMeter()</code> copy the variable or meter name (and, in the <code>OutputVariable</code> constructor,
+   * a non-default key value) into the sensor instead of keeping a reference to the output object.
+   * **Added:** the public <code>EnergyManagementSystemSensor(model)</code> constructor, which leaves the output
+   * variable or meter name empty, and <code>resetKeyName()</code>.
    *
    * \par Known limitations
-   * Typed relationship and extensible-list conveniences not represented by the public declarations are unavailable.
+   * The sensor stores the output variable or meter name and key name as text, so it does not follow later changes to
+   * an output object.
    */
   class EPMODEL_API EnergyManagementSystemSensor : public ModelObject
   {
    public:
     explicit EnergyManagementSystemSensor(const Model& model);
+
+    /** Creates a sensor that reads the output variable or meter named outputVariableOrMeterName. */
+    explicit EnergyManagementSystemSensor(const Model& model, const std::string& outputVariableOrMeterName);
+
+    /** Creates a sensor that reads outvar's variable name, with outvar's key value if it is not the default. */
+    explicit EnergyManagementSystemSensor(const Model& model, const OutputVariable& outvar);
+
+    /** Creates a sensor that reads the meter outvar reports. */
+    explicit EnergyManagementSystemSensor(const Model& model, const OutputMeter& outvar);
 
     virtual ~EnergyManagementSystemSensor() override = default;
     EnergyManagementSystemSensor(const EnergyManagementSystemSensor& other) = default;
@@ -50,7 +67,8 @@ namespace epmodel {
     static IddObjectType iddObjectType();
     /** @name Key name accessors */
     //@{
-    boost::optional<std::string> keyName() const;
+    /** Returns the key name, or an empty string if none is set. */
+    std::string keyName() const;
     bool setKeyName(const std::string& keyName);
     void resetKeyName();
     //@}
@@ -59,6 +77,10 @@ namespace epmodel {
     //@{
     std::string outputVariableOrMeterName() const;
     bool setOutputVariableOrMeterName(const std::string& outputVariableOrMeterName);
+    /** Sets the output variable or meter name to outputVariable's variable name. The key name is unchanged. */
+    bool setOutputVariable(const OutputVariable& outputVariable);
+    /** Sets the output variable or meter name to the meter outputMeter reports. The key name is unchanged. */
+    bool setOutputMeter(const OutputMeter& outputMeter);
     //@}
 
    protected:
