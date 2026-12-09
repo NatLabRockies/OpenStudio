@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  GeneratorMicroTurbine::GeneratorMicroTurbine(const Model& model) : ModelObject(GeneratorMicroTurbine::iddObjectType(), model) {}
+  GeneratorMicroTurbine::GeneratorMicroTurbine(const Model& model) : Generator(GeneratorMicroTurbine::iddObjectType(), model) {}
 
-  GeneratorMicroTurbine::GeneratorMicroTurbine(std::shared_ptr<detail::GeneratorMicroTurbine_Impl> impl) : ModelObject(std::move(impl)) {}
+  GeneratorMicroTurbine::GeneratorMicroTurbine(std::shared_ptr<detail::GeneratorMicroTurbine_Impl> impl) : Generator(std::move(impl)) {}
 
   IddObjectType GeneratorMicroTurbine::iddObjectType() {
     return IddObjectType::Generator_MicroTurbine;
@@ -482,6 +482,11 @@ namespace epmodel {
 
     std::vector<std::string> GeneratorMicroTurbine_Impl::validFuelTypeValues() const {
       return openstudio::epmodel::GeneratorMicroTurbine::validFuelTypeValues();
+    }
+
+    boost::optional<double> GeneratorMicroTurbine_Impl::ratedElectricPowerOutput() const {
+      // The field is required with no default, so it is blank on a new object
+      return getDouble(openstudio::Generator_MicroTurbineFields::ReferenceElectricalPowerOutput, true);
     }
 
   }  // namespace detail

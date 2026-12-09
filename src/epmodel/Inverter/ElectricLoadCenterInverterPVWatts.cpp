@@ -16,10 +16,10 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterInverterPVWatts::ElectricLoadCenterInverterPVWatts(const Model& model)
-    : ModelObject(ElectricLoadCenterInverterPVWatts::iddObjectType(), model) {}
+    : Inverter(ElectricLoadCenterInverterPVWatts::iddObjectType(), model) {}
 
   ElectricLoadCenterInverterPVWatts::ElectricLoadCenterInverterPVWatts(std::shared_ptr<detail::ElectricLoadCenterInverterPVWatts_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : Inverter(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterInverterPVWatts::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Inverter_PVWatts;

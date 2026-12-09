@@ -7,6 +7,8 @@
 #include "GeneratorWindTurbine_Impl.hpp"
 
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/Generator_WindTurbine_FieldEnums.hxx>
@@ -17,9 +19,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  GeneratorWindTurbine::GeneratorWindTurbine(const Model& model) : ModelObject(GeneratorWindTurbine::iddObjectType(), model) {}
+  GeneratorWindTurbine::GeneratorWindTurbine(const Model& model) : Generator(GeneratorWindTurbine::iddObjectType(), model) {}
 
-  GeneratorWindTurbine::GeneratorWindTurbine(std::shared_ptr<detail::GeneratorWindTurbine_Impl> impl) : ModelObject(std::move(impl)) {}
+  GeneratorWindTurbine::GeneratorWindTurbine(std::shared_ptr<detail::GeneratorWindTurbine_Impl> impl) : Generator(std::move(impl)) {}
 
   IddObjectType GeneratorWindTurbine::iddObjectType() {
     return IddObjectType::Generator_WindTurbine;
@@ -484,6 +486,15 @@ namespace epmodel {
 
     std::vector<std::string> GeneratorWindTurbine_Impl::powerControlValues() const {
       return openstudio::epmodel::GeneratorWindTurbine::powerControlValues();
+    }
+
+    boost::optional<double> GeneratorWindTurbine_Impl::ratedElectricPowerOutput() const {
+      // The field is required with no default, so it is blank on a new object
+      return getDouble(openstudio::Generator_WindTurbineFields::RatedPower, true);
+    }
+
+    boost::optional<Schedule> GeneratorWindTurbine_Impl::availabilitySchedule() const {
+      return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::Generator_WindTurbineFields::AvailabilityScheduleName);
     }
 
   }  // namespace detail

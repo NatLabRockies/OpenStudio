@@ -6,18 +6,22 @@
 #ifndef EPMODEL_ELECTRICLOADCENTERSTORAGELIIONNMCBATTERY_IMPL_HPP
 #define EPMODEL_ELECTRICLOADCENTERSTORAGELIIONNMCBATTERY_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "ElectricalStorage/ElectricalStorage_Impl.hpp"
 
 namespace openstudio {
 namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API ElectricLoadCenterStorageLiIonNMCBattery_Impl : public ModelObject_Impl
+    class EPMODEL_API ElectricLoadCenterStorageLiIonNMCBattery_Impl : public ElectricalStorage_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using ElectricalStorage_Impl::ElectricalStorage_Impl;
       virtual ~ElectricLoadCenterStorageLiIonNMCBattery_Impl() override = default;
+
+      virtual boost::optional<ThermalZone> thermalZone() const override;
+      virtual bool setThermalZone(const ThermalZone& thermalZone) override;
+      virtual void resetThermalZone() override;
 
       double radiativeFraction() const;
       bool setRadiativeFraction(double radiativeFraction);

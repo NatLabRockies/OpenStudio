@@ -6,7 +6,7 @@
 #ifndef EPMODEL_GENERATORPVWATTS_IMPL_HPP
 #define EPMODEL_GENERATORPVWATTS_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Generator/Generator_Impl.hpp"
 
 #include <vector>
 
@@ -15,11 +15,13 @@ namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API GeneratorPVWatts_Impl : public ModelObject_Impl
+    class EPMODEL_API GeneratorPVWatts_Impl : public Generator_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Generator_Impl::Generator_Impl;
       virtual ~GeneratorPVWatts_Impl() override = default;
+
+      virtual boost::optional<double> ratedElectricPowerOutput() const override;
 
       std::string pvWattsVersion() const;
 

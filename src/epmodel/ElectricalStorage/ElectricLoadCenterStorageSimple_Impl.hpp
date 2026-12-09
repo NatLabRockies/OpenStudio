@@ -6,18 +6,22 @@
 #ifndef EPMODEL_ELECTRICLOADCENTERSTORAGESIMPLE_IMPL_HPP
 #define EPMODEL_ELECTRICLOADCENTERSTORAGESIMPLE_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "ElectricalStorage/ElectricalStorage_Impl.hpp"
 
 namespace openstudio {
 namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API ElectricLoadCenterStorageSimple_Impl : public ModelObject_Impl
+    class EPMODEL_API ElectricLoadCenterStorageSimple_Impl : public ElectricalStorage_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using ElectricalStorage_Impl::ElectricalStorage_Impl;
       virtual ~ElectricLoadCenterStorageSimple_Impl() override = default;
+
+      virtual boost::optional<ThermalZone> thermalZone() const override;
+      virtual bool setThermalZone(const ThermalZone& thermalZone) override;
+      virtual void resetThermalZone() override;
 
       double radiativeFractionforZoneHeatGains() const;
       bool isRadiativeFractionforZoneHeatGainsDefaulted() const;

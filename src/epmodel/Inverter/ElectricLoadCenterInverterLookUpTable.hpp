@@ -7,7 +7,7 @@
 #define EPMODEL_ELECTRICLOADCENTERINVERTERLOOKUPTABLE_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Inverter/Inverter.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -34,15 +34,12 @@ namespace epmodel {
    * - <b>Not yet available:</b> <code>availabilitySchedule()</code>,
    *   <code>setAvailabilitySchedule(...)</code>, and
    *   <code>resetAvailabilitySchedule()</code>.
-   * - <b>Not yet available:</b> The Model Inverter relationship methods
-   *   <code>electricLoadCenterDistribution()</code>, <code>thermalZone()</code>,
-   *   <code>setThermalZone(...)</code>, and <code>resetThermalZone()</code>.
    *
    * \par Known limitations
-   * Assign schedule, zone, and electric-load-center relationships through
-   * lower-level object references when needed.
+   * Assign the availability schedule through a lower-level object reference
+   * when needed.
    */
-  class EPMODEL_API ElectricLoadCenterInverterLookUpTable : public ModelObject
+  class EPMODEL_API ElectricLoadCenterInverterLookUpTable : public Inverter
   {
    public:
     explicit ElectricLoadCenterInverterLookUpTable(const Model& model);

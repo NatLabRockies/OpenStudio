@@ -7,7 +7,7 @@
 #define EPMODEL_GENERATORPHOTOVOLTAIC_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Generator/Generator.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -40,18 +40,19 @@ namespace epmodel {
    * - <b>Not yet available:</b> The surface relationship
    *   (<code>surface()</code>, <code>setSurface(...)</code>, and
    *   <code>resetSurface()</code>), the
-   *   <code>photovoltaicPerformance()</code> getter, and the rated-power and
-   *   availability-schedule methods with their setters and resetters.
-   * - <b>Not yet available:</b> The Model Generator metadata methods
-   *   <code>generatorObjectType()</code>,
-   *   <code>ratedThermaltoElectricalPowerRatio()</code>, and
-   *   <code>electricLoadCenterDistribution()</code>.
+   *   <code>photovoltaicPerformance()</code> getter.
+   * - <b>Changed:</b> <code>Generator:Photovoltaic</code> has no rated power or
+   *   availability fields, so <code>ratedElectricPowerOutput()</code> and
+   *   <code>availabilitySchedule()</code> are always empty, and their Model
+   *   setters and resetters are not provided.
+   * - <b>Changed:</b> <code>children()</code> returns no objects; Model returns
+   *   the photovoltaic performance object.
    *
    * \par Known limitations
    * The referenced performance object and generator relationships must be
    * connected through companion wrappers or lower-level object references.
    */
-  class EPMODEL_API GeneratorPhotovoltaic : public ModelObject
+  class EPMODEL_API GeneratorPhotovoltaic : public Generator
   {
    public:
     explicit GeneratorPhotovoltaic(const Model& model);

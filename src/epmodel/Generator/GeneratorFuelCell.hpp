@@ -7,7 +7,7 @@
 #define EPMODEL_GENERATORFUELCELL_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Generator/Generator.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -40,17 +40,17 @@ namespace epmodel {
    *   <code>auxiliaryHeater()</code>, <code>heatExchanger()</code>,
    *   <code>electricalStorage()</code>, <code>inverter()</code>,
    *   <code>stackCooler()</code>, and their setters/resetter.
-   * - <b>Not yet available:</b> The Model Generator metadata methods
-   *   <code>generatorObjectType()</code>, <code>ratedElectricPowerOutput()</code>,
-   *   <code>availabilitySchedule()</code>,
-   *   <code>ratedThermaltoElectricalPowerRatio()</code>, and
-   *   <code>electricLoadCenterDistribution()</code>.
+   * - <b>Changed:</b> <code>ratedElectricPowerOutput()</code> is empty when no
+   *   power module is assigned or its nominal electrical power is blank; Model
+   *   requires the power module.
+   * - <b>Changed:</b> <code>children()</code> returns no objects; Model returns
+   *   the companion fuel-cell objects and their curves.
    *
    * \par Known limitations
    * A complete fuel-cell assembly must be assembled through companion wrappers
    * or lower-level object references before simulation.
    */
-  class EPMODEL_API GeneratorFuelCell : public ModelObject
+  class EPMODEL_API GeneratorFuelCell : public Generator
   {
    public:
     explicit GeneratorFuelCell(const Model& model);

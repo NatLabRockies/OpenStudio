@@ -6,6 +6,8 @@
 #include "ElectricLoadCenterInverterSimple.hpp"
 #include "ElectricLoadCenterInverterSimple_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -16,10 +18,10 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterInverterSimple::ElectricLoadCenterInverterSimple(const Model& model)
-    : ModelObject(ElectricLoadCenterInverterSimple::iddObjectType(), model) {}
+    : Inverter(ElectricLoadCenterInverterSimple::iddObjectType(), model) {}
 
   ElectricLoadCenterInverterSimple::ElectricLoadCenterInverterSimple(std::shared_ptr<detail::ElectricLoadCenterInverterSimple_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : Inverter(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterInverterSimple::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Inverter_Simple;
@@ -80,6 +82,22 @@ namespace epmodel {
 
     void ElectricLoadCenterInverterSimple_Impl::resetInverterEfficiency() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_Inverter_SimpleFields::InverterEfficiency, ""));
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterInverterSimple_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Inverter_SimpleFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterInverterSimple_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Inverter_SimpleFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterInverterSimple_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Inverter_SimpleFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

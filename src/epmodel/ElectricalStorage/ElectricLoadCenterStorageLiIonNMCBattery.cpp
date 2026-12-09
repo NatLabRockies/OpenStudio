@@ -6,6 +6,8 @@
 #include "ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery.hpp"
 #include "ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -18,7 +20,7 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterStorageLiIonNMCBattery::ElectricLoadCenterStorageLiIonNMCBattery(const Model& model)
-    : ModelObject(ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType(), model) {
+    : ElectricalStorage(ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType(), model) {
     const bool ok1 = setNumberofCellsinSeries(139);
     OS_ASSERT(ok1);
     const bool ok2 = setNumberofStringsinParallel(25);
@@ -48,7 +50,7 @@ namespace epmodel {
   ElectricLoadCenterStorageLiIonNMCBattery::ElectricLoadCenterStorageLiIonNMCBattery(const Model& model, int numberofCellsinSeries,
                                                                                      int numberofStringsinParallel, double batteryMass,
                                                                                      double batterySurfaceArea)
-    : ModelObject(ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType(), model) {
+    : ElectricalStorage(ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType(), model) {
     OS_ASSERT(setRadiativeFraction(0.0));
     OS_ASSERT(setLifetimeModel("KandlerSmith"));
     OS_ASSERT(setNumberofCellsinSeries(numberofCellsinSeries));
@@ -72,7 +74,7 @@ namespace epmodel {
 
   ElectricLoadCenterStorageLiIonNMCBattery::ElectricLoadCenterStorageLiIonNMCBattery(
     std::shared_ptr<detail::ElectricLoadCenterStorageLiIonNMCBattery_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : ElectricalStorage(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Storage_LiIonNMCBattery;
@@ -457,6 +459,22 @@ namespace epmodel {
     bool ElectricLoadCenterStorageLiIonNMCBattery_Impl::setBatteryCellInternalElectricalResistance(double batteryCellInternalElectricalResistance) {
       return setDouble(openstudio::ElectricLoadCenter_Storage_LiIonNMCBatteryFields::BatteryCellInternalElectricalResistance,
                        batteryCellInternalElectricalResistance);
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterStorageLiIonNMCBattery_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Storage_LiIonNMCBatteryFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterStorageLiIonNMCBattery_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Storage_LiIonNMCBatteryFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterStorageLiIonNMCBattery_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Storage_LiIonNMCBatteryFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

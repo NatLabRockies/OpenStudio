@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  GeneratorPVWatts::GeneratorPVWatts(const Model& model) : ModelObject(GeneratorPVWatts::iddObjectType(), model) {}
+  GeneratorPVWatts::GeneratorPVWatts(const Model& model) : Generator(GeneratorPVWatts::iddObjectType(), model) {}
 
-  GeneratorPVWatts::GeneratorPVWatts(std::shared_ptr<detail::GeneratorPVWatts_Impl> impl) : ModelObject(std::move(impl)) {}
+  GeneratorPVWatts::GeneratorPVWatts(std::shared_ptr<detail::GeneratorPVWatts_Impl> impl) : Generator(std::move(impl)) {}
 
   IddObjectType GeneratorPVWatts::iddObjectType() {
     return IddObjectType::Generator_PVWatts;
@@ -290,6 +290,11 @@ namespace epmodel {
 
     std::vector<std::string> GeneratorPVWatts_Impl::arrayTypeValues() const {
       return GeneratorPVWatts::arrayTypeValues();
+    }
+
+    boost::optional<double> GeneratorPVWatts_Impl::ratedElectricPowerOutput() const {
+      // The field is required with no default, so it is blank on a new object
+      return getDouble(openstudio::Generator_PVWattsFields::DCSystemCapacity, true);
     }
 
   }  // namespace detail

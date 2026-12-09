@@ -7,7 +7,7 @@
 #define EPMODEL_GENERATORMICROTURBINE_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Generator/Generator.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -37,21 +37,24 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::GeneratorMicroTurbine</code>.
    *
-   * - <b>Not yet available:</b> Availability-schedule methods;
-   *   electrical-power and electrical-efficiency curve methods;
+   * - <b>Not yet available:</b> Electrical-power and
+   *   electrical-efficiency curve methods;
    *   ancillary-power curve methods; exhaust-air flow and temperature curve
    *   methods; and <code>generatorMicroTurbineHeatRecovery()</code>.
-   * - <b>Not yet available:</b> The Model Generator metadata methods
-   *   <code>generatorObjectType()</code>, <code>ratedElectricPowerOutput()</code>,
-   *   <code>ratedThermaltoElectricalPowerRatio()</code>, and
-   *   <code>electricLoadCenterDistribution()</code>.
+   * - <b>Changed:</b> <code>Generator:MicroTurbine</code> has no availability
+   *   field, so <code>availabilitySchedule()</code> is always empty and
+   *   <code>setAvailabilitySchedule(...)</code> and
+   *   <code>resetAvailabilitySchedule()</code> are not provided.
+   *   <code>ratedThermaltoElectricalPowerRatio()</code> is always empty; Model
+   *   reads it from the heat-recovery companion object.
+   * - <b>Changed:</b> <code>children()</code> returns no objects; Model returns
+   *   the heat-recovery companion object.
    *
    * \par Known limitations
-   * Configure curve, heat-recovery, and availability inputs through companion
-   * wrappers or lower-level object references when those relationships are
-   * needed.
+   * Configure curve and heat-recovery inputs through companion wrappers or
+   * lower-level object references when those relationships are needed.
    */
-  class EPMODEL_API GeneratorMicroTurbine : public ModelObject
+  class EPMODEL_API GeneratorMicroTurbine : public Generator
   {
    public:
     explicit GeneratorMicroTurbine(const Model& model);

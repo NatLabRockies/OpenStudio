@@ -7,7 +7,7 @@
 #define EPMODEL_GENERATORPVWATTS_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Generator/Generator.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -39,17 +39,12 @@ namespace epmodel {
    * - <b>Added:</b> <code>pvWattsVersionValues()</code>,
    *   <code>moduleTypeValues()</code>, and <code>arrayTypeValues()</code> expose
    *   the valid EnergyPlus choice keys.
-   * - <b>Not yet available:</b> The Model Generator metadata methods
-   *   <code>generatorObjectType()</code>, <code>ratedElectricPowerOutput()</code>,
-   *   <code>availabilitySchedule()</code>,
-   *   <code>ratedThermaltoElectricalPowerRatio()</code>, and
-   *   <code>electricLoadCenterDistribution()</code>.
    *
    * \par Known limitations
    * Surface-based array geometry and generator placement metadata must be
    * handled through lower-level object references when needed.
    */
-  class EPMODEL_API GeneratorPVWatts : public ModelObject
+  class EPMODEL_API GeneratorPVWatts : public Generator
   {
    public:
     explicit GeneratorPVWatts(const Model& model);

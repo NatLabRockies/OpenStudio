@@ -17,9 +17,9 @@
 namespace openstudio {
 namespace epmodel {
 
-  GeneratorPhotovoltaic::GeneratorPhotovoltaic(const Model& model) : ModelObject(GeneratorPhotovoltaic::iddObjectType(), model) {}
+  GeneratorPhotovoltaic::GeneratorPhotovoltaic(const Model& model) : Generator(GeneratorPhotovoltaic::iddObjectType(), model) {}
 
-  GeneratorPhotovoltaic::GeneratorPhotovoltaic(std::shared_ptr<detail::GeneratorPhotovoltaic_Impl> impl) : ModelObject(std::move(impl)) {}
+  GeneratorPhotovoltaic::GeneratorPhotovoltaic(std::shared_ptr<detail::GeneratorPhotovoltaic_Impl> impl) : Generator(std::move(impl)) {}
 
   IddObjectType GeneratorPhotovoltaic::iddObjectType() {
     return IddObjectType::Generator_Photovoltaic;

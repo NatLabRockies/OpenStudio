@@ -6,6 +6,8 @@
 #include "ElectricalStorage/ElectricLoadCenterStorageSimple.hpp"
 #include "ElectricalStorage/ElectricLoadCenterStorageSimple_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -16,7 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterStorageSimple::ElectricLoadCenterStorageSimple(const Model& model)
-    : ModelObject(ElectricLoadCenterStorageSimple::iddObjectType(), model) {
+    : ElectricalStorage(ElectricLoadCenterStorageSimple::iddObjectType(), model) {
     OS_ASSERT(setNominalEnergeticEfficiencyforCharging(0.8));
     OS_ASSERT(setNominalDischargingEnergeticEfficiency(0.8));
     OS_ASSERT(setMaximumStorageCapacity(1.0E13));
@@ -25,7 +27,7 @@ namespace epmodel {
   }
 
   ElectricLoadCenterStorageSimple::ElectricLoadCenterStorageSimple(std::shared_ptr<detail::ElectricLoadCenterStorageSimple_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : ElectricalStorage(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterStorageSimple::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Storage_Simple;
@@ -230,6 +232,22 @@ namespace epmodel {
 
     void ElectricLoadCenterStorageSimple_Impl::resetInitialStateofCharge() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_Storage_SimpleFields::InitialStateofCharge, ""));
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterStorageSimple_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Storage_SimpleFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterStorageSimple_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Storage_SimpleFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterStorageSimple_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Storage_SimpleFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

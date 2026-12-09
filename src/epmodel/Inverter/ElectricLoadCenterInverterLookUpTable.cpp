@@ -6,6 +6,8 @@
 #include "ElectricLoadCenterInverterLookUpTable.hpp"
 #include "ElectricLoadCenterInverterLookUpTable_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -16,11 +18,11 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterInverterLookUpTable::ElectricLoadCenterInverterLookUpTable(const Model& model)
-    : ModelObject(ElectricLoadCenterInverterLookUpTable::iddObjectType(), model) {}
+    : Inverter(ElectricLoadCenterInverterLookUpTable::iddObjectType(), model) {}
 
   ElectricLoadCenterInverterLookUpTable::ElectricLoadCenterInverterLookUpTable(
     std::shared_ptr<detail::ElectricLoadCenterInverterLookUpTable_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : Inverter(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterInverterLookUpTable::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Inverter_LookUpTable;
@@ -297,6 +299,22 @@ namespace epmodel {
 
     void ElectricLoadCenterInverterLookUpTable_Impl::resetEfficiencyAt100PowerAndNominalVoltage() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::Efficiencyat100_PowerandNominalVoltage, ""));
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterInverterLookUpTable_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterInverterLookUpTable_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterInverterLookUpTable_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

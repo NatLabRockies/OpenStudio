@@ -7,7 +7,7 @@
 #define EPMODEL_ELECTRICLOADCENTERSTORAGESIMPLE_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "ElectricalStorage/ElectricalStorage.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -35,16 +35,12 @@ namespace epmodel {
    *   <code>isAvailabilityScheduleDefaulted()</code>,
    *   <code>setAvailabilitySchedule(...)</code>, and
    *   <code>resetAvailabilitySchedule()</code>.
-   * - <b>Not yet available:</b> The Model ElectricalStorage relationship
-   *   methods <code>electricLoadCenterDistribution()</code>,
-   *   <code>thermalZone()</code>, <code>setThermalZone(...)</code>, and
-   *   <code>resetThermalZone()</code>.
    *
    * \par Known limitations
-   * Assign schedule, electric-load-center, and thermal-zone relationships
-   * through lower-level object references when needed.
+   * Assign the availability schedule through a lower-level object reference
+   * when needed.
    */
-  class EPMODEL_API ElectricLoadCenterStorageSimple : public ModelObject
+  class EPMODEL_API ElectricLoadCenterStorageSimple : public ElectricalStorage
   {
    public:
     explicit ElectricLoadCenterStorageSimple(const Model& model);
