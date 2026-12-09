@@ -21,6 +21,7 @@
 #include "../SetpointManager/SetpointManagerColdest.hpp"
 #include "../SetpointManager/SetpointManagerFollowGroundTemperature.hpp"
 #include "../SetpointManager/SetpointManagerFollowOutdoorAirTemperature.hpp"
+#include "../SetpointManager/SetpointManagerFollowOutdoorAirTemperature_Impl.hpp"
 #include "../SetpointManager/SetpointManagerFollowSystemNodeTemperature.hpp"
 #include "../SetpointManager/SetpointManagerFollowSystemNodeTemperature_Impl.hpp"
 #include "../SetpointManager/SetpointManagerScheduled.hpp"
@@ -43,6 +44,7 @@
 
 #include <utilities/core/Filesystem.hpp>
 #include <utilities/core/UUID.hpp>
+#include <utilities/idd/SetpointManager_FollowOutdoorAirTemperature_FieldEnums.hxx>
 #include <utilities/idd/SetpointManager_FollowSystemNodeTemperature_FieldEnums.hxx>
 #include <utilities/idd/SetpointManager_Scheduled_DualSetpoint_FieldEnums.hxx>
 #include <utilities/idd/SetpointManager_Scheduled_FieldEnums.hxx>
@@ -76,6 +78,31 @@ openstudio::path uniqueSetpointManagerIdfPath(const std::string& stem) {
 }
 
 }  // namespace
+
+TEST_F(EPModelFixture, SetpointManagerFollowOutdoorAirTemperature_ConstructorUsesModelDefaultsButLoadKeepsEnergyPlusDefaults) {
+  const auto idfPath = uniqueSetpointManagerIdfPath("epmodel-follow-outdoor-air-temperature-blank-offset");
+  const ScopedSetpointManagerFileRemoval removeIdf(idfPath);
+
+  Model model;
+  SetpointManagerFollowOutdoorAirTemperature manager(model);
+  // Same default as Model's constructor
+  EXPECT_DOUBLE_EQ(1.5, manager.offsetTemperatureDifference());
+
+  // A blank offset is 0 for EnergyPlus, loading must not turn it into Model's 1.5
+  ASSERT_TRUE(manager.setName("Blank Offset Follow OA Temperature"));
+  auto impl = manager.getImpl<openstudio::detail::WorkspaceObject_Impl>();
+  ASSERT_TRUE(impl);
+  ASSERT_TRUE(impl->openstudio::detail::IdfObject_Impl::setString(
+    openstudio::SetpointManager_FollowOutdoorAirTemperatureFields::OffsetTemperatureDifference, "", false));
+  ASSERT_TRUE(model.save(idfPath, true));
+
+  auto loadedModel = Model::load(idfPath);
+  ASSERT_TRUE(loadedModel);
+  auto loaded = loadedModel->getConcreteModelObjectByName<SetpointManagerFollowOutdoorAirTemperature>("Blank Offset Follow OA Temperature");
+  ASSERT_TRUE(loaded);
+  EXPECT_DOUBLE_EQ(0.0, loaded->offsetTemperatureDifference());
+  EXPECT_DOUBLE_EQ(80.0, loaded->maximumSetpointTemperature());
+}
 
 TEST_F(EPModelFixture, SetpointManagerScheduled_DefaultConstructor) {
   Model model;
@@ -127,6 +154,31 @@ TEST_F(EPModelFixture, SetpointManagerScheduled_ScheduleAccessors_RoundTrip) {
 
   EXPECT_FALSE(spm.setControlVariable("DefinitelyInvalid"));
   EXPECT_EQ("MaximumTemperature", spm.controlVariable());
+}
+
+TEST_F(EPModelFixture, SetpointManagerScheduled_ScheduleConstructors) {
+  Model model;
+  ScheduleCompact compactSchedule(model);
+  ASSERT_TRUE(compactSchedule.setToConstantValue(12.5));
+
+  SetpointManagerScheduled spm(model, compactSchedule);
+  EXPECT_EQ("Temperature", spm.controlVariable());
+  EXPECT_EQ(compactSchedule, spm.schedule());
+
+  SetpointManagerScheduled spmMax(model, "MaximumTemperature", compactSchedule);
+  EXPECT_EQ("MaximumTemperature", spmMax.controlVariable());
+  EXPECT_EQ(compactSchedule, spmMax.schedule());
+
+  const auto spmCount = model.getConcreteModelObjects<SetpointManagerScheduled>().size();
+
+  EXPECT_ANY_THROW({ SetpointManagerScheduled rejected(model, "DefinitelyInvalid", compactSchedule); });
+  EXPECT_EQ(spmCount, model.getConcreteModelObjects<SetpointManagerScheduled>().size());
+
+  Model foreignModel;
+  ScheduleCompact foreignSchedule(foreignModel);
+  EXPECT_ANY_THROW({ SetpointManagerScheduled rejected(model, foreignSchedule); });
+  EXPECT_ANY_THROW({ SetpointManagerScheduled rejected(model, "Temperature", foreignSchedule); });
+  EXPECT_EQ(spmCount, model.getConcreteModelObjects<SetpointManagerScheduled>().size());
 }
 
 TEST_F(EPModelFixture, SetpointManagerScheduled_CanonicalizeReattachesNamedSchedule) {

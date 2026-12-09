@@ -32,6 +32,7 @@ namespace epmodel {
    *
    * \par Important behavior
    * Story metadata and the space association are written through the companion <code>SpaceList</code>.
+   * A new BuildingStory names its SpaceList "Building Story N" like in Model, and setName renames the SpaceList too.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::BuildingStory</code>.

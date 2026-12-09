@@ -24,6 +24,9 @@ namespace epmodel {
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~BuildingStory_Impl() override = default;
 
+      /// Renames the companion SpaceList too
+      boost::optional<std::string> setName(const std::string& newName, bool checkValidity) override;
+
       boost::optional<double> nominalZCoordinate() const;
       bool setNominalZCoordinate(double nominalZCoordinate);
       void resetNominalZCoordinate();

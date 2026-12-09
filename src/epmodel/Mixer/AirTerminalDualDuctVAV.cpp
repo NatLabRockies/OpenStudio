@@ -26,6 +26,7 @@ namespace epmodel {
 
   AirTerminalDualDuctVAV::AirTerminalDualDuctVAV(const Model& model) : Mixer(AirTerminalDualDuctVAV::iddObjectType(), model) {
     autosizeMaximumDamperAirFlowRate();
+    // NOTE: [model-parity-override] Zone Minimum Air Flow Fraction: Model 0.3, E+ default 0.2
     OS_ASSERT(setZoneMinimumAirFlowFraction(0.3));
   }
 

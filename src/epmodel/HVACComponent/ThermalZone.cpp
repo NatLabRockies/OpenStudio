@@ -88,6 +88,8 @@ namespace openstudio {
 namespace epmodel {
 
   ThermalZone::ThermalZone(const Model& model) : ModelObject(ThermalZone::iddObjectType(), model) {
+    // Name it like Model's ThermalZone instead of the IDD-derived "Zone"
+    setName(model.nextName("Thermal Zone", true));
     auto impl = getImpl<detail::ThermalZone_Impl>();
     OS_ASSERT(impl);
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT

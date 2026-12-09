@@ -9,6 +9,7 @@
 #include "ConstructionBase/ConstructionBase_Impl.hpp"
 
 #include "Model.hpp"
+#include "PlanarSurfaceGroup/PlanarSurfaceGroup.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "PlanarSurfaceGroup/Space_Impl.hpp"
 
@@ -35,6 +36,10 @@ namespace epmodel {
 
   IddObjectType InteriorPartitionSurface::iddObjectType() {
     return IddObjectType::InternalMass;
+  }
+
+  bool InteriorPartitionSurface::setSpace(const Space& space) {
+    return getImpl<detail::InteriorPartitionSurface_Impl>()->setSpace(space);
   }
 
   bool InteriorPartitionSurface::converttoInternalMass() const {
@@ -104,8 +109,19 @@ namespace openstudio {
 namespace epmodel {
   namespace detail {
 
+    boost::optional<PlanarSurfaceGroup> InteriorPartitionSurface_Impl::planarSurfaceGroup() const {
+      return boost::optional<PlanarSurfaceGroup>(this->space());
+    }
+
     boost::optional<Space> InteriorPartitionSurface_Impl::space() const {
       return getObject<InteriorPartitionSurface>().getModelObjectTarget<Space>(openstudio::InternalMassFields::SpaceorSpaceListName);
+    }
+
+    bool InteriorPartitionSurface_Impl::setSpace(const Space& space) {
+      if (space.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::InternalMassFields::SpaceorSpaceListName, space.handle());
     }
 
     bool InteriorPartitionSurface_Impl::subtractFromGrossArea() const {

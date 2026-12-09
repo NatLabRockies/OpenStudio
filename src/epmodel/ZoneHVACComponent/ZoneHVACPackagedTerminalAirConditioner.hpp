@@ -1,6 +1,6 @@
-/***********************************************************************************************************************  
-*  OpenStudio(R), Copyright (c) Alliance for Energy Innovation, LLC.  
-*  See also https://openstudio.net/license  
+/***********************************************************************************************************************
+*  OpenStudio(R), Copyright (c) Alliance for Energy Innovation, LLC.
+*  See also https://openstudio.net/license
 ***********************************************************************************************************************/
 
 #ifndef EPMODEL_ZONEHVACPACKAGEDTERMINALAIRCONDITIONER_HPP
@@ -28,7 +28,7 @@ namespace epmodel {
     class ZoneHVACPackagedTerminalAirConditioner_Impl;
   }
 
-/** \brief A packaged terminal air conditioner serving a thermal zone.
+  /** \brief A packaged terminal air conditioner serving a thermal zone.
  *
  * \par EnergyPlus object
  * \epobject{group-zone-forced-air-units.html#zonehvacpackagedterminalairconditioner,ZoneHVAC:PackagedTerminalAirConditioner}
@@ -49,6 +49,8 @@ namespace epmodel {
   {
    public:
     explicit ZoneHVACPackagedTerminalAirConditioner(const Model& model);
+    ZoneHVACPackagedTerminalAirConditioner(const Model& model, Schedule& availabilitySchedule, HVACComponent& supplyAirFan,
+                                           HVACComponent& heatingCoil, HVACComponent& coolingCoil);
 
     virtual ~ZoneHVACPackagedTerminalAirConditioner() override = default;
     ZoneHVACPackagedTerminalAirConditioner(const ZoneHVACPackagedTerminalAirConditioner& other) = default;
@@ -59,7 +61,6 @@ namespace epmodel {
     static IddObjectType iddObjectType();
     static std::vector<std::string> fanPlacementValues();
     static std::vector<std::string> validFanPlacementValues();
-
 
     Schedule availabilitySchedule() const;
     bool setAvailabilitySchedule(Schedule& schedule);
@@ -130,6 +131,9 @@ namespace epmodel {
     friend class openstudio::detail::IdfObject_Impl;
 
     explicit ZoneHVACPackagedTerminalAirConditioner(std::shared_ptr<detail::ZoneHVACPackagedTerminalAirConditioner_Impl> impl);
+
+   private:
+    REGISTER_LOGGER("openstudio.epmodel.ZoneHVACPackagedTerminalAirConditioner");
   };
 
 }  // namespace epmodel

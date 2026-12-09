@@ -45,6 +45,12 @@ EPMODELOBJECT_TEMPLATES(Schedule, 0)
 
 %include <epmodel/Model.hpp>
 
+// Free functions returning or populating a Model, see model/'s exampleModel which lives in Model.hpp
+%{
+  #include <epmodel/ExampleModel.hpp>
+%}
+%include <epmodel/ExampleModel.hpp>
+
 #ifdef SWIGPYTHON
   %include <epmodel/EPModel_Python_Submodules.i>
 #endif

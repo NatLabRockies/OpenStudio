@@ -30,6 +30,7 @@ namespace epmodel {
     ok = setLowFanSpeedAirFlowRateSizingFactor(0.5);
     OS_ASSERT(ok);
     autosizeLowFanSpeedFanPower();
+    // NOTE: [model-parity-override] Low Fan Speed Fan Power Sizing Factor: Model 0.5, E+ default 0.16
     ok = setLowFanSpeedFanPowerSizingFactor(0.5);
     OS_ASSERT(ok);
     ok = setDesignSprayWaterFlowRate(0.002208);

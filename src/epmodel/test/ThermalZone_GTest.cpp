@@ -51,7 +51,10 @@ TEST_F(EPModelFixture, API_ThermalZone_DefaultConstructor) {
   Model model;
   ThermalZone zone(model);
   EXPECT_EQ(ThermalZone::iddObjectType(), zone.iddObject().type());
-  EXPECT_FALSE(zone.nameString().empty());
+  EXPECT_EQ("Thermal Zone 1", zone.nameString());
+
+  ThermalZone zone2(model);
+  EXPECT_EQ("Thermal Zone 2", zone2.nameString());
 }
 
 TEST_F(EPModelFixture, API_ThermalZone_ModelLookupByTypeAndName) {

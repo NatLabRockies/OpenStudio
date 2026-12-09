@@ -35,6 +35,7 @@ namespace epmodel {
    * OverheadDoor, TubularDaylightDome, TubularDaylightDiffuser). The legacy EnergyPlus <code>Window</code> key is only accepted on load,
    * where it is canonicalized to Skylight if the tilt is below 60 or above 179 degrees and to FixedWindow otherwise; setSubSurfaceType
    * rejects it. When the type is inferred from the vertices and base surface, the same rules as Model apply.
+   * A new SubSurface is named "Sub Surface N" like in Model.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::SubSurface</code>. <b>Not yet available:</b>

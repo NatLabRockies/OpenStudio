@@ -14,6 +14,7 @@
 #include "ModelObject.hpp"
 #include "PlanarSurface/SubSurface.hpp"
 #include "PlanarSurface/SubSurface_Impl.hpp"
+#include "PlanarSurfaceGroup/PlanarSurfaceGroup.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "PlanarSurfaceGroup/Space_Impl.hpp"
 #include "ParentObject/Building.hpp"
@@ -126,6 +127,118 @@ namespace epmodel {
 
   bool PlanarSurface::reverseEqualVertices(const PlanarSurface& other) const {
     return getImpl<detail::PlanarSurface_Impl>()->reverseEqualVertices(other);
+  }
+
+  boost::optional<PlanarSurfaceGroup> PlanarSurface::planarSurfaceGroup() const {
+    return getImpl<detail::PlanarSurface_Impl>()->planarSurfaceGroup();
+  }
+
+  std::vector<PlanarSurface> PlanarSurface::findPlanarSurfaces(const std::vector<PlanarSurface>& planarSurfaces,
+                                                               boost::optional<double> minDegreesFromNorth,
+                                                               boost::optional<double> maxDegreesFromNorth, boost::optional<double> minDegreesTilt,
+                                                               boost::optional<double> maxDegreesTilt, double tol) {
+    std::vector<PlanarSurface> result;
+
+    // check inputs
+    bool error = false;
+
+    if (minDegreesFromNorth && ((*minDegreesFromNorth < 0) || (*minDegreesFromNorth > 360))) {
+      error = true;
+      LOG(Error, "minDegreesFromNorth out of range [0-360], " << *minDegreesFromNorth);
+    }
+
+    if (maxDegreesFromNorth && ((*maxDegreesFromNorth < 0) || (*maxDegreesFromNorth > 360))) {
+      error = true;
+      LOG(Error, "maxDegreesFromNorth out of range [0-360], " << *maxDegreesFromNorth);
+    }
+
+    if (minDegreesTilt && ((*minDegreesTilt < 0) || (*minDegreesTilt > 180))) {
+      error = true;
+      LOG(Error, "minDegreesTilt out of range [0-180], " << *minDegreesTilt);
+    }
+
+    if (maxDegreesTilt && ((*maxDegreesTilt < 0) || (*maxDegreesTilt > 180))) {
+      error = true;
+      LOG(Error, "maxDegreesTilt out of range [0-180], " << *maxDegreesTilt);
+    }
+
+    if (minDegreesTilt && maxDegreesTilt && (*minDegreesTilt > *maxDegreesTilt)) {
+      error = true;
+      LOG(Error, "minDegreesTilt (" << *minDegreesTilt << ") > maxDegreesTilt (" << *maxDegreesTilt << ")");
+    }
+
+    if (error) {
+      return result;
+    }
+
+    std::map<PlanarSurfaceGroup, Transformation> siteTransformationMap;
+    Vector3d up(0.0, 0.0, 1.0);
+    Vector3d north(0.0, 1.0, 0.0);
+
+    // inputs ok, loop over surfaces
+    for (const auto& planarSurface : planarSurfaces) {
+
+      // find the transformation to site coordinates
+      Transformation siteTransformation;
+
+      boost::optional<PlanarSurfaceGroup> group_ = planarSurface.planarSurfaceGroup();
+      if (group_) {
+        auto it = siteTransformationMap.find(*group_);
+
+        if (it != siteTransformationMap.end()) {
+          siteTransformation = it->second;
+        } else {
+          siteTransformation = group_->buildingTransformation();
+          siteTransformationMap.insert(std::make_pair(*group_, siteTransformation));
+        }
+      }
+
+      // vertices and outward normal in site coordinates
+      Point3dVector siteVertices = siteTransformation * planarSurface.vertices();
+      OptionalVector3d siteOutwardNormal = getOutwardNormal(siteVertices);
+
+      if (!siteOutwardNormal) {
+        LOG(Error, "Could not compute outward normal for planarSurface " << planarSurface);
+        continue;
+      }
+
+      double degreesTilt = radToDeg(getAngle(*siteOutwardNormal, up));
+
+      if (minDegreesTilt && (*minDegreesTilt - tol > degreesTilt)) {
+        continue;
+      }
+
+      if (maxDegreesTilt && (*maxDegreesTilt + tol < degreesTilt)) {
+        continue;
+      }
+
+      double degreesFromNorth = 0.0;
+      if (siteOutwardNormal->x() < 0.0) {
+        degreesFromNorth = 360 - radToDeg(getAngle(*siteOutwardNormal, north));
+      } else {
+        degreesFromNorth = radToDeg(getAngle(*siteOutwardNormal, north));
+      }
+
+      if (minDegreesFromNorth && maxDegreesFromNorth) {
+        if (*maxDegreesFromNorth >= *minDegreesFromNorth) {
+          if ((*minDegreesFromNorth - tol > degreesFromNorth) || (*maxDegreesFromNorth + tol < degreesFromNorth)) {
+            continue;
+          }
+        } else {
+          if ((*minDegreesFromNorth - tol > degreesFromNorth) && (*maxDegreesFromNorth + tol < degreesFromNorth)) {
+            continue;
+          }
+        }
+      } else if (minDegreesFromNorth && (*minDegreesFromNorth - tol > degreesFromNorth)) {
+        continue;
+      } else if (maxDegreesFromNorth && (*maxDegreesFromNorth + tol < degreesFromNorth)) {
+        continue;
+      }
+
+      result.push_back(planarSurface);
+    }
+
+    return result;
   }
 
 }  // namespace epmodel

@@ -129,6 +129,8 @@ namespace epmodel {
       bool setMinimumOutdoorDryBulbTemperatureforCompressorOperation(double minimumOutdoorDryBulbTemperatureforCompressorOperation);
 
       bool addToNode(Node& node) override;
+      bool removeFromLoop() override;
+      void disconnect() override;
       boost::optional<CoilSystemCoolingDX> coilSystemCoolingDX() const;
 
      private:

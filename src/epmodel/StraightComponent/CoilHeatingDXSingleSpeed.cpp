@@ -61,12 +61,15 @@ namespace epmodel {
     ok = setRatedCOP(5.0);
     OS_ASSERT(ok);
 
+    // NOTE: [model-parity-override] Defrost Strategy: Model Resistive, E+ default ReverseCycle
     ok = setDefrostStrategy("Resistive");
     OS_ASSERT(ok);
     ok = setDefrostControl("Timed");
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Defrost Time Period Fraction: Model 0.166667, E+ default 0.058333
     ok = setDefrostTimePeriodFraction(0.166667);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Resistive Defrost Heater Capacity: Model 2000.0, E+ default 0.0
     ok = setResistiveDefrostHeaterCapacity(2000.0);
     OS_ASSERT(ok);
   }
@@ -165,12 +168,15 @@ namespace epmodel {
     ok = setRatedCOP(5.0);
     OS_ASSERT(ok);
 
+    // NOTE: [model-parity-override] Defrost Strategy: Model Resistive, E+ default ReverseCycle
     ok = setDefrostStrategy("Resistive");
     OS_ASSERT(ok);
     ok = setDefrostControl("Timed");
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Defrost Time Period Fraction: Model 0.166667, E+ default 0.058333
     ok = setDefrostTimePeriodFraction(0.166667);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Resistive Defrost Heater Capacity: Model 2000.0, E+ default 0.0
     ok = setResistiveDefrostHeaterCapacity(2000.0);
     OS_ASSERT(ok);
   }

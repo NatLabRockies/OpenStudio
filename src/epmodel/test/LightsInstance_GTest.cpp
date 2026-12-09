@@ -156,6 +156,8 @@ TEST_F(EPModelFixture, LightsInstance_DefaultConstructor) {
   LightsInstance instance(definition);
 
   EXPECT_EQ(LightsInstance::iddObjectType(), instance.iddObject().type());
+  // Named like Model's Lights, without the IDD "Instance" suffix
+  EXPECT_EQ("Lights 1", instance.nameString());
   EXPECT_EQ(definition, instance.lightsDefinition());
   EXPECT_EQ(definition.cast<SpaceLoadDefinition>(), instance.definition());
   ASSERT_TRUE(instance.schedule());

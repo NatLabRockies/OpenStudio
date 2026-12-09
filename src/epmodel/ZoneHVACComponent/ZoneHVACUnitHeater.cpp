@@ -12,7 +12,6 @@
 #include "ModelObject/ModelObject_Impl.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "StraightComponent/Node.hpp"
 #include "StraightComponent/StraightComponent.hpp"
 
@@ -28,8 +27,7 @@ namespace openstudio {
 namespace epmodel {
 
   ZoneHVACUnitHeater::ZoneHVACUnitHeater(const Model& model) : ZoneHVACComponent(ZoneHVACUnitHeater::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
     autosizeMaximumSupplyAirFlowRate();
     OS_ASSERT(setFanControlType("No"));

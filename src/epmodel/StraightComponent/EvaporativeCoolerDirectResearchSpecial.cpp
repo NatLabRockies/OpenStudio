@@ -17,6 +17,7 @@
 
 #include <algorithm>
 #include <utilities/core/Assert.hpp>
+#include <utilities/core/Exception.hpp>
 #include <utilities/core/Logger.hpp>
 #include <utilities/core/StringHelpers.hpp>
 #include <utilities/idd/EvaporativeCooler_Direct_ResearchSpecial_FieldEnums.hxx>
@@ -41,6 +42,37 @@ namespace epmodel {
     OS_ASSERT(ok);
     ok = setBlowdownConcentrationRatio(2.0);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Water Pump Power Sizing Factor: Model 0.1, E+ default 90.0
+    ok = setWaterPumpPowerSizingFactor(0.1);
+    OS_ASSERT(ok);
+    ok = setEvaporativeOperationMinimumDrybulbTemperature(16.0);
+    OS_ASSERT(ok);
+    ok = setEvaporativeOperationMaximumLimitWetbulbTemperature(24.0);
+    OS_ASSERT(ok);
+    ok = setEvaporativeOperationMaximumLimitDrybulbTemperature(28.0);
+    OS_ASSERT(ok);
+  }
+
+  EvaporativeCoolerDirectResearchSpecial::EvaporativeCoolerDirectResearchSpecial(const Model& model, Schedule& schedule)
+    : StraightComponent(EvaporativeCoolerDirectResearchSpecial::iddObjectType(), model) {
+    OS_ASSERT(getImpl<detail::EvaporativeCoolerDirectResearchSpecial_Impl>());
+    if (!setAvailabilitySchedule(schedule)) {
+      remove();
+      throw openstudio::Exception("Unable to set " + briefDescription() + "'s availability schedule to " + schedule.briefDescription() + ".");
+    }
+
+    bool ok = setCoolerDesignEffectiveness(1.0);
+    OS_ASSERT(ok);
+    ok = setRecirculatingWaterPumpPowerConsumption(0.0);
+    OS_ASSERT(ok);
+    ok = getImpl<detail::EvaporativeCoolerDirectResearchSpecial_Impl>()->setString(
+      openstudio::EvaporativeCooler_Direct_ResearchSpecialFields::PrimaryAirDesignFlowRate, "");
+    OS_ASSERT(ok);
+    ok = setDriftLossFraction(0.0);
+    OS_ASSERT(ok);
+    ok = setBlowdownConcentrationRatio(2.0);
+    OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Water Pump Power Sizing Factor: Model 0.1, E+ default 90.0
     ok = setWaterPumpPowerSizingFactor(0.1);
     OS_ASSERT(ok);
     ok = setEvaporativeOperationMinimumDrybulbTemperature(16.0);

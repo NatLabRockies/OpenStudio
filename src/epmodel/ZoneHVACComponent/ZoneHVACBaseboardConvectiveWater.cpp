@@ -9,7 +9,6 @@
 #include "Model.hpp"
 #include "ModelObject/ModelObject.hpp"
 #include "Schedule/Schedule.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Schedule/Schedule_Impl.hpp"
 #include "StraightComponent/CoilHeatingWaterBaseboard.hpp"
 #include "StraightComponent/CoilHeatingWaterBaseboard_Impl.hpp"
@@ -42,8 +41,7 @@ namespace epmodel {
     : ZoneHVACComponent(ZoneHVACBaseboardConvectiveWater::iddObjectType(), model) {
     OS_ASSERT(getImpl<detail::ZoneHVACBaseboardConvectiveWater_Impl>());
 
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
     OS_ASSERT(setHeatingDesignCapacityMethod("HeatingDesignCapacity"));
     autosizeHeatingDesignCapacity();

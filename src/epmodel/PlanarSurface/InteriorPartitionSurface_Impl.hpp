@@ -12,6 +12,7 @@ namespace openstudio {
 namespace epmodel {
 
   class ConstructionBase;
+  class PlanarSurfaceGroup;
   class Space;
 
   namespace detail {
@@ -22,7 +23,9 @@ namespace epmodel {
       using PlanarSurface_Impl::PlanarSurface_Impl;
       virtual ~InteriorPartitionSurface_Impl() override = default;
 
+      virtual boost::optional<PlanarSurfaceGroup> planarSurfaceGroup() const override;
       virtual boost::optional<Space> space() const override;
+      bool setSpace(const Space& space);
       virtual bool subtractFromGrossArea() const override;
       bool setVertices(const std::vector<Point3d>& vertices) override;
       double grossArea() const override;

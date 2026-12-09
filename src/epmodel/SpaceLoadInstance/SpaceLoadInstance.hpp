@@ -28,6 +28,7 @@ namespace epmodel {
    *
    * \par Important behavior
    * Loading removes an instance whose definition is blank or cannot be resolved, because it has no usable design level.
+   * A new instance is named like in Model, without the IDD "Instance" suffix: "Lights 1" for a Lights:Instance.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::SpaceLoadInstance</code>.

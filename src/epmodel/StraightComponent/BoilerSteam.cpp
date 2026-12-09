@@ -24,6 +24,7 @@ namespace epmodel {
     setFuelType("NaturalGas");
     setMaximumOperatingPressure(160000);
     setTheoreticalEfficiency(0.8);
+    // NOTE: [model-parity-override] Design Outlet Steam Temperature: Model 115, E+ default 100
     setDesignOutletSteamTemperature(115);
     autosizeNominalCapacity();
     setMinimumPartLoadRatio(0.00001);

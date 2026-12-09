@@ -2519,20 +2519,19 @@ namespace model {
     };
 
     // make spaces
-    boost::optional<Space> space1 = Space::fromFloorPrint(floorPrint, 3, model);
-    OS_ASSERT(space1);
-    space1->setThermalZone(thermalZone);
-    space1->setBuildingStory(buildingStory);
-
-    auto space2 = space1->clone(model).cast<Space>();
-    space2.setXOrigin(10);
-
-    auto space3 = space1->clone(model).cast<Space>();
-    space3.setYOrigin(10);
-
-    auto space4 = space1->clone(model).cast<Space>();
-    space4.setXOrigin(10);
-    space4.setYOrigin(10);
+    auto make_space = [&model, &thermalZone, &buildingStory, &floorPrint](double xOrigin, double yOrigin, const std::string& name) {
+      boost::optional<Space> space = Space::fromFloorPrint(floorPrint, 3, model, name);
+      OS_ASSERT(space);
+      space->setThermalZone(thermalZone);
+      space->setBuildingStory(buildingStory);
+      space->setXOrigin(xOrigin);
+      space->setYOrigin(yOrigin);
+      return *space;
+    };
+    auto space1 = make_space(0.0, 0.0, "Space 1");
+    auto space2 = make_space(10.0, 0.0, "Space 2");
+    auto space3 = make_space(0.0, 10.0, "Space 3");
+    auto space4 = make_space(10.0, 10.0, "Space 4");
 
     // add a door to south wall of space1
     std::vector<Point3d> doorPoints{
@@ -2543,11 +2542,12 @@ namespace model {
     };
 
     // find south wall
-    searchResults = space1->findSurfaces(180.0, 180.0, 90.0, 90.0);
+    searchResults = space1.findSurfaces(180.0, 180.0, 90.0, 90.0);
     OS_ASSERT(!searchResults.empty());
 
     // add door
     SubSurface door(doorPoints, model);
+    door.setName("Space 1 South Door");
     door.setSurface(searchResults[0]);
 
     // add a window to east wall of space2
@@ -2564,6 +2564,7 @@ namespace model {
 
     // add window
     SubSurface window(windowPoints, model);
+    window.setName("Space 2 East Window");
     window.setSurface(searchResults[0]);
 
     // add overhang to the window
@@ -2609,6 +2610,7 @@ namespace model {
       {8, 8, 1},
     };
     InteriorPartitionSurface desk(deskPoints, model);
+    desk.setName("Space 2 Desk");
     desk.setInteriorPartitionSurfaceGroup(deskGroup);
 
     // add a printer to space4
@@ -2755,12 +2757,38 @@ namespace model {
     SetpointManagerMixedAir setpointMMA3(model);
     SetpointManagerMixedAir setpointMMA4(model);
     SetpointManagerSingleZoneReheat setpointMSZR(model);
+    setpointMSZR.setName("Supply Outlet Single Zone Reheat Setpoint Manager");
+    setpointMMA1.setName("Mixed Air Setpoint Manager");
+    setpointMMA2.setName("Cooling Coil Outlet Mixed Air Setpoint Manager");
+    setpointMMA3.setName("Heating Coil Outlet Mixed Air Setpoint Manager");
+    setpointMMA4.setName("Evaporative Cooler Outlet Mixed Air Setpoint Manager");
 
     setpointMSZR.addToNode(supplyOutletNode);
     setpointMMA1.addToNode(mixedAirNode);
     setpointMMA2.addToNode(coolCoilOutletNode);
     setpointMMA3.addToNode(heatingCoilOutletNode);
     setpointMMA4.addToNode(evapOutletNode);
+
+    // Rename NODES
+    const std::string loopName = airLoopHVAC.nameString();
+    airLoopHVAC.supplyInletNode().setName(loopName + " Supply Inlet Node");
+    airLoopHVAC.supplyOutletNode().setName(loopName + " Supply Outlet Node");
+    airLoopHVAC.demandInletNode().setName(loopName + " Demand Inlet Node");
+    airLoopHVAC.demandOutletNode().setName(loopName + " Demand Outlet Node");
+
+    const std::string zoneName = thermalZone.nameString();
+    thermalZone.zoneAirNode().setName(zoneName + " Zone Air Node");
+    thermalZone.returnAirModelObject()->setName(zoneName + " Demand Return Node");
+    // Same names as EPModel: the zone inlet keeps the Demand Branch Node name, the terminal inlet is named after the terminal
+    thermalZone.inletPortList().airLoopHVACModelObject()->setName(zoneName + " Demand Branch Node");
+    airTerminalSingleDuctConstantVolumeNoReheat.inletModelObject()->setName(
+      zoneName + " Demand Branch Node - " + airTerminalSingleDuctConstantVolumeNoReheat.nameString() + " Inlet Node");
+
+    mixedAirNode.setName(loopName + " Mixed Air Node");
+
+    const std::string oaName = outdoorAirSystem.nameString();
+    oaNode.setName(oaName + " Outboard OA Node");
+    outdoorAirSystem.outboardReliefNode()->setName(oaName + " Relief Node");
 
     // add some example variables
     for (const std::string& variableName : thermalZone.outputVariableNames()) {

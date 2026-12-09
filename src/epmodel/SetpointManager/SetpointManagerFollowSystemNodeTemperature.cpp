@@ -25,6 +25,7 @@ namespace epmodel {
     OS_ASSERT(setControlVariable("Temperature"));
     OS_ASSERT(setReferenceTemperatureType("NodeDryBulb"));
     OS_ASSERT(setOffsetTemperatureDifference(0.0));
+    // NOTE: [model-parity-override] Maximum Limit Setpoint Temperature: Model 100, E+ default blank (0, which pins the setpoint at 0C)
     OS_ASSERT(setMaximumLimitSetpointTemperature(100.0));
     OS_ASSERT(setMinimumLimitSetpointTemperature(0.0));
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
@@ -256,8 +257,10 @@ namespace epmodel {
         (void)value;
       } else {
         OS_ASSERT(setDouble(openstudio::SetpointManager_FollowSystemNodeTemperatureFields::MaximumLimitSetpointTemperature, 100.0));
-        detail::addLoadInfo(context, "Set default Maximum Limit Setpoint Temperature to 100 for SetpointManager:FollowSystemNodeTemperature '"
-                                       + getObject<ModelObject>().nameString() + "'.");
+        // EnergyPlus reads a blank limit as 0, which would pin the setpoint at 0C: repair it, and warn since this changes the results
+        detail::addLoadWarning(
+          context, "Set blank Maximum Limit Setpoint Temperature (read as 0 by EnergyPlus) to 100 for SetpointManager:FollowSystemNodeTemperature '"
+                     + getObject<ModelObject>().nameString() + "'.");
       }
 
       if (auto value = getDouble(openstudio::SetpointManager_FollowSystemNodeTemperatureFields::MinimumLimitSetpointTemperature, true)) {

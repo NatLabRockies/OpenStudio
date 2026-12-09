@@ -189,12 +189,14 @@ namespace epmodel {
   CoilCoolingWater::CoilCoolingWater(const Model& model, Schedule& availabilitySchedule)
     : WaterToAirComponent(CoilCoolingWater::iddObjectType(), model) {
     OS_ASSERT(setAvailabilitySchedule(availabilitySchedule));
+    // NOTE: [model-parity-override] Heat Exchanger Configuration: Model CrossFlow (OS:Coil:Cooling:Water default), E+ default CounterFlow
     OS_ASSERT(setHeatExchangerConfiguration("CrossFlow"));
   }
 
   CoilCoolingWater::CoilCoolingWater(const Model& model) : WaterToAirComponent(CoilCoolingWater::iddObjectType(), model) {
     auto schedule = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(schedule));
+    // NOTE: [model-parity-override] Heat Exchanger Configuration: Model CrossFlow (OS:Coil:Cooling:Water default), E+ default CounterFlow
     OS_ASSERT(setHeatExchangerConfiguration("CrossFlow"));
   }
 

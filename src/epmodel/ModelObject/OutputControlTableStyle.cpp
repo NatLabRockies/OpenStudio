@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   OutputControlTableStyle::OutputControlTableStyle(const Model& model) : ModelObject(OutputControlTableStyle::iddObjectType(), model) {
+    // NOTE: [model-parity-override] Column Separator: Model HTML, E+ default Comma
     bool ok = setColumnSeparator("HTML");
     OS_ASSERT(ok);
 

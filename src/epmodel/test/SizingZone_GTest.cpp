@@ -8,7 +8,10 @@
 #include "EPModelFixture.hpp"
 
 #include "../ModelObject/SizingZone.hpp"
+#include "../ModelObject/SizingZone_Impl.hpp"
 #include "../HVACComponent/ThermalZone.hpp"
+
+#include <utilities/core/Filesystem.hpp>
 
 using namespace openstudio::epmodel;
 
@@ -18,6 +21,34 @@ TEST_F(EPModelFixture, API_SizingZone_DefaultConstructor) {
   SizingZone sizingZone(model, zone);
   EXPECT_EQ(SizingZone::iddObjectType(), sizingZone.iddObject().type());
   EXPECT_EQ(zone, sizingZone.thermalZone());
+}
+
+TEST_F(EPModelFixture, SizingZone_ConstructorUsesModelDefaultsButLoadKeepsEnergyPlusDefaults) {
+  const auto idfPath = openstudio::tempDir() / openstudio::toPath("epmodel-sizing-zone-blank-defaults.idf");
+
+  Model model;
+  ThermalZone zone(model);
+  ASSERT_TRUE(zone.setName("Blank Defaults Zone"));
+  auto sizingZone = zone.sizingZone();
+  // Same default as Model's OS:Sizing:Zone
+  EXPECT_FALSE(sizingZone.isCoolingMinimumAirFlowFractionDefaulted());
+  EXPECT_DOUBLE_EQ(0.0, sizingZone.coolingMinimumAirFlowFraction());
+
+  // A blank Cooling Minimum Air Flow Fraction is 0.2 for EnergyPlus, loading must not turn it into Model's 0.0
+  sizingZone.resetCoolingMinimumAirFlowFraction();
+  EXPECT_TRUE(sizingZone.isCoolingMinimumAirFlowFractionDefaulted());
+  EXPECT_DOUBLE_EQ(0.2, sizingZone.coolingMinimumAirFlowFraction());
+  ASSERT_TRUE(model.save(idfPath, true));
+
+  auto loadedModel = Model::load(idfPath);
+  openstudio::filesystem::remove(idfPath);
+  ASSERT_TRUE(loadedModel);
+  // Check the loaded object, ThermalZone::sizingZone() would create a new one if it was missing
+  auto loadedSizingZones = loadedModel->getConcreteModelObjects<SizingZone>();
+  ASSERT_EQ(1, loadedSizingZones.size());
+  EXPECT_EQ("Blank Defaults Zone", loadedSizingZones.front().thermalZone().nameString());
+  EXPECT_TRUE(loadedSizingZones.front().isCoolingMinimumAirFlowFractionDefaulted());
+  EXPECT_DOUBLE_EQ(0.2, loadedSizingZones.front().coolingMinimumAirFlowFraction());
 }
 
 TEST_F(EPModelFixture, API_ThermalZone_SizingZoneNonOptionalGetter) {

@@ -15,7 +15,11 @@
 namespace openstudio {
 namespace epmodel {
 
-  SizingParameters::SizingParameters(const Model& model) : ModelObject(SizingParameters::iddObjectType(), model) {}
+  SizingParameters::SizingParameters(const Model& model) : ModelObject(SizingParameters::iddObjectType(), model) {
+    // NOTE: [model-parity-override] Heating / Cooling Sizing Factor: Model 1.25 / 1.15, E+ default 1.0 / 1.0
+    OS_ASSERT(setHeatingSizingFactor(1.25));
+    OS_ASSERT(setCoolingSizingFactor(1.15));
+  }
 
   SizingParameters::SizingParameters(std::shared_ptr<detail::SizingParameters_Impl> impl) : ModelObject(std::move(impl)) {}
 

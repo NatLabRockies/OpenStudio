@@ -36,6 +36,7 @@ namespace epmodel {
     autosizeReferenceCapacity();
     autosizeReferenceChilledWaterFlowRate();
     autosizeReferenceCondenserWaterFlowRate();
+    // NOTE: [model-parity-override] Design Heat Recovery Water Flow Rate: Model autosize, E+ default 0.0
     autosizeDesignHeatRecoveryWaterFlowRate();
     OS_ASSERT(setCondenserHeatRecoveryRelativeCapacityFraction(1.0));
     resetHeatRecoveryLeavingTemperatureSetpointNode();
@@ -95,6 +96,7 @@ namespace epmodel {
     autosizeReferenceCapacity();
     autosizeReferenceChilledWaterFlowRate();
     autosizeReferenceCondenserWaterFlowRate();
+    // NOTE: [model-parity-override] Design Heat Recovery Water Flow Rate: Model autosize, E+ default 0.0
     autosizeDesignHeatRecoveryWaterFlowRate();
     OS_ASSERT(setCondenserHeatRecoveryRelativeCapacityFraction(1.0));
     resetHeatRecoveryLeavingTemperatureSetpointNode();

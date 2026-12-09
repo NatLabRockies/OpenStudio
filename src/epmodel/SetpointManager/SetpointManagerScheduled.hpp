@@ -37,21 +37,27 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::SetpointManagerScheduled</code>.
    *
-   * - <b>Changed:</b> OpenStudio Model constructors require a schedule, and
-   *   one overload also accepts the control variable. The EPModel constructor
-   *   accepts only the model; assign the schedule after construction.
-   * - <b>Added:</b> <code>isControlVariableDefaulted()</code>,
+   * - <b>Added:</b> a constructor taking only the Model, which creates the
+   *   manager without a schedule; <code>isControlVariableDefaulted()</code>,
    *   <code>resetControlVariable()</code>, and
    *   <code>scheduleAsModelObject()</code>.
+   * - <b>Changed:</b> the schedule-taking constructors remove the new manager
+   *   before throwing when the control variable or schedule is rejected.
    *
    * \par Known limitations
-   * The EPModel constructor creates the manager without a schedule; set one with
+   * The Model-only constructor creates the manager without a schedule; set one with
    * <code>setSchedule</code> or <code>setControlVariableAndSchedule</code> after construction.
    */
   class EPMODEL_API SetpointManagerScheduled : public SetpointManager
   {
    public:
     explicit SetpointManagerScheduled(const Model& model);
+
+    /// Constructs a Temperature setpoint manager with the given schedule. Throws if the schedule cannot be set.
+    SetpointManagerScheduled(const Model& model, Schedule& setpointSchedule);
+
+    /// Constructs with the given control variable and schedule. Throws if either cannot be set.
+    SetpointManagerScheduled(const Model& model, const std::string& controlVariable, Schedule& setpointSchedule);
 
     virtual ~SetpointManagerScheduled() override = default;
     SetpointManagerScheduled(const SetpointManagerScheduled& other) = default;
@@ -80,6 +86,9 @@ namespace epmodel {
     friend class openstudio::detail::IdfObject_Impl;
 
     explicit SetpointManagerScheduled(std::shared_ptr<detail::SetpointManagerScheduled_Impl> impl);
+
+   private:
+    REGISTER_LOGGER("openstudio.epmodel.SetpointManagerScheduled");
   };
 
 }  // namespace epmodel

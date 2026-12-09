@@ -29,6 +29,7 @@ namespace epmodel {
     OS_ASSERT(setRatedCondensingTemperature(29.4));
     OS_ASSERT(setRatedSubcoolingTemperatureDifference(0.0));
     OS_ASSERT(setRatedWaterInletTemperature(10.0));
+    // NOTE: [model-parity-override] Water-Cooled Loop Flow Type: Model ConstantFlow, E+ default VariableFlow
     OS_ASSERT(setWaterCooledLoopFlowType("ConstantFlow"));
     OS_ASSERT(setWaterDesignFlowRate(0.0025));
     OS_ASSERT(setWaterMaximumFlowRate(0.003));

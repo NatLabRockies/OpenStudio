@@ -271,6 +271,7 @@ namespace epmodel {
     }
 
     bool LayeredConstruction_Impl::isModelPartition() const {
+      // TODO: implement this method once ModelPartition is wrapped
       return false;
     }
 
@@ -348,6 +349,16 @@ namespace epmodel {
       }
       return layersAreValid(fenestrationMaterials);
     }
+
+    // TODO: need to add the ModelPartitionMaterial abstract class
+    // if (materials[0].optionalCast<ModelPartitionMaterial>()) {
+    //   if (materials.size() == 1) {
+    //     return true;
+    //   } else {
+    //     LOG(Info, "More than one ModelPartitionMaterial are not allowed in a layered construction.");
+    //     return false;
+    //   }
+    // }
 
     return false;
   }

@@ -23,7 +23,10 @@ TEST_F(EPModelFixture, Surface_DefaultConstructor) {
   Model model;
   Surface surface({{0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {1, 0, 1}}, model);
   EXPECT_EQ(Surface::iddObjectType(), surface.iddObject().type());
-  EXPECT_FALSE(surface.nameString().empty());
+  EXPECT_EQ("Surface 1", surface.nameString());
+
+  Surface surface2({{0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {1, 0, 1}}, model);
+  EXPECT_EQ("Surface 2", surface2.nameString());
 }
 
 TEST_F(EPModelFixture, Surface_ScalarAccessors_RoundTrip) {

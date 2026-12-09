@@ -15,6 +15,7 @@
 #include "../ModelObject/OutdoorAirMixer.hpp"
 #include "../ModelObject/OutdoorAirMixer_Impl.hpp"
 #include "../ParentObject/ControllerOutdoorAir.hpp"
+#include "../ParentObject/ControllerOutdoorAir_Impl.hpp"
 #include "../StraightComponent/FanConstantVolume.hpp"
 #include "../StraightComponent/Node.hpp"
 #include <utilities/idd/AirLoopHVAC_OutdoorAirSystem_FieldEnums.hxx>
@@ -98,6 +99,32 @@ TEST_F(EPModelFixture, API_AirLoopHVACOutdoorAirSystem_ControllerOutdoorAirRound
   auto fetchedSystem = controllerOutdoorAir.airLoopHVACOutdoorAirSystem();
   ASSERT_TRUE(fetchedSystem);
   EXPECT_EQ(outdoorAirSystem, *fetchedSystem);
+}
+
+TEST_F(EPModelFixture, API_AirLoopHVACOutdoorAirSystem_ControllerConstructor) {
+  Model model;
+  ControllerOutdoorAir controllerOutdoorAir(model);
+  ASSERT_TRUE(controllerOutdoorAir.setName("My OA Controller"));
+
+  AirLoopHVACOutdoorAirSystem outdoorAirSystem(model, controllerOutdoorAir);
+
+  EXPECT_EQ(controllerOutdoorAir, outdoorAirSystem.getControllerOutdoorAir());
+  auto fetchedSystem = controllerOutdoorAir.airLoopHVACOutdoorAirSystem();
+  ASSERT_TRUE(fetchedSystem);
+  EXPECT_EQ(outdoorAirSystem, *fetchedSystem);
+
+  // The default controller created during construction does not linger
+  const auto controllers = model.getConcreteModelObjects<ControllerOutdoorAir>();
+  ASSERT_EQ(1, controllers.size());
+  EXPECT_EQ(controllerOutdoorAir, controllers.front());
+  EXPECT_EQ("My OA Controller", controllerOutdoorAir.nameString());
+
+  Model foreignModel;
+  ControllerOutdoorAir foreignController(foreignModel);
+  const auto systemCount = model.getConcreteModelObjects<AirLoopHVACOutdoorAirSystem>().size();
+  EXPECT_ANY_THROW({ AirLoopHVACOutdoorAirSystem rejected(model, foreignController); });
+  EXPECT_EQ(systemCount, model.getConcreteModelObjects<AirLoopHVACOutdoorAirSystem>().size());
+  EXPECT_EQ(1, foreignModel.getConcreteModelObjects<ControllerOutdoorAir>().size());
 }
 
 TEST_F(EPModelFixture, API_AirLoopHVACOutdoorAirSystem_OutboardNodeAccessors) {

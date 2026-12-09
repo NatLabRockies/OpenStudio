@@ -16,7 +16,6 @@
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "PlanarSurfaceGroup/Space_Impl.hpp"
 #include "Schedule/Schedule.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Schedule/Schedule_Impl.hpp"
 #include "StraightComponent/CoilCoolingWaterPanelRadiant.hpp"
 #include "StraightComponent/CoilCoolingWaterPanelRadiant_Impl.hpp"
@@ -88,8 +87,7 @@ namespace epmodel {
     auto impl = getImpl<detail::ZoneHVACCoolingPanelRadiantConvectiveWater_Impl>();
     OS_ASSERT(impl);
 
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
     OS_ASSERT(setFractionRadiant(detail::kDefaultFractionRadiant));
     OS_ASSERT(setFractionofRadiantEnergyIncidentonPeople(detail::kDefaultFractionofRadiantEnergyIncidentonPeople));

@@ -35,8 +35,10 @@ namespace epmodel {
     OS_ASSERT(setReferenceCOP(5.5));
     autosizeReferenceCapacity();
     autosizeReferenceChilledWaterFlowRate();
+    // NOTE: [model-parity-override] Basin Heater Setpoint Temperature: Model 10.0, E+ default 2.0
     OS_ASSERT(setBasinHeaterSetpointTemperature(10.0));
     resetBasinHeaterSchedule();
+    // NOTE: [model-parity-override] Condenser Type: Model AirCooled, E+ default WaterCooled
     OS_ASSERT(setCondenserType("AirCooled"));
   }
 
@@ -78,8 +80,10 @@ namespace epmodel {
     OS_ASSERT(setReferenceCOP(5.5));
     autosizeReferenceCapacity();
     autosizeReferenceChilledWaterFlowRate();
+    // NOTE: [model-parity-override] Basin Heater Setpoint Temperature: Model 10.0, E+ default 2.0
     OS_ASSERT(setBasinHeaterSetpointTemperature(10.0));
     resetBasinHeaterSchedule();
+    // NOTE: [model-parity-override] Condenser Type: Model AirCooled, E+ default WaterCooled
     OS_ASSERT(setCondenserType("AirCooled"));
   }
 

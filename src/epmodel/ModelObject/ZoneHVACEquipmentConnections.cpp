@@ -272,9 +272,8 @@ namespace epmodel {
 
         auto nodeList = existingNodeList ? *existingNodeList : openstudio::epmodel::NodeList(connections.model());
         if (!existingNodeList) {
-          const auto baseName =
-            connections.nameString().empty() ? connections.model().nextName(connections.iddObject().type(), true) : connections.nameString();
-          if (!nodeList.setName(baseName + suffix)) {
+          // ZoneHVAC:EquipmentConnections has no Name field: name the list after its zone, like the ForwardTranslator does for Model
+          if (!nodeList.setName(connections.thermalZone().nameString() + suffix)) {
             nodeList.createName();
           }
         }
@@ -322,16 +321,7 @@ namespace epmodel {
       // This object is authoritative for a ThermalZone's inlet and return
       // boundary-node membership. AirLoopHVAC traversal consumes this
       // relationship rather than inferring zone ownership from direct node
-      // continuity.
-
-      if (!equipmentConnections.name() || equipmentConnections.name()->empty()) {
-        equipmentConnections.createName();
-        if (equipmentConnections.name() && !equipmentConnections.name()->empty()) {
-          detail::addLoadInfo(context, "Assigned missing ZoneHVAC:EquipmentConnections name '" + equipmentConnections.nameString() + "'.");
-        } else {
-          detail::addLoadWarning(context, "ZoneHVAC:EquipmentConnections object has no name and automatic name assignment failed.");
-        }
-      }
+      // continuity. It has no Name field (A1 is Zone Name), so there is no name to repair.
 
       // `ZoneHVAC:EquipmentConnections` is a zone-owned topology object in epmodel. Raw/imported
       // orphan objects are not meaningful steady-state API objects, so repair canonicalization
@@ -354,6 +344,8 @@ namespace epmodel {
                                        + "' on ZoneHVAC:EquipmentConnections '" + equipmentConnections.nameString() + "'.");
       } else {
         openstudio::epmodel::ZoneHVACEquipmentList createdEquipmentList(model());
+        // Named like the ForwardTranslator does for Model
+        createdEquipmentList.setName(zone->nameString() + " Equipment List");
         if (!equipmentConnections.setPointer(openstudio::ZoneHVAC_EquipmentConnectionsFields::ZoneConditioningEquipmentListName,
                                              createdEquipmentList.handle())) {
           detail::addLoadError(context, "Failed to attach created ZoneHVAC:EquipmentList '" + createdEquipmentList.nameString()
