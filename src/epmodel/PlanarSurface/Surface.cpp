@@ -12,6 +12,10 @@
 
 #include "Model.hpp"
 #include "HVACComponent/ThermalZone.hpp"
+#include "ModelObject/FoundationKiva.hpp"
+#include "ModelObject/FoundationKiva_Impl.hpp"
+#include "ModelObject/SurfacePropertyExposedFoundationPerimeter.hpp"
+#include "ModelObject/SurfacePropertyExposedFoundationPerimeter_Impl.hpp"
 #include "PlanarSurfaceGroup/PlanarSurfaceGroup.hpp"
 #include "PlanarSurfaceGroup/Space.hpp"
 #include "PlanarSurfaceGroup/Space_Impl.hpp"
@@ -189,6 +193,31 @@ namespace epmodel {
     getImpl<detail::Surface_Impl>()->resetAdjacentSurface();
   }
 
+  bool Surface::setAdjacentFoundation(const FoundationKiva& kiva) {
+    return getImpl<detail::Surface_Impl>()->setAdjacentFoundation(kiva);
+  }
+
+  boost::optional<FoundationKiva> Surface::adjacentFoundation() const {
+    return getImpl<detail::Surface_Impl>()->adjacentFoundation();
+  }
+
+  void Surface::resetAdjacentFoundation() {
+    getImpl<detail::Surface_Impl>()->resetAdjacentFoundation();
+  }
+
+  boost::optional<SurfacePropertyExposedFoundationPerimeter>
+    Surface::createSurfacePropertyExposedFoundationPerimeter(const std::string& exposedPerimeterCalculationMethod, double exposedPerimeter) {
+    return getImpl<detail::Surface_Impl>()->createSurfacePropertyExposedFoundationPerimeter(exposedPerimeterCalculationMethod, exposedPerimeter);
+  }
+
+  boost::optional<SurfacePropertyExposedFoundationPerimeter> Surface::surfacePropertyExposedFoundationPerimeter() const {
+    return getImpl<detail::Surface_Impl>()->surfacePropertyExposedFoundationPerimeter();
+  }
+
+  void Surface::resetSurfacePropertyExposedFoundationPerimeter() {
+    getImpl<detail::Surface_Impl>()->resetSurfacePropertyExposedFoundationPerimeter();
+  }
+
   bool Surface::intersect(Surface& otherSurface) {
     return getImpl<detail::Surface_Impl>()->intersect(otherSurface);
   }
@@ -252,6 +281,7 @@ namespace epmodel {
       bool result = false;
 
       boost::optional<Surface> adjacentSurface = this->adjacentSurface();
+      boost::optional<FoundationKiva> adjacentFoundation = this->adjacentFoundation();
       // boost::optional<SurfacePropertyOtherSideCoefficients> surfacePropertyOtherSideCoefficients = this->surfacePropertyOtherSideCoefficients();
       // boost::optional<SurfacePropertyOtherSideConditionsModel> surfacePropertyOtherSideConditionsModel =
       //   this->surfacePropertyOtherSideConditionsModel();
@@ -270,6 +300,11 @@ namespace epmodel {
         // }
       } else {
         this->resetAdjacentSurface();
+        // The Outside Boundary Condition Object is written to the IDF as is, so only a Foundation boundary keeps a Kiva
+        // foundation there (Model keeps it and lets the forward translator drop it).
+        if (adjacentFoundation && !istringEqual("Foundation", outsideBoundaryCondition)) {
+          OS_ASSERT(setString(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryConditionObject, ""));
+        }
         // this->resetSurfacePropertyOtherSideCoefficients();
         // this->resetSurfacePropertyOtherSideConditionsModel();
         result = setString(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryCondition, outsideBoundaryCondition, true);
@@ -295,6 +330,9 @@ namespace epmodel {
           // restore the adjacent surface if set boundary condition fails
           bool test = setAdjacentSurface(*adjacentSurface);
           OS_ASSERT(test);
+        } else if (adjacentFoundation) {
+          // restore the Kiva foundation if set boundary condition fails
+          OS_ASSERT(setPointer(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryConditionObject, adjacentFoundation->handle()));
           // } else if (surfacePropertyOtherSideCoefficients) {
           //   // restore the surfacePropertyOtherSideCoefficientse if set boundary condition fails
           //   bool test = setSurfacePropertyOtherSideCoefficients(*surfacePropertyOtherSideCoefficients);
@@ -730,6 +768,63 @@ namespace epmodel {
       }
     }
 
+    bool Surface_Impl::setAdjacentFoundation(const FoundationKiva& kiva) {
+      if (kiva.model() != model()) {
+        LOG(Warn, "Unable to set " << kiva.briefDescription() << " as the adjacent foundation of " << briefDescription()
+                                   << ": it is not in the same model.");
+        return false;
+      }
+      // Unmatch both sides of a Surface match first, so the other surface does not keep pointing at this one.
+      resetAdjacentSurface();
+      OS_ASSERT(setPointer(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryConditionObject, kiva.handle()));
+      // Keeps the foundation and assigns the default (ground) sun and wind exposure.
+      OS_ASSERT(setOutsideBoundaryCondition("Foundation"));
+      return true;
+    }
+
+    boost::optional<FoundationKiva> Surface_Impl::adjacentFoundation() const {
+      return getObject<Surface>().getModelObjectTarget<FoundationKiva>(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryConditionObject);
+    }
+
+    void Surface_Impl::resetAdjacentFoundation() {
+      if (adjacentFoundation()) {
+        OS_ASSERT(setString(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryConditionObject, ""));
+        this->assignDefaultBoundaryCondition();
+        this->assignDefaultSunExposure();
+        this->assignDefaultWindExposure();
+      }
+    }
+
+    boost::optional<SurfacePropertyExposedFoundationPerimeter>
+      Surface_Impl::createSurfacePropertyExposedFoundationPerimeter(const std::string& exposedPerimeterCalculationMethod, double exposedPerimeter) {
+      auto thisSurface = getObject<Surface>();
+      // Like Model, check for any existing one: surfacePropertyExposedFoundationPerimeter() returns none when there are several.
+      if (!thisSurface.getModelObjectSources<SurfacePropertyExposedFoundationPerimeter>(SurfacePropertyExposedFoundationPerimeter::iddObjectType())
+             .empty()) {
+        LOG(Warn, briefDescription() << " already has a SurfacePropertyExposedFoundationPerimeter.");
+        return boost::none;
+      }
+      return SurfacePropertyExposedFoundationPerimeter(thisSurface, exposedPerimeterCalculationMethod, exposedPerimeter);
+    }
+
+    boost::optional<SurfacePropertyExposedFoundationPerimeter> Surface_Impl::surfacePropertyExposedFoundationPerimeter() const {
+      std::vector<SurfacePropertyExposedFoundationPerimeter> props =
+        getObject<Surface>().getModelObjectSources<SurfacePropertyExposedFoundationPerimeter>(SurfacePropertyExposedFoundationPerimeter::iddObjectType());
+      if (props.size() == 1) {
+        return props[0];
+      }
+      if (props.size() > 1) {
+        LOG(Warn, briefDescription() << " has " << props.size() << " SurfacePropertyExposedFoundationPerimeter objects; returning none, like Model.");
+      }
+      return boost::none;
+    }
+
+    void Surface_Impl::resetSurfacePropertyExposedFoundationPerimeter() {
+      if (boost::optional<SurfacePropertyExposedFoundationPerimeter> prop = surfacePropertyExposedFoundationPerimeter()) {
+        prop->remove();
+      }
+    }
+
     bool Surface_Impl::isGroundSurface() const {
       std::string outsideBoundaryCondition = this->outsideBoundaryCondition();
 
@@ -783,8 +878,8 @@ namespace epmodel {
         //   OS_ASSERT(setString(..., "OtherSideCoefficients"));
         // } else if (this->surfacePropertyOtherSideConditionsModel()) {
         //   OS_ASSERT(setString(..., "OtherSideConditionsModel"));
-        // } else if (this->adjacentFoundation()) {
-        //   OS_ASSERT(setString(..., "Foundation"));
+      } else if (this->adjacentFoundation()) {
+        OS_ASSERT(setString(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryCondition, "Foundation"));
       } else if (istringEqual("Floor", this->surfaceType())) {
         OS_ASSERT(setString(openstudio::BuildingSurface_DetailedFields::OutsideBoundaryCondition, "Ground"));
       } else {
