@@ -18,10 +18,12 @@
 namespace openstudio {
 namespace epmodel {
 
+  class FoundationKiva;
   class Model;
   class Space;
   class SubSurface;
   class SurfaceIntersection;
+  class SurfacePropertyExposedFoundationPerimeter;
 
   namespace detail {
     class Surface_Impl;
@@ -34,14 +36,18 @@ namespace epmodel {
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::Surface</code>. <b>Not yet available:</b>
-   * Model surface-property and AirflowNetwork relationship methods. EPModel exposes vertices,
-   * sub-surfaces, space/construction, adjacent-surface, and intersection operations alongside the scalar
-   * BuildingSurface fields.
+   * Model surface-property (other than the exposed foundation perimeter) and AirflowNetwork relationship methods.
+   * EPModel exposes vertices, sub-surfaces, space/construction, adjacent-surface, Kiva foundation, and intersection
+   * operations alongside the scalar BuildingSurface fields.
    * <b>Changed:</b> <code>createAdjacentSurface()</code> returns nothing if the Surface already has an adjacent Surface, where Model
-   * creates another one and leaves the previous match unmatched.
+   * creates another one and leaves the previous match unmatched. <code>setAdjacentFoundation()</code> clears an adjacent
+   * Surface on both sides and assigns the default sun and wind exposure, and <code>setOutsideBoundaryCondition()</code> with
+   * any value other than <code>Foundation</code> clears the Kiva foundation; Model leaves both references in place.
    *
    * \par Known limitations
    * Surface-to-space assignment synchronizes the redundant EnergyPlus Zone Name; EnergyPlus geometry and adjacency rules constrain round-tripping.
+   * Removing a Surface does not remove its exposed foundation perimeter, which is then left without its required Surface;
+   * call <code>resetSurfacePropertyExposedFoundationPerimeter()</code> first.
    */
   class EPMODEL_API Surface : public PlanarSurface
   {
@@ -110,6 +116,20 @@ namespace epmodel {
     bool setAdjacentSurface(Surface& surface);
     /** Resets the adjacent Surface. */
     void resetAdjacentSurface();
+
+    /** Sets the Kiva foundation and the outside boundary condition to Foundation. Clears any adjacent Surface first. */
+    bool setAdjacentFoundation(const FoundationKiva& kiva);
+    /** Returns the Kiva foundation, if the outside boundary condition object is one. */
+    boost::optional<FoundationKiva> adjacentFoundation() const;
+    /** Clears the Kiva foundation and assigns the default boundary condition. */
+    void resetAdjacentFoundation();
+
+    /** Creates the exposed foundation perimeter of this Surface. Returns nothing if it already has one. */
+    boost::optional<SurfacePropertyExposedFoundationPerimeter>
+      createSurfacePropertyExposedFoundationPerimeter(const std::string& exposedPerimeterCalculationMethod, double exposedPerimeter);
+    boost::optional<SurfacePropertyExposedFoundationPerimeter> surfacePropertyExposedFoundationPerimeter() const;
+    /** Removes the exposed foundation perimeter of this Surface. */
+    void resetSurfacePropertyExposedFoundationPerimeter();
 
     /** Intersect with other Surface in other Space.
    *  Returns false if either surface has child windows.

@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Surface;
 
   namespace detail {
     class SurfacePropertyExposedFoundationPerimeter_Impl;
@@ -29,15 +30,24 @@ namespace epmodel {
    * \epobject{group-advanced-surface-concepts.html#surfaceproperty-exposedfoundationperimeter,SurfaceProperty:ExposedFoundationPerimeter}.
    *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::SurfacePropertyExposedFoundationPerimeter</code>. <b>Changed:</b> EPModel exposes direct construction from <code>Model</code> and adds <code>exposedPerimeterCalculationMethodValues()</code>; Model construction requires a surface and perimeter inputs. The exposed-perimeter fields are available; <code>surface()</code> and extensible segment entries are not.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::SurfacePropertyExposedFoundationPerimeter</code>.
+   * <b>Added:</b> construction from <code>Model</code> alone, which leaves the Surface unset, and
+   * <code>exposedPerimeterCalculationMethodValues()</code>.
+   * <b>Not yet available:</b> the deprecated <code>surfaceName()</code>.
    *
    * \par Known limitations
-   * No known EPModel-specific limitations.
+   * An object made with the Model-only constructor has no Surface, which EnergyPlus requires, and there is no public
+   * setter for one; use Surface::createSurfacePropertyExposedFoundationPerimeter instead. Removing the Surface leaves this
+   * object without one.
    */
   class EPMODEL_API SurfacePropertyExposedFoundationPerimeter : public ModelObject
   {
    public:
     explicit SurfacePropertyExposedFoundationPerimeter(const Model& model);
+
+    /** Creates the exposed foundation perimeter of surface. exposedPerimeter is the total exposed perimeter or the exposed
+     *  perimeter fraction, as exposedPerimeterCalculationMethod says. Throws if surface already has one. */
+    explicit SurfacePropertyExposedFoundationPerimeter(Surface& surface, std::string exposedPerimeterCalculationMethod, double exposedPerimeter);
 
     virtual ~SurfacePropertyExposedFoundationPerimeter() override = default;
     SurfacePropertyExposedFoundationPerimeter(const SurfacePropertyExposedFoundationPerimeter& other) = default;
@@ -51,6 +61,9 @@ namespace epmodel {
 
     /** @name Field accessors */
     //@{
+
+    /** Throws if the Surface is not set. */
+    Surface surface() const;
 
     std::string exposedPerimeterCalculationMethod() const;
     bool setExposedPerimeterCalculationMethod(const std::string& exposedPerimeterCalculationMethod);
@@ -73,6 +86,9 @@ namespace epmodel {
     friend class openstudio::detail::IdfObject_Impl;
 
     explicit SurfacePropertyExposedFoundationPerimeter(std::shared_ptr<detail::SurfacePropertyExposedFoundationPerimeter_Impl> impl);
+
+   private:
+    REGISTER_LOGGER("openstudio.epmodel.SurfacePropertyExposedFoundationPerimeter");
   };
 
 }  // namespace epmodel

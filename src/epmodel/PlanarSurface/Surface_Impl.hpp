@@ -14,10 +14,12 @@ namespace openstudio {
 namespace epmodel {
 
   class ConstructionBase;
+  class FoundationKiva;
   class Space;
   class SubSurface;
   class Surface;
   class SurfaceIntersection;
+  class SurfacePropertyExposedFoundationPerimeter;
   class ThermalZone;
 
   namespace detail {
@@ -83,6 +85,15 @@ namespace epmodel {
       boost::optional<Surface> adjacentSurface() const;
       bool setAdjacentSurface(Surface& surface);
       void resetAdjacentSurface();
+
+      bool setAdjacentFoundation(const FoundationKiva& kiva);
+      boost::optional<FoundationKiva> adjacentFoundation() const;
+      void resetAdjacentFoundation();
+
+      boost::optional<SurfacePropertyExposedFoundationPerimeter>
+        createSurfacePropertyExposedFoundationPerimeter(const std::string& exposedPerimeterCalculationMethod, double exposedPerimeter);
+      boost::optional<SurfacePropertyExposedFoundationPerimeter> surfacePropertyExposedFoundationPerimeter() const;
+      void resetSurfacePropertyExposedFoundationPerimeter();
 
       bool intersect(Surface& otherSurface);
       boost::optional<SurfaceIntersection> computeIntersection(Surface& otherSurface);
