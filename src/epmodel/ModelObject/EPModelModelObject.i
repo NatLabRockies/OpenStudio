@@ -15,6 +15,10 @@
 EPMODELOBJECT_TEMPLATES(Space, 0)
 EPMODELOBJECT_TEMPLATES(Surface, 0)
 
+%{
+  #include <sstream>
+%}
+
 %include <epmodel/ModelObject/ModelObject.hpp>
 
 EPMODELOBJECT_WRAP(Timestep, <epmodel/ModelObject/Timestep.hpp>, 1, 1)
@@ -161,7 +165,16 @@ EPMODELOBJECT_WRAP(FluidPropertiesName, <epmodel/ModelObject/FluidPropertiesName
 EPMODELOBJECT_WRAP(FuelFactors, <epmodel/ModelObject/FuelFactors.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(MeterCustom, <epmodel/ModelObject/MeterCustom.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(MeterCustomDecrement, <epmodel/ModelObject/MeterCustomDecrement.hpp>, 0, 1)
-EPMODELOBJECT_WRAP(FoundationKiva, <epmodel/ModelObject/FoundationKiva.hpp>, 0, 1)
+%extend openstudio::epmodel::CustomBlock {
+  std::string __str__() {
+    std::ostringstream os;
+    os << *$self;
+    return os.str();
+  }
+};
+// Before FoundationKiva, so the std::vector<CustomBlock> typemaps apply to addCustomBlocks and customBlocks
+EPMODELEXTENSIBLEGROUP_TEMPLATES(CustomBlock)
+EPMODELOBJECT_WRAP(FoundationKiva, <epmodel/ModelObject/FoundationKiva.hpp>, 0, 1)  // also defines CustomBlock
 EPMODELOBJECT_WRAP(FoundationKivaSettings, <epmodel/ModelObject/FoundationKivaSettings.hpp>, 1, 1)
 EPMODELOBJECT_WRAP(CoolingTowerPerformanceCoolTools, <epmodel/ModelObject/CoolingTowerPerformanceCoolTools.hpp>, 0, 1)
 EPMODELOBJECT_WRAP(CoolingTowerPerformanceYorkCalc, <epmodel/ModelObject/CoolingTowerPerformanceYorkCalc.hpp>, 0, 1)

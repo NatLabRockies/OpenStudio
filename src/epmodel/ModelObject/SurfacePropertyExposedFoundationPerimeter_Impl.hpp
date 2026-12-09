@@ -13,6 +13,8 @@
 namespace openstudio {
 namespace epmodel {
 
+  class Surface;
+
   namespace detail {
 
     class EPMODEL_API SurfacePropertyExposedFoundationPerimeter_Impl : public ModelObject_Impl
@@ -20,6 +22,10 @@ namespace epmodel {
      public:
       using ModelObject_Impl::ModelObject_Impl;
       virtual ~SurfacePropertyExposedFoundationPerimeter_Impl() override = default;
+
+      boost::optional<Surface> optionalSurface() const;
+      Surface surface() const;
+      bool setSurface(const Surface& surface);
 
       std::string exposedPerimeterCalculationMethod() const;
       bool setExposedPerimeterCalculationMethod(const std::string& exposedPerimeterCalculationMethod);
@@ -33,6 +39,9 @@ namespace epmodel {
       void resetExposedPerimeterFraction();
 
       std::vector<std::string> exposedPerimeterCalculationMethodValues() const;
+
+     private:
+      REGISTER_LOGGER("openstudio.epmodel.SurfacePropertyExposedFoundationPerimeter");
     };
 
   }  // namespace detail

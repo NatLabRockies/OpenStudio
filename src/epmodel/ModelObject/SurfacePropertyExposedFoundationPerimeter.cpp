@@ -7,6 +7,8 @@
 #include "SurfacePropertyExposedFoundationPerimeter_Impl.hpp"
 
 #include "Model.hpp"
+#include "PlanarSurface/Surface.hpp"
+#include "PlanarSurface/Surface_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/core/StringHelpers.hpp>
@@ -20,6 +22,28 @@ namespace epmodel {
 
   SurfacePropertyExposedFoundationPerimeter::SurfacePropertyExposedFoundationPerimeter(const Model& model)
     : ModelObject(SurfacePropertyExposedFoundationPerimeter::iddObjectType(), model) {}
+
+  SurfacePropertyExposedFoundationPerimeter::SurfacePropertyExposedFoundationPerimeter(Surface& surface,
+                                                                                       std::string exposedPerimeterCalculationMethod,
+                                                                                       double exposedPerimeter)
+    : ModelObject(SurfacePropertyExposedFoundationPerimeter::iddObjectType(), surface.model()) {
+    if (surface.surfacePropertyExposedFoundationPerimeter()) {
+      remove();
+      LOG_AND_THROW("Surface '" << surface.nameString() << "' already has an associated SurfacePropertyExposedFoundationPerimeter object");
+    }
+
+    OS_ASSERT(getImpl<detail::SurfacePropertyExposedFoundationPerimeter_Impl>()->setSurface(surface));
+    OS_ASSERT(setExposedPerimeterCalculationMethod(exposedPerimeterCalculationMethod));
+    if (istringEqual("TotalExposedPerimeter", exposedPerimeterCalculationMethod)) {
+      OS_ASSERT(setTotalExposedPerimeter(exposedPerimeter));
+    } else if (istringEqual("ExposedPerimeterFraction", exposedPerimeterCalculationMethod)) {
+      OS_ASSERT(setExposedPerimeterFraction(exposedPerimeter));
+    }
+  }
+
+  Surface SurfacePropertyExposedFoundationPerimeter::surface() const {
+    return getImpl<detail::SurfacePropertyExposedFoundationPerimeter_Impl>()->surface();
+  }
 
   SurfacePropertyExposedFoundationPerimeter::SurfacePropertyExposedFoundationPerimeter(
     std::shared_ptr<detail::SurfacePropertyExposedFoundationPerimeter_Impl> impl)
@@ -72,6 +96,22 @@ namespace epmodel {
 namespace openstudio {
 namespace epmodel {
   namespace detail {
+
+    boost::optional<Surface> SurfacePropertyExposedFoundationPerimeter_Impl::optionalSurface() const {
+      return getObject<ModelObject>().getModelObjectTarget<Surface>(openstudio::SurfaceProperty_ExposedFoundationPerimeterFields::SurfaceName);
+    }
+
+    Surface SurfacePropertyExposedFoundationPerimeter_Impl::surface() const {
+      boost::optional<Surface> value = optionalSurface();
+      if (!value) {
+        LOG_AND_THROW(briefDescription() << " does not have a Surface attached.");
+      }
+      return value.get();
+    }
+
+    bool SurfacePropertyExposedFoundationPerimeter_Impl::setSurface(const Surface& surface) {
+      return setPointer(openstudio::SurfaceProperty_ExposedFoundationPerimeterFields::SurfaceName, surface.handle());
+    }
 
     std::string SurfacePropertyExposedFoundationPerimeter_Impl::exposedPerimeterCalculationMethod() const {
       boost::optional<std::string> value =
