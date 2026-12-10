@@ -20,6 +20,22 @@ namespace epmodel {
 
   namespace detail {
 
+    std::vector<IdfObject> Generator_Impl::remove() {
+      // Like Model, take the generator off its load centers first, so no list keeps a row with a blank generator name.
+      // Unlike electricLoadCenterDistribution(), this also covers lists that several load centers share.
+      const auto generator = getObject<Generator>();
+      std::vector<ElectricLoadCenterDistribution> elcds;
+      for (const auto& list : getSources(IddObjectType::ElectricLoadCenter_Generators)) {
+        for (const auto& source : list.getSources(ElectricLoadCenterDistribution::iddObjectType())) {
+          elcds.push_back(source.cast<ElectricLoadCenterDistribution>());
+        }
+      }
+      for (auto& elcd : elcds) {
+        elcd.removeGenerator(generator);
+      }
+      return ParentObject_Impl::remove();
+    }
+
     std::string Generator_Impl::generatorObjectType() const {
       return iddObject().name();
     }
@@ -47,6 +63,15 @@ namespace epmodel {
         }
       }
       return boost::none;
+    }
+
+    void Generator_Impl::updateElectricLoadCenterRows() {
+      const auto generator = getObject<Generator>();
+      for (const auto& list : getSources(IddObjectType::ElectricLoadCenter_Generators)) {
+        for (const auto& source : list.getSources(ElectricLoadCenterDistribution::iddObjectType())) {
+          source.cast<ElectricLoadCenterDistribution>().getImpl<ElectricLoadCenterDistribution_Impl>()->updateGeneratorRows(generator);
+        }
+      }
     }
 
   }  // namespace detail

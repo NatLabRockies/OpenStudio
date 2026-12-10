@@ -17,6 +17,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
 
   namespace detail {
     class ElectricLoadCenterInverterSimple_Impl;
@@ -31,13 +32,10 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::ElectricLoadCenterInverterSimple</code>.
    *
-   * - <b>Not yet available:</b> <code>availabilitySchedule()</code>,
-   *   <code>setAvailabilitySchedule(...)</code>, and
-   *   <code>resetAvailabilitySchedule()</code>.
+   * No known public API differences.
    *
    * \par Known limitations
-   * Assign the availability schedule through a lower-level object reference
-   * when needed.
+   * No known EPModel-specific limitations.
    */
   class EPMODEL_API ElectricLoadCenterInverterSimple : public Inverter
   {
@@ -51,6 +49,10 @@ namespace epmodel {
     ElectricLoadCenterInverterSimple& operator=(ElectricLoadCenterInverterSimple&&) = default;
 
     static IddObjectType iddObjectType();
+
+    boost::optional<Schedule> availabilitySchedule() const;
+    bool setAvailabilitySchedule(Schedule& schedule);
+    void resetAvailabilitySchedule();
 
     boost::optional<double> radiativeFraction() const;
     bool setRadiativeFraction(double radiativeFraction);

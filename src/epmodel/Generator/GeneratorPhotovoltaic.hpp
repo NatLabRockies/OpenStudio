@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class PlanarSurface;
 
   namespace detail {
     class GeneratorPhotovoltaic_Impl;
@@ -34,13 +35,14 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::GeneratorPhotovoltaic</code>.
    *
+   * - <b>Added:</b> A public constructor that takes only the model and leaves the performance fields blank. Model's
+   *   constructor takes a performance object and is reached through the factories.
    * - <b>Not yet available:</b> The Model factories
    *   <code>simple()</code>, <code>equivalentOneDiode()</code>,
-   *   <code>sandia()</code>, and <code>fromSandiaDatabase(...)</code>.
-   * - <b>Not yet available:</b> The surface relationship
-   *   (<code>surface()</code>, <code>setSurface(...)</code>, and
-   *   <code>resetSurface()</code>), the
+   *   <code>sandia()</code>, and <code>fromSandiaDatabase(...)</code>, and the
    *   <code>photovoltaicPerformance()</code> getter.
+   * - <b>Changed:</b> <code>setSurface(...)</code> accepts only a <code>Surface</code>; Model also accepts a
+   *   <code>ShadingSurface</code>.
    * - <b>Changed:</b> <code>Generator:Photovoltaic</code> has no rated power or
    *   availability fields, so <code>ratedElectricPowerOutput()</code> and
    *   <code>availabilitySchedule()</code> are always empty, and their Model
@@ -49,8 +51,10 @@ namespace epmodel {
    *   the photovoltaic performance object.
    *
    * \par Known limitations
-   * The referenced performance object and generator relationships must be
-   * connected through companion wrappers or lower-level object references.
+   * EPModel has no common base for the <code>PhotovoltaicPerformance:*</code> objects, so the performance object
+   * must be connected through a lower-level object reference. EPModel wraps the <code>Shading:*</code> surfaces
+   * without the <code>PlanarSurface</code> base, so a generator cannot be placed on one through this class, and
+   * <code>surface()</code> is empty when an imported generator references one.
    */
   class EPMODEL_API GeneratorPhotovoltaic : public Generator
   {
@@ -81,6 +85,11 @@ namespace epmodel {
     bool isNumberOfModulesInSeriesDefaulted() const;
     bool setNumberOfModulesInSeries(double numberOfModulesInSeries);
     void resetNumberOfModulesInSeries();
+
+    boost::optional<PlanarSurface> surface() const;
+    // Only a Surface is accepted
+    bool setSurface(const PlanarSurface& surface);
+    void resetSurface();
 
    protected:
     using ImplType = detail::GeneratorPhotovoltaic_Impl;

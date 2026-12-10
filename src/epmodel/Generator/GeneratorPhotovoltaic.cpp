@@ -7,6 +7,10 @@
 #include "GeneratorPhotovoltaic_Impl.hpp"
 
 #include "Model.hpp"
+#include "PlanarSurface/PlanarSurface.hpp"
+#include "PlanarSurface/PlanarSurface_Impl.hpp"
+#include "PlanarSurface/Surface.hpp"
+#include "PlanarSurface/Surface_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/Generator_Photovoltaic_FieldEnums.hxx>
@@ -78,6 +82,18 @@ namespace epmodel {
     getImpl<detail::GeneratorPhotovoltaic_Impl>()->resetNumberOfModulesInSeries();
   }
 
+  boost::optional<PlanarSurface> GeneratorPhotovoltaic::surface() const {
+    return getImpl<detail::GeneratorPhotovoltaic_Impl>()->surface();
+  }
+
+  bool GeneratorPhotovoltaic::setSurface(const PlanarSurface& surface) {
+    return getImpl<detail::GeneratorPhotovoltaic_Impl>()->setSurface(surface);
+  }
+
+  void GeneratorPhotovoltaic::resetSurface() {
+    getImpl<detail::GeneratorPhotovoltaic_Impl>()->resetSurface();
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
@@ -142,6 +158,32 @@ namespace epmodel {
 
     void GeneratorPhotovoltaic_Impl::resetNumberOfModulesInSeries() {
       OS_ASSERT(setString(openstudio::Generator_PhotovoltaicFields::NumberofModulesinSeries, ""));
+    }
+
+    boost::optional<PlanarSurface> GeneratorPhotovoltaic_Impl::surface() const {
+      return getObject<ModelObject>().getModelObjectTarget<PlanarSurface>(openstudio::Generator_PhotovoltaicFields::SurfaceName);
+    }
+
+    bool GeneratorPhotovoltaic_Impl::setSurface(const PlanarSurface& surface) {
+      if (surface.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorPhotovoltaic",
+                 "Cannot set the surface of " << briefDescription() << " because " << surface.briefDescription() << " belongs to a different model.");
+        return false;
+      }
+      if (!surface.optionalCast<Surface>()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorPhotovoltaic",
+                 "Cannot set the surface of " << briefDescription() << " to " << surface.briefDescription() << " because it is not a Surface.");
+        return false;
+      }
+      if (!setPointer(openstudio::Generator_PhotovoltaicFields::SurfaceName, surface.handle())) {
+        return false;
+      }
+      return true;
+    }
+
+    void GeneratorPhotovoltaic_Impl::resetSurface() {
+      const bool result = setPointer(openstudio::Generator_PhotovoltaicFields::SurfaceName, Handle());
+      OS_ASSERT(result);
     }
 
     std::vector<std::string> GeneratorPhotovoltaic_Impl::heatTransferIntegrationModeValues() const {

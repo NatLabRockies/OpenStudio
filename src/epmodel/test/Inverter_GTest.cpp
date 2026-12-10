@@ -67,13 +67,13 @@ TEST_F(EPModelFixture, Inverter_ElectricLoadCenterDistribution) {
   ElectricLoadCenterInverterSimple object(model);
   EXPECT_FALSE(object.electricLoadCenterDistribution());
 
-  // ElectricLoadCenterDistribution has no public setter for this relationship yet
   ElectricLoadCenterDistribution elcd(model);
-  ASSERT_TRUE(elcd.setPointer(openstudio::ElectricLoadCenter_DistributionFields::InverterName, object.handle()));
+  ASSERT_TRUE(elcd.setInverter(object));
   ASSERT_TRUE(object.electricLoadCenterDistribution());
   EXPECT_EQ(elcd, object.electricLoadCenterDistribution().get());
 
-  // Like OpenStudio Model, an object referenced by two load centers is ambiguous
+  // Like OpenStudio Model, an object referenced by two load centers is ambiguous. setInverter would take the inverter
+  // off elcd, so build that state directly.
   ElectricLoadCenterDistribution other(model);
   ASSERT_TRUE(other.setPointer(openstudio::ElectricLoadCenter_DistributionFields::InverterName, object.handle()));
   EXPECT_FALSE(object.electricLoadCenterDistribution());

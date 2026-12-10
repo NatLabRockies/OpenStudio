@@ -9,6 +9,8 @@
 #include "HVACComponent/ThermalZone.hpp"
 #include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/ElectricLoadCenter_Storage_LiIonNMCBattery_FieldEnums.hxx>
@@ -21,6 +23,9 @@ namespace epmodel {
 
   ElectricLoadCenterStorageLiIonNMCBattery::ElectricLoadCenterStorageLiIonNMCBattery(const Model& model)
     : ElectricalStorage(ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType(), model) {
+    auto schedule = model.alwaysOnDiscreteSchedule();
+    const bool ok0 = setAvailabilitySchedule(schedule);
+    OS_ASSERT(ok0);
     const bool ok1 = setNumberofCellsinSeries(139);
     OS_ASSERT(ok1);
     const bool ok2 = setNumberofStringsinParallel(25);
@@ -51,6 +56,9 @@ namespace epmodel {
                                                                                      int numberofStringsinParallel, double batteryMass,
                                                                                      double batterySurfaceArea)
     : ElectricalStorage(ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType(), model) {
+    auto schedule = model.alwaysOnDiscreteSchedule();
+    const bool ok0 = setAvailabilitySchedule(schedule);
+    OS_ASSERT(ok0);
     OS_ASSERT(setRadiativeFraction(0.0));
     OS_ASSERT(setLifetimeModel("KandlerSmith"));
     OS_ASSERT(setNumberofCellsinSeries(numberofCellsinSeries));
@@ -78,6 +86,14 @@ namespace epmodel {
 
   IddObjectType ElectricLoadCenterStorageLiIonNMCBattery::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Storage_LiIonNMCBattery;
+  }
+
+  Schedule ElectricLoadCenterStorageLiIonNMCBattery::availabilitySchedule() const {
+    return getImpl<detail::ElectricLoadCenterStorageLiIonNMCBattery_Impl>()->availabilitySchedule();
+  }
+
+  bool ElectricLoadCenterStorageLiIonNMCBattery::setAvailabilitySchedule(Schedule& schedule) {
+    return getImpl<detail::ElectricLoadCenterStorageLiIonNMCBattery_Impl>()->setAvailabilitySchedule(schedule);
   }
 
   std::vector<std::string> ElectricLoadCenterStorageLiIonNMCBattery::lifetimeModelValues() {
@@ -459,6 +475,18 @@ namespace epmodel {
     bool ElectricLoadCenterStorageLiIonNMCBattery_Impl::setBatteryCellInternalElectricalResistance(double batteryCellInternalElectricalResistance) {
       return setDouble(openstudio::ElectricLoadCenter_Storage_LiIonNMCBatteryFields::BatteryCellInternalElectricalResistance,
                        batteryCellInternalElectricalResistance);
+    }
+
+    Schedule ElectricLoadCenterStorageLiIonNMCBattery_Impl::availabilitySchedule() const {
+      // A blank field means always on, so return the always-on schedule like Model
+      if (auto schedule = getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::ElectricLoadCenter_Storage_LiIonNMCBatteryFields::AvailabilityScheduleName)) {
+        return *schedule;
+      }
+      return model().alwaysOnDiscreteSchedule();
+    }
+
+    bool ElectricLoadCenterStorageLiIonNMCBattery_Impl::setAvailabilitySchedule(Schedule& schedule) {
+      return setSchedule(openstudio::ElectricLoadCenter_Storage_LiIonNMCBatteryFields::AvailabilityScheduleName, "ElectricLoadCenterStorageLiIonNMCBattery", "Availability", schedule);
     }
 
     boost::optional<ThermalZone> ElectricLoadCenterStorageLiIonNMCBattery_Impl::thermalZone() const {

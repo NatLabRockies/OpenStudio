@@ -13,6 +13,8 @@
 namespace openstudio {
 namespace epmodel {
 
+  class PlanarSurface;
+
   namespace detail {
 
     class EPMODEL_API GeneratorPVWatts_Impl : public Generator_Impl
@@ -57,6 +59,11 @@ namespace epmodel {
       bool isGroundCoverageRatioDefaulted() const;
       bool setGroundCoverageRatio(double groundCoverageRatio);
       void resetGroundCoverageRatio();
+
+      boost::optional<PlanarSurface> surface() const;
+      // Only a Surface is accepted
+      bool setSurface(const PlanarSurface& surface);
+      void resetSurface();
 
       std::vector<std::string> pvWattsVersionValues() const;
       std::vector<std::string> moduleTypeValues() const;

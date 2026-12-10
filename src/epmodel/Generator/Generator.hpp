@@ -40,6 +40,16 @@ namespace epmodel {
    * <code>electricLoadCenterDistribution()</code> returns the load center whose
    * <code>ElectricLoadCenter:Generators</code> list references this generator,
    * and is empty unless exactly one load center references that list.
+   * <code>remove()</code> first takes the generator off that load center.
+   *
+   * EnergyPlus reads a generator's rated power and availability schedule from
+   * its row in a load center's <code>ElectricLoadCenter:Generators</code> list.
+   * <code>GeneratorPVWatts::setDCSystemCapacity(...)</code>,
+   * <code>GeneratorMicroTurbine::setReferenceElectricalPowerOutput(...)</code>,
+   * <code>GeneratorWindTurbine::setRatedPower(...)</code>,
+   * <code>GeneratorWindTurbine::setAvailabilitySchedule(...)</code>, and
+   * <code>GeneratorFuelCellPowerModule::setNominalElectricalPower(...)</code> and
+   * <code>resetNominalElectricalPower()</code> rewrite those rows.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is
@@ -56,8 +66,10 @@ namespace epmodel {
    *   <code>GeneratorPhotovoltaic</code>.
    *
    * \par Known limitations
-   * Removing a generator does not yet remove it from a load center's
-   * <code>ElectricLoadCenter:Generators</code> list.
+   * Load center rows are rewritten only by the setters listed above and by
+   * <code>ElectricLoadCenterDistribution::addGenerator(...)</code>. Rows read from an IDF keep their values until one
+   * of those runs, and edits through lower-level field setters, or pointing a fuel cell at a different power module,
+   * do not update them.
    */
   class EPMODEL_API Generator : public ParentObject
   {

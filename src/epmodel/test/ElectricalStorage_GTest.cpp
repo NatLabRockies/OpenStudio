@@ -14,8 +14,6 @@
 #include "../ParentObject/ElectricLoadCenterDistribution.hpp"
 #include "../ParentObject/ElectricLoadCenterDistribution_Impl.hpp"
 
-#include <utilities/idd/ElectricLoadCenter_Distribution_FieldEnums.hxx>
-
 using namespace openstudio::epmodel;
 
 TEST_F(EPModelFixture, ElectricalStorage_ConcreteTypesCastToElectricalStorage) {
@@ -59,14 +57,14 @@ TEST_F(EPModelFixture, ElectricalStorage_ElectricLoadCenterDistribution) {
   ElectricLoadCenterStorageSimple object(model);
   EXPECT_FALSE(object.electricLoadCenterDistribution());
 
-  // ElectricLoadCenterDistribution has no public setter for this relationship yet
   ElectricLoadCenterDistribution elcd(model);
-  ASSERT_TRUE(elcd.setPointer(openstudio::ElectricLoadCenter_DistributionFields::ElectricalStorageObjectName, object.handle()));
+  ASSERT_TRUE(elcd.setElectricalStorage(object));
   ASSERT_TRUE(object.electricLoadCenterDistribution());
   EXPECT_EQ(elcd, object.electricLoadCenterDistribution().get());
 
-  // Like OpenStudio Model, an object referenced by two load centers is ambiguous
+  // Like OpenStudio Model, setElectricalStorage does not take the storage off another load center, and an object
+  // referenced by two load centers is ambiguous
   ElectricLoadCenterDistribution other(model);
-  ASSERT_TRUE(other.setPointer(openstudio::ElectricLoadCenter_DistributionFields::ElectricalStorageObjectName, object.handle()));
+  ASSERT_TRUE(other.setElectricalStorage(object));
   EXPECT_FALSE(object.electricLoadCenterDistribution());
 }

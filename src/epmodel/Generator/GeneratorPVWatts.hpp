@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class PlanarSurface;
 
   namespace detail {
     class GeneratorPVWatts_Impl;
@@ -28,26 +29,38 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-electric-load-center-generator.html#generatorpvwatts,Generator:PVWatts}
    *
+   * \par Important behavior
+   * <code>setSurface(...)</code> clears the tilt and azimuth angles: EnergyPlus takes them from the surface.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::GeneratorPVWatts</code>.
    *
-   * - <b>Changed:</b> Model constructors require a DC system capacity and may
-   *   also accept a surface; the EPModel constructor accepts only the model.
-   * - <b>Not yet available:</b> <code>surface()</code>,
-   *   <code>setSurface(...)</code>, and <code>resetSurface()</code>.
-   * - <b>Added:</b> <code>pvWattsVersionValues()</code>,
-   *   <code>moduleTypeValues()</code>, and <code>arrayTypeValues()</code> expose
-   *   the valid EnergyPlus choice keys.
+   * - <b>Added:</b> A constructor that takes only the model, which leaves
+   *   the required DC system capacity blank; and
+   *   <code>pvWattsVersionValues()</code>, <code>moduleTypeValues()</code>, and
+   *   <code>arrayTypeValues()</code>, which expose the valid EnergyPlus choice
+   *   keys.
+   * - <b>Changed:</b> <code>setSurface(...)</code> and the constructor that takes a surface accept only a
+   *   <code>Surface</code>; Model also accepts a <code>ShadingSurface</code>. Given another kind of surface, Model
+   *   clears the tilt and azimuth angles and returns true without setting it; EPModel returns false and leaves the
+   *   angles unchanged.
    *
    * \par Known limitations
-   * Surface-based array geometry and generator placement metadata must be
-   * handled through lower-level object references when needed.
+   * EPModel wraps the <code>Shading:*</code> surfaces without the <code>PlanarSurface</code> base, so a generator
+   * cannot be placed on one through this class, and <code>surface()</code> is empty when an imported generator
+   * references one.
    */
   class EPMODEL_API GeneratorPVWatts : public Generator
   {
    public:
     explicit GeneratorPVWatts(const Model& model);
+
+    /** Throws, without leaving the generator in the model, when the DC system capacity is not valid. */
+    GeneratorPVWatts(const Model& model, double dcSystemCapacity);
+
+    /** Throws, without leaving the generator in the model, when the surface or the DC system capacity is not valid. */
+    GeneratorPVWatts(const Model& model, const PlanarSurface& surface, double dcSystemCapacity);
 
     virtual ~GeneratorPVWatts() override = default;
     GeneratorPVWatts(const GeneratorPVWatts& other) = default;
@@ -95,6 +108,11 @@ namespace epmodel {
     bool isGroundCoverageRatioDefaulted() const;
     bool setGroundCoverageRatio(double groundCoverageRatio);
     void resetGroundCoverageRatio();
+
+    boost::optional<PlanarSurface> surface() const;
+    // Only a Surface is accepted
+    bool setSurface(const PlanarSurface& surface);
+    void resetSurface();
 
    protected:
     using ImplType = detail::GeneratorPVWatts_Impl;

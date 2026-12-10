@@ -6,7 +6,15 @@
 #include "ParentObject/ElectricLoadCenterStorageConverter.hpp"
 #include "ParentObject/ElectricLoadCenterStorageConverter_Impl.hpp"
 
+#include "Curve/Curve.hpp"
+#include "Curve/Curve_Impl.hpp"
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
+#include "ParentObject/ElectricLoadCenterDistribution.hpp"
+#include "ParentObject/ElectricLoadCenterDistribution_Impl.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/ElectricLoadCenter_Storage_Converter_FieldEnums.hxx>
@@ -35,6 +43,26 @@ namespace epmodel {
                           openstudio::ElectricLoadCenter_Storage_ConverterFields::PowerConversionEfficiencyMethod);
   }
 
+  boost::optional<ElectricLoadCenterDistribution> ElectricLoadCenterStorageConverter::electricLoadCenterDistribution() const {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->electricLoadCenterDistribution();
+  }
+
+  Schedule ElectricLoadCenterStorageConverter::availabilitySchedule() const {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->availabilitySchedule();
+  }
+
+  bool ElectricLoadCenterStorageConverter::isAvailabilityScheduleDefaulted() const {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->isAvailabilityScheduleDefaulted();
+  }
+
+  bool ElectricLoadCenterStorageConverter::setAvailabilitySchedule(Schedule& schedule) {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->setAvailabilitySchedule(schedule);
+  }
+
+  void ElectricLoadCenterStorageConverter::resetAvailabilitySchedule() {
+    getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->resetAvailabilitySchedule();
+  }
+
   std::string ElectricLoadCenterStorageConverter::powerConversionEfficiencyMethod() const {
     return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->powerConversionEfficiencyMethod();
   }
@@ -55,6 +83,14 @@ namespace epmodel {
     return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->setDesignMaximumContinuousInputPower(designMaximumContinuousInputPower);
   }
 
+  boost::optional<Curve> ElectricLoadCenterStorageConverter::efficiencyFunctionofPowerCurve() const {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->efficiencyFunctionofPowerCurve();
+  }
+
+  bool ElectricLoadCenterStorageConverter::setEfficiencyFunctionofPowerCurve(const Curve& efficiencyFunctionofPowerCurve) {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->setEfficiencyFunctionofPowerCurve(efficiencyFunctionofPowerCurve);
+  }
+
   double ElectricLoadCenterStorageConverter::ancillaryPowerConsumedInStandby() const {
     return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->ancillaryPowerConsumedInStandby();
   }
@@ -69,6 +105,18 @@ namespace epmodel {
 
   void ElectricLoadCenterStorageConverter::resetAncillaryPowerConsumedInStandby() {
     getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->resetAncillaryPowerConsumedInStandby();
+  }
+
+  boost::optional<ThermalZone> ElectricLoadCenterStorageConverter::thermalZone() const {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->thermalZone();
+  }
+
+  bool ElectricLoadCenterStorageConverter::setThermalZone(const ThermalZone& thermalZone) {
+    return getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->setThermalZone(thermalZone);
+  }
+
+  void ElectricLoadCenterStorageConverter::resetThermalZone() {
+    getImpl<detail::ElectricLoadCenterStorageConverter_Impl>()->resetThermalZone();
   }
 
   double ElectricLoadCenterStorageConverter::radiativeFraction() const {
@@ -93,6 +141,36 @@ namespace epmodel {
 namespace openstudio {
 namespace epmodel {
   namespace detail {
+
+    boost::optional<ElectricLoadCenterDistribution> ElectricLoadCenterStorageConverter_Impl::electricLoadCenterDistribution() const {
+      // Like Model, a converter shared by several load centers has no single owner
+      const auto loadCenters = getObject<ModelObject>().getModelObjectSources<ElectricLoadCenterDistribution>();
+      if (loadCenters.size() == 1) {
+        return loadCenters.front();
+      }
+      return boost::none;
+    }
+
+    Schedule ElectricLoadCenterStorageConverter_Impl::availabilitySchedule() const {
+      // A blank field means always on, so return the always-on schedule like Model
+      if (auto schedule = getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::ElectricLoadCenter_Storage_ConverterFields::AvailabilityScheduleName)) {
+        return *schedule;
+      }
+      return model().alwaysOnDiscreteSchedule();
+    }
+
+    bool ElectricLoadCenterStorageConverter_Impl::isAvailabilityScheduleDefaulted() const {
+      return isEmpty(openstudio::ElectricLoadCenter_Storage_ConverterFields::AvailabilityScheduleName);
+    }
+
+    bool ElectricLoadCenterStorageConverter_Impl::setAvailabilitySchedule(Schedule& schedule) {
+      return setSchedule(openstudio::ElectricLoadCenter_Storage_ConverterFields::AvailabilityScheduleName, "ElectricLoadCenterStorageConverter", "Availability", schedule);
+    }
+
+    void ElectricLoadCenterStorageConverter_Impl::resetAvailabilitySchedule() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Storage_ConverterFields::AvailabilityScheduleName, Handle());
+      OS_ASSERT(result);
+    }
 
     std::string ElectricLoadCenterStorageConverter_Impl::powerConversionEfficiencyMethod() const {
       const auto value = getString(openstudio::ElectricLoadCenter_Storage_ConverterFields::PowerConversionEfficiencyMethod, true);
@@ -133,6 +211,34 @@ namespace epmodel {
       return result;
     }
 
+    boost::optional<Curve> ElectricLoadCenterStorageConverter_Impl::efficiencyFunctionofPowerCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::ElectricLoadCenter_Storage_ConverterFields::EfficiencyFunctionofPowerCurveName);
+    }
+
+    bool ElectricLoadCenterStorageConverter_Impl::setEfficiencyFunctionofPowerCurve(const Curve& efficiencyFunctionofPowerCurve) {
+      if (efficiencyFunctionofPowerCurve.model() != model()) {
+        LOG(Warn, "Cannot set the efficiency function of power curve of " << briefDescription()
+                                                                             << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::ElectricLoadCenter_Storage_ConverterFields::EfficiencyFunctionofPowerCurveName;
+      if (!model().canBeTarget(efficiencyFunctionofPowerCurve.handle(), iddObject().objectLists(field))) {
+        LOG(Warn, "Cannot set the efficiency function of power curve of " << briefDescription() << " because curve type '"
+                                                                             << efficiencyFunctionofPowerCurve.iddObject().name()
+                                                                             << "' is not accepted by that field.");
+        return false;
+      }
+      bool result = setPointer(field, efficiencyFunctionofPowerCurve.handle(), false);
+      if (result) {
+        // Like Model, choosing a curve switches the method and clears the fixed efficiency
+        result = setString(openstudio::ElectricLoadCenter_Storage_ConverterFields::PowerConversionEfficiencyMethod, "FunctionOfPower");
+        OS_ASSERT(result);
+        result = setString(openstudio::ElectricLoadCenter_Storage_ConverterFields::SimpleFixedEfficiency, "");
+        OS_ASSERT(result);
+      }
+      return result;
+    }
+
     double ElectricLoadCenterStorageConverter_Impl::ancillaryPowerConsumedInStandby() const {
       const auto value = getDouble(openstudio::ElectricLoadCenter_Storage_ConverterFields::AncillaryPowerConsumedInStandby, true);
       OS_ASSERT(value);
@@ -152,6 +258,24 @@ namespace epmodel {
 
     void ElectricLoadCenterStorageConverter_Impl::resetAncillaryPowerConsumedInStandby() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_Storage_ConverterFields::AncillaryPowerConsumedInStandby, ""));
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterStorageConverter_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Storage_ConverterFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterStorageConverter_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        LOG(Warn, "Cannot set the zone of " << briefDescription() << " because " << thermalZone.briefDescription()
+                                            << " belongs to a different model.");
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Storage_ConverterFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterStorageConverter_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Storage_ConverterFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
     double ElectricLoadCenterStorageConverter_Impl::radiativeFraction() const {

@@ -7,6 +7,8 @@
 
 #include "EPModelFixture.hpp"
 #include "../ElectricalStorage/ElectricLoadCenterStorageSimple.hpp"
+#include "../ResourceObject/ScheduleTypeLimits.hpp"
+#include "../Schedule/ScheduleConstant.hpp"
 
 using namespace openstudio::epmodel;
 
@@ -57,4 +59,28 @@ TEST_F(EPModelFixture, ElectricLoadCenterStorageSimple_ScalarAccessors_RoundTrip
   storage.resetInitialStateofCharge();
   EXPECT_TRUE(storage.isInitialStateofChargeDefaulted());
   EXPECT_DOUBLE_EQ(1000000.0, storage.initialStateofCharge());
+}
+
+TEST_F(EPModelFixture, ElectricLoadCenterStorageSimple_AvailabilitySchedule) {
+  Model model;
+  ElectricLoadCenterStorageSimple storage(model);
+
+  // A blank field means always on
+  EXPECT_TRUE(storage.isAvailabilityScheduleDefaulted());
+  EXPECT_EQ(model.alwaysOnDiscreteSchedule(), storage.availabilitySchedule());
+
+  ScheduleConstant schedule(model);
+  EXPECT_TRUE(storage.setAvailabilitySchedule(schedule));
+  EXPECT_FALSE(storage.isAvailabilityScheduleDefaulted());
+  EXPECT_EQ(schedule, storage.availabilitySchedule());
+
+  ScheduleConstant temperature(model);
+  ScheduleTypeLimits temperatureLimits(model);
+  ASSERT_TRUE(temperatureLimits.setUnitType("Temperature"));
+  ASSERT_TRUE(temperature.setScheduleTypeLimits(temperatureLimits));
+  EXPECT_FALSE(storage.setAvailabilitySchedule(temperature));
+  EXPECT_EQ(schedule, storage.availabilitySchedule());
+
+  storage.resetAvailabilitySchedule();
+  EXPECT_TRUE(storage.isAvailabilityScheduleDefaulted());
 }

@@ -23,6 +23,10 @@ namespace epmodel {
       virtual bool setThermalZone(const ThermalZone& thermalZone) override;
       virtual void resetThermalZone() override;
 
+      boost::optional<Schedule> availabilitySchedule() const;
+      bool setAvailabilitySchedule(Schedule& schedule);
+      void resetAvailabilitySchedule();
+
       boost::optional<double> radiativeFraction() const;
       bool setRadiativeFraction(double radiativeFraction);
       void resetRadiativeFraction();

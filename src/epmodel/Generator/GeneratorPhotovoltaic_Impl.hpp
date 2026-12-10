@@ -13,6 +13,8 @@
 namespace openstudio {
 namespace epmodel {
 
+  class PlanarSurface;
+
   namespace detail {
 
     class EPMODEL_API GeneratorPhotovoltaic_Impl : public Generator_Impl
@@ -35,6 +37,11 @@ namespace epmodel {
       bool isNumberOfModulesInSeriesDefaulted() const;
       bool setNumberOfModulesInSeries(double numberOfModulesInSeries);
       void resetNumberOfModulesInSeries();
+
+      boost::optional<PlanarSurface> surface() const;
+      // Only a Surface is accepted
+      bool setSurface(const PlanarSurface& surface);
+      void resetSurface();
 
       std::vector<std::string> heatTransferIntegrationModeValues() const;
     };

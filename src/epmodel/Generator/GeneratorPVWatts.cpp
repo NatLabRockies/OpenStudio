@@ -7,6 +7,10 @@
 #include "GeneratorPVWatts_Impl.hpp"
 
 #include "Model.hpp"
+#include "PlanarSurface/PlanarSurface.hpp"
+#include "PlanarSurface/PlanarSurface_Impl.hpp"
+#include "PlanarSurface/Surface.hpp"
+#include "PlanarSurface/Surface_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/Generator_PVWatts_FieldEnums.hxx>
@@ -18,6 +22,25 @@ namespace openstudio {
 namespace epmodel {
 
   GeneratorPVWatts::GeneratorPVWatts(const Model& model) : Generator(GeneratorPVWatts::iddObjectType(), model) {}
+
+  GeneratorPVWatts::GeneratorPVWatts(const Model& model, double dcSystemCapacity) : Generator(GeneratorPVWatts::iddObjectType(), model) {
+    if (!setDCSystemCapacity(dcSystemCapacity)) {
+      remove();
+      LOG_FREE_AND_THROW("openstudio.epmodel.GeneratorPVWatts", "Cannot create a PVWatts generator with DC system capacity " << dcSystemCapacity);
+    }
+  }
+
+  GeneratorPVWatts::GeneratorPVWatts(const Model& model, const PlanarSurface& surface, double dcSystemCapacity)
+    : Generator(GeneratorPVWatts::iddObjectType(), model) {
+    if (!setSurface(surface)) {
+      remove();
+      LOG_FREE_AND_THROW("openstudio.epmodel.GeneratorPVWatts", "Cannot create a PVWatts generator on " << surface.briefDescription());
+    }
+    if (!setDCSystemCapacity(dcSystemCapacity)) {
+      remove();
+      LOG_FREE_AND_THROW("openstudio.epmodel.GeneratorPVWatts", "Cannot create a PVWatts generator with DC system capacity " << dcSystemCapacity);
+    }
+  }
 
   GeneratorPVWatts::GeneratorPVWatts(std::shared_ptr<detail::GeneratorPVWatts_Impl> impl) : Generator(std::move(impl)) {}
 
@@ -145,6 +168,18 @@ namespace epmodel {
     getImpl<detail::GeneratorPVWatts_Impl>()->resetGroundCoverageRatio();
   }
 
+  boost::optional<PlanarSurface> GeneratorPVWatts::surface() const {
+    return getImpl<detail::GeneratorPVWatts_Impl>()->surface();
+  }
+
+  bool GeneratorPVWatts::setSurface(const PlanarSurface& surface) {
+    return getImpl<detail::GeneratorPVWatts_Impl>()->setSurface(surface);
+  }
+
+  void GeneratorPVWatts::resetSurface() {
+    getImpl<detail::GeneratorPVWatts_Impl>()->resetSurface();
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
@@ -165,7 +200,11 @@ namespace epmodel {
     }
 
     bool GeneratorPVWatts_Impl::setDCSystemCapacity(double dcSystemCapacity) {
-      return setDouble(openstudio::Generator_PVWattsFields::DCSystemCapacity, dcSystemCapacity);
+      const bool result = setDouble(openstudio::Generator_PVWattsFields::DCSystemCapacity, dcSystemCapacity);
+      if (result) {
+        updateElectricLoadCenterRows();
+      }
+      return result;
     }
 
     std::string GeneratorPVWatts_Impl::moduleType() const {
@@ -278,6 +317,35 @@ namespace epmodel {
 
     void GeneratorPVWatts_Impl::resetGroundCoverageRatio() {
       OS_ASSERT(setString(openstudio::Generator_PVWattsFields::GroundCoverageRatio, ""));
+    }
+
+    boost::optional<PlanarSurface> GeneratorPVWatts_Impl::surface() const {
+      return getObject<ModelObject>().getModelObjectTarget<PlanarSurface>(openstudio::Generator_PVWattsFields::SurfaceName);
+    }
+
+    bool GeneratorPVWatts_Impl::setSurface(const PlanarSurface& surface) {
+      if (surface.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorPVWatts",
+                 "Cannot set the surface of " << briefDescription() << " because " << surface.briefDescription() << " belongs to a different model.");
+        return false;
+      }
+      if (!surface.optionalCast<Surface>()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorPVWatts",
+                 "Cannot set the surface of " << briefDescription() << " to " << surface.briefDescription() << " because it is not a Surface.");
+        return false;
+      }
+      if (!setPointer(openstudio::Generator_PVWattsFields::SurfaceName, surface.handle())) {
+        return false;
+      }
+      // EnergyPlus takes the tilt and azimuth from the surface, as in Model
+      const bool cleared = setString(openstudio::Generator_PVWattsFields::TiltAngle, "") && setString(openstudio::Generator_PVWattsFields::AzimuthAngle, "");
+      OS_ASSERT(cleared);
+      return true;
+    }
+
+    void GeneratorPVWatts_Impl::resetSurface() {
+      const bool result = setPointer(openstudio::Generator_PVWattsFields::SurfaceName, Handle());
+      OS_ASSERT(result);
     }
 
     std::vector<std::string> GeneratorPVWatts_Impl::pvWattsVersionValues() const {

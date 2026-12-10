@@ -17,6 +17,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
 
   namespace detail {
     class ElectricLoadCenterStorageSimple_Impl;
@@ -31,14 +32,10 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::ElectricLoadCenterStorageSimple</code>.
    *
-   * - <b>Not yet available:</b> <code>availabilitySchedule()</code>,
-   *   <code>isAvailabilityScheduleDefaulted()</code>,
-   *   <code>setAvailabilitySchedule(...)</code>, and
-   *   <code>resetAvailabilitySchedule()</code>.
+   * No known public API differences.
    *
    * \par Known limitations
-   * Assign the availability schedule through a lower-level object reference
-   * when needed.
+   * No known EPModel-specific limitations.
    */
   class EPMODEL_API ElectricLoadCenterStorageSimple : public ElectricalStorage
   {
@@ -52,6 +49,11 @@ namespace epmodel {
     ElectricLoadCenterStorageSimple& operator=(ElectricLoadCenterStorageSimple&&) = default;
 
     static IddObjectType iddObjectType();
+
+    Schedule availabilitySchedule() const;
+    bool isAvailabilityScheduleDefaulted() const;
+    bool setAvailabilitySchedule(Schedule& schedule);
+    void resetAvailabilitySchedule();
 
     double radiativeFractionforZoneHeatGains() const;
     bool isRadiativeFractionforZoneHeatGainsDefaulted() const;

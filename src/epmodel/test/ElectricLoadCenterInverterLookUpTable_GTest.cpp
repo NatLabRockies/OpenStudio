@@ -7,6 +7,8 @@
 
 #include "EPModelFixture.hpp"
 #include "../Inverter/ElectricLoadCenterInverterLookUpTable.hpp"
+#include "../ResourceObject/ScheduleTypeLimits.hpp"
+#include "../Schedule/ScheduleConstant.hpp"
 
 using namespace openstudio::epmodel;
 
@@ -89,4 +91,25 @@ TEST_F(EPModelFixture, ElectricLoadCenterInverterLookUpTable_ScalarAccessors_Rou
 
   inverter.resetEfficiencyAt100PowerAndNominalVoltage();
   EXPECT_FALSE(inverter.efficiencyAt100PowerAndNominalVoltage());
+}
+
+TEST_F(EPModelFixture, ElectricLoadCenterInverterLookUpTable_AvailabilitySchedule) {
+  Model model;
+  ElectricLoadCenterInverterLookUpTable inverter(model);
+  EXPECT_FALSE(inverter.availabilitySchedule());
+
+  ScheduleConstant schedule(model);
+  EXPECT_TRUE(inverter.setAvailabilitySchedule(schedule));
+  ASSERT_TRUE(inverter.availabilitySchedule());
+  EXPECT_EQ(schedule, inverter.availabilitySchedule().get());
+
+  ScheduleConstant temperature(model);
+  ScheduleTypeLimits temperatureLimits(model);
+  ASSERT_TRUE(temperatureLimits.setUnitType("Temperature"));
+  ASSERT_TRUE(temperature.setScheduleTypeLimits(temperatureLimits));
+  EXPECT_FALSE(inverter.setAvailabilitySchedule(temperature));
+  EXPECT_EQ(schedule, inverter.availabilitySchedule().get());
+
+  inverter.resetAvailabilitySchedule();
+  EXPECT_FALSE(inverter.availabilitySchedule());
 }

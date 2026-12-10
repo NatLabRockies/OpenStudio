@@ -23,6 +23,7 @@ namespace epmodel {
 
       virtual boost::optional<double> ratedElectricPowerOutput() const override;
       virtual boost::optional<Schedule> availabilitySchedule() const override;
+      bool setAvailabilitySchedule(Schedule& schedule);
 
       std::string rotorType() const;
       bool setRotorType(const std::string& rotorType);

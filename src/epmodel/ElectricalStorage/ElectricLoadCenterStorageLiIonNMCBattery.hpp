@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
 
   namespace detail {
     class ElectricLoadCenterStorageLiIonNMCBattery_Impl;
@@ -32,12 +33,10 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::ElectricLoadCenterStorageLiIonNMCBattery</code>.
    *
-   * - <b>Not yet available:</b> <code>availabilitySchedule()</code> and
-   *   <code>setAvailabilitySchedule(...)</code>.
+   * No known public API differences.
    *
    * \par Known limitations
-   * Assign the availability schedule through a lower-level object reference
-   * when needed.
+   * No known EPModel-specific limitations.
    */
   class EPMODEL_API ElectricLoadCenterStorageLiIonNMCBattery : public ElectricalStorage
   {
@@ -54,6 +53,9 @@ namespace epmodel {
     ElectricLoadCenterStorageLiIonNMCBattery& operator=(ElectricLoadCenterStorageLiIonNMCBattery&&) = default;
 
     static IddObjectType iddObjectType();
+
+    Schedule availabilitySchedule() const;
+    bool setAvailabilitySchedule(Schedule& schedule);
 
     static std::vector<std::string> lifetimeModelValues();
 

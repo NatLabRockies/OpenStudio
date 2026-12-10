@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
 
   namespace detail {
     class GeneratorWindTurbine_Impl;
@@ -32,13 +33,11 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::GeneratorWindTurbine</code>.
    *
-   * - <b>Not yet available:</b> <code>setAvailabilitySchedule(...)</code>.
    * - <b>Added:</b> <code>rotorTypeValues()</code> and
    *   <code>powerControlValues()</code> expose the valid EnergyPlus choice keys.
    *
    * \par Known limitations
-   * If availability scheduling is needed, assign it through a lower-level
-   * object reference; the turbine-performance scalar fields are available.
+   * No known EPModel-specific limitations.
    */
   class EPMODEL_API GeneratorWindTurbine : public Generator
   {
@@ -55,6 +54,8 @@ namespace epmodel {
 
     static std::vector<std::string> rotorTypeValues();
     static std::vector<std::string> powerControlValues();
+
+    bool setAvailabilitySchedule(Schedule& schedule);
 
     std::string rotorType() const;
     bool setRotorType(const std::string& rotorType);

@@ -6,6 +6,8 @@
 #include "GeneratorFuelCellPowerModule.hpp"
 #include "GeneratorFuelCellPowerModule_Impl.hpp"
 
+#include "Generator/GeneratorFuelCell.hpp"
+#include "Generator/GeneratorFuelCell_Impl.hpp"
 #include "Model.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -410,11 +412,20 @@ namespace epmodel {
     bool GeneratorFuelCellPowerModule_Impl::setNominalElectricalPower(double nominalElectricalPower) {
       const bool result = setDouble(openstudio::Generator_FuelCell_PowerModuleFields::NominalElectricalPower, nominalElectricalPower);
       OS_ASSERT(result);
+      updateFuelCellElectricLoadCenterRows();
       return result;
     }
 
     void GeneratorFuelCellPowerModule_Impl::resetNominalElectricalPower() {
       OS_ASSERT(setDouble(openstudio::Generator_FuelCell_PowerModuleFields::NominalElectricalPower, 3400.0));
+      updateFuelCellElectricLoadCenterRows();
+    }
+
+    void GeneratorFuelCellPowerModule_Impl::updateFuelCellElectricLoadCenterRows() {
+      // A fuel cell's rated electric power output is this module's nominal electrical power
+      for (const auto& fuelCell : getObject<ModelObject>().getModelObjectSources<GeneratorFuelCell>(GeneratorFuelCell::iddObjectType())) {
+        fuelCell.getImpl<GeneratorFuelCell_Impl>()->updateElectricLoadCenterRows();
+      }
     }
 
     double GeneratorFuelCellPowerModule_Impl::numberofStopsatStartofSimulation() const {
