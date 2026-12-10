@@ -36,8 +36,10 @@ class EPModelElectricLoadCenter_Test < Minitest::Test
   def test_pv_on_surface
     model = OpenStudio::EPModel::Model.new
     vertices = OpenStudio::Point3dVector.new
-    vertices << OpenStudio::Point3d.new(0, 0, 3) << OpenStudio::Point3d.new(10, 0, 3)
-    vertices << OpenStudio::Point3d.new(10, 10, 3) << OpenStudio::Point3d.new(0, 10, 3)
+    vertices << OpenStudio::Point3d.new(0, 0, 3)
+    vertices << OpenStudio::Point3d.new(10, 0, 3)
+    vertices << OpenStudio::Point3d.new(10, 10, 3)
+    vertices << OpenStudio::Point3d.new(0, 10, 3)
     roof = OpenStudio::EPModel::Surface.new(vertices, model)
 
     pv = OpenStudio::EPModel::GeneratorPVWatts.new(model, roof, 5000.0)

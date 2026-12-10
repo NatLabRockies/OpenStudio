@@ -408,8 +408,8 @@ namespace epmodel {
         }
       }
 
-      // A new list already has the empty first row that its \min-fields requires
-      auto idfGroup = createdList ? list->extensibleGroups().front() : list->pushExtensibleGroup();
+      // A new IdfObject has no extensible groups even when its \min-fields covers one, so every generator pushes its row
+      auto idfGroup = list->pushExtensibleGroup();
       bool ok = !idfGroup.empty();
       if (ok) {
         auto group = idfGroup.cast<WorkspaceExtensibleGroup>();
