@@ -205,10 +205,11 @@ namespace epmodel {
           dates.push_back(date);
         }
       } else {
-        for (auto date = startDate, lastDay = openstudio::Date(MonthOfYear::Dec, 31); date <= lastDay; date += openstudio::Time(1)) {
+        // Wraps past Dec 31: take each part in its own date's year
+        for (auto date = startDate, lastDay = openstudio::Date(MonthOfYear::Dec, 31, startDate.year()); date <= lastDay; date += openstudio::Time(1)) {
           dates.push_back(date);
         }
-        for (auto date = openstudio::Date(MonthOfYear::Jan, 1); date <= endDate; date += openstudio::Time(1)) {
+        for (auto date = openstudio::Date(MonthOfYear::Jan, 1, endDate.year()); date <= endDate; date += openstudio::Time(1)) {
           dates.push_back(date);
         }
       }

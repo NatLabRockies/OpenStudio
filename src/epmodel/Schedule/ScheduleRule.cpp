@@ -9,6 +9,7 @@
 #include "ScheduleRuleset_Impl.hpp"
 
 #include "Model.hpp"
+#include "YearDescription.hpp"
 #include "ScheduleBase/ScheduleDay.hpp"
 #include "ScheduleBase/ScheduleDay_Impl.hpp"
 #include "ResourceObject/ScheduleTypeLimits.hpp"
@@ -27,8 +28,14 @@ namespace epmodel {
 
   namespace {
 
-    openstudio::Date scheduleRuleDate(unsigned month, unsigned day) {
-      const int year = month == 2 && day == 29 ? 2008 : 2009;
+    // A date in the model's assumed year. Schedule:Week:Rule stores Feb 29 for any year; outside a leap year it falls in
+    // the most recent leap year.
+    openstudio::Date scheduleRuleDate(unsigned month, unsigned day, int year) {
+      if ((month == 2) && (day == 29)) {
+        while (!openstudio::Date::isLeapYear(year)) {
+          --year;
+        }
+      }
       return openstudio::Date(openstudio::MonthOfYear(month), day, year);
     }
 
@@ -440,13 +447,14 @@ namespace epmodel {
 
     std::vector<ScheduleRuleDateRange> ScheduleRule_Impl::dateRanges() const {
       std::vector<ScheduleRuleDateRange> result;
+      const int year = model().getYearDescription().assumedYear();
       for (const auto& group : getObject<ModelObject>().extensibleGroups()) {
         const auto startMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartMonth));
         const auto startDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartDay));
         const auto endMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndMonth));
         const auto endDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndDay));
         if (startMonth && startDay && endMonth && endDay) {
-          result.emplace_back(scheduleRuleDate(*startMonth, *startDay), scheduleRuleDate(*endMonth, *endDay));
+          result.emplace_back(scheduleRuleDate(*startMonth, *startDay, year), scheduleRuleDate(*endMonth, *endDay, year));
         }
       }
       return result;
@@ -505,10 +513,18 @@ namespace epmodel {
     }
 
     bool ScheduleRule_Impl::containsDate(const openstudio::Date& date) const {
-      const auto current = std::make_pair(date.monthOfYear().value(), date.dayOfMonth());
-      for (const auto& range : dateRanges()) {
-        const auto start = std::make_pair(range.first.monthOfYear().value(), range.first.dayOfMonth());
-        const auto end = std::make_pair(range.second.monthOfYear().value(), range.second.dayOfMonth());
+      // Compares month and day only, so it reads the rows directly rather than building dates in the assumed year
+      const auto current = std::make_pair(static_cast<int>(date.monthOfYear().value()), static_cast<int>(date.dayOfMonth()));
+      for (const auto& group : getObject<ModelObject>().extensibleGroups()) {
+        const auto startMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartMonth));
+        const auto startDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartDay));
+        const auto endMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndMonth));
+        const auto endDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndDay));
+        if (!startMonth || !startDay || !endMonth || !endDay) {
+          continue;
+        }
+        const auto start = std::make_pair(*startMonth, *startDay);
+        const auto end = std::make_pair(*endMonth, *endDay);
         const bool inRange = start <= end ? current >= start && current <= end : current >= start || current <= end;
         if (!inRange) {
           continue;

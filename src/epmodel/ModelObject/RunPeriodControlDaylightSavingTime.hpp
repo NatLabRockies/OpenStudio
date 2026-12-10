@@ -10,8 +10,12 @@
 #include "ModelObject.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
+#include <utilities/time/Date.hpp>
+
+#include <boost/optional.hpp>
 
 #include <memory>
+#include <string>
 
 namespace openstudio {
 namespace epmodel {
@@ -27,11 +31,17 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-location-climate-weather-file-access.html#runperiodcontroldaylightsavingtime,RunPeriodControl:DaylightSavingTime}.
    *
+   * \par Important behavior
+   * The start and end dates are stored as EnergyPlus date text (for example <code>3/12</code>, <code>Mar 12</code>, or
+   * <code>2nd Sunday in March</code>). The getters return them in the model's YearDescription::assumedYear().
+   *
    * \par OpenStudio Model API
-   * The corresponding OpenStudio Model class is <code>openstudio::model::RunPeriodControlDaylightSavingTime</code>. EPModel accepts the start and end dates as strings. Model additionally provides date and nth-weekday overloads and <code>ensureNoLeapDays()</code>.
+   * The corresponding OpenStudio Model class is <code>openstudio::model::RunPeriodControlDaylightSavingTime</code>.
+   * <code>ensureNoLeapDays()</code> is not exposed; Model's only logs that it is not implemented.
    *
    * \par Known limitations
-   * Only the fields and relationships listed in this wrapper are available; broader Model-only helpers are not exposed.
+   * As in Model, startDate() and endDate() throw for stored text that is not one of the EnergyPlus date forms, which
+   * the string setters reject.
    */
   class EPMODEL_API RunPeriodControlDaylightSavingTime : public ModelObject
   {
@@ -45,11 +55,18 @@ namespace epmodel {
     RunPeriodControlDaylightSavingTime& operator=(RunPeriodControlDaylightSavingTime&&) = default;
 
     static IddObjectType iddObjectType();
-    std::string startDate() const;
-    bool setStartDate(const std::string& startDate);
 
-    std::string endDate() const;
+    openstudio::Date startDate() const;
+    boost::optional<openstudio::NthDayOfWeekInMonth> startNthDayOfWeekInMonth() const;
+    openstudio::Date endDate() const;
+    boost::optional<openstudio::NthDayOfWeekInMonth> endNthDayOfWeekInMonth() const;
+
+    bool setStartDate(const std::string& startDate);
+    bool setStartDate(const openstudio::MonthOfYear& monthOfYear, unsigned day);
+    bool setStartDate(const openstudio::NthDayOfWeekInMonth& nth, const openstudio::DayOfWeek& dayOfWeek, const openstudio::MonthOfYear& monthOfYear);
     bool setEndDate(const std::string& endDate);
+    bool setEndDate(const openstudio::MonthOfYear& monthOfYear, unsigned day);
+    bool setEndDate(const openstudio::NthDayOfWeekInMonth& nth, const openstudio::DayOfWeek& dayOfWeek, const openstudio::MonthOfYear& monthOfYear);
 
    protected:
     explicit RunPeriodControlDaylightSavingTime(const Model& model);
