@@ -19,7 +19,13 @@
 namespace openstudio {
 namespace epmodel {
 
-  GeneratorMicroTurbine::GeneratorMicroTurbine(const Model& model) : Generator(GeneratorMicroTurbine::iddObjectType(), model) {}
+  GeneratorMicroTurbine::GeneratorMicroTurbine(const Model& model) : Generator(GeneratorMicroTurbine::iddObjectType(), model) {
+    // Like Model (Capstone C65), set the required fields, which have no IDD default; unlike Model, create no curves
+    bool ok = setReferenceElectricalPowerOutput(65000.0);
+    OS_ASSERT(ok);
+    ok = setReferenceElectricalEfficiencyUsingLowerHeatingValue(0.29);
+    OS_ASSERT(ok);
+  }
 
   GeneratorMicroTurbine::GeneratorMicroTurbine(std::shared_ptr<detail::GeneratorMicroTurbine_Impl> impl) : Generator(std::move(impl)) {}
 

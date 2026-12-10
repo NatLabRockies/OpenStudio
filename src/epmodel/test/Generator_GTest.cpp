@@ -53,9 +53,9 @@ TEST_F(EPModelFixture, Generator_RatedElectricPowerOutput) {
   Model model;
 
   GeneratorMicroTurbine microTurbine(model);
-  EXPECT_TRUE(microTurbine.setReferenceElectricalPowerOutput(65000.0));
+  EXPECT_TRUE(microTurbine.setReferenceElectricalPowerOutput(50000.0));
   ASSERT_TRUE(microTurbine.ratedElectricPowerOutput());
-  EXPECT_DOUBLE_EQ(65000.0, microTurbine.ratedElectricPowerOutput().get());
+  EXPECT_DOUBLE_EQ(50000.0, microTurbine.ratedElectricPowerOutput().get());
 
   GeneratorPVWatts pvWatts(model);
   EXPECT_TRUE(pvWatts.setDCSystemCapacity(5000.0));
@@ -87,10 +87,11 @@ TEST_F(EPModelFixture, Generator_RatedElectricPowerOutput) {
 TEST_F(EPModelFixture, Generator_RatedElectricPowerOutputBlank) {
   Model model;
 
-  // The rated power fields are required with no default, so a new generator has none. The wind turbine
-  // constructor sets Model's 55000 W.
+  // The rated power fields are required with no default, so a new generator has none unless its constructor
+  // sets Model's value: 65000 W for the micro turbine and 55000 W for the wind turbine.
   GeneratorMicroTurbine microTurbine(model);
-  EXPECT_FALSE(microTurbine.ratedElectricPowerOutput());
+  ASSERT_TRUE(microTurbine.ratedElectricPowerOutput());
+  EXPECT_DOUBLE_EQ(65000.0, microTurbine.ratedElectricPowerOutput().get());
   GeneratorPVWatts pvWatts(model);
   EXPECT_FALSE(pvWatts.ratedElectricPowerOutput());
   GeneratorWindTurbine windTurbine(model);

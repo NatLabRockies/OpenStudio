@@ -21,6 +21,10 @@ TEST_F(EPModelFixture, ElectricLoadCenterStorageConverter_DefaultConstructor) {
   Model model;
   ElectricLoadCenterStorageConverter converter(model);
   EXPECT_EQ(ElectricLoadCenterStorageConverter::iddObjectType(), converter.iddObject().type());
+
+  // Blank fields without EnergyPlus IDD defaults report Model's IDD defaults
+  EXPECT_DOUBLE_EQ(0.0, converter.ancillaryPowerConsumedInStandby());
+  EXPECT_DOUBLE_EQ(0.0, converter.radiativeFraction());
 }
 
 TEST_F(EPModelFixture, ElectricLoadCenterStorageConverter_ScalarAccessors_RoundTrip) {
