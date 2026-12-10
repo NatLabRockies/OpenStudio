@@ -57,6 +57,14 @@ namespace energyplus {
         airTerminal->setMaximumAirFlowRate(value.get());
       }
 
+      if (!workspaceObject.isEmpty(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::DesignSpecificationOutdoorAirObjectName)) {
+        airTerminal->setControlForOutdoorAir(true);
+      }
+
+      if ((s = workspaceObject.getString(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::PerPersonVentilationRateMode, false, true))) {
+        airTerminal->setPerPersonVentilationRateMode(s.get());
+      }
+
       return airTerminal.get();
     } else {
       LOG(Error, "Unknown error translating " << workspaceObject.briefDescription());
