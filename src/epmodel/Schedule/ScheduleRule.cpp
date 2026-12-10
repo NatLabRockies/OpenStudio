@@ -447,7 +447,7 @@ namespace epmodel {
 
     std::vector<ScheduleRuleDateRange> ScheduleRule_Impl::dateRanges() const {
       std::vector<ScheduleRuleDateRange> result;
-      const int year = model().getYearDescription().assumedYear();
+      const int year = YearDescription(model()).assumedYear();
       for (const auto& group : getObject<ModelObject>().extensibleGroups()) {
         const auto startMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartMonth));
         const auto startDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartDay));

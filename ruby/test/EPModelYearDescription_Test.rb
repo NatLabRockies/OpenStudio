@@ -10,10 +10,14 @@ require 'minitest/autorun'
 class EPModelYearDescription_Test < Minitest::Test
   def test_year_description
     model = OpenStudio::EPModel::Model.new
+    assert(model.yearDescription.empty?)
+
+    # getYearDescription creates the RunPeriod, which stores the year EnergyPlus simulates
     year_description = model.getYearDescription
     assert_kind_of(OpenStudio::EPModel::YearDescription, year_description)
+    assert(model.getOptionalRunPeriod.is_initialized)
     assert_equal(2009, year_description.assumedYear)
-    assert(year_description.calendarYear.empty?)
+    assert_equal(2009, year_description.calendarYear.get)
 
     assert(year_description.setCalendarYear(2020))
     assert_equal(2020, model.getYearDescription.calendarYear.get)

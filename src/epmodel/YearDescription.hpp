@@ -22,6 +22,11 @@ namespace epmodel {
 
   class RunPeriod;
 
+  namespace detail {
+    class RunPeriodControlDaylightSavingTime_Impl;
+    class ScheduleRule_Impl;
+  }  // namespace detail
+
   /** \brief Describes the calendar year that the simulation and the model's dates follow.
    *
    * \par EnergyPlus object
@@ -33,11 +38,16 @@ namespace epmodel {
    * \par Important behavior
    * The year is the one EnergyPlus simulates from the stored fields: Begin Year when set; otherwise the year whose begin
    * date falls on the stored weekday, from EnergyPlus's lookup tables; otherwise 2017 (2012 for a Feb 29 begin date). So
-   * with a blank Begin Year and a stored weekday, moving the begin date can change the year. Without a RunPeriod the year
-   * is 2009. A new RunPeriod stores Begin Year 2009, End Year 2009, and Thursday, which is what the OpenStudio 3.x
-   * ForwardTranslator writes for a model without a calendar year; loading never fills blank fields. Storing a year also
-   * stores End Year for the repeat count and the begin-date weekday. The setters create the RunPeriod if the model has
-   * none, as the OpenStudio 3.x ForwardTranslator always writes one.
+   * with a blank Begin Year and a stored weekday, moving the begin date can change the year. A new RunPeriod stores Begin
+   * Year 2009, End Year 2009, and Thursday, which is what the OpenStudio 3.x ForwardTranslator writes for a model without
+   * a calendar year; loading never fills blank fields. Storing a year also stores End Year for the repeat count and the
+   * begin-date weekday.
+   *
+   * <code>Model::getYearDescription()</code> creates the RunPeriod if the model has none, as Model creates its
+   * YearDescription, so a year read from it is the year EnergyPlus simulates. <code>Model::yearDescription()</code>
+   * returns no value without a RunPeriod. Schedule rule and daylight saving dates on a model without a RunPeriod use
+   * 2009 and do not create one; EnergyPlus then runs only sizing periods, which use no calendar year. If the RunPeriod
+   * is removed later, the getters here report 2009 and the setters create it again.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::YearDescription</code>.
@@ -46,10 +56,12 @@ namespace epmodel {
    *   <code>Model::getUniqueModelObject<YearDescription>()</code>); the Model-level forwarding methods
    *   (<code>Model::calendarYear()</code>, <code>Model::setCalendarYear()</code>, <code>Model::makeDate()</code>, and the
    *   rest of that family); and Model's update of Feb 29 dates on other objects when the year stops being a leap year.
-   * - <b>Changed:</b> <code>Model::getYearDescription()</code> and <code>Model::yearDescription()</code> are Model
-   *   methods; <code>yearDescription()</code> always returns a value.
-   * - <b>Changed:</b> once the model has a RunPeriod, <code>calendarYear()</code> returns its Begin Year, 2009 for a new
-   *   RunPeriod, where Model returns no value until a year is set. <code>dayofWeekforStartDay()</code> returns the Jan 1
+   * - <b>Changed:</b> <code>Model::getYearDescription()</code> creates a RunPeriod rather than a YearDescription object,
+   *   and <code>Model::yearDescription()</code> returns a value whenever the model has a RunPeriod, including one loaded
+   *   from an IDF or created directly. Reading ScheduleRule and RunPeriodControlDaylightSavingTime dates does not create
+   *   a RunPeriod, where Model's date getters create its YearDescription.
+   * - <b>Changed:</b> <code>calendarYear()</code> returns the RunPeriod's Begin Year, which is 2009 in the RunPeriod
+   *   that <code>getYearDescription()</code> creates on a new model, where Model returns no value until a year is set. <code>dayofWeekforStartDay()</code> returns the Jan 1
    *   weekday of <code>assumedYear()</code> (for example Thursday) where Model returns <code>UseWeatherFile</code>, and
    *   <code>isDayofWeekforStartDayDefaulted()</code> is false. <code>assumedYear()</code> and the IDF match the
    *   OpenStudio 3.x ForwardTranslator.
@@ -63,7 +75,7 @@ namespace epmodel {
    *   <code>setIsLeapYear()</code> stores a year, because only the year carries leap-ness.
    * - <b>Changed:</b> <code>setDayofWeekforStartDay()</code> rejects <code>UseWeatherFile</code>, which EnergyPlus has
    *   no value for, and <code>validDayofWeekforStartDayValues()</code> lists Sunday through Saturday only.
-   *   <code>isIsLeapYearDefaulted()</code> is true when Begin Year is blank.
+   *   <code>isIsLeapYearDefaulted()</code> is true when Begin Year is blank or the model has no RunPeriod.
    * - <b>Changed:</b> <code>setCalendarYear()</code> returns false for a year before 1583, which EnergyPlus rejects, or
    *   when the RunPeriod begin date is not a date in that year (Feb 29 of a non-leap year).
    *
@@ -138,6 +150,9 @@ namespace epmodel {
     explicit YearDescription(const Model& model);
 
     friend class Model;
+    // Read dates without creating a RunPeriod
+    friend class detail::RunPeriodControlDaylightSavingTime_Impl;
+    friend class detail::ScheduleRule_Impl;
 
    private:
     boost::optional<RunPeriod> runPeriod() const;

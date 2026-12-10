@@ -33,7 +33,8 @@ namespace epmodel {
    *
    * \par Important behavior
    * The start and end dates are stored as EnergyPlus date text (for example <code>3/12</code>, <code>Mar 12</code>, or
-   * <code>2nd Sunday in March</code>). The getters return them in the model's YearDescription::assumedYear().
+   * <code>2nd Sunday in March</code>). The getters return them in the model's YearDescription::assumedYear(), or 2009
+   * without a RunPeriod; reading them does not create a RunPeriod, where Model's getters create its YearDescription.
    *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::RunPeriodControlDaylightSavingTime</code>.

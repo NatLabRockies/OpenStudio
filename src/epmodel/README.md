@@ -128,11 +128,14 @@ types to concrete wrappers.
 
 `YearDescription` is not a `ModelObject` at all. `Model::getYearDescription()`
 returns a facade over the RunPeriod's Begin Year, End Year, and Day of Week for
-Start Day, and its year is the one EnergyPlus simulates from those fields. A new
+Start Day, and its year is the one EnergyPlus simulates from those fields. It
+creates the RunPeriod if the model has none, as Model creates its
+YearDescription; `Model::yearDescription()` returns no value without one. A new
 RunPeriod stores what the OpenStudio 3.x ForwardTranslator writes for a model
 without a calendar year (2009, Thursday). Loading never fills blank fields, so
 an IDF from elsewhere keeps EnergyPlus's own choice of year. Schedule rule and
-daylight-saving dates follow that year.
+daylight-saving dates follow that year; without a RunPeriod they use 2009 and
+do not create one.
 
 ## Finding current implementation status
 

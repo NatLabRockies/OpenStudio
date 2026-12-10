@@ -201,7 +201,7 @@ namespace epmodel {
 
     openstudio::Date RunPeriodControlDaylightSavingTime_Impl::getDate(const std::string& text) const {
       // The EnergyPlus date forms, parsed as Model does
-      const auto yearDescription = model().getYearDescription();
+      const auto yearDescription = YearDescription(model());
       boost::smatch matches;
       if (boost::regex_search(text, matches, boost::regex("(\\d+)\\s?\\/\\s?(\\d+)"))) {
         const auto month = boost::lexical_cast<unsigned>(std::string(matches[1].first, matches[1].second));

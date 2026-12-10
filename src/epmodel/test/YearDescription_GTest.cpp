@@ -42,20 +42,42 @@ std::string storedWeekday(const RunPeriod& runPeriod) {
 TEST_F(EPModelFixture, YearDescription_WithoutRunPeriod) {
   Model model;
   ASSERT_FALSE(model.getOptionalUniqueModelObject<RunPeriod>());
+  EXPECT_FALSE(model.yearDescription());
 
+  // Schedule rule and daylight saving dates use 2009 and do not create a RunPeriod
+  ScheduleRuleset scheduleRuleset(model);
+  ScheduleRule rule(scheduleRuleset);
+  ASSERT_TRUE(rule.setStartDate(openstudio::Date(openstudio::MonthOfYear::Jun, 1)));
+  EXPECT_EQ(openstudio::Date(openstudio::MonthOfYear::Jun, 1, 2009), rule.startDate().get());
+  auto dst = model.getUniqueModelObject<RunPeriodControlDaylightSavingTime>();
+  EXPECT_EQ(openstudio::Date(openstudio::MonthOfYear::Mar, 8, 2009), dst.startDate());
+  EXPECT_FALSE(model.getOptionalUniqueModelObject<RunPeriod>());
+
+  // getYearDescription() creates the RunPeriod, as Model creates its YearDescription, so EnergyPlus simulates the year
   auto yearDescription = model.getYearDescription();
-  EXPECT_FALSE(yearDescription.calendarYear());
+  auto runPeriod = model.getOptionalUniqueModelObject<RunPeriod>();
+  ASSERT_TRUE(runPeriod);
+  EXPECT_EQ(2009, runPeriod->getInt(openstudio::RunPeriodFields::BeginYear).get());
+  ASSERT_TRUE(yearDescription.calendarYear());
+  EXPECT_EQ(2009, yearDescription.calendarYear().get());
   EXPECT_EQ(2009, yearDescription.assumedYear());
   EXPECT_EQ("Thursday", yearDescription.dayofWeekforStartDay());
-  EXPECT_TRUE(yearDescription.isDayofWeekforStartDayDefaulted());
+  EXPECT_FALSE(yearDescription.isDayofWeekforStartDayDefaulted());
   EXPECT_FALSE(yearDescription.isLeapYear());
-  EXPECT_TRUE(yearDescription.isIsLeapYearDefaulted());
+  EXPECT_FALSE(yearDescription.isIsLeapYearDefaulted());
   EXPECT_EQ(model, yearDescription.model());
   ASSERT_TRUE(model.yearDescription());
   EXPECT_EQ(2009, model.yearDescription()->assumedYear());
 
-  // Reading does not create a RunPeriod
-  EXPECT_FALSE(model.getOptionalUniqueModelObject<RunPeriod>());
+  // After the RunPeriod is removed, the getters report 2009 and a setter creates it again
+  runPeriod->remove();
+  EXPECT_FALSE(model.yearDescription());
+  EXPECT_FALSE(yearDescription.calendarYear());
+  EXPECT_EQ(2009, yearDescription.assumedYear());
+  ASSERT_TRUE(yearDescription.setCalendarYear(2020));
+  ASSERT_TRUE(model.getOptionalUniqueModelObject<RunPeriod>());
+  EXPECT_EQ(2020, yearDescription.assumedYear());
+
   EXPECT_EQ((std::vector<std::string>{"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"}),
             YearDescription::validDayofWeekforStartDayValues());
 }

@@ -179,6 +179,7 @@
 #include "ParentObject/CurrencyType_Impl.hpp"
 #include "ParentObject/LifeCycleCostParameters_Impl.hpp"
 #include "ParentObject/LifeCycleCostUsePriceEscalation_Impl.hpp"
+#include "ParentObject/RunPeriod.hpp"
 #include "ParentObject/RunPeriod_Impl.hpp"
 #include "ParentObject/ElectricLoadCenterDistribution_Impl.hpp"
 #include "ParentObject/ElectricLoadCenterStorageConverter_Impl.hpp"
@@ -1169,11 +1170,17 @@ namespace epmodel {
   }
 
   YearDescription Model::getYearDescription() const {
+    // The RunPeriod stands in for Model's unique YearDescription object, so it is created as that object would be
+    Model model = *this;
+    model.getUniqueModelObject<RunPeriod>();
     return YearDescription(*this);
   }
 
   boost::optional<YearDescription> Model::yearDescription() const {
-    return getYearDescription();
+    if (getOptionalUniqueModelObject<RunPeriod>()) {
+      return YearDescription(*this);
+    }
+    return boost::none;
   }
 
   WorkflowJSON Model::workflowJSON() const {
