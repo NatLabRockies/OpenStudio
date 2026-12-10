@@ -7,6 +7,7 @@
 
 #include "EPModelFixture.hpp"
 #include "../Generator/GeneratorWindTurbine.hpp"
+#include "../Schedule/Schedule.hpp"
 
 using namespace openstudio::epmodel;
 

@@ -18,6 +18,7 @@
 #include "../ParentObject/ElectricLoadCenterDistribution_Impl.hpp"
 #include "../ResourceObject/ScheduleTypeLimits.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
+#include "../Schedule/Schedule.hpp"
 
 #include <utilities/idd/ElectricLoadCenter_Distribution_FieldEnums.hxx>
 #include <utilities/idd/ElectricLoadCenter_Generators_FieldEnums.hxx>

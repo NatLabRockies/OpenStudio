@@ -9,6 +9,7 @@
 #include "../ElectricalStorage/ElectricLoadCenterStorageSimple.hpp"
 #include "../ResourceObject/ScheduleTypeLimits.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
+#include "../Schedule/Schedule.hpp"
 
 using namespace openstudio::epmodel;
 

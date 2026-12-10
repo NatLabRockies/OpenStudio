@@ -9,6 +9,7 @@
 #include "../Generator/GeneratorMicroTurbine.hpp"
 #include "../Curve/CurveBiquadratic.hpp"
 #include "../Curve/CurveCubic.hpp"
+#include "../Curve/Curve.hpp"
 
 using namespace openstudio::epmodel;
 

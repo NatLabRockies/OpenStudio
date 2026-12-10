@@ -12,6 +12,8 @@
 #include "../Curve/CurveQuadratic.hpp"
 #include "../HVACComponent/ThermalZone.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
+#include "../Schedule/Schedule.hpp"
+#include "../Curve/Curve.hpp"
 
 using namespace openstudio::epmodel;
 

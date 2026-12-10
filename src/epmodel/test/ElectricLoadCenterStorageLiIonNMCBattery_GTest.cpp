@@ -8,6 +8,7 @@
 #include "EPModelFixture.hpp"
 #include "../ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
+#include "../Schedule/Schedule.hpp"
 
 using namespace openstudio::epmodel;
 
