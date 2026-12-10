@@ -10,13 +10,13 @@ conan remote add -f nrel-v2 http://conan.openstudio.net/artifactory/api/conan/co
 ## Install the conan dependencies into a build folder
 
 ```shell
-conan install . --output-folder=../OS-build-release --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=Release
+conan install . --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=Release --output-folder=../OS-build-release
 ```
 
 You can also do another configuration, such as `Debug`, `RelWithDeb`, etc
 
 ```shell
-conan install . --output-folder=../OS-build --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=Debug
+conan install . --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=Debug --output-folder=../OS-build
 ```
 
 You'll have the `conan-release` and `conan-debug` CMake Presets in the root folder. Do `cmake --list-presets` to list the available presets (which are in `CMakeUserPresets.json`)
@@ -150,6 +150,37 @@ You'll need to remove conan.lock first, or maybe keep only a couple of requires 
 ```shell
 conan lock create conanfile.py --update --lockfile=conan.lock --lockfile-out=conan.lock
 ```
+
+## Example: C# bindings only, alongside a regular build
+
+Each `conan install` adds a preset to `CMakeUserPresets.json` in the source folder.
+Two Release builds would both be named `conan-release` and clash, so give the C# one its own name with `build_folder_vars`:
+
+```shell
+# Regular conan-release
+conan install . --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 \
+    -s build_type=Release --output-folder=../OS-build-release
+
+# Specify you want conan-csharp, or they will clash
+conan install . --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 \
+    -c 'tools.cmake.cmake_layout:build_folder_vars=["const.csharp","!settings.build_type"]' \
+    -o '&:with_ruby=False' -o '&:with_python=False' -o '&:with_csharp=True' -o '&:with_testing=False' -o '&:with_benchmark=False' \
+    -s build_type=Release --output-folder=../OS-build-csharp
+```
+
+Note:
+- `!settings.build_type` keeps "release" out of the preset name (`conan-csharp` instead of `conan-csharp-release`).
+- In the `&:with_xxx`, `&:` means "the root conanfile.py only", not its dependencies. Options without a pattern already apply only there, so `&:` is optional and just makes it explicit.
+
+```shell
+$ cmake --list-presets
+Available configure presets:
+
+  "conan-release" - 'conan-release' config
+  "conan-csharp"  - 'conan-csharp' config
+```
+
+Then configure it with `cmake --preset conan-csharp`.
 
 ## Running Tests
 
