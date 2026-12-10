@@ -6,7 +6,7 @@
 #ifndef EPMODEL_GENERATORWINDTURBINE_IMPL_HPP
 #define EPMODEL_GENERATORWINDTURBINE_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Generator/Generator_Impl.hpp"
 
 #include <vector>
 
@@ -15,11 +15,15 @@ namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API GeneratorWindTurbine_Impl : public ModelObject_Impl
+    class EPMODEL_API GeneratorWindTurbine_Impl : public Generator_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Generator_Impl::Generator_Impl;
       virtual ~GeneratorWindTurbine_Impl() override = default;
+
+      virtual boost::optional<double> ratedElectricPowerOutput() const override;
+      virtual boost::optional<Schedule> availabilitySchedule() const override;
+      bool setAvailabilitySchedule(Schedule& schedule);
 
       std::string rotorType() const;
       bool setRotorType(const std::string& rotorType);

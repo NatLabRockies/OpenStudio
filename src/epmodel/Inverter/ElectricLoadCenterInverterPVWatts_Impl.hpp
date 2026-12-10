@@ -6,17 +6,17 @@
 #ifndef EPMODEL_ELECTRICLOADCENTERINVERTERPVWATTS_IMPL_HPP
 #define EPMODEL_ELECTRICLOADCENTERINVERTERPVWATTS_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Inverter/Inverter_Impl.hpp"
 
 namespace openstudio {
 namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API ElectricLoadCenterInverterPVWatts_Impl : public ModelObject_Impl
+    class EPMODEL_API ElectricLoadCenterInverterPVWatts_Impl : public Inverter_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Inverter_Impl::Inverter_Impl;
       virtual ~ElectricLoadCenterInverterPVWatts_Impl() override = default;
 
       double dcToACSizeRatio() const;

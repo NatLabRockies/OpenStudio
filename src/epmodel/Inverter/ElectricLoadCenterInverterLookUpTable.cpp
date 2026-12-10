@@ -6,7 +6,11 @@
 #include "ElectricLoadCenterInverterLookUpTable.hpp"
 #include "ElectricLoadCenterInverterLookUpTable_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/ElectricLoadCenter_Inverter_LookUpTable_FieldEnums.hxx>
@@ -16,14 +20,26 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterInverterLookUpTable::ElectricLoadCenterInverterLookUpTable(const Model& model)
-    : ModelObject(ElectricLoadCenterInverterLookUpTable::iddObjectType(), model) {}
+    : Inverter(ElectricLoadCenterInverterLookUpTable::iddObjectType(), model) {}
 
   ElectricLoadCenterInverterLookUpTable::ElectricLoadCenterInverterLookUpTable(
     std::shared_ptr<detail::ElectricLoadCenterInverterLookUpTable_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : Inverter(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterInverterLookUpTable::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Inverter_LookUpTable;
+  }
+
+  boost::optional<Schedule> ElectricLoadCenterInverterLookUpTable::availabilitySchedule() const {
+    return getImpl<detail::ElectricLoadCenterInverterLookUpTable_Impl>()->availabilitySchedule();
+  }
+
+  bool ElectricLoadCenterInverterLookUpTable::setAvailabilitySchedule(Schedule& schedule) {
+    return getImpl<detail::ElectricLoadCenterInverterLookUpTable_Impl>()->setAvailabilitySchedule(schedule);
+  }
+
+  void ElectricLoadCenterInverterLookUpTable::resetAvailabilitySchedule() {
+    getImpl<detail::ElectricLoadCenterInverterLookUpTable_Impl>()->resetAvailabilitySchedule();
   }
 
   boost::optional<double> ElectricLoadCenterInverterLookUpTable::radiativeFraction() const {
@@ -297,6 +313,35 @@ namespace epmodel {
 
     void ElectricLoadCenterInverterLookUpTable_Impl::resetEfficiencyAt100PowerAndNominalVoltage() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::Efficiencyat100_PowerandNominalVoltage, ""));
+    }
+
+    boost::optional<Schedule> ElectricLoadCenterInverterLookUpTable_Impl::availabilitySchedule() const {
+      return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::AvailabilityScheduleName);
+    }
+
+    bool ElectricLoadCenterInverterLookUpTable_Impl::setAvailabilitySchedule(Schedule& schedule) {
+      return setSchedule(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::AvailabilityScheduleName, "ElectricLoadCenterInverterLookUpTable", "Availability", schedule);
+    }
+
+    void ElectricLoadCenterInverterLookUpTable_Impl::resetAvailabilitySchedule() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::AvailabilityScheduleName, Handle());
+      OS_ASSERT(result);
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterInverterLookUpTable_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterInverterLookUpTable_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterInverterLookUpTable_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Inverter_LookUpTableFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

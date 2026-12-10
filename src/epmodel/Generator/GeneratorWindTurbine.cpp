@@ -7,6 +7,8 @@
 #include "GeneratorWindTurbine_Impl.hpp"
 
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/Generator_WindTurbine_FieldEnums.hxx>
@@ -17,9 +19,39 @@
 namespace openstudio {
 namespace epmodel {
 
-  GeneratorWindTurbine::GeneratorWindTurbine(const Model& model) : ModelObject(GeneratorWindTurbine::iddObjectType(), model) {}
+  GeneratorWindTurbine::GeneratorWindTurbine(const Model& model) : Generator(GeneratorWindTurbine::iddObjectType(), model) {
+    // Model's defaults, from the EnergyPlus documentation example
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
+    const bool scheduleSet = setAvailabilitySchedule(alwaysOn);
+    OS_ASSERT(scheduleSet);
+    bool ok = true;
+    ok = setRotorType("HorizontalAxisWindTurbine") && ok;
+    ok = setPowerControl("VariableSpeedVariablePitch") && ok;
+    ok = setRatedRotorSpeed(41.0) && ok;
+    ok = setRotorDiameter(19.2) && ok;
+    ok = setOverallHeight(30.5) && ok;
+    ok = setNumberofBlades(3) && ok;
+    ok = setRatedPower(55000.0) && ok;
+    ok = setRatedWindSpeed(11.0) && ok;
+    ok = setCutInWindSpeed(3.5) && ok;
+    ok = setCutOutWindSpeed(25.0) && ok;
+    ok = setFractionSystemEfficiency(0.835) && ok;
+    ok = setMaximumTipSpeedRatio(5.0) && ok;
+    ok = setMaximumPowerCoefficient(0.25) && ok;
+    ok = setHeightforLocalAverageWindSpeed(50.0) && ok;
+    ok = setBladeChordArea(2.08) && ok;
+    ok = setBladeDragCoefficient(0.9) && ok;
+    ok = setBladeLiftCoefficient(0.05) && ok;
+    ok = setPowerCoefficientC1(0.5176) && ok;
+    ok = setPowerCoefficientC2(116.0) && ok;
+    ok = setPowerCoefficientC3(0.4) && ok;
+    ok = setPowerCoefficientC4(0.0) && ok;
+    ok = setPowerCoefficientC5(5.0) && ok;
+    ok = setPowerCoefficientC6(21.0) && ok;
+    OS_ASSERT(ok);
+  }
 
-  GeneratorWindTurbine::GeneratorWindTurbine(std::shared_ptr<detail::GeneratorWindTurbine_Impl> impl) : ModelObject(std::move(impl)) {}
+  GeneratorWindTurbine::GeneratorWindTurbine(std::shared_ptr<detail::GeneratorWindTurbine_Impl> impl) : Generator(std::move(impl)) {}
 
   IddObjectType GeneratorWindTurbine::iddObjectType() {
     return IddObjectType::Generator_WindTurbine;
@@ -31,6 +63,10 @@ namespace epmodel {
 
   std::vector<std::string> GeneratorWindTurbine::powerControlValues() {
     return getIddKeyNames(IddFactory::instance().getObject(iddObjectType()).get(), openstudio::Generator_WindTurbineFields::PowerControl);
+  }
+
+  bool GeneratorWindTurbine::setAvailabilitySchedule(Schedule& schedule) {
+    return getImpl<detail::GeneratorWindTurbine_Impl>()->setAvailabilitySchedule(schedule);
   }
 
   std::string GeneratorWindTurbine::rotorType() const {
@@ -303,7 +339,11 @@ namespace epmodel {
     }
 
     bool GeneratorWindTurbine_Impl::setRatedPower(double ratedPower) {
-      return setDouble(openstudio::Generator_WindTurbineFields::RatedPower, ratedPower);
+      const bool result = setDouble(openstudio::Generator_WindTurbineFields::RatedPower, ratedPower);
+      if (result) {
+        updateElectricLoadCenterRows();
+      }
+      return result;
     }
 
     double GeneratorWindTurbine_Impl::ratedWindSpeed() const {
@@ -484,6 +524,24 @@ namespace epmodel {
 
     std::vector<std::string> GeneratorWindTurbine_Impl::powerControlValues() const {
       return openstudio::epmodel::GeneratorWindTurbine::powerControlValues();
+    }
+
+    boost::optional<double> GeneratorWindTurbine_Impl::ratedElectricPowerOutput() const {
+      // The field is required with no default, so it is blank on a new object
+      return getDouble(openstudio::Generator_WindTurbineFields::RatedPower, true);
+    }
+
+    boost::optional<Schedule> GeneratorWindTurbine_Impl::availabilitySchedule() const {
+      return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::Generator_WindTurbineFields::AvailabilityScheduleName);
+    }
+
+    bool GeneratorWindTurbine_Impl::setAvailabilitySchedule(Schedule& schedule) {
+      const bool result =
+        setSchedule(openstudio::Generator_WindTurbineFields::AvailabilityScheduleName, "GeneratorWindTurbine", "Availability", schedule);
+      if (result) {
+        updateElectricLoadCenterRows();
+      }
+      return result;
     }
 
   }  // namespace detail

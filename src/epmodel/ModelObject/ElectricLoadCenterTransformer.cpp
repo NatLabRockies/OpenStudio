@@ -6,7 +6,11 @@
 #include "ElectricLoadCenterTransformer.hpp"
 #include "ElectricLoadCenterTransformer_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/core/StringHelpers.hpp>
@@ -14,12 +18,24 @@
 #include <utilities/idd/IddEnums.hxx>
 #include <utilities/idd/IddFactory.hxx>
 #include <utilities/idd/IddObject.hpp>
+#include <utilities/idf/IdfExtensibleGroup.hpp>
 
 namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterTransformer::ElectricLoadCenterTransformer(const Model& model)
-    : ModelObject(ElectricLoadCenterTransformer::iddObjectType(), model) {}
+    : ModelObject(ElectricLoadCenterTransformer::iddObjectType(), model) {
+    // Model's defaults
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
+    const bool ok1 = setAvailabilitySchedule(alwaysOn);
+    OS_ASSERT(ok1);
+    const bool ok2 = setTransformerUsage("PowerOutToGrid");
+    OS_ASSERT(ok2);
+    const bool ok3 = setRatedCapacity(15000.0);
+    OS_ASSERT(ok3);
+    const bool ok4 = setPerformanceInputMethod("NominalEfficiency");
+    OS_ASSERT(ok4);
+  }
 
   ElectricLoadCenterTransformer::ElectricLoadCenterTransformer(std::shared_ptr<detail::ElectricLoadCenterTransformer_Impl> impl)
     : ModelObject(std::move(impl)) {}
@@ -47,6 +63,18 @@ namespace epmodel {
                           openstudio::ElectricLoadCenter_TransformerFields::PerformanceInputMethod);
   }
 
+  boost::optional<Schedule> ElectricLoadCenterTransformer::availabilitySchedule() const {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->availabilitySchedule();
+  }
+
+  bool ElectricLoadCenterTransformer::setAvailabilitySchedule(Schedule& schedule) {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->setAvailabilitySchedule(schedule);
+  }
+
+  void ElectricLoadCenterTransformer::resetAvailabilitySchedule() {
+    getImpl<detail::ElectricLoadCenterTransformer_Impl>()->resetAvailabilitySchedule();
+  }
+
   std::string ElectricLoadCenterTransformer::transformerUsage() const {
     return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->transformerUsage();
   }
@@ -61,6 +89,18 @@ namespace epmodel {
 
   void ElectricLoadCenterTransformer::resetTransformerUsage() {
     getImpl<detail::ElectricLoadCenterTransformer_Impl>()->resetTransformerUsage();
+  }
+
+  boost::optional<ThermalZone> ElectricLoadCenterTransformer::zone() const {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->zone();
+  }
+
+  bool ElectricLoadCenterTransformer::setZone(const ThermalZone& thermalZone) {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->setZone(thermalZone);
+  }
+
+  void ElectricLoadCenterTransformer::resetZone() {
+    getImpl<detail::ElectricLoadCenterTransformer_Impl>()->resetZone();
   }
 
   double ElectricLoadCenterTransformer::radiativeFraction() const {
@@ -272,12 +312,49 @@ namespace epmodel {
     getImpl<detail::ElectricLoadCenterTransformer_Impl>()->resetConsiderTransformerLossforUtilityCost();
   }
 
+  std::vector<std::string> ElectricLoadCenterTransformer::meters() const {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->meters();
+  }
+
+  boost::optional<std::string> ElectricLoadCenterTransformer::getMeter(unsigned index) const {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->getMeter(index);
+  }
+
+  bool ElectricLoadCenterTransformer::addMeter(const std::string& meterName) {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->addMeter(meterName);
+  }
+
+  bool ElectricLoadCenterTransformer::setMeter(const std::string& meterName, unsigned index) {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->setMeter(meterName, index);
+  }
+
+  bool ElectricLoadCenterTransformer::eraseMeter(unsigned index) {
+    return getImpl<detail::ElectricLoadCenterTransformer_Impl>()->eraseMeter(index);
+  }
+
+  void ElectricLoadCenterTransformer::eraseMeters() {
+    getImpl<detail::ElectricLoadCenterTransformer_Impl>()->eraseMeters();
+  }
+
 }  // namespace epmodel
 }  // namespace openstudio
 
 namespace openstudio {
 namespace epmodel {
   namespace detail {
+
+    boost::optional<Schedule> ElectricLoadCenterTransformer_Impl::availabilitySchedule() const {
+      return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::ElectricLoadCenter_TransformerFields::AvailabilityScheduleName);
+    }
+
+    bool ElectricLoadCenterTransformer_Impl::setAvailabilitySchedule(Schedule& schedule) {
+      return setSchedule(openstudio::ElectricLoadCenter_TransformerFields::AvailabilityScheduleName, "ElectricLoadCenterTransformer", "Availability", schedule);
+    }
+
+    void ElectricLoadCenterTransformer_Impl::resetAvailabilitySchedule() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_TransformerFields::AvailabilityScheduleName, Handle());
+      OS_ASSERT(result);
+    }
 
     std::string ElectricLoadCenterTransformer_Impl::transformerUsage() const {
       const auto value = getString(openstudio::ElectricLoadCenter_TransformerFields::TransformerUsage, true);
@@ -295,6 +372,24 @@ namespace epmodel {
 
     void ElectricLoadCenterTransformer_Impl::resetTransformerUsage() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_TransformerFields::TransformerUsage, ""));
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterTransformer_Impl::zone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_TransformerFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterTransformer_Impl::setZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        LOG(Warn, "Cannot set the zone of " << briefDescription() << " because " << thermalZone.briefDescription()
+                                            << " belongs to a different model.");
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_TransformerFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterTransformer_Impl::resetZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_TransformerFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
     double ElectricLoadCenterTransformer_Impl::radiativeFraction() const {
@@ -565,6 +660,49 @@ namespace epmodel {
 
     std::vector<std::string> ElectricLoadCenterTransformer_Impl::performanceInputMethodValues() const {
       return openstudio::epmodel::ElectricLoadCenterTransformer::performanceInputMethodValues();
+    }
+
+    std::vector<std::string> ElectricLoadCenterTransformer_Impl::meters() const {
+      std::vector<std::string> result;
+      for (const auto& group : extensibleGroups()) {
+        if (auto meterName = group.getString(openstudio::ElectricLoadCenter_TransformerExtensibleFields::MeterName)) {
+          result.push_back(*meterName);
+        }
+      }
+      return result;
+    }
+
+    boost::optional<std::string> ElectricLoadCenterTransformer_Impl::getMeter(unsigned index) const {
+      if (index >= numExtensibleGroups()) {
+        return boost::none;
+      }
+      return getExtensibleGroup(index).getString(openstudio::ElectricLoadCenter_TransformerExtensibleFields::MeterName);
+    }
+
+    bool ElectricLoadCenterTransformer_Impl::addMeter(const std::string& meterName) {
+      return !pushExtensibleGroup(std::vector<std::string>{meterName}).empty();
+    }
+
+    bool ElectricLoadCenterTransformer_Impl::setMeter(const std::string& meterName, unsigned index) {
+      // Like Model, this inserts rather than replaces
+      if (index > numExtensibleGroups()) {
+        LOG(Warn, "Cannot insert meter '" << meterName << "' at index " << index << " of " << briefDescription() << " because it has only "
+                                          << numExtensibleGroups() << " meters.");
+        return false;
+      }
+      return !insertExtensibleGroup(index, std::vector<std::string>{meterName}).empty();
+    }
+
+    bool ElectricLoadCenterTransformer_Impl::eraseMeter(unsigned index) {
+      if (index >= numExtensibleGroups()) {
+        return false;
+      }
+      eraseExtensibleGroup(index);
+      return true;
+    }
+
+    void ElectricLoadCenterTransformer_Impl::eraseMeters() {
+      clearExtensibleGroups();
     }
 
   }  // namespace detail

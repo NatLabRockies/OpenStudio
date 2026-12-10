@@ -6,7 +6,11 @@
 #include "ElectricLoadCenterInverterSimple.hpp"
 #include "ElectricLoadCenterInverterSimple_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/ElectricLoadCenter_Inverter_Simple_FieldEnums.hxx>
@@ -16,13 +20,25 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterInverterSimple::ElectricLoadCenterInverterSimple(const Model& model)
-    : ModelObject(ElectricLoadCenterInverterSimple::iddObjectType(), model) {}
+    : Inverter(ElectricLoadCenterInverterSimple::iddObjectType(), model) {}
 
   ElectricLoadCenterInverterSimple::ElectricLoadCenterInverterSimple(std::shared_ptr<detail::ElectricLoadCenterInverterSimple_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : Inverter(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterInverterSimple::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Inverter_Simple;
+  }
+
+  boost::optional<Schedule> ElectricLoadCenterInverterSimple::availabilitySchedule() const {
+    return getImpl<detail::ElectricLoadCenterInverterSimple_Impl>()->availabilitySchedule();
+  }
+
+  bool ElectricLoadCenterInverterSimple::setAvailabilitySchedule(Schedule& schedule) {
+    return getImpl<detail::ElectricLoadCenterInverterSimple_Impl>()->setAvailabilitySchedule(schedule);
+  }
+
+  void ElectricLoadCenterInverterSimple::resetAvailabilitySchedule() {
+    getImpl<detail::ElectricLoadCenterInverterSimple_Impl>()->resetAvailabilitySchedule();
   }
 
   boost::optional<double> ElectricLoadCenterInverterSimple::radiativeFraction() const {
@@ -80,6 +96,35 @@ namespace epmodel {
 
     void ElectricLoadCenterInverterSimple_Impl::resetInverterEfficiency() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_Inverter_SimpleFields::InverterEfficiency, ""));
+    }
+
+    boost::optional<Schedule> ElectricLoadCenterInverterSimple_Impl::availabilitySchedule() const {
+      return getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::ElectricLoadCenter_Inverter_SimpleFields::AvailabilityScheduleName);
+    }
+
+    bool ElectricLoadCenterInverterSimple_Impl::setAvailabilitySchedule(Schedule& schedule) {
+      return setSchedule(openstudio::ElectricLoadCenter_Inverter_SimpleFields::AvailabilityScheduleName, "ElectricLoadCenterInverterSimple", "Availability", schedule);
+    }
+
+    void ElectricLoadCenterInverterSimple_Impl::resetAvailabilitySchedule() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Inverter_SimpleFields::AvailabilityScheduleName, Handle());
+      OS_ASSERT(result);
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterInverterSimple_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Inverter_SimpleFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterInverterSimple_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Inverter_SimpleFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterInverterSimple_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Inverter_SimpleFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

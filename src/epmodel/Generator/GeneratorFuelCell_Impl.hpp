@@ -6,18 +6,20 @@
 #ifndef EPMODEL_GENERATORFUELCELL_IMPL_HPP
 #define EPMODEL_GENERATORFUELCELL_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Generator/Generator_Impl.hpp"
 
 namespace openstudio {
 namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API GeneratorFuelCell_Impl : public ModelObject_Impl
+    class EPMODEL_API GeneratorFuelCell_Impl : public Generator_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Generator_Impl::Generator_Impl;
       virtual ~GeneratorFuelCell_Impl() override = default;
+
+      virtual boost::optional<double> ratedElectricPowerOutput() const override;
     };
 
   }  // namespace detail

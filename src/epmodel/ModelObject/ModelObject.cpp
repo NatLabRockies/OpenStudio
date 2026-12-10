@@ -82,7 +82,7 @@ namespace epmodel {
     static constexpr double kNoUpper = std::numeric_limits<double>::infinity();
 
     const ScheduleTypeSpec* findScheduleTypeSpec(const std::string& className, const std::string& scheduleDisplayName) {
-      static constexpr std::array<ScheduleTypeSpec, 233> specs{{
+      static constexpr std::array<ScheduleTypeSpec, 244> specs{{
         {"AirLoopHVAC", "Availability Manager Scheduled On", false, true, "Availability", 0.0, 1.0},
         {"AirLoopHVACDedicatedOutdoorAirSystem", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
         {"AirConditionerVariableRefrigerantFlow", "Availability Schedule", false, true, "Availability", 0.0, 1.0},
@@ -99,6 +99,17 @@ namespace epmodel {
         {"ElectricEquipmentITEAirCooledDefinition", "Return Temperature Difference Schedule", true, true, "Temperature", kNoLower, 0.0},
         {"ElectricEquipmentITEAirCooledInstance", "Design Power Input", true, false, "", 0.0, 1.0},
         {"ElectricEquipmentITEAirCooledInstance", "CPU Loading", true, false, "", 0.0, 1.0},
+        {"ElectricLoadCenterDistribution", "Track  Scheme", true, false, "", 0.0, kNoUpper},
+        {"ElectricLoadCenterDistribution", "Storage Charge Power Fraction", true, false, "", 0.0, 1.0},
+        {"ElectricLoadCenterDistribution", "Storage Discharge Power Fraction", true, false, "", 0.0, 1.0},
+        {"ElectricLoadCenterDistribution", "Storage Control Utility Demand Target Fraction", true, false, "", -1.0, 1.0},
+        {"ElectricLoadCenterInverterLookUpTable", "Availability", false, true, "Availability", 0.0, 1.0},
+        {"ElectricLoadCenterInverterSimple", "Availability", false, true, "Availability", 0.0, 1.0},
+        {"ElectricLoadCenterStorageSimple", "Availability", false, true, "Availability", 0.0, 1.0},
+        {"ElectricLoadCenterStorageConverter", "Availability", false, true, "Availability", 0.0, 1.0},
+        {"ElectricLoadCenterStorageLiIonNMCBattery", "Availability", false, true, "Availability", 0.0, 1.0},
+        {"ElectricLoadCenterTransformer", "Availability", false, true, "Availability", 0.0, 1.0},
+        {"GeneratorWindTurbine", "Availability", false, true, "Availability", 0.0, 1.0},
         {"GasEquipmentInstance", "Gas Equipment", true, false, "", 0.0, 1.0},
         {"HotWaterEquipmentInstance", "Hot Water Equipment", true, false, "", 0.0, 1.0},
         {"LightsInstance", "Lighting", true, false, "", 0.0, 1.0},

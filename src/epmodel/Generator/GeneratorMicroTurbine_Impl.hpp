@@ -6,20 +6,24 @@
 #ifndef EPMODEL_GENERATORMICROTURBINE_IMPL_HPP
 #define EPMODEL_GENERATORMICROTURBINE_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Generator/Generator_Impl.hpp"
 
 #include <vector>
 
 namespace openstudio {
 namespace epmodel {
 
+  class Curve;
+
   namespace detail {
 
-    class EPMODEL_API GeneratorMicroTurbine_Impl : public ModelObject_Impl
+    class EPMODEL_API GeneratorMicroTurbine_Impl : public Generator_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Generator_Impl::Generator_Impl;
       virtual ~GeneratorMicroTurbine_Impl() override = default;
+
+      virtual boost::optional<double> ratedElectricPowerOutput() const override;
 
       double referenceElectricalPowerOutput() const;
       bool setReferenceElectricalPowerOutput(double referenceElectricalPowerOutput);
@@ -52,6 +56,15 @@ namespace epmodel {
       bool isReferenceElevationDefaulted() const;
       void resetReferenceElevation();
 
+      boost::optional<Curve> electricalPowerFunctionofTemperatureandElevationCurve() const;
+      bool setElectricalPowerFunctionofTemperatureandElevationCurve(const Curve& curve);
+
+      boost::optional<Curve> electricalEfficiencyFunctionofTemperatureCurve() const;
+      bool setElectricalEfficiencyFunctionofTemperatureCurve(const Curve& curve);
+
+      boost::optional<Curve> electricalEfficiencyFunctionofPartLoadRatioCurve() const;
+      bool setElectricalEfficiencyFunctionofPartLoadRatioCurve(const Curve& curve);
+
       std::string fuelType() const;
       bool setFuelType(const std::string& fuelType);
       bool isFuelTypeDefaulted() const;
@@ -77,13 +90,33 @@ namespace epmodel {
       bool isAncillaryPowerDefaulted() const;
       void resetAncillaryPower();
 
+      boost::optional<Curve> ancillaryPowerFunctionofFuelInputCurve() const;
+      bool setAncillaryPowerFunctionofFuelInputCurve(const Curve& curve);
+      void resetAncillaryPowerFunctionofFuelInputCurve();
+
       boost::optional<double> referenceExhaustAirMassFlowRate() const;
       bool setReferenceExhaustAirMassFlowRate(double referenceExhaustAirMassFlowRate);
       void resetReferenceExhaustAirMassFlowRate();
 
+      boost::optional<Curve> exhaustAirFlowRateFunctionofTemperatureCurve() const;
+      bool setExhaustAirFlowRateFunctionofTemperatureCurve(const Curve& curve);
+      void resetExhaustAirFlowRateFunctionofTemperatureCurve();
+
+      boost::optional<Curve> exhaustAirFlowRateFunctionofPartLoadRatioCurve() const;
+      bool setExhaustAirFlowRateFunctionofPartLoadRatioCurve(const Curve& curve);
+      void resetExhaustAirFlowRateFunctionofPartLoadRatioCurve();
+
       boost::optional<double> nominalExhaustAirOutletTemperature() const;
       bool setNominalExhaustAirOutletTemperature(double nominalExhaustAirOutletTemperature);
       void resetNominalExhaustAirOutletTemperature();
+
+      boost::optional<Curve> exhaustAirTemperatureFunctionofTemperatureCurve() const;
+      bool setExhaustAirTemperatureFunctionofTemperatureCurve(const Curve& curve);
+      void resetExhaustAirTemperatureFunctionofTemperatureCurve();
+
+      boost::optional<Curve> exhaustAirTemperatureFunctionofPartLoadRatioCurve() const;
+      bool setExhaustAirTemperatureFunctionofPartLoadRatioCurve(const Curve& curve);
+      void resetExhaustAirTemperatureFunctionofPartLoadRatioCurve();
 
       std::vector<std::string> validFuelTypeValues() const;
     };

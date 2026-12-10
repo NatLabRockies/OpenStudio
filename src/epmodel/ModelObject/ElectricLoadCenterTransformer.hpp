@@ -18,6 +18,8 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
+  class ThermalZone;
 
   namespace detail {
     class ElectricLoadCenterTransformer_Impl;
@@ -28,12 +30,19 @@ namespace epmodel {
    * \par EnergyPlus object
    * \epobject{group-electric-load-center-generator.html#electricloadcentertransformer,ElectricLoadCenter:Transformer}
    *
+   * \par Important behavior
+   * <code>setMeter(...)</code> inserts a meter at the given index, like Model; it does not replace the meter already there.
+   *
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::ElectricLoadCenterTransformer</code>.
-   * **Not yet available:** Model relationship and extensible-list conveniences are not exposed unless declared here.
+   *
+   * - <b>Changed:</b> Like Model, the constructor sets the transformer usage to PowerOutToGrid, the rated capacity to
+   *   15000 W, the performance input method to NominalEfficiency, and an always-on availability schedule. The schedule
+   *   is the model's shared <code>alwaysOnDiscreteSchedule()</code>; Model creates a new "Always On" compact schedule
+   *   for each transformer.
    *
    * \par Known limitations
-   * Relationship and extensible data not represented by the public declarations must be maintained by the owning object.
+   * No known EPModel-specific limitations.
    */
   class EPMODEL_API ElectricLoadCenterTransformer : public ModelObject
   {
@@ -52,10 +61,19 @@ namespace epmodel {
     static std::vector<std::string> phaseValues();
     static std::vector<std::string> conductorMaterialValues();
     static std::vector<std::string> performanceInputMethodValues();
+
+    boost::optional<Schedule> availabilitySchedule() const;
+    bool setAvailabilitySchedule(Schedule& schedule);
+    void resetAvailabilitySchedule();
+
     std::string transformerUsage() const;
     bool isTransformerUsageDefaulted() const;
     bool setTransformerUsage(const std::string& transformerUsage);
     void resetTransformerUsage();
+
+    boost::optional<ThermalZone> zone() const;
+    bool setZone(const ThermalZone& thermalZone);
+    void resetZone();
 
     double radiativeFraction() const;
     bool isRadiativeFractionDefaulted() const;
@@ -122,6 +140,15 @@ namespace epmodel {
     bool isConsiderTransformerLossforUtilityCostDefaulted() const;
     bool setConsiderTransformerLossforUtilityCost(bool considerTransformerLossforUtilityCost);
     void resetConsiderTransformerLossforUtilityCost();
+
+    // Meter N Name extensible fields
+    std::vector<std::string> meters() const;
+    boost::optional<std::string> getMeter(unsigned index) const;
+    bool addMeter(const std::string& meterName);
+    // Inserts the meter at index, which may equal the number of meters
+    bool setMeter(const std::string& meterName, unsigned index);
+    bool eraseMeter(unsigned index);
+    void eraseMeters();
 
    protected:
     using ImplType = detail::ElectricLoadCenterTransformer_Impl;

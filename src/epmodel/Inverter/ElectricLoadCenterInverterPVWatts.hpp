@@ -7,7 +7,7 @@
 #define EPMODEL_ELECTRICLOADCENTERINVERTERPVWATTS_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Inverter/Inverter.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -30,16 +30,12 @@ namespace epmodel {
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::ElectricLoadCenterInverterPVWatts</code>.
-   *
-   * - <b>Not yet available:</b> The Model Inverter relationship methods
-   *   <code>electricLoadCenterDistribution()</code>, <code>thermalZone()</code>,
-   *   <code>setThermalZone(...)</code>, and <code>resetThermalZone()</code>.
+   * No known public API differences.
    *
    * \par Known limitations
-   * Connect the inverter to an electric-load-center distribution or zone with
-   * lower-level object references when needed.
+   * No known EPModel-specific limitations.
    */
-  class EPMODEL_API ElectricLoadCenterInverterPVWatts : public ModelObject
+  class EPMODEL_API ElectricLoadCenterInverterPVWatts : public Inverter
   {
    public:
     explicit ElectricLoadCenterInverterPVWatts(const Model& model);

@@ -7,6 +7,7 @@
 
 #include "EPModelFixture.hpp"
 #include "../ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery.hpp"
+#include "../Schedule/ScheduleConstant.hpp"
 
 using namespace openstudio::epmodel;
 
@@ -77,4 +78,18 @@ TEST_F(EPModelFixture, ElectricLoadCenterStorageLiIonNMCBattery_ScalarAccessors_
 
   EXPECT_TRUE(battery.setBatteryCellInternalElectricalResistance(0.11));
   EXPECT_DOUBLE_EQ(0.11, battery.batteryCellInternalElectricalResistance());
+}
+
+TEST_F(EPModelFixture, ElectricLoadCenterStorageLiIonNMCBattery_AvailabilitySchedule) {
+  Model model;
+
+  // Like Model, both constructors set the always-on schedule
+  ElectricLoadCenterStorageLiIonNMCBattery battery(model);
+  EXPECT_EQ(model.alwaysOnDiscreteSchedule(), battery.availabilitySchedule());
+  ElectricLoadCenterStorageLiIonNMCBattery sized(model, 120, 18, 400.0, 5.1);
+  EXPECT_EQ(model.alwaysOnDiscreteSchedule(), sized.availabilitySchedule());
+
+  ScheduleConstant schedule(model);
+  EXPECT_TRUE(battery.setAvailabilitySchedule(schedule));
+  EXPECT_EQ(schedule, battery.availabilitySchedule());
 }

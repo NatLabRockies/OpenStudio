@@ -11,6 +11,10 @@
 namespace openstudio {
 namespace epmodel {
 
+  class Curve;
+  class ElectricLoadCenterDistribution;
+  class ThermalZone;
+
   namespace detail {
 
     class EPMODEL_API ElectricLoadCenterStorageConverter_Impl : public ParentObject_Impl
@@ -18,6 +22,14 @@ namespace epmodel {
      public:
       using ParentObject_Impl::ParentObject_Impl;
       virtual ~ElectricLoadCenterStorageConverter_Impl() override = default;
+
+      boost::optional<ElectricLoadCenterDistribution> electricLoadCenterDistribution() const;
+
+      // availabilitySchedule field
+      Schedule availabilitySchedule() const;
+      bool isAvailabilityScheduleDefaulted() const;
+      bool setAvailabilitySchedule(Schedule& schedule);
+      void resetAvailabilitySchedule();
 
       std::string powerConversionEfficiencyMethod() const;
 
@@ -29,17 +41,29 @@ namespace epmodel {
       boost::optional<double> designMaximumContinuousInputPower() const;
       bool setDesignMaximumContinuousInputPower(double designMaximumContinuousInputPower);
 
+      // efficiencyFunctionofPowerCurve field
+      boost::optional<Curve> efficiencyFunctionofPowerCurve() const;
+      bool setEfficiencyFunctionofPowerCurve(const Curve& efficiencyFunctionofPowerCurve);
+
       // ancillaryPowerConsumedInStandby field
       double ancillaryPowerConsumedInStandby() const;
       bool isAncillaryPowerConsumedInStandbyDefaulted() const;
       bool setAncillaryPowerConsumedInStandby(double ancillaryPowerConsumedInStandby);
       void resetAncillaryPowerConsumedInStandby();
 
+      // thermalZone field
+      boost::optional<ThermalZone> thermalZone() const;
+      bool setThermalZone(const ThermalZone& thermalZone);
+      void resetThermalZone();
+
       // radiativeFraction field
       double radiativeFraction() const;
       bool isRadiativeFractionDefaulted() const;
       bool setRadiativeFraction(double radiativeFraction);
       void resetRadiativeFraction();
+
+     private:
+      REGISTER_LOGGER("openstudio.epmodel.ElectricLoadCenterStorageConverter");
     };
 
   }  // namespace detail
