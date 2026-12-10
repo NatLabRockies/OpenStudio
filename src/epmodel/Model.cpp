@@ -5,6 +5,7 @@
 
 #include "Model.hpp"
 #include "Model_Impl.hpp"
+#include "YearDescription.hpp"
 
 #include <memory>
 #include <src/epmodel/embedded_files.hxx>
@@ -1165,6 +1166,14 @@ namespace epmodel {
 
   bool Model::resetSqlFile() {
     return getImpl<detail::Model_Impl>()->resetSqlFile();
+  }
+
+  YearDescription Model::getYearDescription() const {
+    return YearDescription(*this);
+  }
+
+  boost::optional<YearDescription> Model::yearDescription() const {
+    return getYearDescription();
   }
 
   WorkflowJSON Model::workflowJSON() const {

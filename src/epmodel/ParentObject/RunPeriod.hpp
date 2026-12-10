@@ -29,9 +29,11 @@ namespace epmodel {
  *
  * \par Important behavior
  * The begin/end dates, weather holidays, daylight-saving, rain/snow indicators, weekend-holiday rule, and repeat count are stored directly. The convenience predicates isAnnual(), isPartialYear(), and isRepeated() interpret those fields.
+ * The year fields and start weekday belong to the model's YearDescription. The repeat count is stored as the span from Begin Year to End Year.
  *
  * \par OpenStudio Model API
  * The corresponding OpenStudio Model class is <code>openstudio::model::RunPeriod</code>.
+ * - <b>Changed:</b> Model keeps the year on its YearDescription and the repeat count in its own field, and its ForwardTranslator writes the EnergyPlus year fields. Here the constructor stores Begin Year 2009, End Year 2009, and Thursday, as that translator writes for a model without a calendar year. With a Begin Year stored, the begin and end date setters and setNumTimePeriodRepeats() also rewrite End Year for the repeat count and the weekday for the begin date. setNumTimePeriodRepeats() on a blank Begin Year stores the year EnergyPlus would simulate.
  *
  * \par Known limitations
  * The run period does not contain weather data; weather-file availability and weather properties come from the simulation environment.

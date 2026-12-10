@@ -126,6 +126,14 @@ kept by the caller, they must retain their values after detachment.
 `Model.hpp` contains the creation methods. `Model.cpp` maps EnergyPlus object
 types to concrete wrappers.
 
+`YearDescription` is not a `ModelObject` at all. `Model::getYearDescription()`
+returns a facade over the RunPeriod's Begin Year, End Year, and Day of Week for
+Start Day, and its year is the one EnergyPlus simulates from those fields. A new
+RunPeriod stores what the OpenStudio 3.x ForwardTranslator writes for a model
+without a calendar year (2009, Thursday). Loading never fills blank fields, so
+an IDF from elsewhere keeps EnergyPlus's own choice of year. Schedule rule and
+daylight-saving dates follow that year.
+
 ## Finding current implementation status
 
 There is no generated Model/EPModel comparison table in the repository. Such a
