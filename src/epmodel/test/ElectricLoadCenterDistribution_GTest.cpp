@@ -147,7 +147,7 @@ TEST_F(EPModelFixture, ElectricLoadCenterDistribution_Generators) {
   EXPECT_EQ(elcd, microTurbine.electricLoadCenterDistribution().get());
 
   // Like the Model ForwardTranslator, the load center gets a named list with one row per generator. A new list
-  // starts with an empty first row, which the first generator fills. No wrapper exposes the list, so these checks
+  // gets no empty first row: each generator pushes its own. No wrapper exposes the list, so these checks
   // read the persisted rows.
   auto list = elcd.getTarget(openstudio::ElectricLoadCenter_DistributionFields::GeneratorListName);
   ASSERT_TRUE(list);
