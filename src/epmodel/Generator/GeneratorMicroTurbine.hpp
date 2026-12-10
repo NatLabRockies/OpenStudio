@@ -7,7 +7,7 @@
 #define EPMODEL_GENERATORMICROTURBINE_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Generator/Generator.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -17,6 +17,7 @@
 namespace openstudio {
 namespace epmodel {
 
+  class Curve;
   class Model;
 
   namespace detail {
@@ -37,21 +38,28 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::GeneratorMicroTurbine</code>.
    *
-   * - <b>Not yet available:</b> Availability-schedule methods;
-   *   electrical-power and electrical-efficiency curve methods;
-   *   ancillary-power curve methods; exhaust-air flow and temperature curve
-   *   methods; and <code>generatorMicroTurbineHeatRecovery()</code>.
-   * - <b>Not yet available:</b> The Model Generator metadata methods
-   *   <code>generatorObjectType()</code>, <code>ratedElectricPowerOutput()</code>,
-   *   <code>ratedThermaltoElectricalPowerRatio()</code>, and
-   *   <code>electricLoadCenterDistribution()</code>.
+   * - <b>Not yet available:</b> <code>generatorMicroTurbineHeatRecovery()</code>.
+   * - <b>Changed:</b> The constructor does not create the three required
+   *   electrical power and efficiency curves, so
+   *   <code>electricalPowerFunctionofTemperatureandElevationCurve()</code>,
+   *   <code>electricalEfficiencyFunctionofTemperatureCurve()</code>, and
+   *   <code>electricalEfficiencyFunctionofPartLoadRatioCurve()</code> return an
+   *   optional curve that is empty until it is set. Model's constructor creates
+   *   default curves, and these getters return a <code>Curve</code>.
+   * - <b>Changed:</b> <code>Generator:MicroTurbine</code> has no availability
+   *   field, so <code>availabilitySchedule()</code> is always empty and
+   *   <code>setAvailabilitySchedule(...)</code> and
+   *   <code>resetAvailabilitySchedule()</code> are not provided.
+   *   <code>ratedThermaltoElectricalPowerRatio()</code> is always empty; Model
+   *   reads it from the heat-recovery companion object.
+   * - <b>Changed:</b> <code>children()</code> returns no objects; Model returns
+   *   the heat-recovery companion object.
    *
    * \par Known limitations
-   * Configure curve, heat-recovery, and availability inputs through companion
-   * wrappers or lower-level object references when those relationships are
-   * needed.
+   * EPModel has no wrapper for <code>Generator:MicroTurbine:HeatRecovery</code>, so the generator cannot be
+   * connected to one through this class.
    */
-  class EPMODEL_API GeneratorMicroTurbine : public ModelObject
+  class EPMODEL_API GeneratorMicroTurbine : public Generator
   {
    public:
     explicit GeneratorMicroTurbine(const Model& model);
@@ -97,6 +105,15 @@ namespace epmodel {
     bool setReferenceElevation(double referenceElevation);
     void resetReferenceElevation();
 
+    boost::optional<Curve> electricalPowerFunctionofTemperatureandElevationCurve() const;
+    bool setElectricalPowerFunctionofTemperatureandElevationCurve(const Curve& curve);
+
+    boost::optional<Curve> electricalEfficiencyFunctionofTemperatureCurve() const;
+    bool setElectricalEfficiencyFunctionofTemperatureCurve(const Curve& curve);
+
+    boost::optional<Curve> electricalEfficiencyFunctionofPartLoadRatioCurve() const;
+    bool setElectricalEfficiencyFunctionofPartLoadRatioCurve(const Curve& curve);
+
     std::string fuelType() const;
     bool isFuelTypeDefaulted() const;
     bool setFuelType(const std::string& fuelType);
@@ -122,13 +139,33 @@ namespace epmodel {
     bool setAncillaryPower(double ancillaryPower);
     void resetAncillaryPower();
 
+    boost::optional<Curve> ancillaryPowerFunctionofFuelInputCurve() const;
+    bool setAncillaryPowerFunctionofFuelInputCurve(const Curve& curve);
+    void resetAncillaryPowerFunctionofFuelInputCurve();
+
     boost::optional<double> referenceExhaustAirMassFlowRate() const;
     bool setReferenceExhaustAirMassFlowRate(double referenceExhaustAirMassFlowRate);
     void resetReferenceExhaustAirMassFlowRate();
 
+    boost::optional<Curve> exhaustAirFlowRateFunctionofTemperatureCurve() const;
+    bool setExhaustAirFlowRateFunctionofTemperatureCurve(const Curve& curve);
+    void resetExhaustAirFlowRateFunctionofTemperatureCurve();
+
+    boost::optional<Curve> exhaustAirFlowRateFunctionofPartLoadRatioCurve() const;
+    bool setExhaustAirFlowRateFunctionofPartLoadRatioCurve(const Curve& curve);
+    void resetExhaustAirFlowRateFunctionofPartLoadRatioCurve();
+
     boost::optional<double> nominalExhaustAirOutletTemperature() const;
     bool setNominalExhaustAirOutletTemperature(double nominalExhaustAirOutletTemperature);
     void resetNominalExhaustAirOutletTemperature();
+
+    boost::optional<Curve> exhaustAirTemperatureFunctionofTemperatureCurve() const;
+    bool setExhaustAirTemperatureFunctionofTemperatureCurve(const Curve& curve);
+    void resetExhaustAirTemperatureFunctionofTemperatureCurve();
+
+    boost::optional<Curve> exhaustAirTemperatureFunctionofPartLoadRatioCurve() const;
+    bool setExhaustAirTemperatureFunctionofPartLoadRatioCurve(const Curve& curve);
+    void resetExhaustAirTemperatureFunctionofPartLoadRatioCurve();
 
    protected:
     using ImplType = detail::GeneratorMicroTurbine_Impl;

@@ -7,7 +7,7 @@
 #define EPMODEL_GENERATORWINDTURBINE_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "Generator/Generator.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
 
   namespace detail {
     class GeneratorWindTurbine_Impl;
@@ -32,20 +33,13 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::GeneratorWindTurbine</code>.
    *
-   * - <b>Not yet available:</b> <code>setAvailabilitySchedule(...)</code> and
-   *   the inherited <code>availabilitySchedule()</code> getter.
    * - <b>Added:</b> <code>rotorTypeValues()</code> and
    *   <code>powerControlValues()</code> expose the valid EnergyPlus choice keys.
-   * - <b>Not yet available:</b> The Model Generator metadata methods
-   *   <code>generatorObjectType()</code>, <code>ratedElectricPowerOutput()</code>,
-   *   <code>ratedThermaltoElectricalPowerRatio()</code>, and
-   *   <code>electricLoadCenterDistribution()</code>.
    *
    * \par Known limitations
-   * If availability scheduling is needed, assign it through a lower-level
-   * object reference; the turbine-performance scalar fields are available.
+   * No known EPModel-specific limitations.
    */
-  class EPMODEL_API GeneratorWindTurbine : public ModelObject
+  class EPMODEL_API GeneratorWindTurbine : public Generator
   {
    public:
     explicit GeneratorWindTurbine(const Model& model);
@@ -60,6 +54,8 @@ namespace epmodel {
 
     static std::vector<std::string> rotorTypeValues();
     static std::vector<std::string> powerControlValues();
+
+    bool setAvailabilitySchedule(Schedule& schedule);
 
     std::string rotorType() const;
     bool setRotorType(const std::string& rotorType);

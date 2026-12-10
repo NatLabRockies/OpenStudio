@@ -7,7 +7,7 @@
 #define EPMODEL_ELECTRICLOADCENTERSTORAGELIIONNMCBATTERY_HPP
 
 #include "EPModelAPI.hpp"
-#include "ModelObject/ModelObject.hpp"
+#include "ElectricalStorage/ElectricalStorage.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Schedule;
 
   namespace detail {
     class ElectricLoadCenterStorageLiIonNMCBattery_Impl;
@@ -32,18 +33,12 @@ namespace epmodel {
    * The corresponding OpenStudio Model class is
    * <code>openstudio::model::ElectricLoadCenterStorageLiIonNMCBattery</code>.
    *
-   * - <b>Not yet available:</b> <code>availabilitySchedule()</code> and
-   *   <code>setAvailabilitySchedule(...)</code>.
-   * - <b>Not yet available:</b> The Model ElectricalStorage relationship
-   *   methods <code>electricLoadCenterDistribution()</code>,
-   *   <code>thermalZone()</code>, <code>setThermalZone(...)</code>, and
-   *   <code>resetThermalZone()</code>.
+   * No known public API differences.
    *
    * \par Known limitations
-   * Assign schedule, electric-load-center, and thermal-zone relationships
-   * through lower-level object references when needed.
+   * No known EPModel-specific limitations.
    */
-  class EPMODEL_API ElectricLoadCenterStorageLiIonNMCBattery : public ModelObject
+  class EPMODEL_API ElectricLoadCenterStorageLiIonNMCBattery : public ElectricalStorage
   {
    public:
     explicit ElectricLoadCenterStorageLiIonNMCBattery(const Model& model);
@@ -58,6 +53,9 @@ namespace epmodel {
     ElectricLoadCenterStorageLiIonNMCBattery& operator=(ElectricLoadCenterStorageLiIonNMCBattery&&) = default;
 
     static IddObjectType iddObjectType();
+
+    Schedule availabilitySchedule() const;
+    bool setAvailabilitySchedule(Schedule& schedule);
 
     static std::vector<std::string> lifetimeModelValues();
 

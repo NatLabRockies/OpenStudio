@@ -6,7 +6,11 @@
 #include "ElectricalStorage/ElectricLoadCenterStorageSimple.hpp"
 #include "ElectricalStorage/ElectricLoadCenterStorageSimple_Impl.hpp"
 
+#include "HVACComponent/ThermalZone.hpp"
+#include "HVACComponent/ThermalZone_Impl.hpp"
 #include "Model.hpp"
+#include "Schedule/Schedule.hpp"
+#include "Schedule/Schedule_Impl.hpp"
 
 #include <utilities/core/Assert.hpp>
 #include <utilities/idd/ElectricLoadCenter_Storage_Simple_FieldEnums.hxx>
@@ -16,7 +20,7 @@ namespace openstudio {
 namespace epmodel {
 
   ElectricLoadCenterStorageSimple::ElectricLoadCenterStorageSimple(const Model& model)
-    : ModelObject(ElectricLoadCenterStorageSimple::iddObjectType(), model) {
+    : ElectricalStorage(ElectricLoadCenterStorageSimple::iddObjectType(), model) {
     OS_ASSERT(setNominalEnergeticEfficiencyforCharging(0.8));
     OS_ASSERT(setNominalDischargingEnergeticEfficiency(0.8));
     OS_ASSERT(setMaximumStorageCapacity(1.0E13));
@@ -25,10 +29,26 @@ namespace epmodel {
   }
 
   ElectricLoadCenterStorageSimple::ElectricLoadCenterStorageSimple(std::shared_ptr<detail::ElectricLoadCenterStorageSimple_Impl> impl)
-    : ModelObject(std::move(impl)) {}
+    : ElectricalStorage(std::move(impl)) {}
 
   IddObjectType ElectricLoadCenterStorageSimple::iddObjectType() {
     return IddObjectType::ElectricLoadCenter_Storage_Simple;
+  }
+
+  Schedule ElectricLoadCenterStorageSimple::availabilitySchedule() const {
+    return getImpl<detail::ElectricLoadCenterStorageSimple_Impl>()->availabilitySchedule();
+  }
+
+  bool ElectricLoadCenterStorageSimple::isAvailabilityScheduleDefaulted() const {
+    return getImpl<detail::ElectricLoadCenterStorageSimple_Impl>()->isAvailabilityScheduleDefaulted();
+  }
+
+  bool ElectricLoadCenterStorageSimple::setAvailabilitySchedule(Schedule& schedule) {
+    return getImpl<detail::ElectricLoadCenterStorageSimple_Impl>()->setAvailabilitySchedule(schedule);
+  }
+
+  void ElectricLoadCenterStorageSimple::resetAvailabilitySchedule() {
+    getImpl<detail::ElectricLoadCenterStorageSimple_Impl>()->resetAvailabilitySchedule();
   }
 
   double ElectricLoadCenterStorageSimple::radiativeFractionforZoneHeatGains() const {
@@ -230,6 +250,43 @@ namespace epmodel {
 
     void ElectricLoadCenterStorageSimple_Impl::resetInitialStateofCharge() {
       OS_ASSERT(setString(openstudio::ElectricLoadCenter_Storage_SimpleFields::InitialStateofCharge, ""));
+    }
+
+    Schedule ElectricLoadCenterStorageSimple_Impl::availabilitySchedule() const {
+      // A blank field means always on, so return the always-on schedule like Model
+      if (auto schedule = getObject<ModelObject>().getModelObjectTarget<Schedule>(openstudio::ElectricLoadCenter_Storage_SimpleFields::AvailabilityScheduleName)) {
+        return *schedule;
+      }
+      return model().alwaysOnDiscreteSchedule();
+    }
+
+    bool ElectricLoadCenterStorageSimple_Impl::isAvailabilityScheduleDefaulted() const {
+      return isEmpty(openstudio::ElectricLoadCenter_Storage_SimpleFields::AvailabilityScheduleName);
+    }
+
+    bool ElectricLoadCenterStorageSimple_Impl::setAvailabilitySchedule(Schedule& schedule) {
+      return setSchedule(openstudio::ElectricLoadCenter_Storage_SimpleFields::AvailabilityScheduleName, "ElectricLoadCenterStorageSimple", "Availability", schedule);
+    }
+
+    void ElectricLoadCenterStorageSimple_Impl::resetAvailabilitySchedule() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Storage_SimpleFields::AvailabilityScheduleName, Handle());
+      OS_ASSERT(result);
+    }
+
+    boost::optional<ThermalZone> ElectricLoadCenterStorageSimple_Impl::thermalZone() const {
+      return getObject<ModelObject>().getModelObjectTarget<ThermalZone>(openstudio::ElectricLoadCenter_Storage_SimpleFields::ZoneName);
+    }
+
+    bool ElectricLoadCenterStorageSimple_Impl::setThermalZone(const ThermalZone& thermalZone) {
+      if (thermalZone.model() != model()) {
+        return false;
+      }
+      return setPointer(openstudio::ElectricLoadCenter_Storage_SimpleFields::ZoneName, thermalZone.handle());
+    }
+
+    void ElectricLoadCenterStorageSimple_Impl::resetThermalZone() {
+      const bool result = setPointer(openstudio::ElectricLoadCenter_Storage_SimpleFields::ZoneName, Handle());
+      OS_ASSERT(result);
     }
 
   }  // namespace detail

@@ -104,8 +104,11 @@ change and the other views must follow it. Examples include:
 
 - outdoor-air assignments stored through zone sizing and per-space lists;
 - fans and coils contained by packaged HVAC equipment;
-- radiant surfaces stored through EnergyPlus surface groups; and
-- plant components represented by rows on an EnergyPlus branch.
+- radiant surfaces stored through EnergyPlus surface groups;
+- plant components represented by rows on an EnergyPlus branch; and
+- generators on an electric load center, which owns its
+  `ElectricLoadCenter:Generators` list and copies each generator's rated power
+  and availability schedule onto its rows.
 
 A contained child must not be able to rewire its parent's internal air path on
 its own.

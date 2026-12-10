@@ -7,6 +7,9 @@
 
 #include "EPModelFixture.hpp"
 #include "../Generator/GeneratorPhotovoltaic.hpp"
+#include "../PlanarSurface/SubSurface.hpp"
+#include "../PlanarSurface/Surface.hpp"
+#include "../PlanarSurface/PlanarSurface.hpp"
 
 using namespace openstudio::epmodel;
 
@@ -49,4 +52,34 @@ TEST_F(EPModelFixture, GeneratorPhotovoltaic_ScalarAccessors_RoundTrip) {
   generator.resetNumberOfModulesInSeries();
   EXPECT_TRUE(generator.isNumberOfModulesInSeriesDefaulted());
   EXPECT_DOUBLE_EQ(1.0, generator.numberOfModulesInSeries());
+}
+
+namespace {
+
+const std::vector<openstudio::Point3d> roofVertices{{0.0, 0.0, 3.0}, {10.0, 0.0, 3.0}, {10.0, 10.0, 3.0}, {0.0, 10.0, 3.0}};
+const std::vector<openstudio::Point3d> skylightVertices{{2.0, 2.0, 3.0}, {4.0, 2.0, 3.0}, {4.0, 4.0, 3.0}, {2.0, 4.0, 3.0}};
+
+}  // namespace
+
+TEST_F(EPModelFixture, GeneratorPhotovoltaic_Surface) {
+  Model model;
+  GeneratorPhotovoltaic generator(model);
+  EXPECT_FALSE(generator.surface());
+
+  SubSurface skylight(skylightVertices, model);
+  EXPECT_FALSE(generator.setSurface(skylight));
+  EXPECT_FALSE(generator.surface());
+
+  Surface roof(roofVertices, model);
+  EXPECT_TRUE(generator.setSurface(roof));
+  ASSERT_TRUE(generator.surface());
+  EXPECT_EQ(roof, generator.surface().get());
+
+  Model otherModel;
+  Surface otherRoof(roofVertices, otherModel);
+  EXPECT_FALSE(generator.setSurface(otherRoof));
+  EXPECT_EQ(roof, generator.surface().get());
+
+  generator.resetSurface();
+  EXPECT_FALSE(generator.surface());
 }

@@ -7,6 +7,7 @@
 
 #include "EPModelFixture.hpp"
 #include "../Generator/GeneratorWindTurbine.hpp"
+#include "../Schedule/Schedule.hpp"
 
 using namespace openstudio::epmodel;
 
@@ -14,6 +15,18 @@ TEST_F(EPModelFixture, GeneratorWindTurbine_DefaultConstructor) {
   Model model;
   GeneratorWindTurbine generator(model);
   EXPECT_EQ(GeneratorWindTurbine::iddObjectType(), generator.iddObject().type());
+
+  // Model's defaults, including values for the required fields that EnergyPlus leaves blank
+  ASSERT_TRUE(generator.availabilitySchedule());
+  EXPECT_EQ(model.alwaysOnDiscreteSchedule(), generator.availabilitySchedule().get());
+  EXPECT_DOUBLE_EQ(41.0, generator.ratedRotorSpeed());
+  EXPECT_DOUBLE_EQ(19.2, generator.rotorDiameter());
+  EXPECT_DOUBLE_EQ(30.5, generator.overallHeight());
+  EXPECT_DOUBLE_EQ(55000.0, generator.ratedPower());
+  EXPECT_DOUBLE_EQ(11.0, generator.ratedWindSpeed());
+  EXPECT_DOUBLE_EQ(3.5, generator.cutInWindSpeed());
+  EXPECT_DOUBLE_EQ(25.0, generator.cutOutWindSpeed());
+  EXPECT_DOUBLE_EQ(2.08, generator.bladeChordArea());
 }
 
 TEST_F(EPModelFixture, GeneratorWindTurbine_ScalarAccessors_RoundTrip) {

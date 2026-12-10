@@ -6,18 +6,26 @@
 #ifndef EPMODEL_ELECTRICLOADCENTERINVERTERSIMPLE_IMPL_HPP
 #define EPMODEL_ELECTRICLOADCENTERINVERTERSIMPLE_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Inverter/Inverter_Impl.hpp"
 
 namespace openstudio {
 namespace epmodel {
 
   namespace detail {
 
-    class EPMODEL_API ElectricLoadCenterInverterSimple_Impl : public ModelObject_Impl
+    class EPMODEL_API ElectricLoadCenterInverterSimple_Impl : public Inverter_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Inverter_Impl::Inverter_Impl;
       virtual ~ElectricLoadCenterInverterSimple_Impl() override = default;
+
+      virtual boost::optional<ThermalZone> thermalZone() const override;
+      virtual bool setThermalZone(const ThermalZone& thermalZone) override;
+      virtual void resetThermalZone() override;
+
+      boost::optional<Schedule> availabilitySchedule() const;
+      bool setAvailabilitySchedule(Schedule& schedule);
+      void resetAvailabilitySchedule();
 
       boost::optional<double> radiativeFraction() const;
       bool setRadiativeFraction(double radiativeFraction);

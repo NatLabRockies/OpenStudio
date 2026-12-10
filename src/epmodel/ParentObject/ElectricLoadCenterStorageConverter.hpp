@@ -17,7 +17,11 @@
 namespace openstudio {
 namespace epmodel {
 
+  class Curve;
+  class ElectricLoadCenterDistribution;
   class Model;
+  class Schedule;
+  class ThermalZone;
 
   namespace detail {
     class ElectricLoadCenterStorageConverter_Impl;
@@ -29,14 +33,18 @@ namespace epmodel {
  * \epobject{group-electric-load-center-generator.html#electricloadcenterstorageconverter,ElectricLoadCenter:Storage:Converter}
  *
  * \par Important behavior
- * A newly created converter defaults simple fixed efficiency to 0.95; efficiency method, input power, standby, and radiative-fraction fields then map directly to EnergyPlus.
+ * There is no setter for the power conversion efficiency method. <code>setSimpleFixedEfficiency(...)</code> switches it to
+ * SimpleFixed and clears the design maximum continuous input power and the efficiency curve.
+ * <code>setDesignMaximumContinuousInputPower(...)</code> and <code>setEfficiencyFunctionofPowerCurve(...)</code> switch it to
+ * FunctionOfPower and clear the simple fixed efficiency. A new converter uses SimpleFixed with an efficiency of 0.95.
+ * <code>electricLoadCenterDistribution()</code> returns the load center only when exactly one load center references the converter.
  *
  * \par OpenStudio Model API
  * The corresponding OpenStudio Model class is <code>openstudio::model::ElectricLoadCenterStorageConverter</code>.
- * <b>Not yet available:</b> Model's availability schedule, efficiency curve, thermal-zone, and electric-load-center distribution relationships are not exposed.
+ * No known public API differences.
  *
  * \par Known limitations
- * The converter is not connected to storage by this wrapper; load-center ownership is represented by the referencing distribution object.
+ * No known EPModel-specific limitations.
  */
   class EPMODEL_API ElectricLoadCenterStorageConverter : public ParentObject
   {
@@ -53,6 +61,14 @@ namespace epmodel {
 
     static std::vector<std::string> powerConversionEfficiencyMethodValues();
 
+    boost::optional<ElectricLoadCenterDistribution> electricLoadCenterDistribution() const;
+
+    // availabilitySchedule field; a blank field means always on
+    Schedule availabilitySchedule() const;
+    bool isAvailabilityScheduleDefaulted() const;
+    bool setAvailabilitySchedule(Schedule& schedule);
+    void resetAvailabilitySchedule();
+
     std::string powerConversionEfficiencyMethod() const;
 
     // simpleFixedEfficiency field
@@ -63,11 +79,20 @@ namespace epmodel {
     boost::optional<double> designMaximumContinuousInputPower() const;
     bool setDesignMaximumContinuousInputPower(double designMaximumContinuousInputPower);
 
+    // efficiencyFunctionofPowerCurve field
+    boost::optional<Curve> efficiencyFunctionofPowerCurve() const;
+    bool setEfficiencyFunctionofPowerCurve(const Curve& efficiencyFunctionofPowerCurve);
+
     // ancillaryPowerConsumedInStandby field
     double ancillaryPowerConsumedInStandby() const;
     bool isAncillaryPowerConsumedInStandbyDefaulted() const;
     bool setAncillaryPowerConsumedInStandby(double ancillaryPowerConsumedInStandby);
     void resetAncillaryPowerConsumedInStandby();
+
+    // thermalZone field
+    boost::optional<ThermalZone> thermalZone() const;
+    bool setThermalZone(const ThermalZone& thermalZone);
+    void resetThermalZone();
 
     // radiativeFraction field
     double radiativeFraction() const;

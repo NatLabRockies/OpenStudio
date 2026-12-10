@@ -6,6 +6,8 @@
 #include "GeneratorMicroTurbine.hpp"
 #include "GeneratorMicroTurbine_Impl.hpp"
 
+#include "Curve/Curve.hpp"
+#include "Curve/Curve_Impl.hpp"
 #include "Model.hpp"
 
 #include <utilities/core/Assert.hpp>
@@ -17,9 +19,15 @@
 namespace openstudio {
 namespace epmodel {
 
-  GeneratorMicroTurbine::GeneratorMicroTurbine(const Model& model) : ModelObject(GeneratorMicroTurbine::iddObjectType(), model) {}
+  GeneratorMicroTurbine::GeneratorMicroTurbine(const Model& model) : Generator(GeneratorMicroTurbine::iddObjectType(), model) {
+    // Like Model (Capstone C65), set the required fields, which have no IDD default; unlike Model, create no curves
+    bool ok = setReferenceElectricalPowerOutput(65000.0);
+    OS_ASSERT(ok);
+    ok = setReferenceElectricalEfficiencyUsingLowerHeatingValue(0.29);
+    OS_ASSERT(ok);
+  }
 
-  GeneratorMicroTurbine::GeneratorMicroTurbine(std::shared_ptr<detail::GeneratorMicroTurbine_Impl> impl) : ModelObject(std::move(impl)) {}
+  GeneratorMicroTurbine::GeneratorMicroTurbine(std::shared_ptr<detail::GeneratorMicroTurbine_Impl> impl) : Generator(std::move(impl)) {}
 
   IddObjectType GeneratorMicroTurbine::iddObjectType() {
     return IddObjectType::Generator_MicroTurbine;
@@ -126,6 +134,30 @@ namespace epmodel {
     getImpl<detail::GeneratorMicroTurbine_Impl>()->resetReferenceElevation();
   }
 
+  boost::optional<Curve> GeneratorMicroTurbine::electricalPowerFunctionofTemperatureandElevationCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->electricalPowerFunctionofTemperatureandElevationCurve();
+  }
+
+  bool GeneratorMicroTurbine::setElectricalPowerFunctionofTemperatureandElevationCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setElectricalPowerFunctionofTemperatureandElevationCurve(curve);
+  }
+
+  boost::optional<Curve> GeneratorMicroTurbine::electricalEfficiencyFunctionofTemperatureCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->electricalEfficiencyFunctionofTemperatureCurve();
+  }
+
+  bool GeneratorMicroTurbine::setElectricalEfficiencyFunctionofTemperatureCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setElectricalEfficiencyFunctionofTemperatureCurve(curve);
+  }
+
+  boost::optional<Curve> GeneratorMicroTurbine::electricalEfficiencyFunctionofPartLoadRatioCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->electricalEfficiencyFunctionofPartLoadRatioCurve();
+  }
+
+  bool GeneratorMicroTurbine::setElectricalEfficiencyFunctionofPartLoadRatioCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setElectricalEfficiencyFunctionofPartLoadRatioCurve(curve);
+  }
+
   std::string GeneratorMicroTurbine::fuelType() const {
     return getImpl<detail::GeneratorMicroTurbine_Impl>()->fuelType();
   }
@@ -206,6 +238,18 @@ namespace epmodel {
     getImpl<detail::GeneratorMicroTurbine_Impl>()->resetAncillaryPower();
   }
 
+  boost::optional<Curve> GeneratorMicroTurbine::ancillaryPowerFunctionofFuelInputCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->ancillaryPowerFunctionofFuelInputCurve();
+  }
+
+  bool GeneratorMicroTurbine::setAncillaryPowerFunctionofFuelInputCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setAncillaryPowerFunctionofFuelInputCurve(curve);
+  }
+
+  void GeneratorMicroTurbine::resetAncillaryPowerFunctionofFuelInputCurve() {
+    getImpl<detail::GeneratorMicroTurbine_Impl>()->resetAncillaryPowerFunctionofFuelInputCurve();
+  }
+
   boost::optional<double> GeneratorMicroTurbine::referenceExhaustAirMassFlowRate() const {
     return getImpl<detail::GeneratorMicroTurbine_Impl>()->referenceExhaustAirMassFlowRate();
   }
@@ -218,6 +262,30 @@ namespace epmodel {
     getImpl<detail::GeneratorMicroTurbine_Impl>()->resetReferenceExhaustAirMassFlowRate();
   }
 
+  boost::optional<Curve> GeneratorMicroTurbine::exhaustAirFlowRateFunctionofTemperatureCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->exhaustAirFlowRateFunctionofTemperatureCurve();
+  }
+
+  bool GeneratorMicroTurbine::setExhaustAirFlowRateFunctionofTemperatureCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setExhaustAirFlowRateFunctionofTemperatureCurve(curve);
+  }
+
+  void GeneratorMicroTurbine::resetExhaustAirFlowRateFunctionofTemperatureCurve() {
+    getImpl<detail::GeneratorMicroTurbine_Impl>()->resetExhaustAirFlowRateFunctionofTemperatureCurve();
+  }
+
+  boost::optional<Curve> GeneratorMicroTurbine::exhaustAirFlowRateFunctionofPartLoadRatioCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->exhaustAirFlowRateFunctionofPartLoadRatioCurve();
+  }
+
+  bool GeneratorMicroTurbine::setExhaustAirFlowRateFunctionofPartLoadRatioCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setExhaustAirFlowRateFunctionofPartLoadRatioCurve(curve);
+  }
+
+  void GeneratorMicroTurbine::resetExhaustAirFlowRateFunctionofPartLoadRatioCurve() {
+    getImpl<detail::GeneratorMicroTurbine_Impl>()->resetExhaustAirFlowRateFunctionofPartLoadRatioCurve();
+  }
+
   boost::optional<double> GeneratorMicroTurbine::nominalExhaustAirOutletTemperature() const {
     return getImpl<detail::GeneratorMicroTurbine_Impl>()->nominalExhaustAirOutletTemperature();
   }
@@ -228,6 +296,30 @@ namespace epmodel {
 
   void GeneratorMicroTurbine::resetNominalExhaustAirOutletTemperature() {
     getImpl<detail::GeneratorMicroTurbine_Impl>()->resetNominalExhaustAirOutletTemperature();
+  }
+
+  boost::optional<Curve> GeneratorMicroTurbine::exhaustAirTemperatureFunctionofTemperatureCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->exhaustAirTemperatureFunctionofTemperatureCurve();
+  }
+
+  bool GeneratorMicroTurbine::setExhaustAirTemperatureFunctionofTemperatureCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setExhaustAirTemperatureFunctionofTemperatureCurve(curve);
+  }
+
+  void GeneratorMicroTurbine::resetExhaustAirTemperatureFunctionofTemperatureCurve() {
+    getImpl<detail::GeneratorMicroTurbine_Impl>()->resetExhaustAirTemperatureFunctionofTemperatureCurve();
+  }
+
+  boost::optional<Curve> GeneratorMicroTurbine::exhaustAirTemperatureFunctionofPartLoadRatioCurve() const {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->exhaustAirTemperatureFunctionofPartLoadRatioCurve();
+  }
+
+  bool GeneratorMicroTurbine::setExhaustAirTemperatureFunctionofPartLoadRatioCurve(const Curve& curve) {
+    return getImpl<detail::GeneratorMicroTurbine_Impl>()->setExhaustAirTemperatureFunctionofPartLoadRatioCurve(curve);
+  }
+
+  void GeneratorMicroTurbine::resetExhaustAirTemperatureFunctionofPartLoadRatioCurve() {
+    getImpl<detail::GeneratorMicroTurbine_Impl>()->resetExhaustAirTemperatureFunctionofPartLoadRatioCurve();
   }
 
 }  // namespace epmodel
@@ -244,7 +336,11 @@ namespace epmodel {
     }
 
     bool GeneratorMicroTurbine_Impl::setReferenceElectricalPowerOutput(double referenceElectricalPowerOutput) {
-      return setDouble(openstudio::Generator_MicroTurbineFields::ReferenceElectricalPowerOutput, referenceElectricalPowerOutput);
+      const bool result = setDouble(openstudio::Generator_MicroTurbineFields::ReferenceElectricalPowerOutput, referenceElectricalPowerOutput);
+      if (result) {
+        updateElectricLoadCenterRows();
+      }
+      return result;
     }
 
     double GeneratorMicroTurbine_Impl::minimumFullLoadElectricalPowerOutput() const {
@@ -357,6 +453,66 @@ namespace epmodel {
       OS_ASSERT(setString(openstudio::Generator_MicroTurbineFields::ReferenceElevation, ""));
     }
 
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::electricalPowerFunctionofTemperatureandElevationCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::ElectricalPowerFunctionofTemperatureandElevationCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setElectricalPowerFunctionofTemperatureandElevationCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the electrical power function of temperature and elevation curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::ElectricalPowerFunctionofTemperatureandElevationCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the electrical power function of temperature and elevation curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                          << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::electricalEfficiencyFunctionofTemperatureCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::ElectricalEfficiencyFunctionofTemperatureCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setElectricalEfficiencyFunctionofTemperatureCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the electrical efficiency function of temperature curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::ElectricalEfficiencyFunctionofTemperatureCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the electrical efficiency function of temperature curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                          << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::electricalEfficiencyFunctionofPartLoadRatioCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::ElectricalEfficiencyFunctionofPartLoadRatioCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setElectricalEfficiencyFunctionofPartLoadRatioCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the electrical efficiency function of part load ratio curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::ElectricalEfficiencyFunctionofPartLoadRatioCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the electrical efficiency function of part load ratio curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                          << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
     std::string GeneratorMicroTurbine_Impl::fuelType() const {
       if (auto value = getString(openstudio::Generator_MicroTurbineFields::FuelType, false)) {
         if (!value->empty()) {
@@ -454,6 +610,31 @@ namespace epmodel {
       OS_ASSERT(setString(openstudio::Generator_MicroTurbineFields::AncillaryPower, ""));
     }
 
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::ancillaryPowerFunctionofFuelInputCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::AncillaryPowerFunctionofFuelInputCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setAncillaryPowerFunctionofFuelInputCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the ancillary power function of fuel input curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::AncillaryPowerFunctionofFuelInputCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the ancillary power function of fuel input curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                             << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
+    void GeneratorMicroTurbine_Impl::resetAncillaryPowerFunctionofFuelInputCurve() {
+      const bool result = setPointer(openstudio::Generator_MicroTurbineFields::AncillaryPowerFunctionofFuelInputCurveName, Handle());
+      OS_ASSERT(result);
+    }
+
     boost::optional<double> GeneratorMicroTurbine_Impl::referenceExhaustAirMassFlowRate() const {
       return getDouble(openstudio::Generator_MicroTurbineFields::ReferenceExhaustAirMassFlowRate, true);
     }
@@ -464,6 +645,56 @@ namespace epmodel {
 
     void GeneratorMicroTurbine_Impl::resetReferenceExhaustAirMassFlowRate() {
       OS_ASSERT(setString(openstudio::Generator_MicroTurbineFields::ReferenceExhaustAirMassFlowRate, ""));
+    }
+
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::exhaustAirFlowRateFunctionofTemperatureCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::ExhaustAirFlowRateFunctionofTemperatureCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setExhaustAirFlowRateFunctionofTemperatureCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air flow rate function of temperature curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::ExhaustAirFlowRateFunctionofTemperatureCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air flow rate function of temperature curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                             << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
+    void GeneratorMicroTurbine_Impl::resetExhaustAirFlowRateFunctionofTemperatureCurve() {
+      const bool result = setPointer(openstudio::Generator_MicroTurbineFields::ExhaustAirFlowRateFunctionofTemperatureCurveName, Handle());
+      OS_ASSERT(result);
+    }
+
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::exhaustAirFlowRateFunctionofPartLoadRatioCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::ExhaustAirFlowRateFunctionofPartLoadRatioCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setExhaustAirFlowRateFunctionofPartLoadRatioCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air flow rate function of part load ratio curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::ExhaustAirFlowRateFunctionofPartLoadRatioCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air flow rate function of part load ratio curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                             << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
+    void GeneratorMicroTurbine_Impl::resetExhaustAirFlowRateFunctionofPartLoadRatioCurve() {
+      const bool result = setPointer(openstudio::Generator_MicroTurbineFields::ExhaustAirFlowRateFunctionofPartLoadRatioCurveName, Handle());
+      OS_ASSERT(result);
     }
 
     boost::optional<double> GeneratorMicroTurbine_Impl::nominalExhaustAirOutletTemperature() const {
@@ -480,8 +711,63 @@ namespace epmodel {
       OS_ASSERT(setString(openstudio::Generator_MicroTurbineFields::NominalExhaustAirOutletTemperature, ""));
     }
 
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::exhaustAirTemperatureFunctionofTemperatureCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::ExhaustAirTemperatureFunctionofTemperatureCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setExhaustAirTemperatureFunctionofTemperatureCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air temperature function of temperature curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::ExhaustAirTemperatureFunctionofTemperatureCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air temperature function of temperature curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                             << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
+    void GeneratorMicroTurbine_Impl::resetExhaustAirTemperatureFunctionofTemperatureCurve() {
+      const bool result = setPointer(openstudio::Generator_MicroTurbineFields::ExhaustAirTemperatureFunctionofTemperatureCurveName, Handle());
+      OS_ASSERT(result);
+    }
+
+    boost::optional<Curve> GeneratorMicroTurbine_Impl::exhaustAirTemperatureFunctionofPartLoadRatioCurve() const {
+      return getObject<ModelObject>().getModelObjectTarget<Curve>(openstudio::Generator_MicroTurbineFields::ExhaustAirTemperatureFunctionofPartLoadRatioCurveName);
+    }
+
+    bool GeneratorMicroTurbine_Impl::setExhaustAirTemperatureFunctionofPartLoadRatioCurve(const Curve& curve) {
+      if (curve.model() != model()) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air temperature function of part load ratio curve of " << briefDescription() << " because the curve belongs to a different model.");
+        return false;
+      }
+      constexpr auto field = openstudio::Generator_MicroTurbineFields::ExhaustAirTemperatureFunctionofPartLoadRatioCurveName;
+      if (!model().canBeTarget(curve.handle(), iddObject().objectLists(field))) {
+        LOG_FREE(Warn, "openstudio.epmodel.GeneratorMicroTurbine",
+                 "Cannot set the exhaust air temperature function of part load ratio curve of " << briefDescription() << " because curve type '" << curve.iddObject().name()
+                                             << "' is not accepted by that field.");
+        return false;
+      }
+      return setPointer(field, curve.handle(), false);
+    }
+
+    void GeneratorMicroTurbine_Impl::resetExhaustAirTemperatureFunctionofPartLoadRatioCurve() {
+      const bool result = setPointer(openstudio::Generator_MicroTurbineFields::ExhaustAirTemperatureFunctionofPartLoadRatioCurveName, Handle());
+      OS_ASSERT(result);
+    }
+
     std::vector<std::string> GeneratorMicroTurbine_Impl::validFuelTypeValues() const {
       return openstudio::epmodel::GeneratorMicroTurbine::validFuelTypeValues();
+    }
+
+    boost::optional<double> GeneratorMicroTurbine_Impl::ratedElectricPowerOutput() const {
+      // The field is required with no default, so it is blank on a new object
+      return getDouble(openstudio::Generator_MicroTurbineFields::ReferenceElectricalPowerOutput, true);
     }
 
   }  // namespace detail

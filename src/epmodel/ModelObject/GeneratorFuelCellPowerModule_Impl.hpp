@@ -131,6 +131,10 @@ namespace epmodel {
 
       std::vector<std::string> efficiencyCurveModeValues() const;
       std::vector<std::string> skinLossCalculationModeValues() const;
+
+     private:
+      // Rewrites the load center rows of the fuel cells that use this module, which copy its nominal electrical power
+      void updateFuelCellElectricLoadCenterRows();
     };
 
   }  // namespace detail

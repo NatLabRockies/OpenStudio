@@ -6,19 +6,21 @@
 #ifndef EPMODEL_GENERATORPHOTOVOLTAIC_IMPL_HPP
 #define EPMODEL_GENERATORPHOTOVOLTAIC_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Generator/Generator_Impl.hpp"
 
 #include <vector>
 
 namespace openstudio {
 namespace epmodel {
 
+  class PlanarSurface;
+
   namespace detail {
 
-    class EPMODEL_API GeneratorPhotovoltaic_Impl : public ModelObject_Impl
+    class EPMODEL_API GeneratorPhotovoltaic_Impl : public Generator_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Generator_Impl::Generator_Impl;
       virtual ~GeneratorPhotovoltaic_Impl() override = default;
 
       std::string heatTransferIntegrationMode() const;
@@ -35,6 +37,11 @@ namespace epmodel {
       bool isNumberOfModulesInSeriesDefaulted() const;
       bool setNumberOfModulesInSeries(double numberOfModulesInSeries);
       void resetNumberOfModulesInSeries();
+
+      boost::optional<PlanarSurface> surface() const;
+      // Only a Surface is accepted
+      bool setSurface(const PlanarSurface& surface);
+      void resetSurface();
 
       std::vector<std::string> heatTransferIntegrationModeValues() const;
     };

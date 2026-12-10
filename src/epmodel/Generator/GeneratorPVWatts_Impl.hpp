@@ -6,20 +6,24 @@
 #ifndef EPMODEL_GENERATORPVWATTS_IMPL_HPP
 #define EPMODEL_GENERATORPVWATTS_IMPL_HPP
 
-#include "ModelObject/ModelObject_Impl.hpp"
+#include "Generator/Generator_Impl.hpp"
 
 #include <vector>
 
 namespace openstudio {
 namespace epmodel {
 
+  class PlanarSurface;
+
   namespace detail {
 
-    class EPMODEL_API GeneratorPVWatts_Impl : public ModelObject_Impl
+    class EPMODEL_API GeneratorPVWatts_Impl : public Generator_Impl
     {
      public:
-      using ModelObject_Impl::ModelObject_Impl;
+      using Generator_Impl::Generator_Impl;
       virtual ~GeneratorPVWatts_Impl() override = default;
+
+      virtual boost::optional<double> ratedElectricPowerOutput() const override;
 
       std::string pvWattsVersion() const;
 
@@ -55,6 +59,11 @@ namespace epmodel {
       bool isGroundCoverageRatioDefaulted() const;
       bool setGroundCoverageRatio(double groundCoverageRatio);
       void resetGroundCoverageRatio();
+
+      boost::optional<PlanarSurface> surface() const;
+      // Only a Surface is accepted
+      bool setSurface(const PlanarSurface& surface);
+      void resetSurface();
 
       std::vector<std::string> pvWattsVersionValues() const;
       std::vector<std::string> moduleTypeValues() const;

@@ -148,6 +148,9 @@ set(${target_name}_src
   Curve/TableLookup_Impl.hpp
   Curve/TableLookup.cpp
 
+  ElectricalStorage/ElectricalStorage.hpp
+  ElectricalStorage/ElectricalStorage_Impl.hpp
+  ElectricalStorage/ElectricalStorage.cpp
   ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery.hpp
   ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery_Impl.hpp
   ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery.cpp
@@ -179,6 +182,9 @@ set(${target_name}_src
   GasLayer/GasMixture_Impl.hpp
   GasLayer/GasMixture.cpp
 
+  Generator/Generator.hpp
+  Generator/Generator_Impl.hpp
+  Generator/Generator.cpp
   Generator/GeneratorFuelCell.hpp
   Generator/GeneratorFuelCell_Impl.hpp
   Generator/GeneratorFuelCell.cpp
@@ -230,6 +236,9 @@ set(${target_name}_src
   HVACComponent/ThermalZone_Impl.hpp
   HVACComponent/ThermalZone.cpp
 
+  Inverter/Inverter.hpp
+  Inverter/Inverter_Impl.hpp
+  Inverter/Inverter.cpp
   Inverter/ElectricLoadCenterInverterLookUpTable.hpp
   Inverter/ElectricLoadCenterInverterLookUpTable_Impl.hpp
   Inverter/ElectricLoadCenterInverterLookUpTable.cpp
@@ -2951,7 +2960,10 @@ foreach(epmodel_swig_i IN LISTS ${target_name}_sub_swig_src)
     list(APPEND epmodel_parent_swig_targets OpenStudioEPModelParentObject)
   endif()
 
-  if(epmodel_swig_suffix STREQUAL "PlanarSurface")
+  if(epmodel_swig_suffix STREQUAL "PlanarSurface"
+     OR epmodel_swig_suffix STREQUAL "Generator"
+     OR epmodel_swig_suffix STREQUAL "Inverter"
+     OR epmodel_swig_suffix STREQUAL "ElectricalStorage")
     list(APPEND epmodel_parent_swig_targets OpenStudioEPModelParentObject)
   endif()
 
@@ -3224,6 +3236,7 @@ set(${target_name}_test_src
   test/ElectricLoadCenterStorageLiIonNMCBattery_GTest.cpp
   test/ElectricLoadCenterStorageSimple_GTest.cpp
   test/ElectricLoadCenterTransformer_GTest.cpp
+  test/ElectricalStorage_GTest.cpp
   test/EnergyManagementSystemActuator_GTest.cpp
   test/EnergyManagementSystemConstructionIndexVariable_GTest.cpp
   test/EnergyManagementSystemCurveOrTableIndexVariable_GTest.cpp
@@ -3305,6 +3318,7 @@ set(${target_name}_test_src
   test/GasEquipment_GTest.cpp
   test/GasEquipmentInstance_GTest.cpp
   test/GasMixture_GTest.cpp
+  test/Generator_GTest.cpp
   test/GeneratorCombustionTurbine_GTest.cpp
   test/GeneratorFuelCell_GTest.cpp
   test/GeneratorFuelCellAirSupply_GTest.cpp
@@ -3419,6 +3433,7 @@ set(${target_name}_test_src
   test/InfraredTransparentMaterial_GTest.cpp
   test/InsideSurfaceConvectionAlgorithm_GTest.cpp
   test/InteriorPartitionSurface_GTest.cpp
+  test/Inverter_GTest.cpp
   test/LifeCycleCost_GTest.cpp
   test/LifeCycleCostParameters_GTest.cpp
   test/LifeCycleCostUseAdjustment_GTest.cpp
