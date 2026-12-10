@@ -107,6 +107,13 @@ class EmbeddedHelp_Test < Minitest::Test
       end
       assert_instance_of(Array, block_glob)
       assert(block_glob.size > 0)
+
+      # The embedded file names are cached: a result that the caller modifies, or a chdir, must not change the next glob
+      first_glob = Dir.glob(":/*.rb")
+      expected = first_glob.map(&:dup)
+      first_glob.each { |p| p << '_modified' } # FrozenError if glob hands out the cached strings
+      Dir.chdir(File.dirname(__FILE__)) # not the directory this test has been in so far
+      assert_equal(expected, Dir.glob(":/*.rb"))
     end
 
   ensure
