@@ -9,6 +9,7 @@
 #include "../Generator/GeneratorPhotovoltaic.hpp"
 #include "../PlanarSurface/SubSurface.hpp"
 #include "../PlanarSurface/Surface.hpp"
+#include "../PlanarSurface/PlanarSurface.hpp"
 
 using namespace openstudio::epmodel;
 

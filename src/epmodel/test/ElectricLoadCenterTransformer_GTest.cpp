@@ -11,6 +11,7 @@
 #include "../ParentObject/ElectricLoadCenterDistribution.hpp"
 #include "../HVACComponent/ThermalZone.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
+#include "../Schedule/Schedule.hpp"
 
 using namespace openstudio::epmodel;
 

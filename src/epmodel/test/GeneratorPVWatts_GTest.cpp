@@ -10,6 +10,7 @@
 #include "../Generator/GeneratorPVWatts_Impl.hpp"
 #include "../PlanarSurface/SubSurface.hpp"
 #include "../PlanarSurface/Surface.hpp"
+#include "../PlanarSurface/PlanarSurface.hpp"
 
 #include <utilities/core/Exception.hpp>
 

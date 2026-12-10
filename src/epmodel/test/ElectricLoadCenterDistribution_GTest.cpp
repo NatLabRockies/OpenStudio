@@ -23,6 +23,9 @@
 #include "../Inverter/ElectricLoadCenterInverterSimple.hpp"
 #include "../ResourceObject/ScheduleTypeLimits.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
+#include "../Schedule/Schedule.hpp"
+#include "../Inverter/Inverter.hpp"
+#include "../ElectricalStorage/ElectricalStorage.hpp"
 
 #include <utilities/core/Path.hpp>
 #include <utilities/idd/ElectricLoadCenter_Distribution_FieldEnums.hxx>
