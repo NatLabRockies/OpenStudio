@@ -81,7 +81,7 @@ namespace energyplus {
         if (auto airLoopHVAC = modelObject.airLoopHVAC()) {
           auto zones = airLoopHVAC->demandComponents(modelObject, airLoopHVAC->demandOutletNode(), model::ThermalZone::iddObjectType());
           if (!zones.empty()) {
-            auto zone = zones.front();
+            const auto& zone = zones.front();
             if (auto dsoaOrList_ = getOrCreateThermalZoneDSOA(zone.cast<ThermalZone>())) {
               idfObject.setString(AirTerminal_DualDuct_VAV_OutdoorAirFields::DesignSpecificationOutdoorAirObjectName, dsoaOrList_->nameString());
               dsoa_found = true;
