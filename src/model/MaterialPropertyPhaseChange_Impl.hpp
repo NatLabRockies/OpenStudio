@@ -42,6 +42,12 @@ namespace model {
 
       virtual IddObjectType iddObjectType() const override;
 
+      virtual boost::optional<ParentObject> parent() const override;
+
+      /** Points this object to newParent, a StandardOpaqueMaterial or MasslessOpaqueMaterial that does not already have one,
+       *  e.g. when its material is cloned. */
+      virtual bool setParent(ParentObject& newParent) override;
+
       //@}
       /** @name Getters */
       //@{

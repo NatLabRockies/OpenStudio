@@ -15,6 +15,8 @@
 #include "ModelExtensibleGroup.hpp"
 #include "Model.hpp"
 #include "Model_Impl.hpp"
+#include "ParentObject.hpp"
+#include "ParentObject_Impl.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 #include <utilities/idd/OS_MaterialProperty_PhaseChange_FieldEnums.hxx>
@@ -63,6 +65,23 @@ namespace model {
 
     IddObjectType MaterialPropertyPhaseChange_Impl::iddObjectType() const {
       return MaterialPropertyPhaseChange::iddObjectType();
+    }
+
+    boost::optional<ParentObject> MaterialPropertyPhaseChange_Impl::parent() const {
+      return getObject<ModelObject>().getModelObjectTarget<ParentObject>(OS_MaterialProperty_PhaseChangeFields::MaterialName);
+    }
+
+    bool MaterialPropertyPhaseChange_Impl::setParent(ParentObject& newParent) {
+      if (!newParent.optionalCast<StandardOpaqueMaterial>() && !newParent.optionalCast<MasslessOpaqueMaterial>()) {
+        return false;
+      }
+      // A material can have at most one MaterialPropertyPhaseChange
+      for (const auto& existing : newParent.getModelObjectSources<MaterialPropertyPhaseChange>(MaterialPropertyPhaseChange::iddObjectType())) {
+        if (existing.handle() != this->handle()) {
+          return false;
+        }
+      }
+      return setPointer(OS_MaterialProperty_PhaseChangeFields::MaterialName, newParent.handle());
     }
 
     std::string MaterialPropertyPhaseChange_Impl::materialName() const {

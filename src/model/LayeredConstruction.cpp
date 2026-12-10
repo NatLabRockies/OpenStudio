@@ -29,15 +29,249 @@
 #include "ShadingMaterial_Impl.hpp"
 #include "ModelPartitionMaterial.hpp"
 #include "ModelPartitionMaterial_Impl.hpp"
+#include "StandardOpaqueMaterial.hpp"
+#include "StandardOpaqueMaterial_Impl.hpp"
+#include "MasslessOpaqueMaterial.hpp"
+#include "MasslessOpaqueMaterial_Impl.hpp"
+#include "StandardsInformationMaterial.hpp"
+#include "StandardsInformationMaterial_Impl.hpp"
 
 #include "ModelExtensibleGroup.hpp"
 
 #include "../utilities/idf/ValidityReport.hpp"
 #include "../utilities/sql/SqlFile.hpp"
 #include "../utilities/core/Assert.hpp"
+#include "../utilities/idd/IddField.hpp"
+#include "../utilities/idd/IddFieldProperties.hpp"
+
+#include <utilities/idd/OS_Material_FieldEnums.hxx>
+#include <utilities/idd/OS_Material_NoMass_FieldEnums.hxx>
+
+#include <algorithm>
+#include <array>
+#include <vector>
 
 namespace openstudio {
 namespace model {
+
+  namespace {
+
+    // Effective (defaults resolved) absorptances of the two faces of a material. Only opaque materials that
+    // support distinct inside face absorptances (Material and Material:NoMass) have them.
+    struct FaceAbsorptances
+    {
+      double thermalOutside;
+      double solarOutside;
+      double visibleOutside;
+      double thermalInside;
+      double solarInside;
+      double visibleInside;
+    };
+
+    boost::optional<FaceAbsorptances> faceAbsorptances(const Material& material) {
+      if (auto m = material.optionalCast<StandardOpaqueMaterial>()) {
+        return FaceAbsorptances{m->thermalAbsorptance(),           m->solarAbsorptance(),           m->visibleAbsorptance(),
+                                m->thermalAbsorptanceInsideFace(), m->solarAbsorptanceInsideFace(), m->visibleAbsorptanceInsideFace()};
+      }
+      if (auto m = material.optionalCast<MasslessOpaqueMaterial>()) {
+        // These always have a value: outside face fields have IDD defaults, inside face fields fall back to the outside face
+        return FaceAbsorptances{m->thermalAbsorptance().get(),         m->solarAbsorptance().get(),
+                                m->visibleAbsorptance().get(),         m->thermalAbsorptanceInsideFace().get(),
+                                m->solarAbsorptanceInsideFace().get(), m->visibleAbsorptanceInsideFace().get()};
+      }
+      return boost::none;
+    }
+
+    // Field indices holding the face absorptances, which are excluded when comparing the rest of two materials
+    std::array<unsigned, 6> faceAbsorptanceFieldIndices(const Material& material) {
+      if (material.iddObjectType() == StandardOpaqueMaterial::iddObjectType()) {
+        return {OS_MaterialFields::ThermalAbsorptance,         OS_MaterialFields::SolarAbsorptance,
+                OS_MaterialFields::VisibleAbsorptance,         OS_MaterialFields::ThermalAbsorptanceInsideFace,
+                OS_MaterialFields::SolarAbsorptanceInsideFace, OS_MaterialFields::VisibleAbsorptanceInsideFace};
+      }
+      OS_ASSERT(material.iddObjectType() == MasslessOpaqueMaterial::iddObjectType());
+      return {OS_Material_NoMassFields::ThermalAbsorptance,         OS_Material_NoMassFields::SolarAbsorptance,
+              OS_Material_NoMassFields::VisibleAbsorptance,         OS_Material_NoMassFields::ThermalAbsorptanceInsideFace,
+              OS_Material_NoMassFields::SolarAbsorptanceInsideFace, OS_Material_NoMassFields::VisibleAbsorptanceInsideFace};
+    }
+
+    /** A material is face symmetric if both of its faces have the same absorptances, so that it is unchanged when the
+     *  construction it is in is reversed. Materials without distinct inside face absorptances are always face symmetric. */
+    bool isFaceSymmetric(const Material& material) {
+      boost::optional<FaceAbsorptances> faces = faceAbsorptances(material);
+      if (!faces) {
+        return true;
+      }
+      return (faces->thermalOutside == faces->thermalInside) && (faces->solarOutside == faces->solarInside)
+             && (faces->visibleOutside == faces->visibleInside);
+    }
+
+    /** Returns true if objects a and b, of the same type, have equal fields, extensible ones included, except those whose
+     *  index is in skipped. Numeric fields are compared as doubles, so that e.g. "0.9" and "0.90" are equal. */
+    bool equalFields(const ModelObject& a, const ModelObject& b, const std::vector<unsigned>& skipped) {
+      const unsigned numFields = std::max(a.numFields(), b.numFields());
+      for (unsigned i = 0; i < numFields; ++i) {
+        if (std::find(skipped.begin(), skipped.end(), i) != skipped.end()) {
+          continue;
+        }
+        // Only numeric fields are compared as doubles: getDouble logs an error on a text field such as Roughness
+        boost::optional<IddField> iddField = a.iddObject().getField(i);
+        const bool isNumeric =
+          iddField && ((iddField->properties().type == IddFieldType::RealType) || (iddField->properties().type == IddFieldType::IntegerType));
+        if (isNumeric) {
+          boost::optional<double> d1 = a.getDouble(i, true);
+          boost::optional<double> d2 = b.getDouble(i, true);
+          if (d1 && d2) {
+            if (*d1 != *d2) {
+              return false;
+            }
+            continue;
+          }
+        }
+        if (a.getString(i, true, true).value_or("") != b.getString(i, true, true).value_or("")) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    /** The physical property objects attached to a material, such as phase change or moisture penetration depth settings.
+     *  They are separate objects pointing to the material, not material fields. Standards information is only metadata
+     *  and is left out. */
+    std::vector<ModelObject> propertyObjects(const Material& material) {
+      std::vector<ModelObject> result;
+      for (const ModelObject& child : material.children()) {
+        if (!child.optionalCast<StandardsInformationMaterial>()) {
+          result.push_back(child);
+        }
+      }
+      return result;
+    }
+
+    /** Returns true if material and candidate have the same types of property objects attached, with equal fields. The
+     *  handle, the name and the fields pointing to the material itself are not compared. */
+    bool equalPropertyObjects(const Material& material, const Material& candidate) {
+      const std::vector<ModelObject> objects = propertyObjects(material);
+      const std::vector<ModelObject> candidateObjects = propertyObjects(candidate);
+      if (objects.size() != candidateObjects.size()) {
+        return false;
+      }
+
+      for (const ModelObject& object : objects) {
+        // A material has at most one property object of each type
+        auto it = std::find_if(candidateObjects.begin(), candidateObjects.end(),
+                               [&object](const ModelObject& c) { return c.iddObjectType() == object.iddObjectType(); });
+        if (it == candidateObjects.end()) {
+          return false;
+        }
+
+        std::vector<unsigned> skipped;
+        if (boost::optional<unsigned> nameIndex = object.iddObject().nameFieldIndex()) {
+          skipped.push_back(*nameIndex);
+        }
+        for (unsigned i = 0; i < object.numFields(); ++i) {
+          boost::optional<IddField> iddField = object.iddObject().getField(i);
+          if (iddField && (iddField->properties().type == IddFieldType::HandleType)) {
+            skipped.push_back(i);
+          } else if (boost::optional<WorkspaceObject> target = object.getTarget(i)) {
+            if (target->handle() == material.handle()) {
+              skipped.push_back(i);
+            }
+          }
+        }
+
+        if (!equalFields(object, *it, skipped)) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    /** Returns true if candidate is a distinct material equal to material turned around: same type and properties,
+     *  with its outside face absorptances equal to material's inside face ones and vice versa. Attached property objects,
+     *  such as phase change, must be equal too. */
+    bool isFlippedMaterial(const Material& material, const Material& candidate) {
+      if ((material.handle() == candidate.handle()) || (material.iddObjectType() != candidate.iddObjectType())) {
+        return false;
+      }
+
+      boost::optional<FaceAbsorptances> faces = faceAbsorptances(material);
+      boost::optional<FaceAbsorptances> candidateFaces = faceAbsorptances(candidate);
+      if (!faces || !candidateFaces) {
+        return false;
+      }
+      if ((faces->thermalOutside != candidateFaces->thermalInside) || (faces->solarOutside != candidateFaces->solarInside)
+          || (faces->visibleOutside != candidateFaces->visibleInside) || (faces->thermalInside != candidateFaces->thermalOutside)
+          || (faces->solarInside != candidateFaces->solarOutside) || (faces->visibleInside != candidateFaces->visibleOutside)) {
+        return false;
+      }
+
+      // All other fields, except the handle and name, must match
+      const std::array<unsigned, 6> faceFields = faceAbsorptanceFieldIndices(material);
+      std::vector<unsigned> skipped{0, 1};
+      skipped.insert(skipped.end(), faceFields.begin(), faceFields.end());
+      if (!equalFields(material, candidate, skipped)) {
+        return false;
+      }
+
+      return equalPropertyObjects(material, candidate);
+    }
+
+    /** Two materials are reversed equivalents if one is the other turned around. A face symmetric material is only its own
+     *  reversed equivalent (a distinct but equal material is not, as before inside face absorptances existed), and a face
+     *  asymmetric material only a distinct flipped material. */
+    bool isReversedMaterial(const Material& material, const Material& other) {
+      if (isFaceSymmetric(material)) {
+        return material.handle() == other.handle();
+      }
+      return isFlippedMaterial(material, other);
+    }
+
+    // Inside face fields are always entered, even when equal to the outside face ones, so that every swapped value is explicit
+    void setFaceAbsorptances(Material& material, const FaceAbsorptances& faces) {
+      if (auto m = material.optionalCast<StandardOpaqueMaterial>()) {
+        m->setThermalAbsorptance(faces.thermalOutside);
+        m->setSolarAbsorptance(faces.solarOutside);
+        m->setVisibleAbsorptance(faces.visibleOutside);
+        m->setThermalAbsorptanceInsideFace(faces.thermalInside);
+        m->setSolarAbsorptanceInsideFace(faces.solarInside);
+        m->setVisibleAbsorptanceInsideFace(faces.visibleInside);
+      } else if (auto m = material.optionalCast<MasslessOpaqueMaterial>()) {
+        m->setThermalAbsorptance(faces.thermalOutside);
+        m->setSolarAbsorptance(faces.solarOutside);
+        m->setVisibleAbsorptance(faces.visibleOutside);
+        m->setThermalAbsorptanceInsideFace(faces.thermalInside);
+        m->setSolarAbsorptanceInsideFace(faces.solarInside);
+        m->setVisibleAbsorptanceInsideFace(faces.visibleInside);
+      }
+    }
+
+    /** Returns material turned around: material itself if it is face symmetric, else an existing flipped material
+     *  from the model, else a new clone of material with its face absorptances swapped. */
+    Material flippedMaterial(const Material& material) {
+      if (isFaceSymmetric(material)) {
+        return material;
+      }
+
+      Model model = material.model();
+      for (const WorkspaceObject& object : model.getObjectsByType(material.iddObjectType())) {
+        auto candidate = object.cast<Material>();
+        if (isFlippedMaterial(material, candidate)) {
+          return candidate;
+        }
+      }
+
+      boost::optional<FaceAbsorptances> faces = faceAbsorptances(material);
+      OS_ASSERT(faces);
+      auto result = material.clone(model).cast<Material>();
+      result.setName(material.nameString() + " Reversed");
+      setFaceAbsorptances(result, FaceAbsorptances{faces->thermalInside, faces->solarInside, faces->visibleInside, faces->thermalOutside,
+                                                   faces->solarOutside, faces->visibleOutside});
+      return result;
+    }
+
+  }  // namespace
 
   namespace detail {
 
@@ -391,16 +625,7 @@ namespace model {
     }
 
     bool LayeredConstruction_Impl::isSymmetric() const {
-      MaterialVector layers = this->layers();
-      MaterialVector reverseLayers(layers);
-      std::reverse(reverseLayers.begin(), reverseLayers.end());
-      unsigned N = layers.size();
-      for (unsigned i = 0; i < N; ++i) {
-        if (layers[i].handle() != reverseLayers[i].handle()) {
-          return false;
-        }
-      }
-      return true;
+      return reverseEqualLayers(getObject<LayeredConstruction>());
     }
 
     bool LayeredConstruction_Impl::equalLayers(const LayeredConstruction& other) const {
@@ -430,13 +655,31 @@ namespace model {
 
       std::reverse(reverseLayers.begin(), reverseLayers.end());
 
-      for (unsigned i = 0; i < layers.size(); ++i) {
-        if (layers[i].handle() != reverseLayers[i].handle()) {
+      const size_t N = layers.size();
+      for (size_t i = 0; i < N; ++i) {
+        if ((i == 0) || (i == N - 1)) {
+          // The outermost and innermost layers expose a face, which is turned around when the construction is reversed
+          if (!isReversedMaterial(layers[i], reverseLayers[i])) {
+            return false;
+          }
+        } else if (layers[i].handle() != reverseLayers[i].handle()) {
           return false;
         }
       }
 
       return true;
+    }
+
+    std::vector<Material> LayeredConstruction_Impl::reversedLayers() const {
+      MaterialVector result(this->layers());
+      std::reverse(result.begin(), result.end());
+      if (!result.empty()) {
+        result.front() = flippedMaterial(result.front());
+        if (result.size() > 1) {
+          result.back() = flippedMaterial(result.back());
+        }
+      }
+      return result;
     }
 
     std::vector<unsigned> LayeredConstruction_Impl::nullLayers() const {

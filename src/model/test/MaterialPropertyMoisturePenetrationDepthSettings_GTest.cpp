@@ -181,3 +181,46 @@ TEST_F(ModelFixture, MaterialPropertyMoisturePenetrationDepthSettings_CtorThrow)
                openstudio::Exception);
   EXPECT_TRUE(material.materialPropertyMoisturePenetrationDepthSettings());
 }
+
+// Cloning a material clones the MaterialPropertyMoisturePenetrationDepthSettings too, attached to the new material
+TEST_F(ModelFixture, MaterialPropertyMoisturePenetrationDepthSettings_Clone) {
+  Model model;
+  StandardOpaqueMaterial material(model);
+  boost::optional<MaterialPropertyMoisturePenetrationDepthSettings> property_ = material.createMaterialPropertyMoisturePenetrationDepthSettings(8.9, 0.0069, 0.9066, 0.0404, 22.1121, 0.005, 140);
+  ASSERT_TRUE(property_);
+  EXPECT_TRUE(property_->setWaterVaporDiffusionResistanceFactor(7.5));
+
+  auto materialClone = material.clone(model).cast<StandardOpaqueMaterial>();
+  EXPECT_EQ(2, model.getConcreteModelObjects<MaterialPropertyMoisturePenetrationDepthSettings>().size());
+
+  // Each material has exactly one, its own
+  ASSERT_TRUE(material.materialPropertyMoisturePenetrationDepthSettings());
+  EXPECT_EQ(property_->handle(), material.materialPropertyMoisturePenetrationDepthSettings()->handle());
+  ASSERT_TRUE(materialClone.materialPropertyMoisturePenetrationDepthSettings());
+  auto propertyClone = materialClone.materialPropertyMoisturePenetrationDepthSettings().get();
+  EXPECT_NE(property_->handle(), propertyClone.handle());
+  EXPECT_EQ(materialClone.handle(), propertyClone.material().handle());
+  ASSERT_TRUE(propertyClone.parent());
+  EXPECT_EQ(materialClone.handle(), propertyClone.parent()->handle());
+  EXPECT_EQ(property_->waterVaporDiffusionResistanceFactor(), propertyClone.waterVaporDiffusionResistanceFactor());
+
+  // Into another model
+  Model model2;
+  auto materialClone2 = material.clone(model2).cast<StandardOpaqueMaterial>();
+  EXPECT_EQ(1, model2.getConcreteModelObjects<MaterialPropertyMoisturePenetrationDepthSettings>().size());
+  ASSERT_TRUE(materialClone2.materialPropertyMoisturePenetrationDepthSettings());
+  EXPECT_EQ(materialClone2.handle(), materialClone2.materialPropertyMoisturePenetrationDepthSettings()->material().handle());
+  EXPECT_EQ(property_->waterVaporDiffusionResistanceFactor(), materialClone2.materialPropertyMoisturePenetrationDepthSettings()->waterVaporDiffusionResistanceFactor());
+
+  // A material can only have one: setParent refuses a material that already has one
+  ParentObject parent = materialClone;
+  EXPECT_FALSE(property_->setParent(parent));
+  EXPECT_EQ(material.handle(), property_->material().handle());
+
+  // It can be moved to a material that has none
+  StandardOpaqueMaterial material3(model);
+  ParentObject parent3 = material3;
+  EXPECT_TRUE(property_->setParent(parent3));
+  EXPECT_EQ(material3.handle(), property_->material().handle());
+  EXPECT_FALSE(material.materialPropertyMoisturePenetrationDepthSettings());
+}
