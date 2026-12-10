@@ -51,6 +51,8 @@ namespace model {
 
     static IddObjectType iddObjectType();
 
+    static std::vector<std::string> perPersonVentilationRateModeValues();
+
     /** Returns the Schedule referred to by the AvailabilityScheduleName field. **/
     Schedule availabilitySchedule() const;
 
@@ -66,6 +68,17 @@ namespace model {
     void autosizeMaximumAirFlowRate();
 
     boost::optional<double> autosizedMaximumAirFlowRate() const;
+
+    /** If true, OpenStudio will attach the DesignSpecificationOutdoorAir object associated with the terminal's zone on export to EnergyPlus idf format.
+   *  The terminal then modulates its flow rate to meet this outdoor air requirement (up to the Maximum Air Flow Rate), and there is no control for zone load.
+   *  This field replaces the functionality of the EnergyPlus field: Design Specification Outdoor Air Object Name. */
+    bool controlForOutdoorAir() const;
+
+    bool setControlForOutdoorAir(bool controlForOutdoorAir);
+
+    std::string perPersonVentilationRateMode() const;
+
+    bool setPerPersonVentilationRateMode(const std::string& perPersonVentilationRateMode);
 
     //@}
    protected:

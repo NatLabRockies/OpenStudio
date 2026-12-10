@@ -77,6 +77,14 @@ namespace model {
 
       boost::optional<double> autosizedMaximumAirFlowRate() const;
 
+      bool controlForOutdoorAir() const;
+
+      bool setControlForOutdoorAir(bool controlForOutdoorAir);
+
+      std::string perPersonVentilationRateMode() const;
+
+      bool setPerPersonVentilationRateMode(const std::string& perPersonVentilationRateMode);
+
       virtual void autosize() override;
 
       virtual void applySizingValues() override;

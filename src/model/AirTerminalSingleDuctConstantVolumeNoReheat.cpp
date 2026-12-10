@@ -22,6 +22,7 @@
 #include "Schedule_Impl.hpp"
 #include <utilities/idd/OS_AirTerminal_SingleDuct_ConstantVolume_NoReheat_FieldEnums.hxx>
 #include <utilities/idd/IddEnums.hxx>
+#include <utilities/idd/IddFactory.hxx>
 #include "../utilities/core/Assert.hpp"
 #include "../utilities/data/DataEnums.hpp"
 
@@ -236,6 +237,24 @@ namespace model {
       return getAutosizedValue("Design Size Maximum Air Flow Rate", "m3/s");
     }
 
+    bool AirTerminalSingleDuctConstantVolumeNoReheat_Impl::controlForOutdoorAir() const {
+      return getBooleanFieldValue(OS_AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::ControlForOutdoorAir);
+    }
+
+    bool AirTerminalSingleDuctConstantVolumeNoReheat_Impl::setControlForOutdoorAir(bool controlForOutdoorAir) {
+      return setBooleanFieldValue(OS_AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::ControlForOutdoorAir, controlForOutdoorAir);
+    }
+
+    std::string AirTerminalSingleDuctConstantVolumeNoReheat_Impl::perPersonVentilationRateMode() const {
+      boost::optional<std::string> value = getString(OS_AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::PerPersonVentilationRateMode, true);
+      OS_ASSERT(value);
+      return value.get();
+    }
+
+    bool AirTerminalSingleDuctConstantVolumeNoReheat_Impl::setPerPersonVentilationRateMode(const std::string& perPersonVentilationRateMode) {
+      return setString(OS_AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::PerPersonVentilationRateMode, perPersonVentilationRateMode);
+    }
+
     void AirTerminalSingleDuctConstantVolumeNoReheat_Impl::autosize() {
       autosizeMaximumAirFlowRate();
     }
@@ -296,6 +315,12 @@ namespace model {
     setString(openstudio::OS_AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::MaximumAirFlowRate, "AutoSize");
 
     setAvailabilitySchedule(availabilitySchedule);
+
+    // Keep the historical behavior: no control for outdoor air
+    setControlForOutdoorAir(false);
+
+    // E+ IDD default
+    setPerPersonVentilationRateMode("CurrentOccupancy");
   }
 
   Schedule AirTerminalSingleDuctConstantVolumeNoReheat::availabilitySchedule() const {
@@ -309,6 +334,11 @@ namespace model {
   IddObjectType AirTerminalSingleDuctConstantVolumeNoReheat::iddObjectType() {
     IddObjectType result(IddObjectType::OS_AirTerminal_SingleDuct_ConstantVolume_NoReheat);
     return result;
+  }
+
+  std::vector<std::string> AirTerminalSingleDuctConstantVolumeNoReheat::perPersonVentilationRateModeValues() {
+    return getIddKeyNames(IddFactory::instance().getObject(iddObjectType()).get(),
+                          OS_AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::PerPersonVentilationRateMode);
   }
 
   boost::optional<double> AirTerminalSingleDuctConstantVolumeNoReheat::maximumAirFlowRate() const {
@@ -329,6 +359,22 @@ namespace model {
 
   boost::optional<double> AirTerminalSingleDuctConstantVolumeNoReheat::autosizedMaximumAirFlowRate() const {
     return getImpl<detail::AirTerminalSingleDuctConstantVolumeNoReheat_Impl>()->autosizedMaximumAirFlowRate();
+  }
+
+  bool AirTerminalSingleDuctConstantVolumeNoReheat::controlForOutdoorAir() const {
+    return getImpl<detail::AirTerminalSingleDuctConstantVolumeNoReheat_Impl>()->controlForOutdoorAir();
+  }
+
+  bool AirTerminalSingleDuctConstantVolumeNoReheat::setControlForOutdoorAir(bool controlForOutdoorAir) {
+    return getImpl<detail::AirTerminalSingleDuctConstantVolumeNoReheat_Impl>()->setControlForOutdoorAir(controlForOutdoorAir);
+  }
+
+  std::string AirTerminalSingleDuctConstantVolumeNoReheat::perPersonVentilationRateMode() const {
+    return getImpl<detail::AirTerminalSingleDuctConstantVolumeNoReheat_Impl>()->perPersonVentilationRateMode();
+  }
+
+  bool AirTerminalSingleDuctConstantVolumeNoReheat::setPerPersonVentilationRateMode(const std::string& perPersonVentilationRateMode) {
+    return getImpl<detail::AirTerminalSingleDuctConstantVolumeNoReheat_Impl>()->setPerPersonVentilationRateMode(perPersonVentilationRateMode);
   }
 
   /// @cond
