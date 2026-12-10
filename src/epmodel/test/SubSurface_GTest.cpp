@@ -21,7 +21,10 @@ TEST_F(EPModelFixture, SubSurface_DefaultConstructor) {
 
   SubSurface subSurface({{0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {1, 0, 1}}, model);
   EXPECT_EQ(SubSurface::iddObjectType(), subSurface.iddObject().type());
-  EXPECT_FALSE(subSurface.nameString().empty());
+  EXPECT_EQ("Sub Surface 1", subSurface.nameString());
+
+  SubSurface subSurface2({{0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {1, 0, 1}}, model);
+  EXPECT_EQ("Sub Surface 2", subSurface2.nameString());
 }
 
 TEST_F(EPModelFixture, SubSurface_ScalarAccessors_RoundTrip) {

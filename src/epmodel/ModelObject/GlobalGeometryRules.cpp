@@ -17,7 +17,14 @@
 namespace openstudio {
 namespace epmodel {
 
-  GlobalGeometryRules::GlobalGeometryRules(const Model& model) : ModelObject(GlobalGeometryRules::iddObjectType(), model) {}
+  GlobalGeometryRules::GlobalGeometryRules(const Model& model) : ModelObject(GlobalGeometryRules::iddObjectType(), model) {
+    // OpenStudio conventions, as written by the ForwardTranslator
+    OS_ASSERT(setStartingVertexPosition("UpperLeftCorner"));
+    OS_ASSERT(setVertexEntryDirection("Counterclockwise"));
+    OS_ASSERT(setCoordinateSystem("Relative"));
+    OS_ASSERT(setDaylightingReferencePointCoordinateSystem("Relative"));
+    OS_ASSERT(setRectangularSurfaceCoordinateSystem("Relative"));
+  }
 
   GlobalGeometryRules::GlobalGeometryRules(std::shared_ptr<detail::GlobalGeometryRules_Impl> impl) : ModelObject(std::move(impl)) {}
 

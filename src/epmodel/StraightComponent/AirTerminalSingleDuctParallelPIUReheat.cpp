@@ -29,7 +29,6 @@
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Splitter/AirLoopHVACZoneSplitter.hpp"
 #include "Splitter/AirLoopHVACZoneSplitter_Impl.hpp"
 #include "Mixer/AirLoopHVACZoneMixer.hpp"
@@ -610,10 +609,8 @@ namespace epmodel {
 
   AirTerminalSingleDuctParallelPIUReheat::AirTerminalSingleDuctParallelPIUReheat(const Model& model)
     : StraightComponent(AirTerminalSingleDuctParallelPIUReheat::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    const bool valueSet = alwaysOn.setValue(1.0);
-    const bool availabilitySet = setAvailabilitySchedule(alwaysOn);
-    OS_ASSERT(valueSet && availabilitySet);
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
+    OS_ASSERT(setAvailabilitySchedule(alwaysOn));
     applyConstructorDefaults(*this);
   }
 
@@ -1975,7 +1972,8 @@ namespace epmodel {
       auto terminal = terminalObject.cast<StraightComponent>();
       const auto reheat =
         terminalObject.getModelObjectTarget<HVACComponent>(openstudio::AirTerminal_SingleDuct_ParallelPIU_ReheatFields::ReheatCoilName);
-      const bool hasAirTopology = AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(terminal) || parallelPIUHasContainedTopology(terminalObject);
+      const bool hasAirTopology =
+        AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(terminal) || parallelPIUHasContainedTopology(terminalObject);
       const bool hasPlantTopology = reheat && reheat->plantLoop();
       if (!hasAirTopology && !hasPlantTopology) {
         return true;
@@ -2007,8 +2005,8 @@ namespace epmodel {
       if (!removeFromLoop()) {
         const auto reheat = thisObject.getModelObjectTarget<openstudio::epmodel::HVACComponent>(
           openstudio::AirTerminal_SingleDuct_ParallelPIU_ReheatFields::ReheatCoilName);
-        if (AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(thisObject.cast<StraightComponent>()) || parallelPIUHasContainedTopology(thisObject)
-            || (reheat && reheat->plantLoop())) {
+        if (AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(thisObject.cast<StraightComponent>())
+            || parallelPIUHasContainedTopology(thisObject) || (reheat && reheat->plantLoop())) {
           return {};
         }
       }
@@ -2035,7 +2033,8 @@ namespace epmodel {
       auto terminal = thisObject.cast<StraightComponent>();
       auto reheat = thisObject.getModelObjectTarget<openstudio::epmodel::HVACComponent>(
         openstudio::AirTerminal_SingleDuct_ParallelPIU_ReheatFields::ReheatCoilName);
-      const bool hasAirTopology = AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(terminal) || parallelPIUHasContainedTopology(thisObject);
+      const bool hasAirTopology =
+        AirLoopHVAC_Impl::SingleDuctTerminalRemovalPlan::hasTopology(terminal) || parallelPIUHasContainedTopology(thisObject);
       const bool hasPlantTopology = reheat && reheat->plantLoop();
       if (!hasAirTopology && !hasPlantTopology) {
         return false;

@@ -8,6 +8,8 @@
 #include "EPModelFixture.hpp"
 #include "../Schedule/ScheduleRuleset.hpp"
 #include "../ScheduleBase/ScheduleDay.hpp"
+#include "../Schedule/ScheduleRule.hpp"
+#include "../ResourceObject/ScheduleTypeLimits.hpp"
 
 #include <utilities/time/Time.hpp>
 
@@ -52,4 +54,31 @@ TEST_F(EPModelFixture, ScheduleRuleset_SpecialDaySchedules) {
   schedule.resetSummerDesignDaySchedule();
   EXPECT_TRUE(schedule.isSummerDesignDayScheduleDefaulted());
   EXPECT_EQ(schedule.defaultDaySchedule(), schedule.summerDesignDaySchedule());
+}
+
+TEST_F(EPModelFixture, ScheduleRuleset_ScheduleTypeLimitsApplyToOwnedDaySchedules) {
+  Model model;
+  ScheduleRuleset ruleset(model);
+  ScheduleDay summerDesignDay(model);
+  ASSERT_TRUE(ruleset.setSummerDesignDaySchedule(summerDesignDay));
+  ScheduleRule rule(ruleset);
+
+  ScheduleTypeLimits limits(model);
+  ASSERT_TRUE(ruleset.setScheduleTypeLimits(limits));
+
+  // Like Model: the default day, the set special days, and the rules' days carry the ruleset's limits
+  ASSERT_TRUE(ruleset.scheduleTypeLimits());
+  EXPECT_EQ(limits, *ruleset.scheduleTypeLimits());
+  ASSERT_TRUE(ruleset.defaultDaySchedule().scheduleTypeLimits());
+  EXPECT_EQ(limits, *ruleset.defaultDaySchedule().scheduleTypeLimits());
+  ASSERT_TRUE(ruleset.summerDesignDaySchedule().scheduleTypeLimits());
+  EXPECT_EQ(limits, *ruleset.summerDesignDaySchedule().scheduleTypeLimits());
+  ASSERT_TRUE(rule.daySchedule().scheduleTypeLimits());
+  EXPECT_EQ(limits, *rule.daySchedule().scheduleTypeLimits());
+
+  ASSERT_TRUE(ruleset.resetScheduleTypeLimits());
+  EXPECT_FALSE(ruleset.scheduleTypeLimits());
+  EXPECT_FALSE(ruleset.defaultDaySchedule().scheduleTypeLimits());
+  EXPECT_FALSE(ruleset.summerDesignDaySchedule().scheduleTypeLimits());
+  EXPECT_FALSE(rule.daySchedule().scheduleTypeLimits());
 }

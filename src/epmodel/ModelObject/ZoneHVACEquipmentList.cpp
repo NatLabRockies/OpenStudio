@@ -354,7 +354,8 @@ namespace epmodel {
             m_airDistributionUnit = openstudio::epmodel::ZoneHVACAirDistributionUnit(m_component.model());
             m_createdAirDistributionUnit = true;
             if (!m_component.nameString().empty()) {
-              m_airDistributionUnit->setName(m_component.nameString() + " Air Distribution Unit");
+              // Named like the ForwardTranslator does for Model
+              m_airDistributionUnit->setName("ADU " + m_component.nameString());
             }
 
             auto airDistributionUnitImpl = m_airDistributionUnit->getImpl<openstudio::epmodel::detail::ZoneHVACAirDistributionUnit_Impl>();

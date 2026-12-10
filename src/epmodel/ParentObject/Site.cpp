@@ -20,7 +20,10 @@
 namespace openstudio {
 namespace epmodel {
 
-  Site::Site(const Model& model) : ParentObject(Site::iddObjectType(), model) {}
+  Site::Site(const Model& model) : ParentObject(Site::iddObjectType(), model) {
+    // Name it like Model's Site instead of the IDD-derived "Site Location"
+    setName(model.nextName("Site", true));
+  }
 
   Site::Site(std::shared_ptr<detail::Site_Impl> impl) : ParentObject(std::move(impl)) {}
 

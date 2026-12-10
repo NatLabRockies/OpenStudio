@@ -6,11 +6,13 @@
 #include <gtest/gtest.h>
 
 #include "EPModelFixture.hpp"
-#include "../scaffolds/GlobalGeometryRules.hpp"
-#include "../scaffolds/GlobalGeometryRules_Impl.hpp"
+#include "../ModelObject/GlobalGeometryRules.hpp"
+#include "../ModelObject/GlobalGeometryRules_Impl.hpp"
 #include "../ParentObject/Building.hpp"
 #include "../ParentObject/Building_Impl.hpp"
 #include <utilities/core/Filesystem.hpp>
+#include <utilities/idd/GlobalGeometryRules_FieldEnums.hxx>
+#include <utilities/idf/IdfObject.hpp>
 
 #include <set>
 
@@ -18,25 +20,33 @@ using namespace openstudio::epmodel;
 
 TEST_F(EPModelFixture, GlobalGeometryRules_DefaultConstructor) {
   Model model;
-  GlobalGeometryRules globalGeometryRules(model);
+  auto globalGeometryRules = model.getUniqueModelObject<GlobalGeometryRules>();
   EXPECT_EQ(GlobalGeometryRules::iddObjectType(), globalGeometryRules.iddObject().type());
+  // OpenStudio conventions
+  EXPECT_EQ("UpperLeftCorner", globalGeometryRules.startingVertexPosition());
+  EXPECT_EQ("Counterclockwise", globalGeometryRules.vertexEntryDirection());
+  EXPECT_EQ("Relative", globalGeometryRules.coordinateSystem());
+  EXPECT_FALSE(globalGeometryRules.isDaylightingReferencePointCoordinateSystemDefaulted());
+  EXPECT_EQ("Relative", globalGeometryRules.daylightingReferencePointCoordinateSystem());
+  EXPECT_FALSE(globalGeometryRules.isRectangularSurfaceCoordinateSystemDefaulted());
+  EXPECT_EQ("Relative", globalGeometryRules.rectangularSurfaceCoordinateSystem());
+
+  EXPECT_EQ(globalGeometryRules.handle(), model.getUniqueModelObject<GlobalGeometryRules>().handle());
 }
 
 TEST_F(EPModelFixture, GlobalGeometryRules_ScalarAccessors_RoundTrip) {
   Model model;
-  GlobalGeometryRules globalGeometryRules(model);
+  auto globalGeometryRules = model.getUniqueModelObject<GlobalGeometryRules>();
 
-  EXPECT_TRUE(globalGeometryRules.setStartingVertexPosition("UpperLeftCorner"));
-  EXPECT_EQ("UpperLeftCorner", globalGeometryRules.startingVertexPosition());
+  EXPECT_TRUE(globalGeometryRules.setStartingVertexPosition("LowerLeftCorner"));
+  EXPECT_EQ("LowerLeftCorner", globalGeometryRules.startingVertexPosition());
 
-  EXPECT_TRUE(globalGeometryRules.setVertexEntryDirection("Counterclockwise"));
-  EXPECT_EQ("Counterclockwise", globalGeometryRules.vertexEntryDirection());
+  EXPECT_TRUE(globalGeometryRules.setVertexEntryDirection("Clockwise"));
+  EXPECT_EQ("Clockwise", globalGeometryRules.vertexEntryDirection());
 
-  EXPECT_TRUE(globalGeometryRules.setCoordinateSystem("Relative"));
-  EXPECT_EQ("Relative", globalGeometryRules.coordinateSystem());
+  EXPECT_TRUE(globalGeometryRules.setCoordinateSystem("World"));
+  EXPECT_EQ("World", globalGeometryRules.coordinateSystem());
 
-  EXPECT_TRUE(globalGeometryRules.isDaylightingReferencePointCoordinateSystemDefaulted());
-  EXPECT_EQ("Relative", globalGeometryRules.daylightingReferencePointCoordinateSystem());
   EXPECT_TRUE(globalGeometryRules.setDaylightingReferencePointCoordinateSystem("World"));
   EXPECT_EQ("World", globalGeometryRules.daylightingReferencePointCoordinateSystem());
   EXPECT_FALSE(globalGeometryRules.isDaylightingReferencePointCoordinateSystemDefaulted());
@@ -44,8 +54,6 @@ TEST_F(EPModelFixture, GlobalGeometryRules_ScalarAccessors_RoundTrip) {
   EXPECT_TRUE(globalGeometryRules.isDaylightingReferencePointCoordinateSystemDefaulted());
   EXPECT_EQ("Relative", globalGeometryRules.daylightingReferencePointCoordinateSystem());
 
-  EXPECT_TRUE(globalGeometryRules.isRectangularSurfaceCoordinateSystemDefaulted());
-  EXPECT_EQ("Relative", globalGeometryRules.rectangularSurfaceCoordinateSystem());
   EXPECT_TRUE(globalGeometryRules.setRectangularSurfaceCoordinateSystem("World"));
   EXPECT_EQ("World", globalGeometryRules.rectangularSurfaceCoordinateSystem());
   EXPECT_FALSE(globalGeometryRules.isRectangularSurfaceCoordinateSystemDefaulted());
@@ -123,11 +131,16 @@ TEST_F(EPModelFixture, GlobalGeometryRules_CanonicalizeRequiredSingleton) {
 TEST_F(EPModelFixture, GlobalGeometryRules_CanonicalizePreservesDuplicates) {
   Model model;
   model.getUniqueModelObject<Building>();
-  GlobalGeometryRules first(model);
-  GlobalGeometryRules second(model);
-  ASSERT_TRUE(first.setStartingVertexPosition("UpperLeftCorner"));
-  ASSERT_TRUE(second.setStartingVertexPosition("LowerLeftCorner"));
-  const std::set<openstudio::Handle> originalHandles{first.handle(), second.handle()};
+  auto first = model.getUniqueModelObject<GlobalGeometryRules>();
+
+  // A second one can only come from raw IDF content
+  openstudio::IdfObject secondObject(openstudio::IddObjectType::GlobalGeometryRules);
+  ASSERT_TRUE(secondObject.setString(openstudio::GlobalGeometryRulesFields::StartingVertexPosition, "LowerLeftCorner"));
+  ASSERT_TRUE(secondObject.setString(openstudio::GlobalGeometryRulesFields::VertexEntryDirection, "Counterclockwise"));
+  ASSERT_TRUE(secondObject.setString(openstudio::GlobalGeometryRulesFields::CoordinateSystem, "Relative"));
+  auto added = model.addObject(secondObject);
+  ASSERT_TRUE(added);
+  const std::set<openstudio::Handle> originalHandles{first.handle(), added->handle()};
 
   const auto audit = model.canonicalize(SanitizationPolicy::ReportOnly);
   EXPECT_EQ(1u, audit.warningCount);

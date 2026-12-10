@@ -22,7 +22,6 @@
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "Mixer/AirLoopHVACZoneMixer.hpp"
 #include "Splitter/AirLoopHVACZoneSplitter.hpp"
 
@@ -246,8 +245,7 @@ namespace epmodel {
 
   AirTerminalSingleDuctVAVReheatVariableSpeedFan::AirTerminalSingleDuctVAVReheatVariableSpeedFan(const Model& model)
     : StraightComponent(AirTerminalSingleDuctVAVReheatVariableSpeedFan::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
     autosizeMaximumCoolingAirFlowRate();
     autosizeMaximumHeatingAirFlowRate();

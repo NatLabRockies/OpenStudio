@@ -23,6 +23,7 @@ namespace epmodel {
 
   class ConstructionBase;
   struct ConstructionWithSearchDistance;
+  class PlanarSurfaceGroup;
   class PlanarSurface;
   class Space;
 
@@ -40,6 +41,12 @@ namespace epmodel {
       /** @name Getters */
       //@{
 
+      virtual boost::optional<ConstructionBase> construction() const;
+      virtual boost::optional<ConstructionWithSearchDistance> constructionWithSearchDistance() const = 0;
+      virtual bool isConstructionDefaulted() const = 0;
+
+      virtual boost::optional<PlanarSurfaceGroup> planarSurfaceGroup() const = 0;
+
       virtual boost::optional<Space> space() const = 0;
 
       std::vector<Point3d> vertices() const;
@@ -49,9 +56,7 @@ namespace epmodel {
 
       virtual bool setVertices(const std::vector<Point3d>& vertices);
 
-      virtual boost::optional<ConstructionBase> construction() const;
-      virtual boost::optional<ConstructionWithSearchDistance> constructionWithSearchDistance() const = 0;
-      virtual bool isConstructionDefaulted() const = 0;
+
       virtual bool setConstruction(const ConstructionBase& construction) = 0;
       virtual void resetConstruction() = 0;
 

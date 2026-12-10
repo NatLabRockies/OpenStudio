@@ -40,6 +40,7 @@ namespace epmodel {
     OS_ASSERT(ok);
     ok = setWaterFlowRate(0.0001);
     OS_ASSERT(ok);
+    // NOTE: [model-parity-override] Water Pump Power: Model 100.0, E+ default 0.0
     ok = setWaterPumpPower(100.0);
     OS_ASSERT(ok);
     ok = setFractionofPumpHeattoWater(0.2);

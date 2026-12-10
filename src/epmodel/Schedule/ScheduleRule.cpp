@@ -439,8 +439,14 @@ namespace epmodel {
     }
 
     std::vector<ScheduleRuleDateRange> ScheduleRule_Impl::dateRanges() const {
+      const auto groups = getObject<ModelObject>().extensibleGroups();
+      // Without date range, EnergyPlus applies the rule all year (the IDD defaults of the first range are 1/1 to 12/31), like Model's
+      // default start and end dates
+      if (groups.empty()) {
+        return {{scheduleRuleDate(1, 1), scheduleRuleDate(12, 31)}};
+      }
       std::vector<ScheduleRuleDateRange> result;
-      for (const auto& group : getObject<ModelObject>().extensibleGroups()) {
+      for (const auto& group : groups) {
         const auto startMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartMonth));
         const auto startDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartDay));
         const auto endMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndMonth));
@@ -454,10 +460,10 @@ namespace epmodel {
 
     bool ScheduleRule_Impl::addDateRange(const openstudio::Date& startDate, const openstudio::Date& endDate) {
       auto group = getObject<ModelObject>().pushExtensibleGroup();
-            return group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartMonth), startDate.monthOfYear().value())
-              && group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartDay), startDate.dayOfMonth())
-              && group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndMonth), endDate.monthOfYear().value())
-              && group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndDay), endDate.dayOfMonth());
+      return group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartMonth), startDate.monthOfYear().value())
+             && group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartDay), startDate.dayOfMonth())
+             && group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndMonth), endDate.monthOfYear().value())
+             && group.setInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndDay), endDate.dayOfMonth());
     }
 
     bool ScheduleRule_Impl::setStartDate(const openstudio::Date& startDate) {
@@ -465,7 +471,7 @@ namespace epmodel {
       if (ranges.size() > 1) {
         return false;
       }
-      const auto endDate = ranges.empty() ? openstudio::Date(MonthOfYear::Dec, 31) : ranges.front().second;
+      const auto endDate = ranges.front().second;
       resetDateRanges();
       return addDateRange(startDate, endDate);
     }
@@ -475,7 +481,7 @@ namespace epmodel {
       if (ranges.size() > 1) {
         return false;
       }
-      const auto startDate = ranges.empty() ? openstudio::Date(MonthOfYear::Jan, 1) : ranges.front().first;
+      const auto startDate = ranges.front().first;
       resetDateRanges();
       return addDateRange(startDate, endDate);
     }
@@ -489,6 +495,10 @@ namespace epmodel {
     }
 
     void ScheduleRule_Impl::ensureNoLeapDays() {
+      // The default all-year range has no leap day: keep it implicit rather than writing it
+      if (getObject<ModelObject>().extensibleGroups().empty()) {
+        return;
+      }
       auto ranges = dateRanges();
       for (auto& range : ranges) {
         if (range.first.monthOfYear().value() == 2 && range.first.dayOfMonth() == 29) {

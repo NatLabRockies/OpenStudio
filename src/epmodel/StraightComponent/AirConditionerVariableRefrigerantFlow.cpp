@@ -43,17 +43,22 @@ namespace epmodel {
     OS_ASSERT(impl->ensureTerminalUnitList());
     OS_ASSERT(impl->setEquivalentPipingLengthusedforPipingCorrectionFactorinCoolingMode(30.0));
     OS_ASSERT(impl->setVerticalHeightusedforPipingCorrectionFactor(10.0));
+    // NOTE: [model-parity-override] Piping Correction Factor for Height in Cooling Mode Coefficient: Model -0.000386, E+ default 0
     OS_ASSERT(impl->setPipingCorrectionFactorforHeightinCoolingModeCoefficient(-0.000386));
     OS_ASSERT(impl->setEquivalentPipingLengthusedforPipingCorrectionFactorinHeatingMode(30.0));
     OS_ASSERT(impl->setPipingCorrectionFactorforHeightinHeatingModeCoefficient(0.0));
     OS_ASSERT(impl->setMinimumOutdoorTemperatureinHeatRecoveryMode(0.0));
     OS_ASSERT(impl->setMaximumOutdoorTemperatureinHeatRecoveryMode(20.0));
     OS_ASSERT(impl->setInitialHeatRecoveryCoolingCapacityFraction(0.5));
+    // NOTE: [model-parity-override] Heat Recovery Cooling Capacity Time Constant: Model 0.083, E+ default 0.15
     OS_ASSERT(impl->setHeatRecoveryCoolingCapacityTimeConstant(0.083));
     OS_ASSERT(impl->setInitialHeatRecoveryCoolingEnergyFraction(1.0));
     OS_ASSERT(impl->setHeatRecoveryCoolingEnergyTimeConstant(0.0));
+    // NOTE: [model-parity-override] Initial Heat Recovery Heating Capacity Fraction: Model 0.5, E+ default 1
     OS_ASSERT(impl->setInitialHeatRecoveryHeatingCapacityFraction(0.5));
+    // NOTE: [model-parity-override] Heat Recovery Heating Capacity Time Constant: Model 0.083, E+ default 0.15
     OS_ASSERT(impl->setHeatRecoveryHeatingCapacityTimeConstant(0.083));
+    // NOTE: [model-parity-override] Initial Heat Recovery Heating Energy Fraction: Model 0.5, E+ default 1
     OS_ASSERT(impl->setInitialHeatRecoveryHeatingEnergyFraction(0.5));
     OS_ASSERT(impl->setHeatRecoveryHeatingEnergyTimeConstant(0.0));
   }

@@ -113,6 +113,47 @@ TEST_F(EPModelFixture, API_ControllerOutdoorAir_DefaultConstructor) {
   EXPECT_EQ(ControllerOutdoorAir::iddObjectType(), controller.iddObject().type());
 }
 
+TEST_F(EPModelFixture, ControllerOutdoorAir_ConstructorUsesModelDefaultsButLoadKeepsEnergyPlusDefaults) {
+  const auto idfPath = uniqueIdfPath("epmodel-controller-outdoor-air-blank-defaults");
+  const ScopedFileRemoval removeIdf(idfPath);
+
+  Model model;
+  ControllerOutdoorAir controller(model);
+  // Same defaults as Model's constructor
+  EXPECT_EQ("FixedMinimum", controller.getMinimumLimitType());
+  ASSERT_TRUE(controller.getEconomizerMaximumLimitDryBulbTemperature());
+  EXPECT_DOUBLE_EQ(28.0, *controller.getEconomizerMaximumLimitDryBulbTemperature());
+  ASSERT_TRUE(controller.getEconomizerMaximumLimitEnthalpy());
+  EXPECT_DOUBLE_EQ(64000.0, *controller.getEconomizerMaximumLimitEnthalpy());
+  ASSERT_TRUE(controller.getEconomizerMinimumLimitDryBulbTemperature());
+  EXPECT_DOUBLE_EQ(-100.0, *controller.getEconomizerMinimumLimitDryBulbTemperature());
+
+  // A blank Minimum Limit Type is ProportionalMinimum for EnergyPlus, loading must not turn it into FixedMinimum
+  ASSERT_TRUE(controller.setName("Blank Defaults OA Controller"));
+  auto impl = controller.getImpl<openstudio::detail::WorkspaceObject_Impl>();
+  ASSERT_TRUE(impl);
+  ASSERT_TRUE(impl->openstudio::detail::IdfObject_Impl::setString(openstudio::Controller_OutdoorAirFields::MinimumLimitType, "", false));
+
+  // Blank economizer limits mean no limit for EnergyPlus, loading must not fill them with Model's constructor values
+  controller.resetEconomizerMaximumLimitDryBulbTemperature();
+  controller.resetEconomizerMaximumLimitEnthalpy();
+  controller.resetEconomizerMinimumLimitDryBulbTemperature();
+  EXPECT_FALSE(controller.getEconomizerMaximumLimitDryBulbTemperature());
+  EXPECT_FALSE(controller.getEconomizerMaximumLimitEnthalpy());
+  EXPECT_FALSE(controller.getEconomizerMinimumLimitDryBulbTemperature());
+  ASSERT_TRUE(model.save(idfPath, true));
+
+  auto loadedModel = Model::load(idfPath);
+  ASSERT_TRUE(loadedModel);
+  auto loaded = loadedModel->getConcreteModelObjectByName<ControllerOutdoorAir>("Blank Defaults OA Controller");
+  ASSERT_TRUE(loaded);
+  EXPECT_EQ("ProportionalMinimum", loaded->getMinimumLimitType());
+  EXPECT_FALSE(loaded->getEconomizerMaximumLimitDryBulbTemperature());
+  EXPECT_FALSE(loaded->getEconomizerMaximumLimitEnthalpy());
+  EXPECT_FALSE(loaded->getEconomizerMaximumLimitDewpointTemperature());
+  EXPECT_FALSE(loaded->getEconomizerMinimumLimitDryBulbTemperature());
+}
+
 TEST_F(EPModelFixture, API_ControllerOutdoorAir_ScalarAccessors_RoundTrip) {
   Model model;
   ControllerOutdoorAir controller(model);

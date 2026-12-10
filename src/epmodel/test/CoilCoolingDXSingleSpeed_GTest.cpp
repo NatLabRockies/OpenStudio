@@ -12,13 +12,20 @@
 #include "../Curve/CurveTriquadratic.hpp"
 #include "EPModelFixture.hpp"
 #include "../Loop/AirLoopHVAC.hpp"
+#include "../Loop/AirLoopHVAC_Impl.hpp"
 #include "../HVACComponent/AirLoopHVACOutdoorAirSystem.hpp"
+#include "../HVACComponent/AirLoopHVACOutdoorAirSystem_Impl.hpp"
+#include "../ModelObject/AirLoopHVACDedicatedOutdoorAirSystem.hpp"
+#include "../StraightComponent/FanSystemModel.hpp"
+#include "../StraightComponent/FanSystemModel_Impl.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
 #include "../Schedule/ScheduleConstant_Impl.hpp"
 #include "../ResourceObject/ScheduleTypeLimits.hpp"
 #include "../ModelObject/ModelObject.hpp"
 #include "../StraightComponent/CoilCoolingDXSingleSpeed.hpp"
 #include "../StraightComponent/CoilCoolingDXSingleSpeed_Impl.hpp"
+#include "../ModelObject/CoilSystemCoolingDX.hpp"
+#include "../ModelObject/CoilSystemCoolingDX_Impl.hpp"
 #include "../StraightComponent/CoilCoolingDXTwoSpeed.hpp"
 #include "../StraightComponent/Node.hpp"
 #include "../Splitter/AirLoopHVACZoneSplitter.hpp"
@@ -27,6 +34,7 @@
 #include <utilities/core/StringHelpers.hpp>
 #include <utilities/core/UUID.hpp>
 #include <utilities/idd/Coil_Cooling_DX_SingleSpeed_FieldEnums.hxx>
+#include <utilities/idd/CoilSystem_Cooling_DX_FieldEnums.hxx>
 #include <utilities/idd/OutdoorAir_NodeList_FieldEnums.hxx>
 #include <utilities/idf/WorkspaceObject_Impl.hpp>
 #include <utilities/idf/WorkspaceExtensibleGroup.hpp>
@@ -238,6 +246,8 @@ TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_AddToNodeRejectsOutboardOANode) 
   CoilCoolingDXSingleSpeed coil(model);
   EXPECT_FALSE(coil.addToNode(*outboardOANode));
   EXPECT_EQ(1u, oaSystem.oaComponents().size());
+  // The CoilSystem:Cooling:DX adapter does not support an ordinary outdoor air system: none is left behind
+  EXPECT_TRUE(model.getConcreteModelObjects<CoilSystemCoolingDX>().empty());
 }
 
 TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_AddToNodeRejectsDemandBranchNode) {
@@ -251,6 +261,7 @@ TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_AddToNodeRejectsDemandBranchNode
 
   CoilCoolingDXSingleSpeed coil(model);
   EXPECT_FALSE(coil.addToNode(*branchNode));
+  EXPECT_TRUE(model.getConcreteModelObjects<CoilSystemCoolingDX>().empty());
 }
 
 TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_ScalarAccessors_RoundTrip) {
@@ -635,4 +646,274 @@ TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_RelationshipsSurviveReloadMutati
   for (const auto& handle : retainedResources) {
     EXPECT_TRUE(reloadedModel->getObject(handle));
   }
+}
+
+TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_AddToNodeUsesCoilSystemAdapter) {
+  Model model;
+  AirLoopHVAC airLoop(model);
+  CoilCoolingDXSingleSpeed supplyCoil(model);
+  ASSERT_TRUE(supplyCoil.setName("Supply DX Coil"));
+
+  // EnergyPlus only accepts this coil inside a parent: the branch holds a CoilSystem:Cooling:DX adapter, traversal reports the coil
+  auto supplyInletNode = airLoop.supplyInletNode();
+  ASSERT_TRUE(supplyCoil.addToNode(supplyInletNode));
+  auto systems = model.getConcreteModelObjects<CoilSystemCoolingDX>();
+  ASSERT_EQ(1, systems.size());
+  auto system = systems.front();
+  EXPECT_EQ("Supply DX Coil CoilSystem", system.nameString());
+  EXPECT_EQ("Coil:Cooling:DX:SingleSpeed", system.coolingCoilObjectType());
+  ASSERT_TRUE(system.coolingCoil());
+  EXPECT_EQ(supplyCoil.handle(), system.coolingCoil()->handle());
+  ASSERT_TRUE(supplyCoil.inletModelObject());
+  ASSERT_TRUE(supplyCoil.outletModelObject());
+  ASSERT_TRUE(system.inletModelObject());
+  ASSERT_TRUE(system.outletModelObject());
+  ASSERT_TRUE(system.sensorNode());
+  EXPECT_EQ(supplyInletNode, supplyCoil.inletModelObject()->cast<Node>());
+  EXPECT_EQ(supplyCoil.inletModelObject()->handle(), system.inletModelObject()->handle());
+  EXPECT_EQ(supplyCoil.outletModelObject()->handle(), system.outletModelObject()->handle());
+  EXPECT_EQ(system.outletModelObject()->handle(), system.sensorNode()->handle());
+  EXPECT_TRUE(airLoop.supplyComponent(supplyCoil.handle()));
+  EXPECT_FALSE(airLoop.supplyComponent(system.handle()));
+  auto coilImpl = supplyCoil.getImpl<openstudio::epmodel::detail::CoilCoolingDXSingleSpeed_Impl>();
+  ASSERT_TRUE(coilImpl->coilSystemCoolingDX());
+  EXPECT_EQ(system, *coilImpl->coilSystemCoolingDX());
+}
+
+TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_AdapterLifecycleAcrossReloadAndAirLoopRemoval) {
+  const auto idfPath = uniqueIdfPath("epmodel-single-speed-dx-adapter");
+  const ScopedFileRemoval removeIdf(idfPath);
+
+  Model model;
+  AirLoopHVAC airLoop(model);
+  ASSERT_TRUE(airLoop.setName("DX Adapter Loop"));
+  CoilCoolingDXSingleSpeed coil(model);
+  ASSERT_TRUE(coil.setName("DX Adapter Single Speed Coil"));
+  auto supplyInletNode = airLoop.supplyInletNode();
+  ASSERT_TRUE(coil.addToNode(supplyInletNode));
+
+  auto systems = model.getConcreteModelObjects<CoilSystemCoolingDX>();
+  ASSERT_EQ(1, systems.size());
+  auto system = systems.front();
+
+  // The adapter follows the coil's availability schedule
+  ScheduleConstant alternateAvailability(model);
+  ASSERT_TRUE(alternateAvailability.setValue(0.8));
+  ASSERT_TRUE(coil.setAvailabilitySchedule(alternateAvailability));
+  auto systemAvailability = system.getTarget(openstudio::CoilSystem_Cooling_DXFields::AvailabilityScheduleName);
+  ASSERT_TRUE(systemAvailability);
+  EXPECT_EQ(alternateAvailability.handle(), systemAvailability->handle());
+
+  // Removing the coil from the loop detaches the adapter too
+  EXPECT_TRUE(coil.removeFromLoop());
+  EXPECT_FALSE(coil.airLoopHVAC());
+  EXPECT_FALSE(system.airLoopHVAC());
+  EXPECT_FALSE(coil.inletModelObject());
+  EXPECT_FALSE(coil.outletModelObject());
+  EXPECT_FALSE(system.inletModelObject());
+  EXPECT_FALSE(system.outletModelObject());
+  EXPECT_FALSE(system.sensorNode());
+
+  // Adding it back reuses the adapter
+  ASSERT_TRUE(coil.addToNode(supplyInletNode));
+  EXPECT_EQ(1, model.getConcreteModelObjects<CoilSystemCoolingDX>().size());
+  ASSERT_TRUE(model.save(idfPath, true));
+
+  auto loadedModel = Model::load(idfPath);
+  ASSERT_TRUE(loadedModel);
+  auto loadedLoop = loadedModel->getConcreteModelObjectByName<AirLoopHVAC>("DX Adapter Loop");
+  auto loadedCoil = loadedModel->getConcreteModelObjectByName<CoilCoolingDXSingleSpeed>("DX Adapter Single Speed Coil");
+  auto loadedSystem = loadedModel->getConcreteModelObjectByName<CoilSystemCoolingDX>("DX Adapter Single Speed Coil CoilSystem");
+  ASSERT_TRUE(loadedLoop);
+  ASSERT_TRUE(loadedCoil);
+  ASSERT_TRUE(loadedSystem);
+  ASSERT_TRUE(loadedSystem->coolingCoil());
+  EXPECT_EQ(loadedCoil->handle(), loadedSystem->coolingCoil()->handle());
+  EXPECT_TRUE(loadedLoop->supplyComponent(loadedCoil->handle()));
+  EXPECT_FALSE(loadedLoop->supplyComponent(loadedSystem->handle()));
+  ASSERT_TRUE(loadedSystem->sensorNode());
+  ASSERT_TRUE(loadedCoil->outletModelObject());
+  EXPECT_EQ(loadedCoil->outletModelObject()->handle(), loadedSystem->sensorNode()->handle());
+
+  // Removing the loop removes the adapter and its coil together
+  const auto loadedCoilHandle = loadedCoil->handle();
+  const auto loadedSystemHandle = loadedSystem->handle();
+  EXPECT_FALSE(loadedLoop->remove().empty());
+  EXPECT_FALSE(loadedModel->getObject(loadedCoilHandle));
+  EXPECT_FALSE(loadedModel->getObject(loadedSystemHandle));
+}
+
+TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_RemoveDeletesAdapter) {
+  Model model;
+  AirLoopHVAC airLoop(model);
+  CoilCoolingDXSingleSpeed coil(model);
+  auto supplyInletNode = airLoop.supplyInletNode();
+  ASSERT_TRUE(coil.addToNode(supplyInletNode));
+
+  auto systems = model.getConcreteModelObjects<CoilSystemCoolingDX>();
+  ASSERT_EQ(1, systems.size());
+  const auto coilHandle = coil.handle();
+  const auto systemHandle = systems.front().handle();
+  EXPECT_FALSE(coil.remove().empty());
+  EXPECT_FALSE(model.getObject(coilHandle));
+  EXPECT_FALSE(model.getObject(systemHandle));
+  for (const auto& component : airLoop.supplyComponents()) {
+    EXPECT_NE(coilHandle, component.handle());
+    EXPECT_NE(systemHandle, component.handle());
+  }
+}
+
+TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_DedicatedOutdoorAirAdapterLifecycle) {
+  const auto idfPath = uniqueIdfPath("epmodel-single-speed-dx-doas-adapter");
+  const ScopedFileRemoval removeIdf(idfPath);
+
+  Model model;
+  AirLoopHVACOutdoorAirSystem dedicatedOA(model);
+  ASSERT_TRUE(dedicatedOA.setName("Single Speed DX Dedicated OA"));
+  AirLoopHVACDedicatedOutdoorAirSystem doas(dedicatedOA);
+
+  CoilCoolingDXSingleSpeed coil(model);
+  ASSERT_TRUE(coil.setName("Dedicated Single Speed DX Coil"));
+  auto outboardNode = dedicatedOA.outboardOANode();
+  ASSERT_TRUE(outboardNode);
+  ASSERT_TRUE(coil.addToNode(*outboardNode));
+
+  auto systems = model.getConcreteModelObjects<CoilSystemCoolingDX>();
+  ASSERT_EQ(1, systems.size());
+  auto system = systems.front();
+  ASSERT_TRUE(system.coolingCoil());
+  EXPECT_EQ(coil.handle(), system.coolingCoil()->handle());
+  ASSERT_TRUE(system.sensorNode());
+  ASSERT_TRUE(coil.outletModelObject());
+  EXPECT_EQ(coil.outletModelObject()->handle(), system.sensorNode()->handle());
+  ASSERT_TRUE(coil.airLoopHVACOutdoorAirSystem());
+  EXPECT_EQ(dedicatedOA.handle(), coil.airLoopHVACOutdoorAirSystem()->handle());
+  ASSERT_TRUE(system.airLoopHVACOutdoorAirSystem());
+  EXPECT_EQ(dedicatedOA.handle(), system.airLoopHVACOutdoorAirSystem()->handle());
+  EXPECT_TRUE(dedicatedOA.oaComponent(coil.handle()));
+  EXPECT_FALSE(dedicatedOA.oaComponent(system.handle()));
+  EXPECT_EQ(1, dedicatedOA.oaComponents(openstudio::IddObjectType::Coil_Cooling_DX_SingleSpeed).size());
+  EXPECT_TRUE(dedicatedOA.oaComponents(openstudio::IddObjectType::CoilSystem_Cooling_DX).empty());
+
+  // A fan added upstream keeps the adapter's nodes aligned with the coil
+  FanSystemModel fan(model);
+  ASSERT_TRUE(fan.setName("Dedicated OA Fan"));
+  outboardNode = dedicatedOA.outboardOANode();
+  ASSERT_TRUE(outboardNode);
+  ASSERT_TRUE(fan.addToNode(*outboardNode));
+  ASSERT_TRUE(fan.outletModelObject());
+  ASSERT_TRUE(coil.inletModelObject());
+  ASSERT_TRUE(system.inletModelObject());
+  EXPECT_EQ(fan.outletModelObject()->handle(), coil.inletModelObject()->handle());
+  EXPECT_EQ(coil.inletModelObject()->handle(), system.inletModelObject()->handle());
+  ASSERT_TRUE(system.outletModelObject());
+  EXPECT_EQ(coil.outletModelObject()->handle(), system.outletModelObject()->handle());
+  EXPECT_EQ(system.outletModelObject()->handle(), system.sensorNode()->handle());
+
+  auto publicPath = dedicatedOA.oaComponents();
+  const auto fanIt = std::ranges::find(publicPath, fan.cast<ModelObject>());
+  const auto coilIt = std::ranges::find(publicPath, coil.cast<ModelObject>());
+  ASSERT_NE(publicPath.end(), fanIt);
+  ASSERT_NE(publicPath.end(), coilIt);
+  EXPECT_LT(std::distance(publicPath.begin(), fanIt), std::distance(publicPath.begin(), coilIt));
+  EXPECT_EQ(publicPath.end(), std::ranges::find(publicPath, system.cast<ModelObject>()));
+
+  ASSERT_TRUE(model.save(idfPath, true));
+  auto loadedModel = Model::load(idfPath);
+  ASSERT_TRUE(loadedModel);
+  auto loadedOA = loadedModel->getConcreteModelObjectByName<AirLoopHVACOutdoorAirSystem>("Single Speed DX Dedicated OA");
+  auto loadedCoil = loadedModel->getConcreteModelObjectByName<CoilCoolingDXSingleSpeed>("Dedicated Single Speed DX Coil");
+  auto loadedSystem = loadedModel->getConcreteModelObjectByName<CoilSystemCoolingDX>("Dedicated Single Speed DX Coil CoilSystem");
+  auto loadedFan = loadedModel->getConcreteModelObjectByName<FanSystemModel>("Dedicated OA Fan");
+  ASSERT_TRUE(loadedOA);
+  ASSERT_TRUE(loadedCoil);
+  ASSERT_TRUE(loadedSystem);
+  ASSERT_TRUE(loadedFan);
+  EXPECT_TRUE(loadedOA->oaComponent(loadedCoil->handle()));
+  EXPECT_FALSE(loadedOA->oaComponent(loadedSystem->handle()));
+
+  ASSERT_TRUE(loadedFan->removeFromLoop());
+  ASSERT_TRUE(loadedCoil->inletModelObject());
+  ASSERT_TRUE(loadedSystem->inletModelObject());
+  EXPECT_EQ(loadedCoil->inletModelObject()->handle(), loadedSystem->inletModelObject()->handle());
+  ASSERT_TRUE(loadedCoil->removeFromLoop());
+  EXPECT_TRUE(loadedOA->oaComponents(openstudio::IddObjectType::Coil_Cooling_DX_SingleSpeed).empty());
+  EXPECT_FALSE(loadedCoil->inletModelObject());
+  EXPECT_FALSE(loadedSystem->inletModelObject());
+  EXPECT_FALSE(loadedSystem->sensorNode());
+
+  auto loadedOutboardNode = loadedOA->outboardOANode();
+  ASSERT_TRUE(loadedOutboardNode);
+  ASSERT_TRUE(loadedCoil->addToNode(*loadedOutboardNode));
+  EXPECT_EQ(1, loadedModel->getConcreteModelObjects<CoilSystemCoolingDX>().size());
+  EXPECT_TRUE(loadedOA->oaComponent(loadedCoil->handle()));
+}
+
+TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_RejectsAmbiguousAdaptersWithoutBranchMutation) {
+  Model model;
+  AirLoopHVAC airLoop(model);
+  CoilCoolingDXSingleSpeed coil(model);
+  CoilSystemCoolingDX firstSystem(model);
+  CoilSystemCoolingDX secondSystem(model);
+
+  // Two adapters claim the same coil: which one to place is ambiguous, so nothing is changed
+  for (auto* system : {&firstSystem, &secondSystem}) {
+    ASSERT_TRUE(system->setCoolingCoilObjectType(coil.iddObject().name()));
+    ASSERT_TRUE(system->setPointer(openstudio::CoilSystem_Cooling_DXFields::CoolingCoilName, coil.handle()));
+  }
+
+  const auto supplyComponentsBefore = airLoop.supplyComponents();
+  auto supplyInletNode = airLoop.supplyInletNode();
+  EXPECT_FALSE(coil.addToNode(supplyInletNode));
+  EXPECT_EQ(supplyComponentsBefore, airLoop.supplyComponents());
+  EXPECT_FALSE(coil.inletModelObject());
+  EXPECT_FALSE(coil.outletModelObject());
+  EXPECT_TRUE(model.getObject(firstSystem.handle()));
+  EXPECT_TRUE(model.getObject(secondSystem.handle()));
+  EXPECT_FALSE(coil.removeFromLoop());
+  EXPECT_TRUE(coil.remove().empty());
+  EXPECT_TRUE(model.getObject(coil.handle()));
+}
+
+TEST_F(EPModelFixture, CoilCoolingDXSingleSpeed_MalformedPersistedAdapterIsNotProjected) {
+  const auto idfPath = uniqueIdfPath("epmodel-single-speed-dx-malformed-adapter");
+  const ScopedFileRemoval removeIdf(idfPath);
+
+  Model model;
+  AirLoopHVAC airLoop(model);
+  ASSERT_TRUE(airLoop.setName("Malformed DX Adapter Loop"));
+  CoilCoolingDXSingleSpeed coil(model);
+  ASSERT_TRUE(coil.setName("Malformed DX Adapter Coil"));
+  ASSERT_TRUE(coil.setCondenserAirInletNodeName(std::string("Malformed Adapter Condenser Inlet")));
+  auto supplyInletNode = airLoop.supplyInletNode();
+  ASSERT_TRUE(coil.addToNode(supplyInletNode));
+
+  // Make the persisted adapter incoherent: its sensor node is no longer its outlet
+  auto systems = model.getConcreteModelObjects<CoilSystemCoolingDX>();
+  ASSERT_EQ(1, systems.size());
+  auto system = systems.front();
+  ASSERT_TRUE(system.inletModelObject());
+  ASSERT_TRUE(system.outletModelObject());
+  ASSERT_NE(system.inletModelObject()->handle(), system.outletModelObject()->handle());
+  ASSERT_TRUE(system.setPointer(openstudio::CoilSystem_Cooling_DXFields::DXCoolingCoilSystemSensorNodeName, system.inletModelObject()->handle()));
+  ASSERT_TRUE(model.save(idfPath, true));
+
+  // An incoherent adapter stays the reported component, and the coil cannot be changed through it
+  auto loadedModel = Model::load(idfPath);
+  ASSERT_TRUE(loadedModel);
+  auto loadedLoop = loadedModel->getConcreteModelObjectByName<AirLoopHVAC>("Malformed DX Adapter Loop");
+  auto loadedCoil = loadedModel->getConcreteModelObjectByName<CoilCoolingDXSingleSpeed>("Malformed DX Adapter Coil");
+  auto loadedSystem = loadedModel->getConcreteModelObjectByName<CoilSystemCoolingDX>("Malformed DX Adapter Coil CoilSystem");
+  ASSERT_TRUE(loadedLoop);
+  ASSERT_TRUE(loadedCoil);
+  ASSERT_TRUE(loadedSystem);
+  EXPECT_TRUE(loadedLoop->supplyComponent(loadedSystem->handle()));
+  EXPECT_FALSE(loadedLoop->supplyComponent(loadedCoil->handle()));
+  EXPECT_FALSE(loadedCoil->removeFromLoop());
+  EXPECT_TRUE(loadedCoil->remove().empty());
+  EXPECT_TRUE(loadedModel->getObject(loadedCoil->handle()));
+  EXPECT_EQ(1, outdoorAirNodeListEntryCount(*loadedModel, "Malformed Adapter Condenser Inlet"));
+  EXPECT_FALSE(loadedSystem->removeFromLoop());
+  EXPECT_TRUE(loadedSystem->remove().empty());
+  EXPECT_TRUE(loadedModel->getObject(loadedSystem->handle()));
 }

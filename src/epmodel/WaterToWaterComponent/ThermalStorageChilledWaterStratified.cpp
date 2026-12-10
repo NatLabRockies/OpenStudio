@@ -130,6 +130,7 @@ namespace epmodel {
     OS_ASSERT(setTankVolume(50.0));
     OS_ASSERT(setTankHeight(8.0));
     OS_ASSERT(setTankShape("VerticalCylinder"));
+    // NOTE: [model-parity-override] Deadband Temperature Difference: Model 2.5, E+ default 0.0001
     OS_ASSERT(setDeadbandTemperatureDifference(2.5));
     autosizeNominalCoolingCapacity();
     OS_ASSERT(setAmbientTemperatureIndicator("Outdoors"));
@@ -148,6 +149,7 @@ namespace epmodel {
     autosizeSourceSideDesignFlowRate();
     OS_ASSERT(setTankRecoveryTime(4.0));
     OS_ASSERT(setInletMode("Fixed"));
+    // NOTE: [model-parity-override] Number of Nodes: Model 6, E+ default 1
     OS_ASSERT(setNumberofNodes(6));
     OS_ASSERT(setAdditionalDestratificationConductivity(0.0));
     OS_ASSERT(setNode1AdditionalLossCoefficient(0.0));

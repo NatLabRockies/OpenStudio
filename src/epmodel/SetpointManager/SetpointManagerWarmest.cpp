@@ -20,7 +20,9 @@ namespace epmodel {
     auto impl = getImpl<detail::SetpointManagerWarmest_Impl>();
     OS_ASSERT(impl);
     OS_ASSERT(setControlVariable("Temperature"));
+    // NOTE: [model-parity-override] Minimum Setpoint Temperature: Model 12.2, E+ default 12.
     OS_ASSERT(setMinimumSetpointTemperature(12.2));
+    // NOTE: [model-parity-override] Maximum Setpoint Temperature: Model 15.6, E+ default 18.
     OS_ASSERT(setMaximumSetpointTemperature(15.6));
     OS_ASSERT(setStrategy("MaximumTemperature"));
     detail::LoadContext context{const_cast<Model&>(model), SanitizationPolicy::Repair, SanitizationReport{}, {}};  // NOLINT
@@ -145,22 +147,6 @@ namespace epmodel {
       } else {
         OS_ASSERT(setString(openstudio::SetpointManager_WarmestFields::ControlVariable, "Temperature"));
         detail::addLoadInfo(context, "Set default Control Variable to 'Temperature' for SetpointManager:Warmest '"
-                                       + getObject<ModelObject>().nameString() + "'.");
-      }
-
-      if (auto value = getDouble(openstudio::SetpointManager_WarmestFields::MinimumSetpointTemperature, true)) {
-        (void)value;
-      } else {
-        OS_ASSERT(setDouble(openstudio::SetpointManager_WarmestFields::MinimumSetpointTemperature, 12.2));
-        detail::addLoadInfo(context, "Set default Minimum Setpoint Temperature to 12.2 for SetpointManager:Warmest '"
-                                       + getObject<ModelObject>().nameString() + "'.");
-      }
-
-      if (auto value = getDouble(openstudio::SetpointManager_WarmestFields::MaximumSetpointTemperature, true)) {
-        (void)value;
-      } else {
-        OS_ASSERT(setDouble(openstudio::SetpointManager_WarmestFields::MaximumSetpointTemperature, 15.6));
-        detail::addLoadInfo(context, "Set default Maximum Setpoint Temperature to 15.6 for SetpointManager:Warmest '"
                                        + getObject<ModelObject>().nameString() + "'.");
       }
 

@@ -15,7 +15,6 @@
 #include "ModelObject/OutdoorAirMixer_Impl.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "StraightComponent/Node.hpp"
 #include "StraightComponent/StraightComponent.hpp"
 #include "WaterToAirComponent/WaterToAirComponent.hpp"
@@ -89,8 +88,7 @@ namespace epmodel {
 
   ZoneHVACWaterToAirHeatPump::ZoneHVACWaterToAirHeatPump(const Model& model) : ZoneHVACComponent(ZoneHVACWaterToAirHeatPump::iddObjectType(), model) {
     OS_ASSERT(getImpl<detail::ZoneHVACWaterToAirHeatPump_Impl>());
-    ScheduleConstant alwaysOn(model);
-    OS_ASSERT(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     OS_ASSERT(setAvailabilitySchedule(alwaysOn));
     OS_ASSERT(setSupplyAirFanOperatingModeSchedule(alwaysOn));
   }

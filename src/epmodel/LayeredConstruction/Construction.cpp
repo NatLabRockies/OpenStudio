@@ -7,7 +7,10 @@
 #include "LayeredConstruction/Construction_Impl.hpp"
 
 #include "Model.hpp"
+#include "FenestrationMaterial/FenestrationMaterial.hpp"
 #include "Material/Material.hpp"
+#include "Material/Material_Impl.hpp"
+#include "OpaqueMaterial/OpaqueMaterial.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 
@@ -19,6 +22,46 @@ namespace epmodel {
   Construction::Construction(const Model& model) : LayeredConstruction(Construction::iddObjectType(), model) {}
 
   Construction::Construction(std::shared_ptr<detail::Construction_Impl> impl) : LayeredConstruction(std::move(impl)) {}
+
+  Construction::Construction(const std::vector<OpaqueMaterial>& opaqueMaterials)
+    : LayeredConstruction(Construction::iddObjectType(), (opaqueMaterials.empty() ? openstudio::epmodel::Model() : opaqueMaterials.at(0).model())) {
+    if (opaqueMaterials.empty()) {
+      // DLM: do not remove, this was only added to a temporary model
+      //this->remove();
+      LOG_AND_THROW("Cannot create construction from empty opaque layers.");
+    } else if (opaqueMaterials.size() > 10) {
+      this->remove();
+      LOG_AND_THROW("Cannot create construction with more than 10 opaque layers.");
+    }
+
+    std::vector<Material> materials = castVector<Material>(opaqueMaterials);
+    bool ok = setLayers(materials);
+    OS_ASSERT(ok);
+  }
+
+  Construction::Construction(const std::vector<FenestrationMaterial>& fenestrationMaterials)
+    : LayeredConstruction(Construction::iddObjectType(),
+                          (fenestrationMaterials.empty() ? openstudio::epmodel::Model() : fenestrationMaterials.at(0).model())) {
+    if (fenestrationMaterials.empty()) {
+      // DLM: do not remove, this was only added to a temporary model
+      //this->remove();
+      LOG_AND_THROW("Cannot create construction from empty fenestration layers.");
+    } else if (fenestrationMaterials.size() > 8) {
+      this->remove();
+      LOG_AND_THROW("Cannot create construction with more than 8 fenestration layers.");
+    }
+
+    std::vector<Material> materials = castVector<Material>(fenestrationMaterials);
+    bool ok = setLayers(materials);
+    OS_ASSERT(ok);
+  }
+
+  // TODO: need to add the ModelPartitionMaterial abstract class
+  // Construction::Construction(const ModelPartitionMaterial& modelPartitionMaterial)
+  //   : LayeredConstruction(Construction::iddObjectType(), modelPartitionMaterial.model()) {
+  //   bool ok = setLayer(modelPartitionMaterial);
+  //   OS_ASSERT(ok);
+  // }
 
   IddObjectType Construction::iddObjectType() {
     return IddObjectType::Construction;

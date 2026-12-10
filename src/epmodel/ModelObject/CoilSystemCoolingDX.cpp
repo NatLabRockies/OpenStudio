@@ -18,6 +18,8 @@
 #include "ModelObject/AirLoopHVACDedicatedOutdoorAirSystem.hpp"
 #include "StraightComponent/CoilCoolingDX.hpp"
 #include "StraightComponent/CoilCoolingDX_Impl.hpp"
+#include "StraightComponent/CoilCoolingDXSingleSpeed.hpp"
+#include "StraightComponent/CoilCoolingDXSingleSpeed_Impl.hpp"
 #include "StraightComponent/CoilCoolingDXTwoSpeed.hpp"
 #include "StraightComponent/CoilCoolingDXTwoSpeed_Impl.hpp"
 #include "Schedule/Schedule.hpp"
@@ -26,6 +28,7 @@
 #include <utilities/core/Assert.hpp>
 #include <utilities/core/StringHelpers.hpp>
 #include <utilities/idd/Coil_Cooling_DX_FieldEnums.hxx>
+#include <utilities/idd/Coil_Cooling_DX_SingleSpeed_FieldEnums.hxx>
 #include <utilities/idd/Coil_Cooling_DX_TwoSpeed_FieldEnums.hxx>
 #include <utilities/idd/CoilSystem_Cooling_DX_FieldEnums.hxx>
 #include <utilities/idd/IddEnums.hxx>
@@ -237,6 +240,10 @@ namespace epmodel {
       return configureForCoolingCoilObject(coil, openstudio::Coil_Cooling_DXFields::AvailabilityScheduleName);
     }
 
+    bool CoilSystemCoolingDX_Impl::configureForCoolingCoil(CoilCoolingDXSingleSpeed& coil) {
+      return configureForCoolingCoilObject(coil, openstudio::Coil_Cooling_DX_SingleSpeedFields::AvailabilityScheduleName);
+    }
+
     bool CoilSystemCoolingDX_Impl::configureForCoolingCoil(CoilCoolingDXTwoSpeed& coil) {
       return configureForCoolingCoilObject(coil, openstudio::Coil_Cooling_DX_TwoSpeedFields::AvailabilityScheduleName);
     }
@@ -270,6 +277,10 @@ namespace epmodel {
       return isCoherentForCoolingCoilObject(coil, openstudio::Coil_Cooling_DXFields::AvailabilityScheduleName);
     }
 
+    bool CoilSystemCoolingDX_Impl::isCoherentForCoolingCoil(const CoilCoolingDXSingleSpeed& coil) const {
+      return isCoherentForCoolingCoilObject(coil, openstudio::Coil_Cooling_DX_SingleSpeedFields::AvailabilityScheduleName);
+    }
+
     bool CoilSystemCoolingDX_Impl::isCoherentForCoolingCoil(const CoilCoolingDXTwoSpeed& coil) const {
       return isCoherentForCoolingCoilObject(coil, openstudio::Coil_Cooling_DX_TwoSpeedFields::AvailabilityScheduleName);
     }
@@ -280,6 +291,10 @@ namespace epmodel {
         return boost::none;
       }
       if (auto coolingCoil = coolingCoilObject->optionalCast<CoilCoolingDX>()) {
+        if (isCoherentForCoolingCoil(*coolingCoil)) {
+          return coolingCoil->cast<ModelObject>();
+        }
+      } else if (auto coolingCoil = coolingCoilObject->optionalCast<CoilCoolingDXSingleSpeed>()) {
         if (isCoherentForCoolingCoil(*coolingCoil)) {
           return coolingCoil->cast<ModelObject>();
         }
@@ -301,6 +316,8 @@ namespace epmodel {
       boost::optional<StraightComponent> coil;
       if (auto curveFitCoil = linkedCoil->optionalCast<CoilCoolingDX>()) {
         coil = curveFitCoil->cast<StraightComponent>();
+      } else if (auto singleSpeedCoil = linkedCoil->optionalCast<CoilCoolingDXSingleSpeed>()) {
+        coil = singleSpeedCoil->cast<StraightComponent>();
       } else if (auto twoSpeedCoil = linkedCoil->optionalCast<CoilCoolingDXTwoSpeed>()) {
         coil = twoSpeedCoil->cast<StraightComponent>();
       }
@@ -319,6 +336,8 @@ namespace epmodel {
         boost::optional<StraightComponent> coil;
         if (auto curveFitCoil = linkedCoil->optionalCast<CoilCoolingDX>()) {
           coil = curveFitCoil->cast<StraightComponent>();
+        } else if (auto singleSpeedCoil = linkedCoil->optionalCast<CoilCoolingDXSingleSpeed>()) {
+          coil = singleSpeedCoil->cast<StraightComponent>();
         } else if (auto twoSpeedCoil = linkedCoil->optionalCast<CoilCoolingDXTwoSpeed>()) {
           coil = twoSpeedCoil->cast<StraightComponent>();
         }
@@ -339,6 +358,7 @@ namespace epmodel {
       const bool coherent =
         linkedCoil
         && ((linkedCoil->optionalCast<CoilCoolingDX>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDX>()))
+            || (linkedCoil->optionalCast<CoilCoolingDXSingleSpeed>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDXSingleSpeed>()))
             || (linkedCoil->optionalCast<CoilCoolingDXTwoSpeed>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDXTwoSpeed>())));
       if (!coherent) {
         return false;
@@ -369,6 +389,7 @@ namespace epmodel {
       const bool coherent =
         linkedCoil
         && ((linkedCoil->optionalCast<CoilCoolingDX>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDX>()))
+            || (linkedCoil->optionalCast<CoilCoolingDXSingleSpeed>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDXSingleSpeed>()))
             || (linkedCoil->optionalCast<CoilCoolingDXTwoSpeed>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDXTwoSpeed>())));
       if (!coherent) {
         return false;
@@ -394,6 +415,7 @@ namespace epmodel {
         const bool coherent =
           linkedCoil
           && ((linkedCoil->optionalCast<CoilCoolingDX>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDX>()))
+              || (linkedCoil->optionalCast<CoilCoolingDXSingleSpeed>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDXSingleSpeed>()))
               || (linkedCoil->optionalCast<CoilCoolingDXTwoSpeed>() && isCoherentForCoolingCoil(linkedCoil->cast<CoilCoolingDXTwoSpeed>())));
         if (!coherent) {
           return {};

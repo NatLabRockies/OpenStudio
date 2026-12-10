@@ -18,7 +18,6 @@
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "ThermalZone.hpp"
 #include "ThermalZone_Impl.hpp"
 
@@ -47,8 +46,7 @@ namespace epmodel {
     }
 
     void applyConstructorDefaults(CoilCoolingDX& coil) {
-      ScheduleConstant alwaysOn(coil.model());
-      OS_ASSERT(alwaysOn.setValue(1.0));
+      auto alwaysOn = coil.model().alwaysOnDiscreteSchedule();
       OS_ASSERT(coil.setAvailabilitySchedule(alwaysOn));
       OS_ASSERT(coil.setCondenserInletNodeName(coil.nameString() + " Condenser Inlet Node"));
       OS_ASSERT(coil.setCondenserOutletNodeName(coil.nameString() + " Condenser Outlet Node"));

@@ -34,6 +34,7 @@ namespace epmodel {
     OS_ASSERT(setNominalTimeforCondensateRemovaltoBegin(0.0));
     OS_ASSERT(setApplyLatentDegradationtoSpeedsGreaterthan1(false));
     OS_ASSERT(setCondenserType("AirCooled"));
+    // NOTE: [model-parity-override] Nominal Evaporative Condenser Pump Power: Model autosize, E+ default 0.0
     autosizeNominalEvaporativeCondenserPumpPower();
   }
 

@@ -21,6 +21,7 @@ namespace epmodel {
     OS_ASSERT(setOperatingTemperature(-2.22));
     OS_ASSERT(setRatedCoolingSourceTemperature(-6.67));
     OS_ASSERT(setRatedTotalHeatingPower(0.0));
+    // NOTE: [model-parity-override] Rated Cooling Coil Fan Power: Model 735.0, E+ default 375.0
     OS_ASSERT(setRatedCoolingCoilFanPower(735.0));
     OS_ASSERT(setRatedCirculationFanPower(0.0));
     OS_ASSERT(setRatedTotalLightingPower(120.0));
@@ -28,6 +29,7 @@ namespace epmodel {
     OS_ASSERT(setDefrostControlType("TimeSchedule"));
     OS_ASSERT(setDefrostPower(5512.0));
     OS_ASSERT(setInsulatedFloorSurfaceArea(13.0));
+    // NOTE: [model-parity-override] Insulated Floor U-Value: Model 0.207, E+ default 0.3154
     OS_ASSERT(setInsulatedFloorUValue(0.207));
   }
 

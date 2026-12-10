@@ -36,9 +36,14 @@ TEST_F(EPModelFixture, AvailabilityManagerScheduledOn_ScheduleRelationship_Round
   AvailabilityManagerScheduledOn availabilityManagerScheduledOn(model);
 
   auto defaultSchedule = availabilityManagerScheduledOn.schedule();
+  EXPECT_EQ(model.alwaysOnDiscreteSchedule(), defaultSchedule);
   auto defaultConstant = defaultSchedule.optionalCast<ScheduleConstant>();
   ASSERT_TRUE(defaultConstant);
   EXPECT_DOUBLE_EQ(1.0, defaultConstant->value());
+
+  // A second manager shares the same schedule
+  AvailabilityManagerScheduledOn secondManager(model);
+  EXPECT_EQ(defaultSchedule, secondManager.schedule());
 
   ScheduleCompact compactSchedule(model);
   ASSERT_TRUE(compactSchedule.setToConstantValue(0.5));

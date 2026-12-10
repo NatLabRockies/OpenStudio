@@ -18,6 +18,7 @@ namespace openstudio {
 namespace epmodel {
 
   class Model;
+  class Space;
 
   namespace detail {
     class InteriorPartitionSurface_Impl;
@@ -31,7 +32,9 @@ namespace epmodel {
    * \par OpenStudio Model API
    * The corresponding OpenStudio Model class is <code>openstudio::model::InteriorPartitionSurface</code>. <b>Changed:</b>
    * vertices and explicit surface area collapse onto the required <code>InternalMass</code> Surface Area field; geometry
-   * and orientation cannot round-trip.
+   * and orientation cannot round-trip. <b>Added:</b> <code>setSpace()</code>, since EPModel has no
+   * <code>InteriorPartitionSurfaceGroup</code>: <code>InternalMass</code> references its Space directly. <b>Not yet available:</b>
+   * <code>interiorPartitionSurfaceGroup()</code> and <code>setInteriorPartitionSurfaceGroup()</code>.
    *
    * \par Known limitations
    * <code>setVertices()</code> validates and projects a positive area, while <code>resetSurfaceArea()</code> cannot clear the required EnergyPlus field. <code>converttoInternalMass()</code> and vertex-count methods are compatibility shims.
@@ -48,6 +51,9 @@ namespace epmodel {
     InteriorPartitionSurface& operator=(InteriorPartitionSurface&&) = default;
 
     static IddObjectType iddObjectType();
+
+    /// Sets the Space this surface belongs to. Returns false if the Space is not in the same Model.
+    bool setSpace(const Space& space);
 
     bool converttoInternalMass() const;
     bool isConverttoInternalMassDefaulted() const;

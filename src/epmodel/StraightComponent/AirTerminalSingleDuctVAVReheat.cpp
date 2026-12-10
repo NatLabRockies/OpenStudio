@@ -19,7 +19,6 @@
 #include "Node.hpp"
 #include "Schedule/Schedule.hpp"
 #include "Schedule/Schedule_Impl.hpp"
-#include "Schedule/ScheduleConstant.hpp"
 #include "WaterToAirComponent/CoilHeatingWater.hpp"
 #include "WaterToAirComponent/CoilHeatingWater_Impl.hpp"
 
@@ -274,16 +273,19 @@ namespace epmodel {
 
   AirTerminalSingleDuctVAVReheat::AirTerminalSingleDuctVAVReheat(const Model& model)
     : StraightComponent(AirTerminalSingleDuctVAVReheat::iddObjectType(), model) {
-    ScheduleConstant alwaysOn(model);
-    assertSuccessfulMutation(alwaysOn.setValue(1.0));
+    auto alwaysOn = model.alwaysOnDiscreteSchedule();
     assertSuccessfulMutation(setAvailabilitySchedule(alwaysOn));
     autosizeMaximumAirFlowRate();
     assertSuccessfulMutation(setZoneMinimumAirFlowInputMethod("Constant"));
+    // NOTE: [model-parity-override] Constant Minimum Air Flow Fraction: Model 0.3, E+ default autosize
     assertSuccessfulMutation(setConstantMinimumAirFlowFraction(0.3));
+    // NOTE: [model-parity-override] Fixed Minimum Air Flow Rate: Model 0.0, E+ default autosize
     assertSuccessfulMutation(setFixedMinimumAirFlowRate(0.0));
+    // NOTE: [model-parity-override] Maximum Flow per Zone Floor Area During Reheat: Model 0.0, E+ default autosize
     assertSuccessfulMutation(setMaximumFlowPerZoneFloorAreaDuringReheat(0.0));
     assertSuccessfulMutation(setMinimumHotWaterOrStreamFlowRate(0.0));
     assertSuccessfulMutation(setConvergenceTolerance(0.001));
+    // NOTE: [model-parity-override] Damper Heating Action: Model Normal, E+ default ReverseWithLimits
     assertSuccessfulMutation(setDamperHeatingAction("Normal"));
     autosizeMaximumFlowPerZoneFloorAreaDuringReheat();
     autosizeMaximumFlowFractionDuringReheat();
@@ -305,11 +307,15 @@ namespace epmodel {
     }
     autosizeMaximumAirFlowRate();
     assertSuccessfulMutation(setZoneMinimumAirFlowInputMethod("Constant"));
+    // NOTE: [model-parity-override] Constant Minimum Air Flow Fraction: Model 0.3, E+ default autosize
     assertSuccessfulMutation(setConstantMinimumAirFlowFraction(0.3));
+    // NOTE: [model-parity-override] Fixed Minimum Air Flow Rate: Model 0.0, E+ default autosize
     assertSuccessfulMutation(setFixedMinimumAirFlowRate(0.0));
+    // NOTE: [model-parity-override] Maximum Flow per Zone Floor Area During Reheat: Model 0.0, E+ default autosize
     assertSuccessfulMutation(setMaximumFlowPerZoneFloorAreaDuringReheat(0.0));
     assertSuccessfulMutation(setMinimumHotWaterOrStreamFlowRate(0.0));
     assertSuccessfulMutation(setConvergenceTolerance(0.001));
+    // NOTE: [model-parity-override] Damper Heating Action: Model Normal, E+ default ReverseWithLimits
     assertSuccessfulMutation(setDamperHeatingAction("Normal"));
     autosizeMaximumFlowPerZoneFloorAreaDuringReheat();
     autosizeMaximumFlowFractionDuringReheat();
