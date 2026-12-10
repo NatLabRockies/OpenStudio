@@ -7,13 +7,19 @@
 
 #include "EPModelFixture.hpp"
 #include "../ParentObject/ElectricLoadCenterDistribution.hpp"
+#include "../ParentObject/ElectricLoadCenterDistribution_Impl.hpp"
 #include "../ParentObject/ElectricLoadCenterStorageConverter.hpp"
 #include "../ElectricalStorage/ElectricLoadCenterStorageLiIonNMCBattery.hpp"
 #include "../ElectricalStorage/ElectricLoadCenterStorageSimple.hpp"
+#include "../ElectricalStorage/ElectricLoadCenterStorageSimple_Impl.hpp"
+#include "../Generator/Generator.hpp"
+#include "../Generator/Generator_Impl.hpp"
 #include "../Generator/GeneratorMicroTurbine.hpp"
 #include "../Generator/GeneratorPVWatts.hpp"
+#include "../Generator/GeneratorPVWatts_Impl.hpp"
 #include "../Generator/GeneratorWindTurbine.hpp"
 #include "../Inverter/ElectricLoadCenterInverterPVWatts.hpp"
+#include "../Inverter/ElectricLoadCenterInverterPVWatts_Impl.hpp"
 #include "../Inverter/ElectricLoadCenterInverterSimple.hpp"
 #include "../ResourceObject/ScheduleTypeLimits.hpp"
 #include "../Schedule/ScheduleConstant.hpp"
@@ -198,7 +204,8 @@ TEST_F(EPModelFixture, ElectricLoadCenterDistribution_AddGenerator_KeepsSchemeAn
   auto target = list->extensibleGroups()[0].cast<openstudio::WorkspaceExtensibleGroup>().getTarget(
     openstudio::ElectricLoadCenter_GeneratorsExtensibleFields::GeneratorAvailabilityScheduleName);
   ASSERT_TRUE(target);
-  EXPECT_EQ(schedule, target.get());
+  // The row target is a WorkspaceObject, so compare handles
+  EXPECT_EQ(schedule.handle(), target->handle());
 }
 
 TEST_F(EPModelFixture, ElectricLoadCenterDistribution_AddGenerator_MovesItFromAnotherLoadCenter) {
