@@ -7,6 +7,7 @@
 
 #include "EPModelFixture.hpp"
 #include "../Generator/GeneratorPVWatts.hpp"
+#include "../Generator/GeneratorPVWatts_Impl.hpp"
 #include "../PlanarSurface/SubSurface.hpp"
 #include "../PlanarSurface/Surface.hpp"
 

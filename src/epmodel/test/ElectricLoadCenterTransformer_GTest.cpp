@@ -7,6 +7,7 @@
 
 #include "EPModelFixture.hpp"
 #include "../ModelObject/ElectricLoadCenterTransformer.hpp"
+#include "../ModelObject/ElectricLoadCenterTransformer_Impl.hpp"
 #include "../ParentObject/ElectricLoadCenterDistribution.hpp"
 #include "../HVACComponent/ThermalZone.hpp"
 #include "../Schedule/ScheduleConstant.hpp"

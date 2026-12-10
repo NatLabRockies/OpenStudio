@@ -217,7 +217,8 @@ TEST_F(EPModelFixture, Generator_RatedPowerSettersUpdateLoadCenterRows) {
   auto rowSchedule = list->extensibleGroups()[2].cast<openstudio::WorkspaceExtensibleGroup>().getTarget(
     openstudio::ElectricLoadCenter_GeneratorsExtensibleFields::GeneratorAvailabilityScheduleName);
   ASSERT_TRUE(rowSchedule);
-  EXPECT_EQ(availability, rowSchedule.get());
+  // The row target is a WorkspaceObject, so compare handles
+  EXPECT_EQ(availability.handle(), rowSchedule->handle());
   ASSERT_TRUE(rowPower(3));
   EXPECT_DOUBLE_EQ(4000.0, rowPower(3).get());
 
