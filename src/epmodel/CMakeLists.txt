@@ -12,6 +12,8 @@ set(${target_name}_src
   ExampleModel.cpp
   HVACTemplates.hpp
   HVACTemplates.cpp
+  YearDescription.hpp
+  YearDescription.cpp
 
   AirflowNetworkLinkage/AirflowNetworkDistributionLinkage.hpp
   AirflowNetworkLinkage/AirflowNetworkDistributionLinkage_Impl.hpp
@@ -3770,6 +3772,7 @@ set(${target_name}_test_src
   test/WindowPropertyStormWindow_GTest.cpp
   test/WindowsCalculationEngine_GTest.cpp
   test/WindowThermalModelParams_GTest.cpp
+  test/YearDescription_GTest.cpp
   test/ZoneAirBalanceOutdoorAir_GTest.cpp
   test/ZoneAirContaminantBalance_GTest.cpp
   test/ZoneAirHeatBalanceAlgorithm_GTest.cpp

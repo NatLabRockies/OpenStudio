@@ -33,7 +33,10 @@ namespace epmodel {
   /**
    * A priority-ordered EnergyPlus Schedule:Week:Rule override for a Schedule:Year:Rules.
    * Date ranges and weekday flags map directly to the EnergyPlus object. A rule without date range applies all year, like in EnergyPlus:
-   * dateRanges() then returns 1/1 to 12/31, and startDate() and endDate() return those dates like Model.
+   * dateRanges() then returns 1/1 to 12/31, and startDate() and endDate() return those dates like Model. EnergyPlus stores only month
+   * and day; the date getters return them in the model's YearDescription::assumedYear(), as Model does, or 2009 without a RunPeriod;
+   * reading them does not create a RunPeriod, where Model's getters create its YearDescription. A Feb 29 date in a
+   * non-leap year falls in the most recent leap year.
    */
   class EPMODEL_API ScheduleRule : public ParentObject
   {

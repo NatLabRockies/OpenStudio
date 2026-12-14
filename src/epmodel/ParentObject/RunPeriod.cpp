@@ -12,6 +12,11 @@
 #include <utilities/core/Compare.hpp>
 #include <utilities/idd/IddEnums.hxx>
 #include <utilities/idd/RunPeriod_FieldEnums.hxx>
+#include <utilities/time/Date.hpp>
+
+#include <boost/date_time/gregorian/gregorian.hpp>
+
+#include <array>
 
 namespace openstudio {
 namespace epmodel {
@@ -22,6 +27,8 @@ namespace epmodel {
     OS_ASSERT(setBeginDayOfMonth(1));
     OS_ASSERT(setEndMonth(12));
     OS_ASSERT(setEndDayOfMonth(31));
+    // Like the OpenStudio 3.x ForwardTranslator for a model without a calendar year
+    OS_ASSERT(getImpl<detail::RunPeriod_Impl>()->setCalendar(2009, 1));
   }
 
   RunPeriod::RunPeriod(std::shared_ptr<detail::RunPeriod_Impl> impl) : ParentObject(std::move(impl)) {}
@@ -140,7 +147,12 @@ namespace epmodel {
     }
 
     bool RunPeriod_Impl::setBeginMonth(int month) {
-      return setInt(openstudio::RunPeriodFields::BeginMonth, month);
+      const int numRepeats = getNumTimePeriodRepeats();
+      const bool result = setInt(openstudio::RunPeriodFields::BeginMonth, month);
+      if (result) {
+        refreshCalendar(numRepeats);
+      }
+      return result;
     }
 
     int RunPeriod_Impl::getBeginDayOfMonth() const {
@@ -150,7 +162,12 @@ namespace epmodel {
     }
 
     bool RunPeriod_Impl::setBeginDayOfMonth(int day) {
-      return setInt(openstudio::RunPeriodFields::BeginDayofMonth, day);
+      const int numRepeats = getNumTimePeriodRepeats();
+      const bool result = setInt(openstudio::RunPeriodFields::BeginDayofMonth, day);
+      if (result) {
+        refreshCalendar(numRepeats);
+      }
+      return result;
     }
 
     int RunPeriod_Impl::getEndMonth() const {
@@ -160,7 +177,12 @@ namespace epmodel {
     }
 
     bool RunPeriod_Impl::setEndMonth(int month) {
-      return setInt(openstudio::RunPeriodFields::EndMonth, month);
+      const int numRepeats = getNumTimePeriodRepeats();
+      const bool result = setInt(openstudio::RunPeriodFields::EndMonth, month);
+      if (result) {
+        refreshCalendar(numRepeats);
+      }
+      return result;
     }
 
     int RunPeriod_Impl::getEndDayOfMonth() const {
@@ -170,7 +192,12 @@ namespace epmodel {
     }
 
     bool RunPeriod_Impl::setEndDayOfMonth(int day) {
-      return setInt(openstudio::RunPeriodFields::EndDayofMonth, day);
+      const int numRepeats = getNumTimePeriodRepeats();
+      const bool result = setInt(openstudio::RunPeriodFields::EndDayofMonth, day);
+      if (result) {
+        refreshCalendar(numRepeats);
+      }
+      return result;
     }
 
     bool RunPeriod_Impl::getUseWeatherFileHolidays() const {
@@ -250,12 +277,15 @@ namespace epmodel {
         return false;
       }
 
-      const bool wrapsYear = (getEndMonth() < getBeginMonth()) || ((getEndMonth() == getBeginMonth()) && (getEndDayOfMonth() < getBeginDayOfMonth()));
-      const int beginYear = getInt(openstudio::RunPeriodFields::BeginYear, false).get_value_or(2009);
-      const int endYear = wrapsYear ? (beginYear + numRepeats) : (beginYear + numRepeats - 1);
-
-      bool result = setInt(openstudio::RunPeriodFields::BeginYear, beginYear);
-      result = setInt(openstudio::RunPeriodFields::EndYear, endYear) && result;
+      // Repeats are stored as the span between Begin Year and End Year. A blank Begin Year takes the year EnergyPlus
+      // would simulate, so storing it does not change the calendar.
+      const int year = beginYear().value_or(assumedYear());
+      if (setCalendar(year, numRepeats)) {
+        return true;
+      }
+      // The begin date is not a valid date in the stored year (for example Feb 29 of a non-leap year): store the years only
+      bool result = setInt(openstudio::RunPeriodFields::BeginYear, year);
+      result = setInt(openstudio::RunPeriodFields::EndYear, endYearFor(year, numRepeats)) && result;
       return result;
     }
 
@@ -279,6 +309,85 @@ namespace epmodel {
 
     bool RunPeriod_Impl::isRepeated() const {
       return (getNumTimePeriodRepeats() > 1);
+    }
+
+    boost::optional<int> RunPeriod_Impl::beginYear() const {
+      return getInt(openstudio::RunPeriodFields::BeginYear, false);
+    }
+
+    boost::optional<std::string> RunPeriod_Impl::startDayOfWeek() const {
+      return getString(openstudio::RunPeriodFields::DayofWeekforStartDay, false, true);
+    }
+
+    int RunPeriod_Impl::assumedYear() const {
+      if (auto year = beginYear()) {
+        return *year;
+      }
+
+      // EnergyPlus's choice for a blank Begin Year (WeatherManager.cc): the year from its lookup table whose begin date
+      // falls on the stored weekday, or 2017 (2012 for a Feb 29 begin date) without one. Each table holds one year per
+      // Jan 1 weekday, so exactly one entry matches.
+      const int month = getBeginMonth();
+      const int day = getBeginDayOfMonth();
+      const bool leapDay = (month == 2) && (day == 29);
+      const int defaultYear = leapDay ? 2012 : 2017;
+      if (auto weekday = startDayOfWeek(); weekday && isValidDate(month, day, defaultYear)) {
+        static constexpr std::array<int, 7> years{2017, 2007, 2013, 2014, 2015, 2010, 2011};
+        static constexpr std::array<int, 7> leapYears{2012, 1996, 2008, 1992, 2004, 2016, 2000};
+        for (const int year : leapDay ? leapYears : years) {
+          if (openstudio::istringEqual(openstudio::Date(openstudio::MonthOfYear(month), day, year).dayOfWeek().valueName(), *weekday)) {
+            return year;
+          }
+        }
+      }
+      return defaultYear;
+    }
+
+    bool RunPeriod_Impl::setCalendar(int beginYear, int numRepeats) {
+      const int month = getBeginMonth();
+      const int day = getBeginDayOfMonth();
+      if ((numRepeats < 1) || !isValidDate(month, day, beginYear)) {
+        return false;
+      }
+      const std::string weekday = openstudio::Date(openstudio::MonthOfYear(month), day, beginYear).dayOfWeek().valueName();
+      bool result = setInt(openstudio::RunPeriodFields::BeginYear, beginYear);
+      result = setInt(openstudio::RunPeriodFields::EndYear, endYearFor(beginYear, numRepeats)) && result;
+      result = setString(openstudio::RunPeriodFields::DayofWeekforStartDay, weekday) && result;
+      return result;
+    }
+
+    bool RunPeriod_Impl::setStartDayOfWeek(const std::string& dayOfWeek) {
+      return setString(openstudio::RunPeriodFields::DayofWeekforStartDay, dayOfWeek);
+    }
+
+    void RunPeriod_Impl::resetStartDayOfWeek() {
+      const bool result = setString(openstudio::RunPeriodFields::DayofWeekforStartDay, "");
+      OS_ASSERT(result);
+    }
+
+    int RunPeriod_Impl::endYearFor(int beginYear, int numRepeats) const {
+      const bool wrapsYear = (getEndMonth() < getBeginMonth()) || ((getEndMonth() == getBeginMonth()) && (getEndDayOfMonth() < getBeginDayOfMonth()));
+      return wrapsYear ? (beginYear + numRepeats) : (beginYear + numRepeats - 1);
+    }
+
+    void RunPeriod_Impl::refreshCalendar(int numRepeats) {
+      const auto year = beginYear();
+      if (!year || setCalendar(*year, numRepeats)) {
+        return;
+      }
+      // The begin date is not a valid date in the stored year (for example Feb 29 of a non-leap year, or Apr 31 between
+      // setting the month and the day), so the weekday cannot follow it. EnergyPlus rejects such a RunPeriod until the
+      // date or year changes.
+      const bool result = setInt(openstudio::RunPeriodFields::EndYear, endYearFor(*year, numRepeats));
+      OS_ASSERT(result);
+    }
+
+    bool RunPeriod_Impl::isValidDate(int month, int day, int year) {
+      // EnergyPlus rejects start years before the Gregorian calendar; openstudio::Date accepts years up to 9999
+      if ((year < 1583) || (year > 9999) || (month < 1) || (month > 12) || (day < 1)) {
+        return false;
+      }
+      return day <= static_cast<int>(boost::gregorian::gregorian_calendar::end_of_month_day(year, month));
     }
 
   }  // namespace detail

@@ -5,6 +5,7 @@
 
 #include "Model.hpp"
 #include "Model_Impl.hpp"
+#include "YearDescription.hpp"
 
 #include <memory>
 #include <src/epmodel/embedded_files.hxx>
@@ -179,6 +180,7 @@
 #include "ParentObject/CurrencyType_Impl.hpp"
 #include "ParentObject/LifeCycleCostParameters_Impl.hpp"
 #include "ParentObject/LifeCycleCostUsePriceEscalation_Impl.hpp"
+#include "ParentObject/RunPeriod.hpp"
 #include "ParentObject/RunPeriod_Impl.hpp"
 #include "ParentObject/ElectricLoadCenterDistribution_Impl.hpp"
 #include "ParentObject/ElectricLoadCenterStorageConverter_Impl.hpp"
@@ -1203,6 +1205,20 @@ namespace epmodel {
 
   bool Model::resetSqlFile() {
     return getImpl<detail::Model_Impl>()->resetSqlFile();
+  }
+
+  YearDescription Model::getYearDescription() const {
+    // The RunPeriod stands in for Model's unique YearDescription object, so it is created as that object would be
+    Model model = *this;
+    model.getUniqueModelObject<RunPeriod>();
+    return YearDescription(*this);
+  }
+
+  boost::optional<YearDescription> Model::yearDescription() const {
+    if (getOptionalUniqueModelObject<RunPeriod>()) {
+      return YearDescription(*this);
+    }
+    return boost::none;
   }
 
   WorkflowJSON Model::workflowJSON() const {
