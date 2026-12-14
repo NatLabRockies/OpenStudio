@@ -12,6 +12,7 @@
 
 %{
   #include <epmodel/Model.hpp>
+  #include <epmodel/YearDescription.hpp>
   #include <epmodel/EPModelObjectIncludes.hpp>
 
   #include <utilities/data/DataEnums.hpp>

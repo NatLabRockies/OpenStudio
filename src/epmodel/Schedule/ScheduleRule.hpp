@@ -28,11 +28,15 @@ namespace epmodel {
   namespace detail {
     class ScheduleRule_Impl;
     class ScheduleRuleset_Impl;
-  }
+  }  // namespace detail
 
   /**
    * A priority-ordered EnergyPlus Schedule:Week:Rule override for a Schedule:Year:Rules.
-   * Date ranges and weekday flags map directly to the EnergyPlus object.
+   * Date ranges and weekday flags map directly to the EnergyPlus object. EnergyPlus stores only month and day; the
+   * date getters return them in the model's YearDescription::assumedYear(), as Model does, or 2009 without a RunPeriod;
+   * reading them does not create a RunPeriod, where Model's getters create its YearDescription. A Feb 29 date in a
+   * non-leap year falls in the most recent leap year. A rule without date range applies all year, like in EnergyPlus:
+   * dateRanges() then returns 1/1 to 12/31, and startDate() and endDate() return those dates like Model.
    */
   class EPMODEL_API ScheduleRule : public ParentObject
   {
@@ -89,7 +93,7 @@ namespace epmodel {
     bool setApplySaturday(bool applySaturday);
     void setApplySaturdayNoFail(bool applySaturday);
 
-    /// Returns the EnergyPlus date ranges; a single-day range also represents a specific date.
+    /// Returns the EnergyPlus date ranges, or 1/1 to 12/31 when there is none; a single-day range also represents a specific date.
     std::vector<ScheduleRuleDateRange> dateRanges() const;
     bool addDateRange(const openstudio::Date& startDate, const openstudio::Date& endDate);
     bool setStartDate(const openstudio::Date& startDate);

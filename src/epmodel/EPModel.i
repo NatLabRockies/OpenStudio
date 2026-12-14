@@ -43,6 +43,22 @@ EPMODELOBJECT_TEMPLATES(Schedule, 0)
   %rename(None_) openstudio::epmodel::SanitizationPolicy::None;
 #endif
 
+// YearDescription is a facade that Model returns by value. C# skips it, as canonical model does, because its name
+// conflicts with the utilities openstudio::YearDescription.
+#if defined SWIGCSHARP
+  %ignore openstudio::epmodel::Model::getYearDescription;
+  %ignore openstudio::epmodel::Model::yearDescription;
+#else
+  namespace openstudio {
+  namespace epmodel {
+  %feature("valuewrapper") YearDescription;
+  %nodefaultctor YearDescription;
+  }
+  }
+  %include <epmodel/YearDescription.hpp>
+  %template(OptionalYearDescription) boost::optional<openstudio::epmodel::YearDescription>;
+#endif
+
 %include <epmodel/Model.hpp>
 
 #ifdef SWIGPYTHON

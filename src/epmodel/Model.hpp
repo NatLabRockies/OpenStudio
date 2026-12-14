@@ -29,6 +29,7 @@ class SqlFile;
 namespace epmodel {
 
   class Schedule;
+  class YearDescription;
 
   enum class SanitizationPolicy
   {
@@ -112,6 +113,11 @@ namespace epmodel {
     std::string alwaysOnDiscreteScheduleName() const;
     Schedule alwaysOnContinuousSchedule() const;
     std::string alwaysOnContinuousScheduleName() const;
+    /** Returns the calendar year description, which reads and writes the RunPeriod year fields, creating the RunPeriod
+     *  if the model has none, as Model creates its YearDescription. Include YearDescription.hpp to use it. */
+    YearDescription getYearDescription() const;
+    /** Returns the calendar year description, or no value if the model has no RunPeriod. */
+    boost::optional<YearDescription> yearDescription() const;
     /** Ensures that the complete built-in EnergyPlus property dataset for a
      *  supported refrigerant is present. An existing FluidProperties:Name is
      *  treated as caller-owned and is not replaced or supplemented. */
