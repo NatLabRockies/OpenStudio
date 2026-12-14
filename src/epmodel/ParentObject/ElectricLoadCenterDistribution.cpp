@@ -504,9 +504,11 @@ namespace epmodel {
     }
 
     std::string ElectricLoadCenterDistribution_Impl::generatorOperationSchemeType() const {
-      const auto value = getString(openstudio::ElectricLoadCenter_DistributionFields::GeneratorOperationSchemeType, true);
-      OS_ASSERT(value);
-      return *value;
+      // The EnergyPlus IDD has no default for this field, so report Model's IDD default
+      if (auto value = getString(openstudio::ElectricLoadCenter_DistributionFields::GeneratorOperationSchemeType, true, true)) {
+        return *value;
+      }
+      return "Baseload";
     }
 
     bool ElectricLoadCenterDistribution_Impl::isGeneratorOperationSchemeTypeDefaulted() const {

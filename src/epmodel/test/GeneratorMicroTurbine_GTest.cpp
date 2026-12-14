@@ -17,6 +17,12 @@ TEST_F(EPModelFixture, GeneratorMicroTurbine_DefaultConstructor) {
   Model model;
   GeneratorMicroTurbine generator(model);
   EXPECT_EQ(GeneratorMicroTurbine::iddObjectType(), generator.iddObject().type());
+
+  // Required fields without IDD defaults are set like Model, so their getters and the defaulted maximum work
+  EXPECT_DOUBLE_EQ(65000.0, generator.referenceElectricalPowerOutput());
+  EXPECT_DOUBLE_EQ(0.29, generator.referenceElectricalEfficiencyUsingLowerHeatingValue());
+  EXPECT_TRUE(generator.isMaximumFullLoadElectricalPowerOutputDefaulted());
+  EXPECT_DOUBLE_EQ(65000.0, generator.maximumFullLoadElectricalPowerOutput());
 }
 
 TEST_F(EPModelFixture, GeneratorMicroTurbine_ScalarAccessors_RoundTrip) {

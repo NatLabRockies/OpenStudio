@@ -40,6 +40,10 @@ TEST_F(EPModelFixture, ElectricLoadCenterDistribution_DefaultConstructor) {
   Model model;
   ElectricLoadCenterDistribution elcd(model);
   EXPECT_EQ(ElectricLoadCenterDistribution::iddObjectType(), elcd.iddObject().type());
+
+  // The blank scheme without an EnergyPlus IDD default reports Model's IDD default
+  EXPECT_TRUE(elcd.isGeneratorOperationSchemeTypeDefaulted());
+  EXPECT_EQ("Baseload", elcd.generatorOperationSchemeType());
 }
 
 TEST_F(EPModelFixture, ElectricLoadCenterDistribution_ScalarAccessors_RoundTrip) {

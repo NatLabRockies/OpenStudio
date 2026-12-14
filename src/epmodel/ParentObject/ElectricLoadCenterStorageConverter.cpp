@@ -240,9 +240,11 @@ namespace epmodel {
     }
 
     double ElectricLoadCenterStorageConverter_Impl::ancillaryPowerConsumedInStandby() const {
-      const auto value = getDouble(openstudio::ElectricLoadCenter_Storage_ConverterFields::AncillaryPowerConsumedInStandby, true);
-      OS_ASSERT(value);
-      return *value;
+      // The EnergyPlus IDD has no default for this field, so report Model's IDD default (EnergyPlus treats it as 0 when blank)
+      if (auto value = getDouble(openstudio::ElectricLoadCenter_Storage_ConverterFields::AncillaryPowerConsumedInStandby, true)) {
+        return *value;
+      }
+      return 0.0;
     }
 
     bool ElectricLoadCenterStorageConverter_Impl::isAncillaryPowerConsumedInStandbyDefaulted() const {
@@ -279,9 +281,11 @@ namespace epmodel {
     }
 
     double ElectricLoadCenterStorageConverter_Impl::radiativeFraction() const {
-      const auto value = getDouble(openstudio::ElectricLoadCenter_Storage_ConverterFields::RadiativeFraction, true);
-      OS_ASSERT(value);
-      return *value;
+      // The EnergyPlus IDD has no default for this field, so report Model's IDD default (EnergyPlus treats it as 0 when blank)
+      if (auto value = getDouble(openstudio::ElectricLoadCenter_Storage_ConverterFields::RadiativeFraction, true)) {
+        return *value;
+      }
+      return 0.0;
     }
 
     bool ElectricLoadCenterStorageConverter_Impl::isRadiativeFractionDefaulted() const {
