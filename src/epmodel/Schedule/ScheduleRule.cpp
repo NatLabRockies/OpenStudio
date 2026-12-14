@@ -446,6 +446,7 @@ namespace epmodel {
     }
 
     std::vector<ScheduleRuleDateRange> ScheduleRule_Impl::dateRanges() const {
+      const int year = YearDescription(model()).assumedYear();
       const auto groups = getObject<ModelObject>().extensibleGroups();
       // Without date range, EnergyPlus applies the rule all year (the IDD defaults of the first range are 1/1 to 12/31), like Model's
       // default start and end dates
@@ -524,16 +525,22 @@ namespace epmodel {
     bool ScheduleRule_Impl::containsDate(const openstudio::Date& date) const {
       // Compares month and day only, so it reads the rows directly rather than building dates in the assumed year
       const auto current = std::make_pair(static_cast<int>(date.monthOfYear().value()), static_cast<int>(date.dayOfMonth()));
-      for (const auto& group : getObject<ModelObject>().extensibleGroups()) {
+      // Without date range, the rule applies all year, as in dateRanges()
+      std::vector<std::pair<std::pair<int, int>, std::pair<int, int>>> monthDayRanges;
+      const auto groups = getObject<ModelObject>().extensibleGroups();
+      if (groups.empty()) {
+        monthDayRanges.emplace_back(std::make_pair(1, 1), std::make_pair(12, 31));
+      }
+      for (const auto& group : groups) {
         const auto startMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartMonth));
         const auto startDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::StartDay));
         const auto endMonth = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndMonth));
         const auto endDay = group.getInt(static_cast<unsigned>(Schedule_Week_RuleExtensibleFields::EndDay));
-        if (!startMonth || !startDay || !endMonth || !endDay) {
-          continue;
+        if (startMonth && startDay && endMonth && endDay) {
+          monthDayRanges.emplace_back(std::make_pair(*startMonth, *startDay), std::make_pair(*endMonth, *endDay));
         }
-        const auto start = std::make_pair(*startMonth, *startDay);
-        const auto end = std::make_pair(*endMonth, *endDay);
+      }
+      for (const auto& [start, end] : monthDayRanges) {
         const bool inRange = start <= end ? current >= start && current <= end : current >= start || current <= end;
         if (!inRange) {
           continue;
