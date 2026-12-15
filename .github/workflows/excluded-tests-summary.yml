@@ -365,7 +365,6 @@ jobs:
         shell: bash
         run: |
           echo MACOSX_DEPLOYMENT_TARGET=${{ matrix.macos_dev_target }} >> $GITHUB_ENV
-          brew install ninja
 
       - name: Create Build Directory
         run: cmake -E make_directory ${{ env.OPENSTUDIO_BUILD }}

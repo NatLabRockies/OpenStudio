@@ -121,7 +121,6 @@ jobs:
 
         begin_group "Install ninja"
         if [ "$RUNNER_OS" == "macOS" ]; then
-          brew install ninja
           export CC=clang
           export CMAKE_OSX_ARCHITECTURES=x86_64
         else
