@@ -30,7 +30,7 @@ jobs:
         - name: macOS
           os: macos-15-intel
         - name: macOS_arm64
-          os: macos-14
+          os: macos-15
         - name: Windows64
           os: windows-2022
         - name: Windows32
@@ -362,7 +362,7 @@ jobs:
           os: macos-15-intel
           arch: x64
         - name: macOS_arm64
-          os: macos-14
+          os: macos-15
           arch: arm64
 
     timeout-minutes: 20
