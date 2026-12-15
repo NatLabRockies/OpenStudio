@@ -380,7 +380,6 @@ jobs:
             ${{ env.OPENSTUDIO_BUILD }}/${{ env.TEST_DASHBOARD_RELATIVE }}
 
       - name: Create packages
-        if: ${{ success() && !cancelled() }}
         working-directory: ${{ env.OPENSTUDIO_BUILD }}
         run: |
           . ./conanbuild.sh
@@ -609,7 +608,6 @@ jobs:
 
     - name: Create packages
       id: create_packages
-      if: ${{ success() && !cancelled() }}
       working-directory: ${{ env.OPENSTUDIO_BUILD }}
       env:
         COPYFILE_DISABLE: 1
@@ -631,7 +629,6 @@ jobs:
         cpack -C ${{ env.BUILD_TYPE }} "${SIGNING_ARGS[@]}"
 
     - name: Ad-hoc Sign Inner Installer (Fix "Killed" Error)
-      if: ${{ success() && !cancelled() }}
       working-directory: ${{ env.OPENSTUDIO_BUILD }}
       run: |
 
@@ -885,6 +882,7 @@ jobs:
           echo "SECRET_KEY=${{ secrets.AWS_SIGNING_SECRET_KEY }}" >> .env
 
       - name: Code sign binaries
+        id: sign_binaries
         if: success() && github.repository == 'NatLabRockies/OpenStudio' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v') || inputs.publish_to_s3 == true || github.event.inputs.publish_to_s3 == 'true')
         # Caps a hung signing service; Invoke-SigningWithRetry.ps1 sizes its 3 attempts to fit inside this
         timeout-minutes: 60
@@ -944,12 +942,14 @@ jobs:
           Write-Host "Binaries signed successfully."
 
       - name: Create packages
-        if: ${{ success() && !cancelled() }}
+        # Also package when signing the binaries failed: the build itself is fine, and the unsigned EXE is uploaded below
+        if: ${{ !cancelled() && (success() || steps.sign_binaries.outcome == 'failure') }}
         working-directory: ${{ env.OPENSTUDIO_BUILD }}
         run: |
           & $env:ComSpec /c "call conanbuild.bat && cpack -C ${{ env.BUILD_TYPE }}"
 
       - name: Code sign installer
+        id: sign_installer
         if: success() && github.repository == 'NatLabRockies/OpenStudio' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v') || inputs.publish_to_s3 == true || github.event.inputs.publish_to_s3 == 'true')
         # Caps a hung signing service; Invoke-SigningWithRetry.ps1 sizes its 3 attempts to fit inside this
         timeout-minutes: 60
@@ -1012,9 +1012,11 @@ jobs:
           path: ${{ env.OPENSTUDIO_BUILD }}/signed/OpenStudio*.exe
           if-no-files-found: ignore
 
-      # PRs and forks skip signing, so ship the unsigned cpack EXE for testers; the name avoids windows-publish's download pattern
+      # When signing is skipped (PRs, forks, non-publish refs), ship the unsigned cpack EXE for testers. Otherwise only as a fallback
+      # when signing failed: the job still fails, so it is never published (windows-publish's pattern excludes it, and github-release
+      # only picks it up on forks)
       - name: Upload unsigned EXE installer
-        if: github.event_name == 'pull_request' || github.repository != 'NatLabRockies/OpenStudio'
+        if: ${{ !cancelled() && ((success() && steps.sign_installer.outcome == 'skipped') || steps.sign_binaries.outcome == 'failure' || steps.sign_installer.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
         with:
           name: OS-Unsigned-EXE-${{ matrix.platform }}-${{ github.sha }}
@@ -1193,8 +1195,8 @@ jobs:
       - name: Download all installers
         uses: actions/download-artifact@v8
         with:
-          # Forks skip Windows signing, so the unsigned EXE is the only one they have
-          pattern: OS-{Installers,Unsigned-EXE}-*
+          # Forks skip Windows signing, so the unsigned EXE is the only one they have. Upstream, it only exists when signing failed: never release it
+          pattern: ${{ github.repository == 'NatLabRockies/OpenStudio' && 'OS-Installers-*' || 'OS-{Installers,Unsigned-EXE}-*' }}
           merge-multiple: true
           path: installers
 
