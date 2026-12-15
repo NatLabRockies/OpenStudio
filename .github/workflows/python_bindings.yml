@@ -95,9 +95,9 @@ jobs:
       run: |
         set -x
         if [ "$RUNNER_OS" == "Linux" ]; then
-          echo "Using Apt to install ninja"
-          sudo apt update
-          sudo apt install ninja-build
+          # Ninja is preinstalled on the x64 ubuntu-24.04 image, but (probably) not on the ubuntu-24.04-arm partner image
+          echo "Using Apt to install ninja (if not already installed)"
+          ninja --version || { sudo apt update && sudo apt install -y -qq ninja-build; }
           # Weirdly enough, ninja makes ubuntu unresponsive...
           #echo CMAKE_GENERATOR='Ninja' >> $GITHUB_ENV
           # Use preinstalled gcc-10 to support C++20
@@ -115,8 +115,6 @@ jobs:
           #echo "Setting CMAKE_GENERATOR options equivalent to ='-G \"Visual Studio 16 2019\" -A x64'"
           #echo CMAKE_GENERATOR='Visual Studio 16 2019' >> $GITHUB_ENV
           #echo CMAKE_GENERATOR_PLATFORM=x64 >> $GITHUB_ENV
-          echo "Using chocolatey to install ninja"
-          choco install ninja
           # C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise
           MSVC_DIR=$(vswhere -products '*' -requires Microsoft.Component.MSBuild -property installationPath -latest)
           echo "Latest is: $MSVC_DIR"

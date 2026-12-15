@@ -119,15 +119,6 @@ jobs:
         begin_group() { echo -e "::group::\033[93m$1\033[0m"; }
         set -x
 
-        begin_group "Install ninja"
-        if [ "$RUNNER_OS" == "macOS" ]; then
-          export CC=clang
-          export CMAKE_OSX_ARCHITECTURES=x86_64
-        else
-          sudo apt update && sudo apt install -y -qq ninja-build
-        fi
-        echo -e "::endgroup::"
-
         begin_group "Conan install"
         conan install . --output-folder=./build --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=${{ env.BUILD_TYPE }} -o with_testing=False -o with_benchmark=False -o with_ruby=False -o with_python=False -o with_csharp=True
         echo -e "::endgroup::"
