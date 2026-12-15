@@ -1173,3 +1173,32 @@ jobs:
         env:
           S3_PREFIX: ${{ github.ref_type == 'tag' && format('releases/{0}/signed', github.ref_name) || format('{0}/signed', github.ref_name) }}
         run: *s3_upload
+
+  github-release:
+    name: Upload Installers to GitHub Release
+    needs: [linux-build, macos-build, windows-build]
+    runs-on: ubuntu-latest
+    # Runs on forks too; a failed or skipped platform just has no assets, the others still get uploaded
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
+    permissions:
+      contents: write
+    steps:
+      - name: Download all installers
+        uses: actions/download-artifact@v8
+        with:
+          # Forks skip Windows signing, so the unsigned EXE is the only one they have
+          pattern: OS-{Installers,Unsigned-EXE}-*
+          merge-multiple: true
+          path: installers
+
+      - name: List installers
+        run: ls -la installers
+
+      - name: Upload installers to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: installers/*
+          tag: ${{ github.ref }}
+          overwrite: true
+          file_glob: true
