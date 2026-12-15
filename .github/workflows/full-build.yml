@@ -1005,9 +1005,9 @@ jobs:
           path: ${{ env.OPENSTUDIO_BUILD }}/signed/OpenStudio*.exe
           if-no-files-found: ignore
 
-      # PRs skip signing, so ship the unsigned cpack EXE for testers; the name avoids windows-publish's download pattern
+      # PRs and forks skip signing, so ship the unsigned cpack EXE for testers; the name avoids windows-publish's download pattern
       - name: Upload unsigned EXE installer
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.repository != 'NatLabRockies/OpenStudio'
         uses: actions/upload-artifact@v7
         with:
           name: OS-Unsigned-EXE-${{ matrix.platform }}-${{ github.sha }}
