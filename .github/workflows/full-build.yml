@@ -492,7 +492,14 @@ jobs:
         # The MACOSX_DEPLOYMENT_TARGET environment variable sets the default value for the CMAKE_OSX_DEPLOYMENT_TARGET variable.
         # We use cmake commands to build some subprojects, so setting it globally
         echo MACOSX_DEPLOYMENT_TARGET=${{ matrix.macos_dev_target }} >> $GITHUB_ENV
-        brew install ninja ccache
+        # Ninja is preinstalled on the runner images. On the Intel runners, Homebrew builds ccache and all its dependencies
+        # (python, z3...) from source, which takes over an hour: use ccache's prebuilt universal binary instead
+        echo "Installing prebuilt ccache"
+        CCACHE_VERSION=4.14.4
+        curl -fsSL https://github.com/ccache/ccache/releases/download/v${CCACHE_VERSION}/ccache-${CCACHE_VERSION}-darwin.tar.gz | tar xz -C $RUNNER_TEMP
+        echo "$RUNNER_TEMP/ccache-${CCACHE_VERSION}-darwin" >> $GITHUB_PATH
+        $RUNNER_TEMP/ccache-${CCACHE_VERSION}-darwin/ccache --version | head -1
+        ninja --version
 
     - *get_base_sha
 
