@@ -32,9 +32,9 @@ jobs:
         - name: macOS_arm64
           os: macos-14
         - name: Windows64
-          os: windows-latest
+          os: windows-2022
         - name: Windows32
-          os: windows-latest
+          os: windows-2022
 
     steps:
     - uses: actions/checkout@v7
@@ -259,7 +259,7 @@ jobs:
 
   Test_Windows:
     name: "Test x86 and x64 nuget packages for windows"
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 20
     needs: build-csharp
 
