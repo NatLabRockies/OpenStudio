@@ -1200,8 +1200,13 @@ jobs:
           merge-multiple: true
           path: installers
 
-      - name: List installers
-        run: ls -la installers
+      - name: Compute checksums
+        working-directory: installers
+        # Same files as checksums.yml; uploaded to the release along with the installers
+        run: |
+          ls -la
+          md5sum OpenStudio-* | tee md5sums.txt
+          sha256sum OpenStudio-* | tee sha256sums.txt
 
       - name: Upload installers to release
         uses: svenstaro/upload-release-action@v2
