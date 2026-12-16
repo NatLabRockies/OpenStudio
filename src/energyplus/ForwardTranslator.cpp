@@ -4202,18 +4202,12 @@ namespace energyplus {
       return std::move(reversed);
     }
 
-    // DLM: this is not right, should make reverseConstruction a virtual method on LayeredConstruction so it will work for ConstructionWithInternalSource, etc
-    LOG(Error, "Do not know how to reverse construction " << construction);
-
-    model::MaterialVector layers = layeredConstruction.layers();
-    std::reverse(layers.begin(), layers.end());
-
-    model::Construction reversed = model::Construction(construction.model());
-    reversed.setName(construction.name().get() + " Reversed");
-    reversed.setLayers(layers);
-    m_constructionHandleToReversedConstructions.insert(std::make_pair(construction.handle(), reversed));
-
-    return std::move(reversed);
+    // Not reached: Construction and ConstructionWithInternalSource are the only LayeredConstructions. A new one must be handled
+    // above, since reversing it means turning its materials around too (see LayeredConstruction_Impl::reversedLayers), and
+    // a plain Construction would drop its other fields. Until then, use it unchanged on both sides.
+    LOG(Error, "Do not know how to reverse construction " << construction.briefDescription() << ", using it unreversed");
+    m_constructionHandleToReversedConstructions.insert(std::make_pair(construction.handle(), construction));
+    return construction;
   }
 
   void ForwardTranslator::resolveMatchedSurfaceConstructionConflicts(model::Model& model) {
