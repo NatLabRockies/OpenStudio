@@ -14,8 +14,6 @@
 #include "../../model/AirTerminalSingleDuctConstantVolumeNoReheat_Impl.hpp"
 #include "../../model/AirLoopHVAC.hpp"
 #include "../../model/DesignSpecificationOutdoorAir.hpp"
-#include "../../model/Lights.hpp"
-#include "../../model/LightsDefinition.hpp"
 #include "../../model/Node.hpp"
 #include "../../model/Schedule.hpp"
 #include "../../model/Space.hpp"
@@ -41,10 +39,6 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_AirTerminalSingleDuctConstantVolumeN
   Space s(m);
   s.setThermalZone(z);
 
-  LightsDefinition ld(m);
-  Lights l(ld);
-  l.setSpace(s);
-
   Schedule sch = m.alwaysOnDiscreteSchedule();
   AirTerminalSingleDuctConstantVolumeNoReheat atu(m, sch);
   EXPECT_TRUE(atu.setMaximumAirFlowRate(0.5));
@@ -54,8 +48,8 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_AirTerminalSingleDuctConstantVolumeN
   atu.inletModelObject()->setName("ATU Inlet Node");
   atu.outletModelObject()->setName("ATU Outlet Node");
 
-  auto translateAndGetATU = [&ft, &m]() {
-    const Workspace w = ft.translateModel(m);
+  // Note: the returned WorkspaceObject only holds a raw pointer to its Workspace, so the Workspace must outlive it
+  auto getATU = [](const Workspace& w) {
     auto idfObjs = w.getObjectsByType(IddObjectType::AirTerminal_SingleDuct_ConstantVolume_NoReheat);
     EXPECT_EQ(1u, idfObjs.size());
     return idfObjs.at(0);
@@ -70,7 +64,8 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_AirTerminalSingleDuctConstantVolumeN
   // Control For Outdoor Air = Yes, but there is no DSOA: we warn
   EXPECT_TRUE(atu.setControlForOutdoorAir(true));
   {
-    const WorkspaceObject idf_atu = translateAndGetATU();
+    const Workspace w = ft.translateModel(m);
+    const WorkspaceObject idf_atu = getATU(w);
     EXPECT_TRUE(idf_atu.isEmpty(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::DesignSpecificationOutdoorAirObjectName));
     EXPECT_EQ(1, numDSOAWarnings());
   }
@@ -84,9 +79,7 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_AirTerminalSingleDuctConstantVolumeN
     const Workspace w = ft.translateModel(m);
     EXPECT_EQ(0, numDSOAWarnings());
 
-    auto idfObjs = w.getObjectsByType(IddObjectType::AirTerminal_SingleDuct_ConstantVolume_NoReheat);
-    ASSERT_EQ(1u, idfObjs.size());
-    const WorkspaceObject& idf_atu = idfObjs[0];
+    const WorkspaceObject idf_atu = getATU(w);
 
     EXPECT_EQ(atu.nameString(), idf_atu.nameString());
     EXPECT_EQ(sch.nameString(), idf_atu.getString(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::AvailabilityScheduleName).get());
@@ -111,7 +104,8 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_AirTerminalSingleDuctConstantVolumeN
   EXPECT_TRUE(atu.setControlForOutdoorAir(false));
   EXPECT_TRUE(atu.setPerPersonVentilationRateMode("CurrentOccupancy"));
   {
-    const WorkspaceObject idf_atu = translateAndGetATU();
+    const Workspace w = ft.translateModel(m);
+    const WorkspaceObject idf_atu = getATU(w);
     EXPECT_EQ(0, numDSOAWarnings());
     EXPECT_TRUE(idf_atu.isEmpty(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::DesignSpecificationOutdoorAirObjectName));
     EXPECT_EQ("CurrentOccupancy", idf_atu.getString(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::PerPersonVentilationRateMode).get());
