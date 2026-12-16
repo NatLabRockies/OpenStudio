@@ -361,6 +361,28 @@ namespace model {
       OS_ASSERT(result);
     }
 
+    boost::optional<FaceAbsorptances> StandardOpaqueMaterial_Impl::faceAbsorptances() const {
+      return FaceAbsorptances{thermalAbsorptance(),           solarAbsorptance(),           visibleAbsorptance(),
+                              thermalAbsorptanceInsideFace(), solarAbsorptanceInsideFace(), visibleAbsorptanceInsideFace()};
+    }
+
+    std::vector<unsigned> StandardOpaqueMaterial_Impl::faceAbsorptanceFieldIndices() const {
+      return {OS_MaterialFields::ThermalAbsorptance,         OS_MaterialFields::SolarAbsorptance,
+              OS_MaterialFields::VisibleAbsorptance,         OS_MaterialFields::ThermalAbsorptanceInsideFace,
+              OS_MaterialFields::SolarAbsorptanceInsideFace, OS_MaterialFields::VisibleAbsorptanceInsideFace};
+    }
+
+    // Inside face fields are always entered, even when equal to the outside face ones, so that every value is explicit
+    bool StandardOpaqueMaterial_Impl::setFaceAbsorptances(const FaceAbsorptances& faces) {
+      bool result = setThermalAbsorptance(faces.thermalOutside);
+      result &= setSolarAbsorptance(faces.solarOutside);
+      result &= setVisibleAbsorptance(faces.visibleOutside);
+      result &= setThermalAbsorptanceInsideFace(faces.thermalInside);
+      result &= setSolarAbsorptanceInsideFace(faces.solarInside);
+      result &= setVisibleAbsorptanceInsideFace(faces.visibleInside);
+      return result;
+    }
+
     std::vector<std::string> StandardOpaqueMaterial_Impl::roughnessValues() const {
       return StandardOpaqueMaterial::roughnessValues();
     }

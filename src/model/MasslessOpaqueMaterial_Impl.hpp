@@ -183,6 +183,12 @@ namespace model {
       /** @name Other */
       //@{
 
+      virtual boost::optional<FaceAbsorptances> faceAbsorptances() const override;
+
+      virtual std::vector<unsigned> faceAbsorptanceFieldIndices() const override;
+
+      virtual bool setFaceAbsorptances(const FaceAbsorptances& faces) override;
+
       //@}
      protected:
      private:

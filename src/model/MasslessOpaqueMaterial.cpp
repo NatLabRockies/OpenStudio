@@ -313,6 +313,28 @@ namespace model {
       OS_ASSERT(result);
     }
 
+    boost::optional<FaceAbsorptances> MasslessOpaqueMaterial_Impl::faceAbsorptances() const {
+      return FaceAbsorptances{thermalAbsorptance(),           solarAbsorptance(),           visibleAbsorptance(),
+                              thermalAbsorptanceInsideFace(), solarAbsorptanceInsideFace(), visibleAbsorptanceInsideFace()};
+    }
+
+    std::vector<unsigned> MasslessOpaqueMaterial_Impl::faceAbsorptanceFieldIndices() const {
+      return {OS_Material_NoMassFields::ThermalAbsorptance,         OS_Material_NoMassFields::SolarAbsorptance,
+              OS_Material_NoMassFields::VisibleAbsorptance,         OS_Material_NoMassFields::ThermalAbsorptanceInsideFace,
+              OS_Material_NoMassFields::SolarAbsorptanceInsideFace, OS_Material_NoMassFields::VisibleAbsorptanceInsideFace};
+    }
+
+    // Inside face fields are always entered, even when equal to the outside face ones, so that every value is explicit
+    bool MasslessOpaqueMaterial_Impl::setFaceAbsorptances(const FaceAbsorptances& faces) {
+      bool result = setThermalAbsorptance(faces.thermalOutside);
+      result &= setSolarAbsorptance(faces.solarOutside);
+      result &= setVisibleAbsorptance(faces.visibleOutside);
+      result &= setThermalAbsorptanceInsideFace(faces.thermalInside);
+      result &= setSolarAbsorptanceInsideFace(faces.solarInside);
+      result &= setVisibleAbsorptanceInsideFace(faces.visibleInside);
+      return result;
+    }
+
     std::vector<std::string> MasslessOpaqueMaterial_Impl::roughnessValues() const {
       return MasslessOpaqueMaterial::roughnessValues();
     }
