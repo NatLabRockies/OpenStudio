@@ -1216,3 +1216,6 @@ jobs:
           tag: ${{ github.ref }}
           overwrite: true
           file_glob: true
+          # Only used if the release doesn't exist yet: a tag like v3.12.0-rc1 must not become a stable/latest release
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ !contains(github.ref_name, '-') }}
