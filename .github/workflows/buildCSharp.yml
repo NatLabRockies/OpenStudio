@@ -24,17 +24,21 @@ jobs:
       fail-fast: false
       matrix:
         name: [Ubuntu, macOS, macOS_arm64, Windows64, Windows32]
+        # Keep macos_dev_target in line with full-build.yml, which must be at least the one EnergyPlus uses:
+        # https://github.com/NatLabRockies/EnergyPlus/blob/develop/.github/workflows/release_mac.yml
         include:
         - name: Ubuntu
           os: ubuntu-24.04
         - name: macOS
           os: macos-15-intel
+          macos_dev_target: "13.3"
         - name: macOS_arm64
-          os: macos-14
+          os: macos-15
+          macos_dev_target: "14.0"
         - name: Windows64
-          os: windows-latest
+          os: windows-2022
         - name: Windows32
-          os: windows-latest
+          os: windows-2022
 
     steps:
     - uses: actions/checkout@v7
@@ -58,6 +62,13 @@ jobs:
     - uses: actions/setup-python@v7
       with:
         python-version: 3.12  # only for conan, version doesn't matter much
+
+    - name: Set macOS deployment target
+      if: runner.os == 'macOS'
+      shell: bash
+      # Without it, clang targets the runner's macOS version (CMakeLists.txt's CMAKE_OSX_DEPLOYMENT_TARGET doesn't apply, project() already created the cache entry).
+      # The env var also sets the default for CMAKE_OSX_DEPLOYMENT_TARGET and applies to the deps conan builds from source.
+      run: echo MACOSX_DEPLOYMENT_TARGET=${{ matrix.macos_dev_target }} >> $GITHUB_ENV
 
     - name: Install Conan
       shell: bash
@@ -118,16 +129,6 @@ jobs:
       run: |
         begin_group() { echo -e "::group::\033[93m$1\033[0m"; }
         set -x
-
-        begin_group "Install ninja"
-        if [ "$RUNNER_OS" == "macOS" ]; then
-          brew install ninja
-          export CC=clang
-          export CMAKE_OSX_ARCHITECTURES=x86_64
-        else
-          sudo apt update && sudo apt install -y -qq ninja-build
-        fi
-        echo -e "::endgroup::"
 
         begin_group "Conan install"
         conan install . --output-folder=./build --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=${{ env.BUILD_TYPE }} -o with_testing=False -o with_benchmark=False -o with_ruby=False -o with_python=False -o with_csharp=True
@@ -259,7 +260,7 @@ jobs:
 
   Test_Windows:
     name: "Test x86 and x64 nuget packages for windows"
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 20
     needs: build-csharp
 
@@ -362,7 +363,7 @@ jobs:
           os: macos-15-intel
           arch: x64
         - name: macOS_arm64
-          os: macos-14
+          os: macos-15
           arch: arm64
 
     timeout-minutes: 20
