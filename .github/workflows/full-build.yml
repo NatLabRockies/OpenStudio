@@ -1194,11 +1194,29 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download all installers
+      # Build jobs upload their installers before they fail (tests, notarization): only take artifacts from jobs that succeeded, like the S3 publish jobs
+      - name: Download Linux installers
+        if: needs.linux-build.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: OS-Installers-{ubuntu,centos}-*
+          merge-multiple: true
+          path: installers
+
+      - name: Download macOS installers
+        if: needs.macos-build.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: OS-Installers-macos-*
+          merge-multiple: true
+          path: installers
+
+      - name: Download Windows installers
+        if: needs.windows-build.result == 'success'
         uses: actions/download-artifact@v8
         with:
           # Forks skip Windows signing, so the unsigned EXE is the only one they have. Upstream, it only exists when signing failed: never release it
-          pattern: ${{ github.repository == 'NatLabRockies/OpenStudio' && 'OS-Installers-*' || 'OS-{Installers,Unsigned-EXE}-*' }}
+          pattern: ${{ github.repository == 'NatLabRockies/OpenStudio' && 'OS-Installers-windows-*' || 'OS-{Installers-windows,Unsigned-EXE-windows}-*' }}
           merge-multiple: true
           path: installers
 
