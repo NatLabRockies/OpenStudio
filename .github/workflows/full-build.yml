@@ -380,7 +380,6 @@ jobs:
             ${{ env.OPENSTUDIO_BUILD }}/${{ env.TEST_DASHBOARD_RELATIVE }}
 
       - name: Create packages
-        if: ${{ success() && !cancelled() }}
         working-directory: ${{ env.OPENSTUDIO_BUILD }}
         run: |
           . ./conanbuild.sh
@@ -436,8 +435,10 @@ jobs:
       fail-fast: false
       matrix:
         platform: [macos-x64, macos-arm64]
+        # macos_dev_target (MACOSX_DEPLOYMENT_TARGET) must be at least the one EnergyPlus uses, since we package its binaries:
+        # https://github.com/NatLabRockies/EnergyPlus/blob/develop/.github/workflows/release_mac.yml
         include:
-          - macos_dev_target: "12.1"
+          - macos_dev_target: "13.3"
             platform: macos-x64
             pretty: "macOS x64"
             os: macos-15-intel
@@ -448,7 +449,7 @@ jobs:
             dmg_glob: "*.dmg"
             tar_glob: "*OpenStudio*x86_64.tar.gz"
             exclude_regex: ""
-          - macos_dev_target: "13.0"
+          - macos_dev_target: "14.0"
             platform: macos-arm64
             pretty: "macOS ARM64"
             os: macos-15
@@ -492,7 +493,14 @@ jobs:
         # The MACOSX_DEPLOYMENT_TARGET environment variable sets the default value for the CMAKE_OSX_DEPLOYMENT_TARGET variable.
         # We use cmake commands to build some subprojects, so setting it globally
         echo MACOSX_DEPLOYMENT_TARGET=${{ matrix.macos_dev_target }} >> $GITHUB_ENV
-        brew install ninja ccache
+        # Ninja is preinstalled on the runner images. On the Intel runners, Homebrew builds ccache and all its dependencies
+        # (python, z3...) from source, which takes over an hour: use ccache's prebuilt universal binary instead
+        echo "Installing prebuilt ccache"
+        CCACHE_VERSION=4.14.4
+        curl -fsSL https://github.com/ccache/ccache/releases/download/v${CCACHE_VERSION}/ccache-${CCACHE_VERSION}-darwin.tar.gz | tar xz -C $RUNNER_TEMP
+        echo "$RUNNER_TEMP/ccache-${CCACHE_VERSION}-darwin" >> $GITHUB_PATH
+        $RUNNER_TEMP/ccache-${CCACHE_VERSION}-darwin/ccache --version | head -1
+        ninja --version
 
     - *get_base_sha
 
@@ -602,7 +610,6 @@ jobs:
 
     - name: Create packages
       id: create_packages
-      if: ${{ success() && !cancelled() }}
       working-directory: ${{ env.OPENSTUDIO_BUILD }}
       env:
         COPYFILE_DISABLE: 1
@@ -624,7 +631,6 @@ jobs:
         cpack -C ${{ env.BUILD_TYPE }} "${SIGNING_ARGS[@]}"
 
     - name: Ad-hoc Sign Inner Installer (Fix "Killed" Error)
-      if: ${{ success() && !cancelled() }}
       working-directory: ${{ env.OPENSTUDIO_BUILD }}
       run: |
 
@@ -878,6 +884,7 @@ jobs:
           echo "SECRET_KEY=${{ secrets.AWS_SIGNING_SECRET_KEY }}" >> .env
 
       - name: Code sign binaries
+        id: sign_binaries
         if: success() && github.repository == 'NatLabRockies/OpenStudio' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v') || inputs.publish_to_s3 == true || github.event.inputs.publish_to_s3 == 'true')
         # Caps a hung signing service; Invoke-SigningWithRetry.ps1 sizes its 3 attempts to fit inside this
         timeout-minutes: 60
@@ -937,12 +944,14 @@ jobs:
           Write-Host "Binaries signed successfully."
 
       - name: Create packages
-        if: ${{ success() && !cancelled() }}
+        # Also package when signing the binaries failed: the build itself is fine, and the unsigned EXE is uploaded below
+        if: ${{ !cancelled() && (success() || steps.sign_binaries.outcome == 'failure') }}
         working-directory: ${{ env.OPENSTUDIO_BUILD }}
         run: |
           & $env:ComSpec /c "call conanbuild.bat && cpack -C ${{ env.BUILD_TYPE }}"
 
       - name: Code sign installer
+        id: sign_installer
         if: success() && github.repository == 'NatLabRockies/OpenStudio' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v') || inputs.publish_to_s3 == true || github.event.inputs.publish_to_s3 == 'true')
         # Caps a hung signing service; Invoke-SigningWithRetry.ps1 sizes its 3 attempts to fit inside this
         timeout-minutes: 60
@@ -1005,9 +1014,11 @@ jobs:
           path: ${{ env.OPENSTUDIO_BUILD }}/signed/OpenStudio*.exe
           if-no-files-found: ignore
 
-      # PRs skip signing, so ship the unsigned cpack EXE for testers; the name avoids windows-publish's download pattern
+      # When signing is skipped (PRs, forks, non-publish refs), ship the unsigned cpack EXE for testers. Otherwise only as a fallback
+      # when signing failed: the job still fails, so it is never published (windows-publish's pattern excludes it, and github-release
+      # only picks it up on forks)
       - name: Upload unsigned EXE installer
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && ((success() && steps.sign_installer.outcome == 'skipped') || steps.sign_binaries.outcome == 'failure' || steps.sign_installer.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
         with:
           name: OS-Unsigned-EXE-${{ matrix.platform }}-${{ github.sha }}
@@ -1173,3 +1184,58 @@ jobs:
         env:
           S3_PREFIX: ${{ github.ref_type == 'tag' && format('releases/{0}/signed', github.ref_name) || format('{0}/signed', github.ref_name) }}
         run: *s3_upload
+
+  github-release:
+    name: Upload Installers to GitHub Release
+    needs: [linux-build, macos-build, windows-build]
+    runs-on: ubuntu-latest
+    # Runs on forks too; a failed or skipped platform just has no assets, the others still get uploaded
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
+    permissions:
+      contents: write
+    steps:
+      # Build jobs upload their installers before they fail (tests, notarization): only take artifacts from jobs that succeeded, like the S3 publish jobs
+      - name: Download Linux installers
+        if: needs.linux-build.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: OS-Installers-{ubuntu,centos}-*
+          merge-multiple: true
+          path: installers
+
+      - name: Download macOS installers
+        if: needs.macos-build.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: OS-Installers-macos-*
+          merge-multiple: true
+          path: installers
+
+      - name: Download Windows installers
+        if: needs.windows-build.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          # Forks skip Windows signing, so the unsigned EXE is the only one they have. Upstream, it only exists when signing failed: never release it
+          pattern: ${{ github.repository == 'NatLabRockies/OpenStudio' && 'OS-Installers-windows-*' || 'OS-{Installers-windows,Unsigned-EXE-windows}-*' }}
+          merge-multiple: true
+          path: installers
+
+      - name: Compute checksums
+        working-directory: installers
+        # Same files as checksums.yml; uploaded to the release along with the installers
+        run: |
+          ls -la
+          md5sum OpenStudio-* | tee md5sums.txt
+          sha256sum OpenStudio-* | tee sha256sums.txt
+
+      - name: Upload installers to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: installers/*
+          tag: ${{ github.ref }}
+          overwrite: true
+          file_glob: true
+          # Only used if the release doesn't exist yet: a tag like v3.12.0-rc1 must not become a stable/latest release
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ !contains(github.ref_name, '-') }}

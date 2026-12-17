@@ -29,6 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         name: [Ubuntu_py311, Ubuntu_py314, Ubuntu_arm64_py311, Ubuntu_arm64_py314, macOS_py311, macOS_py314, macOS_arm64_py311, macOS_arm64_py314, Windows_py311, Windows_py312, Windows_py313, Windows_py314, Windows_py315]
+        # Keep macos_dev_target in line with full-build.yml, which must be at least the one EnergyPlus uses:
+        # https://github.com/NatLabRockies/EnergyPlus/blob/develop/.github/workflows/release_mac.yml
         include:
         - name: Ubuntu_py311
           os: ubuntu-24.04
@@ -45,22 +47,22 @@ jobs:
         - name: macOS_py311
           os: macos-15-intel
           python-version: '3.11'  # Covers 3.11 to 3.13, see setup.py
-          MACOSX_DEPLOYMENT_TARGET: "12.1"
+          macos_dev_target: "13.3"
           SDKROOT: /Applications/Xcode.app/Contents/Developer
         - name: macOS_py314
           os: macos-15-intel
           python-version: '3.14'  # Covers 3.14 and 3.15, see setup.py
-          MACOSX_DEPLOYMENT_TARGET: "12.1"
+          macos_dev_target: "13.3"
           SDKROOT: /Applications/Xcode.app/Contents/Developer
         - name: macOS_arm64_py311
           os: macos-15
           python-version: '3.11'  # Covers 3.11 to 3.13, see setup.py
-          MACOSX_DEPLOYMENT_TARGET: "13.0"
+          macos_dev_target: "14.0"
           SDKROOT: /Applications/Xcode.app/Contents/Developer
         - name: macOS_arm64_py314
           os: macos-15
           python-version: '3.14'  # Covers 3.14 and 3.15, see setup.py
-          MACOSX_DEPLOYMENT_TARGET: "13.0"
+          macos_dev_target: "14.0"
           SDKROOT: /Applications/Xcode.app/Contents/Developer
         - name: Windows_py311
           os: windows-2022
@@ -95,9 +97,9 @@ jobs:
       run: |
         set -x
         if [ "$RUNNER_OS" == "Linux" ]; then
-          echo "Using Apt to install ninja"
-          sudo apt update
-          sudo apt install ninja-build
+          # Ninja is preinstalled on the x64 ubuntu-24.04 image, but (probably) not on the ubuntu-24.04-arm partner image
+          echo "Using Apt to install ninja (if not already installed)"
+          ninja --version || { sudo apt update && sudo apt install -y -qq ninja-build; }
           # Weirdly enough, ninja makes ubuntu unresponsive...
           #echo CMAKE_GENERATOR='Ninja' >> $GITHUB_ENV
           # Use preinstalled gcc-10 to support C++20
@@ -109,16 +111,12 @@ jobs:
           sdk_path=$(xcrun --sdk macosx --show-sdk-path)
           echo "sdk_path=$sdk_path"
           # The MACOSX_DEPLOYMENT_TARGET environment variable sets the default value for the CMAKE_OSX_DEPLOYMENT_TARGET variable.
-          echo MACOSX_DEPLOYMENT_TARGET=${{ matrix.MACOSX_DEPLOYMENT_TARGET }} >> $GITHUB_ENV
-          echo "Using brew to install ninja"
-          brew install ninja
+          echo MACOSX_DEPLOYMENT_TARGET=${{ matrix.macos_dev_target }} >> $GITHUB_ENV
           echo CMAKE_GENERATOR='Ninja' >> $GITHUB_ENV
         elif [ "$RUNNER_OS" == "Windows" ]; then
           #echo "Setting CMAKE_GENERATOR options equivalent to ='-G \"Visual Studio 16 2019\" -A x64'"
           #echo CMAKE_GENERATOR='Visual Studio 16 2019' >> $GITHUB_ENV
           #echo CMAKE_GENERATOR_PLATFORM=x64 >> $GITHUB_ENV
-          echo "Using chocolatey to install ninja"
-          choco install ninja
           # C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise
           MSVC_DIR=$(vswhere -products '*' -requires Microsoft.Component.MSBuild -property installationPath -latest)
           echo "Latest is: $MSVC_DIR"
