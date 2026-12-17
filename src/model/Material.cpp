@@ -246,6 +246,18 @@ namespace model {
     return getImpl<detail::Material_Impl>()->standardsInformation();
   }
 
+  bool Material::isFaceSymmetric() const {
+    return getImpl<detail::Material_Impl>()->isFaceSymmetric();
+  }
+
+  bool Material::isFlipped(const Material& other) const {
+    return getImpl<detail::Material_Impl>()->isFlipped(other);
+  }
+
+  Material Material::reverseMaterial() const {
+    return getImpl<detail::Material_Impl>()->reverseMaterial();
+  }
+
   /// @cond
   Material::Material(std::shared_ptr<detail::Material_Impl> impl) : ResourceObject(std::move(impl)) {}
   /// @endcond

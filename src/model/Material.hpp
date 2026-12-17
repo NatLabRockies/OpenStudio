@@ -60,6 +60,24 @@ namespace model {
     bool setThickness(double value);
 
     //@}
+    /** @name Reversal */
+    //@{
+
+    /** Returns true if both faces have the same absorptances, so that this material is unchanged when the construction it
+     *  is in is reversed. Materials without distinct inside face absorptances (anything but Material and Material:NoMass)
+     *  are always face symmetric. */
+    bool isFaceSymmetric() const;
+
+    /** Returns true if other is a distinct material equal to this one turned around: same type and fields, except the
+     *  name and the face absorptances, which are swapped. Attached property objects, such as phase change, must be equal
+     *  too. Always false for a material without distinct inside face absorptances. */
+    bool isFlipped(const Material& other) const;
+
+    /** Returns this material turned around: itself if it is face symmetric, else a flipped material already in the model
+     *  (see isFlipped), else a new clone named "<name> Reversed" with its face absorptances swapped. */
+    Material reverseMaterial() const;
+
+    //@}
    protected:
     /// @cond
     using ImplType = detail::Material_Impl;

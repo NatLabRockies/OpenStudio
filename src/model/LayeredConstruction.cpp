@@ -426,13 +426,12 @@ namespace model {
 
       const size_t N = layers.size();
       for (size_t i = 0; i < N; ++i) {
-        const auto material = layers[i].getImpl<Material_Impl>();
         // The outermost and innermost layers expose a face, which is turned around when the construction is reversed. A face
         // asymmetric material there only matches a distinct flipped material. Any other layer only matches itself, as before
         // inside face absorptances existed, even when another material is equal to it.
         const bool exposed = (i == 0) || (i == N - 1);
         const bool match =
-          (exposed && !material->isFaceSymmetric()) ? material->isFlipped(reverseLayers[i]) : (layers[i].handle() == reverseLayers[i].handle());
+          (exposed && !layers[i].isFaceSymmetric()) ? layers[i].isFlipped(reverseLayers[i]) : (layers[i].handle() == reverseLayers[i].handle());
         if (!match) {
           return false;
         }
@@ -445,9 +444,9 @@ namespace model {
       MaterialVector result(this->layers());
       std::reverse(result.begin(), result.end());
       if (!result.empty()) {
-        result.front() = result.front().getImpl<Material_Impl>()->reverseMaterial();
+        result.front() = result.front().reverseMaterial();
         if (result.size() > 1) {
-          result.back() = result.back().getImpl<Material_Impl>()->reverseMaterial();
+          result.back() = result.back().reverseMaterial();
         }
       }
       return result;

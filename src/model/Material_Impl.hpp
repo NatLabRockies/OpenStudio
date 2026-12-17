@@ -37,14 +37,7 @@ namespace model {
         return FaceAbsorptances{thermalInside, solarInside, visibleInside, thermalOutside, solarOutside, visibleOutside};
       }
 
-      bool operator==(const FaceAbsorptances& other) const {
-        return (thermalOutside == other.thermalOutside) && (solarOutside == other.solarOutside) && (visibleOutside == other.visibleOutside)
-               && (thermalInside == other.thermalInside) && (solarInside == other.solarInside) && (visibleInside == other.visibleInside);
-      }
-
-      bool operator!=(const FaceAbsorptances& other) const {
-        return !(*this == other);
-      }
+      bool operator==(const FaceAbsorptances& other) const = default;
     };
 
     class MODEL_API Material_Impl : public ResourceObject_Impl
@@ -106,17 +99,13 @@ namespace model {
       /** @name Reversal */
       //@{
 
-      /** Returns true if both faces have the same absorptances, so that this material is unchanged when the construction it
-       *  is in is reversed. Materials without distinct inside face absorptances are always face symmetric. */
+      /** See Material::isFaceSymmetric. */
       bool isFaceSymmetric() const;
 
-      /** Returns true if other is a distinct material equal to this one turned around: same type and fields, except the
-       *  name and the face absorptances, which are swapped. Attached property objects, such as phase change, must be equal
-       *  too. Always false for a material without distinct inside face absorptances. */
+      /** See Material::isFlipped. */
       bool isFlipped(const Material& other) const;
 
-      /** Returns this material turned around: itself if it is face symmetric, else a flipped material already in the model
-       *  (see isFlipped), else a new clone named "<name> Reversed" with its face absorptances swapped. */
+      /** See Material::reverseMaterial. */
       Material reverseMaterial() const;
 
       //@}
