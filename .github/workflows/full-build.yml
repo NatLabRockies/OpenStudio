@@ -435,8 +435,10 @@ jobs:
       fail-fast: false
       matrix:
         platform: [macos-x64, macos-arm64]
+        # macos_dev_target (MACOSX_DEPLOYMENT_TARGET) must be at least the one EnergyPlus uses, since we package its binaries:
+        # https://github.com/NatLabRockies/EnergyPlus/blob/develop/.github/workflows/release_mac.yml
         include:
-          - macos_dev_target: "12.1"
+          - macos_dev_target: "13.3"
             platform: macos-x64
             pretty: "macOS x64"
             os: macos-15-intel
@@ -447,7 +449,7 @@ jobs:
             dmg_glob: "*.dmg"
             tar_glob: "*OpenStudio*x86_64.tar.gz"
             exclude_regex: ""
-          - macos_dev_target: "13.0"
+          - macos_dev_target: "14.0"
             platform: macos-arm64
             pretty: "macOS ARM64"
             os: macos-15

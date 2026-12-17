@@ -24,13 +24,17 @@ jobs:
       fail-fast: false
       matrix:
         name: [Ubuntu, macOS, macOS_arm64, Windows64, Windows32]
+        # Keep macos_dev_target in line with full-build.yml, which must be at least the one EnergyPlus uses:
+        # https://github.com/NatLabRockies/EnergyPlus/blob/develop/.github/workflows/release_mac.yml
         include:
         - name: Ubuntu
           os: ubuntu-24.04
         - name: macOS
           os: macos-15-intel
+          macos_dev_target: "13.3"
         - name: macOS_arm64
           os: macos-15
+          macos_dev_target: "14.0"
         - name: Windows64
           os: windows-2022
         - name: Windows32
@@ -58,6 +62,13 @@ jobs:
     - uses: actions/setup-python@v7
       with:
         python-version: 3.12  # only for conan, version doesn't matter much
+
+    - name: Set macOS deployment target
+      if: runner.os == 'macOS'
+      shell: bash
+      # Without it, clang targets the runner's macOS version (CMakeLists.txt's CMAKE_OSX_DEPLOYMENT_TARGET doesn't apply, project() already created the cache entry).
+      # The env var also sets the default for CMAKE_OSX_DEPLOYMENT_TARGET and applies to the deps conan builds from source.
+      run: echo MACOSX_DEPLOYMENT_TARGET=${{ matrix.macos_dev_target }} >> $GITHUB_ENV
 
     - name: Install Conan
       shell: bash
