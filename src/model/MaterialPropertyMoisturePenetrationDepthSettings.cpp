@@ -15,6 +15,8 @@
 #include "ModelExtensibleGroup.hpp"
 #include "Model.hpp"
 #include "Model_Impl.hpp"
+#include "ParentObject.hpp"
+#include "ParentObject_Impl.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 #include <utilities/idd/OS_MaterialProperty_MoisturePenetrationDepth_Settings_FieldEnums.hxx>
@@ -49,6 +51,23 @@ namespace model {
 
     IddObjectType MaterialPropertyMoisturePenetrationDepthSettings_Impl::iddObjectType() const {
       return MaterialPropertyMoisturePenetrationDepthSettings::iddObjectType();
+    }
+
+    boost::optional<ParentObject> MaterialPropertyMoisturePenetrationDepthSettings_Impl::parent() const {
+      return getObject<ModelObject>().getModelObjectTarget<ParentObject>(OS_MaterialProperty_MoisturePenetrationDepth_SettingsFields::MaterialName);
+    }
+
+    bool MaterialPropertyMoisturePenetrationDepthSettings_Impl::setParent(ParentObject& newParent) {
+      if (!newParent.optionalCast<StandardOpaqueMaterial>() && !newParent.optionalCast<MasslessOpaqueMaterial>()) {
+        return false;
+      }
+      // A material can have at most one MaterialPropertyMoisturePenetrationDepthSettings
+      for (const auto& existing : newParent.getModelObjectSources<MaterialPropertyMoisturePenetrationDepthSettings>(MaterialPropertyMoisturePenetrationDepthSettings::iddObjectType())) {
+        if (existing.handle() != this->handle()) {
+          return false;
+        }
+      }
+      return setPointer(OS_MaterialProperty_MoisturePenetrationDepth_SettingsFields::MaterialName, newParent.handle());
     }
 
     std::string MaterialPropertyMoisturePenetrationDepthSettings_Impl::materialName() const {

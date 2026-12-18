@@ -9,6 +9,7 @@
 
 #include "StandardsInformationConstruction.hpp"
 #include "Material.hpp"
+#include "Material_Impl.hpp"
 #include "OpaqueMaterial.hpp"
 #include "OpaqueMaterial_Impl.hpp"
 #include "AirGap.hpp"
@@ -35,6 +36,8 @@
 #include "../utilities/idf/ValidityReport.hpp"
 #include "../utilities/sql/SqlFile.hpp"
 #include "../utilities/core/Assert.hpp"
+
+#include <algorithm>
 
 namespace openstudio {
 namespace model {
@@ -391,16 +394,7 @@ namespace model {
     }
 
     bool LayeredConstruction_Impl::isSymmetric() const {
-      MaterialVector layers = this->layers();
-      MaterialVector reverseLayers(layers);
-      std::reverse(reverseLayers.begin(), reverseLayers.end());
-      unsigned N = layers.size();
-      for (unsigned i = 0; i < N; ++i) {
-        if (layers[i].handle() != reverseLayers[i].handle()) {
-          return false;
-        }
-      }
-      return true;
+      return reverseEqualLayers(getObject<LayeredConstruction>());
     }
 
     bool LayeredConstruction_Impl::equalLayers(const LayeredConstruction& other) const {
@@ -430,13 +424,32 @@ namespace model {
 
       std::reverse(reverseLayers.begin(), reverseLayers.end());
 
-      for (unsigned i = 0; i < layers.size(); ++i) {
-        if (layers[i].handle() != reverseLayers[i].handle()) {
+      const size_t N = layers.size();
+      for (size_t i = 0; i < N; ++i) {
+        // The outermost and innermost layers expose a face, which is turned around when the construction is reversed. A face
+        // asymmetric material there only matches a distinct flipped material. Any other layer only matches itself, as before
+        // inside face absorptances existed, even when another material is equal to it.
+        const bool exposed = (i == 0) || (i == N - 1);
+        const bool match =
+          (exposed && !layers[i].isFaceSymmetric()) ? layers[i].isFlipped(reverseLayers[i]) : (layers[i].handle() == reverseLayers[i].handle());
+        if (!match) {
           return false;
         }
       }
 
       return true;
+    }
+
+    std::vector<Material> LayeredConstruction_Impl::reversedLayers() const {
+      MaterialVector result(this->layers());
+      std::reverse(result.begin(), result.end());
+      if (!result.empty()) {
+        result.front() = result.front().reverseMaterial();
+        if (result.size() > 1) {
+          result.back() = result.back().reverseMaterial();
+        }
+      }
+      return result;
     }
 
     std::vector<unsigned> LayeredConstruction_Impl::nullLayers() const {

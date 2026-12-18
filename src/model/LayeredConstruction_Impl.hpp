@@ -109,14 +109,19 @@ namespace model {
       /** Returns true if the construction has RoofVegetation as the outer layer. */
       virtual bool isGreenRoof() const override;
 
-      /** Returns true if this is a symmetric layered construction. */
+      /** Returns true if this is a symmetric layered construction, see LayeredConstruction::isSymmetric. */
       bool isSymmetric() const;
 
       /** Returns true if this construction has the same layers as other one. */
       bool equalLayers(const LayeredConstruction& other) const;
 
-      /** Returns true if this construction has the same layers but in reverse order as other one. */
+      /** Returns true if other is this construction reversed, see LayeredConstruction::reverseEqualLayers. */
       bool reverseEqualLayers(const LayeredConstruction& other) const;
+
+      /** Returns the layers of this construction in reverse order, with the outermost and innermost layers turned around:
+       *  a material with different inside and outside face absorptances is replaced by an equal material with its face
+       *  absorptances swapped, found in the model or else cloned. Used to make the reversed construction. */
+      std::vector<Material> reversedLayers() const;
 
       /** Returns layer indices that do not actually point to a Material. Before simulation, the
      *  returned vector should be empty. */

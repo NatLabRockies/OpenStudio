@@ -106,13 +106,17 @@ namespace model {
     /** @name Queries */
     //@{
 
-    /** Returns true if this is a symmetric layered construction. */
+    /** Returns true if this is a symmetric layered construction, i.e. it is unchanged when reversed (see reverseEqualLayers).
+     *  A construction whose outermost or innermost material has different inside and outside face absorptances is not
+     *  symmetric, even with a single layer. */
     bool isSymmetric() const;
 
     /** Returns true if this construction has the same layers as other one. */
     bool equalLayers(const LayeredConstruction& other) const;
 
-    /** Returns true if this construction has the same layers but in reverse order as other one. */
+    /** Returns true if this construction has the same layers but in reverse order as other one. Because reversing a construction
+     *  turns its materials around, an outermost or innermost material with different inside and outside face absorptances
+     *  only matches a material that is equal except for having those face absorptances swapped. */
     bool reverseEqualLayers(const LayeredConstruction& other) const;
 
     /** Returns layer indices that do not actually point to a Material. Before simulation, the

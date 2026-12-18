@@ -15,6 +15,8 @@
 #include "ModelExtensibleGroup.hpp"
 #include "Model.hpp"
 #include "Model_Impl.hpp"
+#include "ParentObject.hpp"
+#include "ParentObject_Impl.hpp"
 
 #include <utilities/idd/IddEnums.hxx>
 #include <utilities/idd/OS_MaterialProperty_PhaseChangeHysteresis_FieldEnums.hxx>
@@ -49,6 +51,23 @@ namespace model {
 
     IddObjectType MaterialPropertyPhaseChangeHysteresis_Impl::iddObjectType() const {
       return MaterialPropertyPhaseChangeHysteresis::iddObjectType();
+    }
+
+    boost::optional<ParentObject> MaterialPropertyPhaseChangeHysteresis_Impl::parent() const {
+      return getObject<ModelObject>().getModelObjectTarget<ParentObject>(OS_MaterialProperty_PhaseChangeHysteresisFields::MaterialName);
+    }
+
+    bool MaterialPropertyPhaseChangeHysteresis_Impl::setParent(ParentObject& newParent) {
+      if (!newParent.optionalCast<StandardOpaqueMaterial>() && !newParent.optionalCast<MasslessOpaqueMaterial>()) {
+        return false;
+      }
+      // A material can have at most one MaterialPropertyPhaseChangeHysteresis
+      for (const auto& existing : newParent.getModelObjectSources<MaterialPropertyPhaseChangeHysteresis>(MaterialPropertyPhaseChangeHysteresis::iddObjectType())) {
+        if (existing.handle() != this->handle()) {
+          return false;
+        }
+      }
+      return setPointer(OS_MaterialProperty_PhaseChangeHysteresisFields::MaterialName, newParent.handle());
     }
 
     std::string MaterialPropertyPhaseChangeHysteresis_Impl::materialName() const {

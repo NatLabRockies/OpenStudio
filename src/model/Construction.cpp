@@ -57,26 +57,9 @@ namespace model {
         return this->getObject<Construction>();
       }
 
-      MaterialVector reverseLayers(this->layers());
-      std::reverse(reverseLayers.begin(), reverseLayers.end());
-
       Model model = this->model();
       for (const Construction& other : model.getConcreteModelObjects<Construction>()) {
-
-        MaterialVector layers = other.layers();
-        if (layers.size() != reverseLayers.size()) {
-          continue;
-        }
-
-        bool test = true;
-        for (unsigned i = 0; i < layers.size(); ++i) {
-          if (layers[i].handle() != reverseLayers[i].handle()) {
-            test = false;
-            break;  // break out of loop over layers
-          }
-        }
-
-        if (test) {
+        if (this->reverseEqualLayers(other)) {
           return other;
         }
       }
@@ -86,7 +69,7 @@ namespace model {
       // no match, make one
       Construction result(model);
       result.setName(this->name().get() + " Reversed");
-      result.setLayers(reverseLayers);
+      result.setLayers(this->reversedLayers());
 
       return result;
     }

@@ -17,6 +17,29 @@ namespace model {
 
   namespace detail {
 
+    /** Effective (defaults resolved) absorptances of the outside and inside faces of a material. */
+    struct FaceAbsorptances
+    {
+      double thermalOutside;
+      double solarOutside;
+      double visibleOutside;
+      double thermalInside;
+      double solarInside;
+      double visibleInside;
+
+      /** True if both faces have the same absorptances. */
+      bool isSymmetric() const {
+        return (thermalOutside == thermalInside) && (solarOutside == solarInside) && (visibleOutside == visibleInside);
+      }
+
+      /** The same absorptances with the outside and inside faces swapped. */
+      FaceAbsorptances reversed() const {
+        return FaceAbsorptances{thermalInside, solarInside, visibleInside, thermalOutside, solarOutside, visibleOutside};
+      }
+
+      bool operator==(const FaceAbsorptances& other) const = default;
+    };
+
     class MODEL_API Material_Impl : public ResourceObject_Impl
     {
 
@@ -54,12 +77,36 @@ namespace model {
 
       StandardsInformationMaterial standardsInformation() const;
 
+      /** Returns the absorptances of the two faces, for materials that support distinct inside face absorptances
+       *  (Material and Material:NoMass). Returns none for other materials, whose faces are always the same. */
+      virtual boost::optional<FaceAbsorptances> faceAbsorptances() const;
+
+      /** Indices of the fields holding the face absorptances, empty if faceAbsorptances returns none. */
+      virtual std::vector<unsigned> faceAbsorptanceFieldIndices() const;
+
       //@}
       /** @name Setters */
       //@{
 
       /** Set thickness to value (m). For some materials, false is always returned. */
       virtual bool setThickness(double value);
+
+      /** Sets the absorptances of both faces, entering the inside face ones even when equal to the outside face ones.
+       *  Returns false for materials that do not support distinct inside face absorptances. */
+      virtual bool setFaceAbsorptances(const FaceAbsorptances& faces);
+
+      //@}
+      /** @name Reversal */
+      //@{
+
+      /** See Material::isFaceSymmetric. */
+      bool isFaceSymmetric() const;
+
+      /** See Material::isFlipped. */
+      bool isFlipped(const Material& other) const;
+
+      /** See Material::reverseMaterial. */
+      Material reverseMaterial() const;
 
       //@}
 

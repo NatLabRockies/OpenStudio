@@ -144,9 +144,6 @@ namespace model {
     }
 
     ConstructionWithInternalSource ConstructionWithInternalSource_Impl::reverseConstructionWithInternalSource() const {
-      MaterialVector reverseLayers(this->layers());
-      std::reverse(reverseLayers.begin(), reverseLayers.end());
-
       int numLayers = (int)this->numLayers();
       int reverseSourcePresentAfterLayerNumber = numLayers - this->sourcePresentAfterLayerNumber();
       int reverseTemperatureCalculationRequestedAfterLayerNumber = numLayers - this->temperatureCalculationRequestedAfterLayerNumber();
@@ -177,20 +174,7 @@ namespace model {
           continue;
         }
 
-        MaterialVector layers = other.layers();
-        if (layers.size() != reverseLayers.size()) {
-          continue;
-        }
-
-        bool test = true;
-        for (unsigned i = 0; i < layers.size(); ++i) {
-          if (layers[i].handle() != reverseLayers[i].handle()) {
-            test = false;
-            break;  // break out of loop over layers
-          }
-        }
-
-        if (test) {
+        if (this->reverseEqualLayers(other)) {
           return other;
         }
       }
@@ -205,7 +189,7 @@ namespace model {
       result.setDimensionsForTheCTFCalculation(dimensionsForTheCTFCalculation);
       result.setTubeSpacing(tubeSpacing);
       result.setTwoDimensionalTemperatureCalculationPosition(twoDimensionalTemperatureCalculationPosition);
-      result.setLayers(reverseLayers);
+      result.setLayers(this->reversedLayers());
 
       return result;
     }
