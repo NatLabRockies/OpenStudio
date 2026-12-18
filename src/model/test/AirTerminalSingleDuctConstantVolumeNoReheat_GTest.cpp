@@ -77,3 +77,41 @@ TEST_F(ModelFixture, AirTerminalSingleDuctConstantVolumeNoReheat_AliasUncontroll
 
   EXPECT_EQ(testObject.iddObjectType(), AirTerminalSingleDuctConstantVolumeNoReheat::iddObjectType());
 }
+
+TEST_F(ModelFixture, AirTerminalSingleDuctConstantVolumeNoReheat_GettersSetters) {
+  Model m;
+  Schedule s = m.alwaysOnDiscreteSchedule();
+  AirTerminalSingleDuctConstantVolumeNoReheat atu(m, s);
+
+  // Availability Schedule Name
+  EXPECT_EQ(s, atu.availabilitySchedule());
+
+  // Maximum Air Flow Rate
+  EXPECT_TRUE(atu.isMaximumAirFlowRateAutosized());
+  EXPECT_TRUE(atu.setMaximumAirFlowRate(0.5));
+  EXPECT_FALSE(atu.isMaximumAirFlowRateAutosized());
+  ASSERT_TRUE(atu.maximumAirFlowRate());
+  EXPECT_EQ(0.5, atu.maximumAirFlowRate().get());
+  EXPECT_FALSE(atu.setMaximumAirFlowRate(-1.0));
+  EXPECT_EQ(0.5, atu.maximumAirFlowRate().get());
+  atu.autosizeMaximumAirFlowRate();
+  EXPECT_TRUE(atu.isMaximumAirFlowRateAutosized());
+
+  // Control For Outdoor Air
+  EXPECT_FALSE(atu.controlForOutdoorAir());
+  EXPECT_TRUE(atu.setControlForOutdoorAir(true));
+  EXPECT_TRUE(atu.controlForOutdoorAir());
+  EXPECT_TRUE(atu.setControlForOutdoorAir(false));
+  EXPECT_FALSE(atu.controlForOutdoorAir());
+
+  // Per Person Ventilation Rate Mode
+  EXPECT_EQ("CurrentOccupancy", atu.perPersonVentilationRateMode());
+  const auto modes = AirTerminalSingleDuctConstantVolumeNoReheat::perPersonVentilationRateModeValues();
+  EXPECT_EQ(2u, modes.size());
+  for (const auto& mode : modes) {
+    EXPECT_TRUE(atu.setPerPersonVentilationRateMode(mode));
+    EXPECT_EQ(mode, atu.perPersonVentilationRateMode());
+  }
+  EXPECT_FALSE(atu.setPerPersonVentilationRateMode("BADENUM"));
+  EXPECT_EQ("DesignOccupancy", atu.perPersonVentilationRateMode());
+}

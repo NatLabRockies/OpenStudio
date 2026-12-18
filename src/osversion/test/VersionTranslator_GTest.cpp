@@ -5102,3 +5102,25 @@ TEST_F(OSVersionFixture, update_3_11_0_to_3_12_0_CoilCoolingDXCurveFitOperatingM
   EXPECT_EQ("No", opMode.getString(9).get());                                          // Apply Part Load Fraction to Speeds Greater than 1
   EXPECT_EQ("Yes", opMode.getString(10).get());                                        // Apply Latent Degradation to Speeds Greater than 1
 }
+
+TEST_F(OSVersionFixture, update_3_11_0_to_3_12_0_AirTerminalSingleDuctConstantVolumeNoReheat) {
+  openstudio::path path = resourcesPath() / toPath("osversion/3_12_0/test_vt_AirTerminalSingleDuctConstantVolumeNoReheat.osm");
+  osversion::VersionTranslator vt;
+  boost::optional<model::Model> model = vt.loadModel(path);
+  ASSERT_TRUE(model) << "Failed to load " << path;
+
+  openstudio::path outPath = resourcesPath() / toPath("osversion/3_12_0/test_vt_AirTerminalSingleDuctConstantVolumeNoReheat_updated.osm");
+  model->save(outPath, true);
+
+  std::vector<WorkspaceObject> atus = model->getObjectsByType("OS:AirTerminal:SingleDuct:ConstantVolume:NoReheat");
+  ASSERT_EQ(1u, atus.size());
+  const auto& atu = atus.front();
+
+  EXPECT_EQ("ATU CV NoReheat 1", atu.getString(1).get());           // Name
+  EXPECT_EQ("Always On Discrete", atu.getTarget(2)->nameString());  // Availability Schedule Name
+  EXPECT_TRUE(atu.getTarget(3));                                    // Air Inlet Node Name
+  EXPECT_TRUE(atu.getTarget(4));                                    // Air Outlet Node Name
+  EXPECT_EQ(0.5, atu.getDouble(5).get());                           // Maximum Air Flow Rate
+  EXPECT_EQ("No", atu.getString(6).get());                          // Control For Outdoor Air
+  EXPECT_EQ("CurrentOccupancy", atu.getString(7).get());            // Per Person Ventilation Rate Mode
+}

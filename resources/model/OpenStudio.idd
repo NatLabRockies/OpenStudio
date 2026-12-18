@@ -12985,7 +12985,7 @@ OS:AirTerminal:SingleDuct:ConstantVolume:CooledBeam,
 
 OS:AirTerminal:SingleDuct:ConstantVolume:NoReheat,
        \memo Central air system terminal unit, single duct, constant volume, without reheat coil
-       \min-fields 6
+       \min-fields 8
   A1,  \field Handle
        \type handle
        \required-field
@@ -13010,12 +13010,26 @@ OS:AirTerminal:SingleDuct:ConstantVolume:NoReheat,
        \object-list ConnectionNames
        \note This is an air outlet node from the air distribution unit. This node name should be one of the
        \note supply air inlet node names of a zone served by this component.
-  N1; \field Maximum Air Flow Rate
+  N1,  \field Maximum Air Flow Rate
       \type real
       \required-field
       \autosizable
       \units m3/s
       \minimum 0
+  A6,  \field Control For Outdoor Air
+       \note This field replaces the E+ field Design Specification Outdoor Air Object Name
+       \note Refer to OpenStudio API for details
+       \type choice
+       \required-field
+       \key Yes
+       \key No
+  A7;  \field Per Person Ventilation Rate Mode
+       \type choice
+       \required-field
+       \key CurrentOccupancy
+       \key DesignOccupancy
+       \note CurrentOccupancy uses current number of people in the zone which may vary
+       \note DesignOccupancy uses the total number of people in the zone and is constant
 
 
 OS:AirTerminal:SingleDuct:VAV:NoReheat,

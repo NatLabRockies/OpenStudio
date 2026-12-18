@@ -10309,6 +10309,28 @@ namespace osversion {
         ss << newObject;
         m_refactored.emplace_back(std::move(object), std::move(newObject));
 
+      } else if (iddname == "OS:AirTerminal:SingleDuct:ConstantVolume:NoReheat") {
+
+        // 2 Fields have been added from 3.11.0 to 3.12.0:
+        // ------------------------------------------------
+        // * Control For Outdoor Air * 6
+        // * Per Person Ventilation Rate Mode * 7
+
+        auto iddObject = idd_3_12_0.getObject(iddname);
+        IdfObject newObject(iddObject.get());
+
+        for (size_t i = 0; i < object.numFields(); ++i) {
+          if ((value = object.getString(i))) {
+            newObject.setString(i, value.get());
+          }
+        }
+
+        newObject.setString(6, "No");
+        newObject.setString(7, "CurrentOccupancy");
+
+        ss << newObject;
+        m_refactored.emplace_back(std::move(object), std::move(newObject));
+
         // No-op
       } else {
         ss << object;

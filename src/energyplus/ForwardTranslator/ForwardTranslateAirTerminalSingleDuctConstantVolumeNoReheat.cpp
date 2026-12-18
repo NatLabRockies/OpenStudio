@@ -11,6 +11,9 @@
 #include "../../model/Schedule_Impl.hpp"
 #include "../../model/Node.hpp"
 #include "../../model/Node_Impl.hpp"
+#include "../../model/AirLoopHVAC.hpp"
+#include "../../model/ThermalZone.hpp"
+#include "../../model/ThermalZone_Impl.hpp"
 #include <utilities/idd/ZoneHVAC_AirDistributionUnit_FieldEnums.hxx>
 #include <utilities/idd/AirTerminal_SingleDuct_ConstantVolume_NoReheat_FieldEnums.hxx>
 #include "../../utilities/idd/IddEnums.hpp"
@@ -76,6 +79,30 @@ namespace energyplus {
     } else if ((value = modelObject.maximumAirFlowRate())) {
       idfObject.setDouble(openstudio::AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::MaximumAirFlowRate, value.get());
     }
+
+    // ControlForOutdoorAir
+    if (modelObject.controlForOutdoorAir()) {
+      bool dsoa_found = false;
+      if (auto airLoopHVAC = modelObject.airLoopHVAC()) {
+        auto zones = airLoopHVAC->demandComponents(modelObject, airLoopHVAC->demandOutletNode(), model::ThermalZone::iddObjectType());
+        if (!zones.empty()) {
+          const auto& zone = zones.front();
+          if (auto dsoaOrList_ = getOrCreateThermalZoneDSOA(zone.cast<ThermalZone>())) {
+            dsoa_found = true;
+            idfObject.setString(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::DesignSpecificationOutdoorAirObjectName,
+                                dsoaOrList_->nameString());
+          }
+        }
+      }
+      if (!dsoa_found) {
+        LOG(Warn, "Cannot set the 'Design Specification Outdoor Air' (DSOA) object for "
+                    << modelObject.briefDescription()
+                    << ". No DSOA was found but 'Control For Outdoor Air' was set to 'Yes'. Ensure the zone's Space/SpaceType has a DSOA attached.");
+      }
+    }
+
+    idfObject.setString(AirTerminal_SingleDuct_ConstantVolume_NoReheatFields::PerPersonVentilationRateMode,
+                        modelObject.perPersonVentilationRateMode());
 
     // Populate fields for AirDistributionUnit
     if (outletNodeName) {
