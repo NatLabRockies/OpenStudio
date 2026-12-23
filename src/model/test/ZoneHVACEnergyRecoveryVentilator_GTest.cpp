@@ -8,6 +8,8 @@
 
 #include "../ZoneHVACEnergyRecoveryVentilator.hpp"
 #include "../ZoneHVACEnergyRecoveryVentilator_Impl.hpp"
+#include "../FanOnOff.hpp"
+#include "../FanSystemModel.hpp"
 #include "../ThermalZone.hpp"
 
 using namespace openstudio;
@@ -24,6 +26,36 @@ TEST_F(ModelFixture, ZoneHVACEnergyRecoveryVentilator) {
       exit(0);
     },
     ::testing::ExitedWithCode(0), "");
+}
+
+TEST_F(ModelFixture, ZoneHVACEnergyRecoveryVentilator_FanContainment) {
+  Model m;
+  ZoneHVACEnergyRecoveryVentilator erv(m);
+  const auto supply = erv.supplyAirFan();
+  const auto exhaust = erv.exhaustAirFan();
+  const auto checkOwner = [&erv](const HVACComponent& fan) {
+    const auto owner = fan.containingZoneHVACComponent();
+    ASSERT_TRUE(owner);
+    EXPECT_EQ(erv.handle(), owner->handle());
+  };
+
+  checkOwner(supply);
+  checkOwner(exhaust);
+  FanOnOff unrelated(m);
+  EXPECT_FALSE(unrelated.containingZoneHVACComponent());
+
+  FanSystemModel newSupply(m);
+  FanSystemModel newExhaust(m);
+  EXPECT_FALSE(newSupply.containingZoneHVACComponent());
+  ASSERT_TRUE(erv.setSupplyAirFan(newSupply));
+  checkOwner(newSupply);
+  checkOwner(exhaust);
+  EXPECT_FALSE(supply.containingZoneHVACComponent());
+
+  ASSERT_TRUE(erv.setExhaustAirFan(newExhaust));
+  checkOwner(newSupply);
+  checkOwner(newExhaust);
+  EXPECT_FALSE(exhaust.containingZoneHVACComponent());
 }
 
 TEST_F(ModelFixture, ZoneHVACEnergyRecoveryVentilator_AddAndRemove) {
