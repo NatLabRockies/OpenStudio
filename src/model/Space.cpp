@@ -3401,12 +3401,16 @@ namespace model {
     points.reserve(4);
     // create each wall
     for (unsigned i = 1; i <= numPoints; ++i) {
-      // Counter clockwise, Upper Left Corner convention
+      // Counter clockwise, Upper Left Corner convention, **as viewed from outside the space**.
+      // The floorPrint is clockwise when viewed from above (its outward normal points down), so facing the wall from the outside,
+      // point i is on the left and point i-1 is on the right.
+      // The starting corner matters: E+ trusts the Starting Vertex Position in GlobalGeometryRules, and will misplace the SubSurfaces of a Wall that
+      // does not respect it when doing the shading calculations (cf #5663)
       points = {
-        {reorderedFloorPrint[i - 1].x(), reorderedFloorPrint[i - 1].y(), zCeiling},                  // Upper Left Corner
-        {reorderedFloorPrint[i % numPoints].x(), reorderedFloorPrint[i % numPoints].y(), zCeiling},  // Upper Right Corner
-        {reorderedFloorPrint[i % numPoints].x(), reorderedFloorPrint[i % numPoints].y(), z},         // Lower Right Corner
-        {reorderedFloorPrint[i - 1].x(), reorderedFloorPrint[i - 1].y(), z},                         // Lower Left Corner
+        {reorderedFloorPrint[i % numPoints].x(), reorderedFloorPrint[i % numPoints].y(), zCeiling},  // Upper Left Corner
+        {reorderedFloorPrint[i % numPoints].x(), reorderedFloorPrint[i % numPoints].y(), z},         // Lower Left Corner
+        {reorderedFloorPrint[i - 1].x(), reorderedFloorPrint[i - 1].y(), z},                         // Lower Right Corner
+        {reorderedFloorPrint[i - 1].x(), reorderedFloorPrint[i - 1].y(), zCeiling},                  // Upper Right Corner
       };
 
       Surface wall(points, model);

@@ -3833,3 +3833,90 @@ TEST_F(ModelFixture, Space_Convexity_2) {
   // Roof and floor
   EXPECT_TRUE(s_->findNonConvexSurfaces().empty());
 }
+
+TEST_F(ModelFixture, Space_fromFloorPrint_UpperLeftCorner) {
+  // Test for #5663 - Walls must be counter clockwise and start at the Upper Left Corner, as viewed from outside the space
+
+  // Explicit check
+  {
+    Model m;
+
+    auto space_ = Space::fromFloorPrint({{0, 0, 1}, {0, 10, 1}, {20, 10, 1}, {20, 0, 1}}, 4.0, m);
+    ASSERT_TRUE(space_);
+
+    struct ExpectedWall
+    {
+      std::string direction;
+      Vector3d outwardNormal;
+      std::vector<Point3d> vertices;
+    };
+
+    // Upper Left, Lower Left, Lower Right, Upper Right
+    const std::vector<ExpectedWall> expectedWalls{
+      {"North", {0, 1, 0}, {{20, 10, 5}, {20, 10, 1}, {0, 10, 1}, {0, 10, 5}}},
+      {"East", {1, 0, 0}, {{20, 0, 5}, {20, 0, 1}, {20, 10, 1}, {20, 10, 5}}},
+      {"South", {0, -1, 0}, {{0, 0, 5}, {0, 0, 1}, {20, 0, 1}, {20, 0, 5}}},
+      {"West", {-1, 0, 0}, {{0, 10, 5}, {0, 10, 1}, {0, 0, 1}, {0, 0, 5}}},
+    };
+
+    const auto surfaces = space_->surfaces();
+    EXPECT_EQ(6, surfaces.size());
+
+    for (const ExpectedWall& expectedWall : expectedWalls) {
+      SCOPED_TRACE(expectedWall.direction);
+      auto it = std::find_if(surfaces.cbegin(), surfaces.cend(), [&expectedWall](const Surface& s) {
+        return s.surfaceType() == "Wall" && s.outwardNormal().dot(expectedWall.outwardNormal) > 0.99;
+      });
+      ASSERT_TRUE(it != surfaces.cend());
+
+      const std::vector<Point3d> vertices = it->vertices();
+      ASSERT_EQ(expectedWall.vertices.size(), vertices.size());
+      for (size_t i = 0; i < vertices.size(); ++i) {
+        EXPECT_NEAR(0.0, getDistance(expectedWall.vertices[i], vertices[i]), 0.0001) << "Vertex " << i << ": " << vertices[i];
+      }
+    }
+  }
+
+  // Any shape, any orientation
+  const Point3d p0;
+  const std::vector<std::vector<Point3d>> shapes{
+    rectangularPolygon(p0, 20.0, 10.0),
+    convexRegularPolygon(p0, 6, 5.0),
+    lShapedPolygon(p0),
+    tShapedPolygon(p0),
+    uShapedPolygon(p0),
+    hShapedPolygon(p0),
+  };
+
+  for (size_t shapeIndex = 0; shapeIndex < shapes.size(); ++shapeIndex) {
+    for (const double angle : {0.0, 30.0, 90.0, 133.0, 225.0}) {
+      SCOPED_TRACE(fmt::format("shape {}, rotated by {} degrees", shapeIndex, angle));
+      Model m;
+
+      std::vector<Point3d> floorPrint = Transformation::rotation(Vector3d(0, 0, 1), degToRad(angle)) * shapes[shapeIndex];
+      // Floor has to point down
+      std::reverse(floorPrint.begin(), floorPrint.end());
+
+      auto space_ = Space::fromFloorPrint(floorPrint, 3.0, m);
+      ASSERT_TRUE(space_);
+      EXPECT_TRUE(space_->areAllSurfacesCorrectlyOriented());
+      EXPECT_TRUE(space_->isEnclosedVolume());
+
+      size_t nWalls = 0;
+      for (auto& surface : space_->surfaces()) {
+        if (surface.surfaceType() != "Wall") {
+          continue;
+        }
+        ++nWalls;
+        // reorderULC should be a no-op
+        EXPECT_EQ(reorderULC(surface.vertices()), surface.vertices()) << surface.nameString();
+
+        // And the SubSurface follows the same convention
+        auto window_ = surface.setWindowToWallRatio(0.4);
+        ASSERT_TRUE(window_);
+        EXPECT_EQ(reorderULC(window_->vertices()), window_->vertices()) << window_->nameString();
+      }
+      EXPECT_EQ(floorPrint.size(), nWalls);
+    }
+  }
+}

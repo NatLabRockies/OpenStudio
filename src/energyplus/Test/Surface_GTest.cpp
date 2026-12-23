@@ -35,6 +35,8 @@
 #include "../../model/DefaultSubSurfaceConstructions.hpp"
 #include "../../model/SimpleGlazing.hpp"
 
+#include "../../utilities/geometry/Geometry.hpp"
+#include "../../utilities/geometry/Point3d.hpp"
 #include "../../utilities/idf/IdfExtensibleGroup.hpp"
 
 #include <utilities/idd/BuildingSurface_Detailed_FieldEnums.hxx>
@@ -42,6 +44,7 @@
 #include <utilities/idd/Building_FieldEnums.hxx>
 #include <utilities/idd/Construction_FieldEnums.hxx>
 #include <utilities/idd/Material_FieldEnums.hxx>
+#include <utilities/idd/GlobalGeometryRules_FieldEnums.hxx>
 #include <utilities/idd/IddEnums.hxx>
 
 #include <resources.hxx>
@@ -637,4 +640,56 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_Surface_ExcludeSpaceTranslation_Sear
   }
   EXPECT_TRUE(window.isConstructionDefaulted());
   EXPECT_TRUE(door.isConstructionDefaulted());
+}
+
+TEST_F(EnergyPlusFixture, ForwardTranslator_Surface_fromFloorPrint_UpperLeftCorner) {
+  // Test for #5663 - The vertices written to the IDF have to match the Starting Vertex Position of the GlobalGeometryRules
+  Model model;
+
+  ThermalZone zone(model);
+  auto space_ = Space::fromFloorPrint({{0, 0, 0}, {0, 10, 0}, {20, 10, 0}, {20, 0, 0}}, 4.0, model);
+  ASSERT_TRUE(space_);
+  EXPECT_TRUE(space_->setThermalZone(zone));
+
+  for (auto& surface : space_->surfaces()) {
+    if (surface.surfaceType() == "Wall") {
+      EXPECT_TRUE(surface.setWindowToWallRatio(0.4));
+    }
+  }
+
+  ForwardTranslator forwardTranslator;
+  const Workspace workspace = forwardTranslator.translateModel(model);
+
+  const auto geometryRules = workspace.getObjectsByType(IddObjectType::GlobalGeometryRules);
+  ASSERT_EQ(1, geometryRules.size());
+  EXPECT_EQ("UpperLeftCorner", geometryRules.front().getString(GlobalGeometryRulesFields::StartingVertexPosition).get());
+  EXPECT_EQ("Counterclockwise", geometryRules.front().getString(GlobalGeometryRulesFields::VertexEntryDirection).get());
+
+  auto getVertices = [](const WorkspaceObject& object) {
+    std::vector<Point3d> vertices;
+    for (const auto& eg : object.extensibleGroups()) {
+      vertices.emplace_back(eg.getDouble(0).get(), eg.getDouble(1).get(), eg.getDouble(2).get());
+    }
+    return vertices;
+  };
+
+  size_t nWalls = 0;
+  for (const auto& object : workspace.getObjectsByType(IddObjectType::BuildingSurface_Detailed)) {
+    if (object.getString(BuildingSurface_DetailedFields::SurfaceType).get() != "Wall") {
+      continue;
+    }
+    ++nWalls;
+    const auto vertices = getVertices(object);
+    ASSERT_EQ(4, vertices.size());
+    EXPECT_EQ(reorderULC(vertices), vertices) << object.nameString();
+  }
+  EXPECT_EQ(4, nWalls);
+
+  const auto windows = workspace.getObjectsByType(IddObjectType::FenestrationSurface_Detailed);
+  EXPECT_EQ(4, windows.size());
+  for (const auto& object : windows) {
+    const auto vertices = getVertices(object);
+    ASSERT_EQ(4, vertices.size());
+    EXPECT_EQ(reorderULC(vertices), vertices) << object.nameString();
+  }
 }
