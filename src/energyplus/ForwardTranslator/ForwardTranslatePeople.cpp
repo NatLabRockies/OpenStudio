@@ -250,7 +250,7 @@ namespace energyplus {
     PeopleDefinition definition = modelObject.peopleDefinition();
     std::string mrtType = definition.meanRadiantTemperatureCalculationType();
     if (boost::optional<ModelObject> target = modelObject.surfaceNameAngleFactorListName()) {
-      if (target->optionalCast<Surface>()) {
+      if (target->optionalCast<Surface>() || target->optionalCast<SubSurface>() || target->optionalCast<InternalMass>()) {
         if (!istringEqual(mrtType, "SurfaceWeighted")) {
           LOG(Warn, modelObject.briefDescription() << " references " << target->briefDescription()
                                                    << ", but its PeopleDefinition has Mean Radiant Temperature Calculation Type '" << mrtType
