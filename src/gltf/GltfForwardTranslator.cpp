@@ -241,10 +241,6 @@ namespace gltf {
       //
       // TODO: MOVE THAT ENTIRE LOGIC TO THE GltfUserData file? (and rename to GltfPlanarSurfaceData and make it export a Node directly)
       std::string planarSurfaceName = planarSurface.nameString();
-      // Construct in place
-      tinygltf::Node& node = nodes.emplace_back();
-      node.name = planarSurfaceName;
-
       // Now the geometry
       Transformation buildingTransformation;
       if (boost::optional<model::PlanarSurfaceGroup> planarSurfaceGroup_ = planarSurface.planarSurfaceGroup()) {
@@ -255,6 +251,52 @@ namespace gltf {
       Transformation& t = transformStack.emplace_back(Transformation::alignFace(vertices));
       Transformation tInv = t.inverse();
       Point3dVector faceVertices = reverse(tInv * vertices);
+
+      // get vertices of all sub surfaces
+      Point3dVectorVector faceSubVertices;
+      if (auto surface_ = planarSurface.optionalCast<model::Surface>()) {
+        for (const auto& subSurface : surface_->subSurfaces()) {
+          faceSubVertices.push_back(reverse(tInv * subSurface.vertices()));
+        }
+      }
+
+      Point3dVectorVector finalFaceVertices;
+      if (triangulateSurfaces) {
+        finalFaceVertices = computeTriangulation(faceVertices, faceSubVertices);
+        if (finalFaceVertices.empty() && !faceSubVertices.empty()) {
+          finalFaceVertices = computeTriangulation(faceVertices, {});
+          if (!finalFaceVertices.empty()) {
+            LOG_FREE(Warn, "modelToGLTF", "Failed to triangulate surface " << planarSurfaceName << " with openings, exporting it without openings");
+          }
+        }
+      } else {
+        finalFaceVertices.push_back(faceVertices);
+      }
+
+      Point3dVector allVertices;
+      Point3dVector triangleVertices;
+      std::vector<size_t> faceIndices;
+      for (const auto& finalFaceVerts : finalFaceVertices) {
+        Point3dVector finalVerts = t * finalFaceVerts;
+        triangleVertices.insert(triangleVertices.end(), finalVerts.begin(), finalVerts.end());
+        auto it = finalVerts.rbegin();
+        auto itend = finalVerts.rend();
+        for (; it != itend; ++it) {
+          faceIndices.push_back(getOrCreateVertexIndexT(*it, allVertices));
+        }
+      }
+
+      // Never create a mesh or an index accessor for an empty triangulation.
+      if (faceIndices.empty()) {
+        LOG_FREE(Warn, "modelToGLTF", "Skipping surface " << planarSurfaceName << " because it could not be triangulated");
+        updatePercentage(100.0 * ++n / N);
+        continue;
+      }
+
+      // Construct in place
+      tinygltf::Node& node = nodes.emplace_back();
+      node.name = planarSurfaceName;
+
       std::vector<double> matrix = openstudio::toStandardVector(buildingTransformation.vector());
 
       // Adding a check to avoid warning "NODE_MATRIX_DEFAULT"  <Do not specify default transform matrix>.
@@ -288,38 +330,6 @@ namespace gltf {
         materialIndex = materials.size();
         // add to gltfModel
         materials.emplace_back(it2->toGltf());
-      }
-
-      // get vertices of all sub surfaces
-      Point3dVectorVector faceSubVertices;
-      if (auto surface_ = planarSurface.optionalCast<model::Surface>()) {
-        for (const auto& subSurface : surface_->subSurfaces()) {
-          faceSubVertices.push_back(reverse(tInv * subSurface.vertices()));
-        }
-      }
-
-      Point3dVectorVector finalFaceVertices;
-      if (triangulateSurfaces) {
-        finalFaceVertices = computeTriangulation(faceVertices, faceSubVertices);
-        if (finalFaceVertices.empty()) {
-          LOG_FREE(Error, "modelToGLTF",
-                   "Failed to triangulate surface " << planarSurfaceName << " with " << faceSubVertices.size() << " sub surfaces");
-        }
-      } else {
-        finalFaceVertices.push_back(faceVertices);
-      }
-
-      Point3dVector allVertices;
-      Point3dVector triangleVertices;
-      std::vector<size_t> faceIndices;
-      for (const auto& finalFaceVerts : finalFaceVertices) {
-        Point3dVector finalVerts = t * finalFaceVerts;
-        triangleVertices.insert(triangleVertices.end(), finalVerts.begin(), finalVerts.end());
-        auto it = finalVerts.rbegin();
-        auto itend = finalVerts.rend();
-        for (; it != itend; ++it) {
-          faceIndices.push_back(getOrCreateVertexIndexT(*it, allVertices));
-        }
       }
 
       Vector3d outwardNormal = planarSurface.outwardNormal();

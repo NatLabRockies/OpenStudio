@@ -57,6 +57,43 @@ using namespace openstudio::gltf;
 using namespace openstudio::model;
 using namespace openstudio;
 
+TEST_F(GltfFixture, GltfForwardTranslator_NearlyFullWallWindow) {
+  for (double inset : {0.001, 0.0005}) {
+    SCOPED_TRACE(inset);
+    Model m;
+    Space space(m);
+    auto rectangle = [](double i) {
+      return Point3dVector{{2.5 - i, 0, 0.6 + i}, {2.5 - i, 0, 1.8 - i}, {i, 0, 1.8 - i}, {i, 0, 0.6 + i}};
+    };
+    Surface wall(rectangle(0), m);
+    ASSERT_TRUE(wall.setSpace(space));
+    SubSurface window(rectangle(inset), m);
+    ASSERT_TRUE(window.setSurface(wall));
+
+    GltfForwardTranslator ft;
+    Json::Reader reader;
+    Json::Value root;
+    ASSERT_TRUE(reader.parse(ft.modelToGLTFString(m), root));
+    ASSERT_EQ(2u, root["meshes"].size());
+    bool foundWall = false;
+    for (const auto& mesh : root["meshes"]) {
+      const bool isWall = mesh["name"].asString() == wall.nameString();
+      foundWall |= isWall;
+      if (!isWall) {
+        EXPECT_EQ(window.nameString(), mesh["name"].asString());
+      }
+      ASSERT_EQ(1u, mesh["primitives"].size());
+      const auto indices = mesh["primitives"][0]["indices"].asUInt();
+      ASSERT_LT(indices, root["accessors"].size());
+      // The 1 mm opening leaves eight triangles. The fallback exports the solid wall.
+      EXPECT_EQ(isWall && inset == 0.001 ? 24u : 6u, root["accessors"][indices]["count"].asUInt());
+    }
+    EXPECT_TRUE(foundWall);
+    EXPECT_TRUE(ft.errors().empty());
+    EXPECT_EQ(inset == 0.001 ? 0u : 1u, ft.warnings().size());
+  }
+}
+
 TEST_F(GltfFixture, GltfForwardTranslator_ExampleModel_FullTest) {
   GltfForwardTranslator ft;
 
