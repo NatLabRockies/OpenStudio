@@ -551,9 +551,9 @@ namespace model {
     OS_ASSERT(ok);
 
     // IDD Defaults
-    setRatedInletAirTemperature(8.0);
+    setRatedInletAirTemperature(30.0);
     autosizeRatedAirFlowRate();
-    setRatedLeavingWaterTemperature(40.0);
+    setRatedLeavingWaterTemperature(8.0);
     autosizeRatedWaterFlowRate();
     setMinimumOutdoorAirTemperature(-30.0);
     setMaximumOutdoorAirTemperature(100.0);

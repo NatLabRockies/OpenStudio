@@ -21,6 +21,26 @@
 using namespace openstudio;
 using namespace openstudio::model;
 
+TEST_F(ModelFixture, HeatPumpAirToWaterCoolingSpeedData_DefaultTemperatureCurves) {
+  Model m;
+  HeatPumpAirToWaterCooling cooling(m);
+  HeatPumpAirToWaterCoolingSpeedData speed(m);
+  const double water = cooling.ratedLeavingWaterTemperature();
+  const double air = cooling.ratedInletAirTemperature();
+  const auto capacity = speed.normalizedCoolingCapacityFunctionofTemperatureCurve();
+  const auto eir = speed.coolingEnergyInputRatioFunctionofTemperatureCurve();
+  EXPECT_NE(capacity.handle(), eir.handle());
+  for (const auto& curve : {capacity, eir}) {
+    const auto biquad = curve.optionalCast<CurveBiquadratic>();
+    ASSERT_TRUE(biquad);
+    EXPECT_LE(biquad->minimumValueofx(), water);
+    EXPECT_GE(biquad->maximumValueofx(), water);
+    EXPECT_LE(biquad->minimumValueofy(), air);
+    EXPECT_GE(biquad->maximumValueofy(), air);
+    EXPECT_DOUBLE_EQ(1.0, curve.evaluate(water, air));
+  }
+}
+
 TEST_F(ModelFixture, HeatPumpAirToWaterCoolingSpeedData_GettersSetters) {
   Model m;
   HeatPumpAirToWaterCoolingSpeedData heatPumpAirToWaterCoolingSpeedData(m);
