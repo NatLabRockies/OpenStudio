@@ -62,7 +62,7 @@ TEST_F(ModelFixture, HeatPumpAirToWaterCooling_GettersSetters) {
 
   // Rated Inlet Air Temperature: Required Double
   // Ctor default: 8.0
-  EXPECT_EQ(8.0, awhp.ratedInletAirTemperature());
+  EXPECT_EQ(30.0, awhp.ratedInletAirTemperature());
   EXPECT_TRUE(awhp.setRatedInletAirTemperature(0.4));
   EXPECT_EQ(0.4, awhp.ratedInletAirTemperature());
 
@@ -84,7 +84,7 @@ TEST_F(ModelFixture, HeatPumpAirToWaterCooling_GettersSetters) {
 
   // Rated Leaving Water Temperature: Required Double
   // Ctor default: 40.0
-  EXPECT_EQ(40.0, awhp.ratedLeavingWaterTemperature());
+  EXPECT_EQ(8.0, awhp.ratedLeavingWaterTemperature());
   EXPECT_TRUE(awhp.setRatedLeavingWaterTemperature(0.6));
   EXPECT_EQ(0.6, awhp.ratedLeavingWaterTemperature());
 

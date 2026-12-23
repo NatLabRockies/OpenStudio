@@ -234,48 +234,39 @@ namespace model {
     autosizeRatedCoolingCapacity();
     setRatedCOPforCooling(3.0);
 
+    // Preserve rated capacity and COP until equipment-specific curves are supplied.
+    // Temperature limits follow the cooling curves in PlantLoopHeatPump_EIR_AirSource_and_AWHP.idf.
+    const auto makeCoolingCurve = [&](const std::string& suffix) {
+      CurveBiquadratic curve(model);
+      curve.setName(fmt::format("{} {}", this->nameString(), suffix));
+      curve.setCoefficient1Constant(1.0);
+      curve.setCoefficient2x(0.0);
+      curve.setCoefficient3xPOW2(0.0);
+      curve.setCoefficient4y(0.0);
+      curve.setCoefficient5yPOW2(0.0);
+      curve.setCoefficient6xTIMESY(0.0);
+      curve.setMinimumValueofx(5.0);
+      curve.setMaximumValueofx(15.0);
+      curve.setMinimumValueofy(15.0);
+      curve.setMaximumValueofy(45.0);
+      curve.setMinimumCurveOutput(0.7);
+      curve.setMaximumCurveOutput(1.3);
+      curve.setInputUnitTypeforX("Temperature");
+      curve.setInputUnitTypeforY("Temperature");
+      curve.setOutputUnitType("Dimensionless");
+      return curve;
+    };
+
     bool ok = true;
     {
-      CurveBiquadratic capFT(model);
-      capFT.setName(fmt::format("{} CapCurveFuncTempHT", this->nameString()));
-      capFT.setCoefficient1Constant(0.885);
-      capFT.setCoefficient2x(-0.00040);
-      capFT.setCoefficient3xPOW2(0.00019);
-      capFT.setCoefficient4y(0.0202);
-      capFT.setCoefficient5yPOW2(-0.0096);
-      capFT.setCoefficient6xTIMESY(0.000580);
-      capFT.setMinimumValueofx(30.0);
-      capFT.setMaximumValueofx(50.0);
-      capFT.setMinimumValueofy(-7.0);
-      capFT.setMaximumValueofy(20.0);
-      capFT.setMinimumCurveOutput(0.5);
-      capFT.setMaximumCurveOutput(1.3);
-      capFT.setInputUnitTypeforX("Temperature");
-      capFT.setInputUnitTypeforY("Temperature");
-      capFT.setOutputUnitType("Dimensionless");
+      auto capFT = makeCoolingCurve("CapCurveFuncTempCL");
 
       ok = setNormalizedCoolingCapacityFunctionofTemperatureCurve(capFT);
       OS_ASSERT(ok);
     }
 
     {
-      CurveBiquadratic eirFT(model);
-      eirFT.setName(fmt::format("{} EIRCurveFuncTempHT", this->nameString()));
-      eirFT.setCoefficient1Constant(1.055);
-      eirFT.setCoefficient2x(0.00035);
-      eirFT.setCoefficient3xPOW2(-0.00027);
-      eirFT.setCoefficient4y(-0.0108);
-      eirFT.setCoefficient5yPOW2(0.0145);
-      eirFT.setCoefficient6xTIMESY(-0.000230);
-      eirFT.setMinimumValueofx(30.0);
-      eirFT.setMaximumValueofx(50.0);
-      eirFT.setMinimumValueofy(-7.0);
-      eirFT.setMaximumValueofy(20.0);
-      eirFT.setMinimumCurveOutput(0.7);
-      eirFT.setMaximumCurveOutput(1.5);
-      eirFT.setInputUnitTypeforX("Temperature");
-      eirFT.setInputUnitTypeforY("Temperature");
-      eirFT.setOutputUnitType("Dimensionless");
+      auto eirFT = makeCoolingCurve("EIRCurveFuncTempCL");
 
       ok = setCoolingEnergyInputRatioFunctionofTemperatureCurve(eirFT);
       OS_ASSERT(ok);
