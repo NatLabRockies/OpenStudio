@@ -366,8 +366,27 @@ TEST_F(EnergyPlusFixture, ForwardTranslator_People_SurfaceWeightedHeatTransferTa
   for (const ModelObject& target : {ModelObject(surface), ModelObject(subSurface), ModelObject(internalMass)}) {
     PeopleDefinition definition(model);
     People people(definition);
+    people.setName("People " + target.nameString());
     ASSERT_TRUE(people.setSurfaceNameAngleFactorListName(target));
     ASSERT_TRUE(people.setSpace(space));
+  }
+
+  {
+    ForwardTranslator ft;
+    const Workspace workspace = ft.translateModel(model);
+    const auto instances = workspace.getObjectsByType(IddObjectType::People_Instance);
+    ASSERT_EQ(3u, instances.size());
+    for (const auto& instance : instances) {
+      SCOPED_TRACE(instance.nameString());
+      const auto definition = instance.getTarget(People_InstanceFields::PeopleDefinitionName);
+      ASSERT_TRUE(definition);
+      EXPECT_EQ("SurfaceWeighted", definition->getString(People_DefinitionFields::MeanRadiantTemperatureCalculationType).get());
+      const auto target = instance.getTarget(People_InstanceFields::SurfaceName_AngleFactorListName);
+      EXPECT_TRUE(target);
+      if (target) {
+        EXPECT_EQ("People " + target->nameString(), instance.nameString());
+      }
+    }
   }
 
   ForwardTranslator forwardTranslator;
