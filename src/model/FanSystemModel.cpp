@@ -33,8 +33,6 @@
 #include "AirTerminalSingleDuctSeriesPIUReheat_Impl.hpp"
 
 // containing ZoneHVAC Component
-#include "ZoneHVACEnergyRecoveryVentilator.hpp"
-#include "ZoneHVACEnergyRecoveryVentilator_Impl.hpp"
 #include "ZoneHVACFourPipeFanCoil.hpp"
 #include "ZoneHVACFourPipeFanCoil_Impl.hpp"
 #include "ZoneHVACPackagedTerminalAirConditioner.hpp"
@@ -438,8 +436,8 @@ namespace model {
           }
 
           case openstudio::IddObjectType::OS_ZoneHVAC_EnergyRecoveryVentilator: {
-            auto component = elem.cast<ZoneHVACEnergyRecoveryVentilator>();
-            if (component.supplyAirFan().handle() == this->handle()) {
+            // The ERV can reference this fan on either the supply or exhaust side.
+            if (!elem.getSourceIndices(this->handle()).empty()) {
               return elem;
             }
             break;

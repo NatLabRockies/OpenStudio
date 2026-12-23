@@ -377,6 +377,13 @@ namespace model {
       std::vector<ZoneHVACComponent> zoneHVACComponent = this->model().getModelObjects<ZoneHVACComponent>();
       for (const auto& elem : zoneHVACComponent) {
         switch (elem.iddObject().type().value()) {
+          case openstudio::IddObjectType::OS_ZoneHVAC_EnergyRecoveryVentilator: {
+            // The ERV can reference this fan on either the supply or exhaust side.
+            if (!elem.getSourceIndices(this->handle()).empty()) {
+              return elem;
+            }
+            break;
+          }
           case openstudio::IddObjectType::OS_ZoneHVAC_FourPipeFanCoil: {
             auto component = elem.cast<ZoneHVACFourPipeFanCoil>();
             if (component.supplyAirFan().handle() == this->handle()) {
