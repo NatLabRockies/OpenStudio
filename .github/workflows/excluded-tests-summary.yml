@@ -265,7 +265,8 @@ jobs:
         working-directory: ${{ env.OPENSTUDIO_BUILD }}
         run: |
           . ./conanbuild.sh
-          cmake --build . --parallel ${{ matrix.max_jobs }}
+          # One job per core, like full-build.yml. A bare --parallel is Ninja's default (cores + 2), and the CentOS runner died mid-build with it
+          cmake --build . --parallel "$(nproc)"
 
       - name: Run Excluded Tests
         id: ctest
