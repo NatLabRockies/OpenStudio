@@ -232,6 +232,22 @@ TEST_F(ModelFixture, SpaceType_StandardsTypes) {
   EXPECT_EQ("Plenum", suggestedStandardsSpaceTypes[1]);
 }
 
+TEST_F(ModelFixture, SpaceType_5744_StandardsSpaceTypes_NoBuildingTypePrefix) {
+  // Test for #5744 - openstudio-standards v0.8.5 removed the "College - " and "Courthouse - " prefixes
+  Model model;
+  SpaceType spaceType(model);
+  EXPECT_TRUE(spaceType.setStandardsTemplate("90.1-2019"));
+
+  for (const std::string buildingType : {"College", "Courthouse"}) {
+    EXPECT_TRUE(spaceType.setStandardsBuildingType(buildingType));
+    const std::vector<std::string> spaceTypes = spaceType.suggestedStandardsSpaceTypes();
+    EXPECT_NE(spaceTypes.end(), std::find(spaceTypes.begin(), spaceTypes.end(), "Office")) << buildingType;
+    for (const auto& name : spaceTypes) {
+      EXPECT_NE(0, name.rfind(buildingType + " - ", 0)) << name;
+    }
+  }
+}
+
 TEST_F(ModelFixture, SpaceType_Clone) {
   Model library;
   Model model;
