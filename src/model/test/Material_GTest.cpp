@@ -175,7 +175,8 @@ TEST_F(ModelFixture, Material_IsFlipped) {
   EXPECT_TRUE(material.isFlipped(flipped));
 
   // Attached property objects must be equal too
-  const std::vector<TemperatureEnthalpy> pairs{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 18260.0), TemperatureEnthalpy(60.0, 71000.0)};
+  const std::vector<TemperatureEnthalpy> pairs{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 18260.0),
+                                               TemperatureEnthalpy(60.0, 71000.0)};
   ASSERT_TRUE(material.createMaterialPropertyPhaseChange(pairs));
   EXPECT_FALSE(material.isFlipped(flipped));
   EXPECT_FALSE(flipped.isFlipped(material));
@@ -220,7 +221,8 @@ TEST_F(ModelFixture, Material_ReverseMaterial) {
   EXPECT_TRUE(material.setSolarAbsorptance(0.75));
   EXPECT_TRUE(material.setThermalAbsorptanceInsideFace(0.85));
   EXPECT_TRUE(material.setSolarAbsorptanceInsideFace(0.6));
-  const std::vector<TemperatureEnthalpy> pairs{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 18260.0), TemperatureEnthalpy(60.0, 71000.0)};
+  const std::vector<TemperatureEnthalpy> pairs{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 18260.0),
+                                               TemperatureEnthalpy(60.0, 71000.0)};
   ASSERT_TRUE(material.createMaterialPropertyPhaseChange(pairs));
 
   // With no flipped material in the model, a clone is made with the face absorptances swapped

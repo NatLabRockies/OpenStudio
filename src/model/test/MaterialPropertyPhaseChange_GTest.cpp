@@ -173,7 +173,8 @@ TEST_F(ModelFixture, MaterialPropertyPhaseChange_Clone) {
   EXPECT_EQ(1, model2.getConcreteModelObjects<MaterialPropertyPhaseChange>().size());
   ASSERT_TRUE(materialClone2.materialPropertyPhaseChange());
   EXPECT_EQ(materialClone2.handle(), materialClone2.materialPropertyPhaseChange()->material().handle());
-  EXPECT_EQ(property_->temperatureCoefficientforThermalConductivity(), materialClone2.materialPropertyPhaseChange()->temperatureCoefficientforThermalConductivity());
+  EXPECT_EQ(property_->temperatureCoefficientforThermalConductivity(),
+            materialClone2.materialPropertyPhaseChange()->temperatureCoefficientforThermalConductivity());
 
   // A material can only have one: setParent refuses a material that already has one
   ParentObject parent = materialClone;
