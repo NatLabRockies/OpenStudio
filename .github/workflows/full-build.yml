@@ -1079,8 +1079,8 @@ jobs:
           S3_PREFIX: ${{ github.ref_type == 'tag' && format('releases/{0}', github.ref_name) || format('{0}', github.ref_name) }}
         run: |
 
-          # Find the 24.04 deb file locally
-          DEB_FILE=$(find . -name "*24.04*.deb" | head -n 1)
+          # Find the 24.04 x86_64 deb: docker-openstudio builds on x86_64, and the arm64 deb is in this folder too
+          DEB_FILE=$(find . -name "*24.04-x86_64.deb" | head -n 1)
           if [ -z "$DEB_FILE" ]; then
             echo "::error::Could not find Ubuntu 24.04 deb file in installers directory"
             ls -la
