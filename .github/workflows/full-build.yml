@@ -1066,7 +1066,7 @@ jobs:
             [ -f "$file" ] || continue
             filename=$(basename "$file")
             key="${S3_PREFIX}/${filename}"
-            aws s3 cp "$file" "s3://${AWS_S3_BUCKET}/${key}" --acl public-read
+            aws s3 cp "$file" "s3://${AWS_S3_BUCKET}/${key}"
             if command -v md5sum >/dev/null 2>&1; then md5sum "$file"; else md5 "$file"; fi
           done
 
@@ -1090,10 +1090,10 @@ jobs:
           FILENAME=$(basename "$DEB_FILE")
           echo "Found file: $FILENAME"
 
-          # Construct S3 URL
+          # The bucket is private: downloads go through CloudFront
           # Replace + with %2B
           ENCODED_FILENAME=${FILENAME//+/%2B}
-          BINARY_URL="https://${AWS_S3_BUCKET}.s3.amazonaws.com/${S3_PREFIX}/${ENCODED_FILENAME}"
+          BINARY_URL="https://${AWS_S3_BUCKET}.stratus.nlr.gov/${S3_PREFIX}/${ENCODED_FILENAME}"
           echo "Binary URL: $BINARY_URL"
 
           # Parse version from filename
