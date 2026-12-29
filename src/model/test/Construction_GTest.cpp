@@ -1134,7 +1134,8 @@ TEST_F(ModelFixture, Construction_ReverseConstruction_FaceAbsorptances_PropertyO
   StandardOpaqueMaterial material(model, "Rough", 0.1, 0.5, 800.0, 1000.0);
   material.setName("PCM Board");
   EXPECT_TRUE(material.setSolarAbsorptanceInsideFace(0.4));
-  const std::vector<TemperatureEnthalpy> pairs{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 18260.0), TemperatureEnthalpy(60.0, 71000.0)};
+  const std::vector<TemperatureEnthalpy> pairs{TemperatureEnthalpy(-20.0, 0.1), TemperatureEnthalpy(22.0, 18260.0),
+                                               TemperatureEnthalpy(60.0, 71000.0)};
   ASSERT_TRUE(material.createMaterialPropertyPhaseChange(pairs));
 
   // A flipped twin without the phase change properties

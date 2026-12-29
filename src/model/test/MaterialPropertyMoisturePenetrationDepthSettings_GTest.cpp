@@ -186,7 +186,8 @@ TEST_F(ModelFixture, MaterialPropertyMoisturePenetrationDepthSettings_CtorThrow)
 TEST_F(ModelFixture, MaterialPropertyMoisturePenetrationDepthSettings_Clone) {
   Model model;
   StandardOpaqueMaterial material(model);
-  boost::optional<MaterialPropertyMoisturePenetrationDepthSettings> property_ = material.createMaterialPropertyMoisturePenetrationDepthSettings(8.9, 0.0069, 0.9066, 0.0404, 22.1121, 0.005, 140);
+  boost::optional<MaterialPropertyMoisturePenetrationDepthSettings> property_ =
+    material.createMaterialPropertyMoisturePenetrationDepthSettings(8.9, 0.0069, 0.9066, 0.0404, 22.1121, 0.005, 140);
   ASSERT_TRUE(property_);
   EXPECT_TRUE(property_->setWaterVaporDiffusionResistanceFactor(7.5));
 
@@ -210,7 +211,8 @@ TEST_F(ModelFixture, MaterialPropertyMoisturePenetrationDepthSettings_Clone) {
   EXPECT_EQ(1, model2.getConcreteModelObjects<MaterialPropertyMoisturePenetrationDepthSettings>().size());
   ASSERT_TRUE(materialClone2.materialPropertyMoisturePenetrationDepthSettings());
   EXPECT_EQ(materialClone2.handle(), materialClone2.materialPropertyMoisturePenetrationDepthSettings()->material().handle());
-  EXPECT_EQ(property_->waterVaporDiffusionResistanceFactor(), materialClone2.materialPropertyMoisturePenetrationDepthSettings()->waterVaporDiffusionResistanceFactor());
+  EXPECT_EQ(property_->waterVaporDiffusionResistanceFactor(),
+            materialClone2.materialPropertyMoisturePenetrationDepthSettings()->waterVaporDiffusionResistanceFactor());
 
   // A material can only have one: setParent refuses a material that already has one
   ParentObject parent = materialClone;

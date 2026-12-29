@@ -62,7 +62,8 @@ namespace model {
         return false;
       }
       // A material can have at most one MaterialPropertyMoisturePenetrationDepthSettings
-      for (const auto& existing : newParent.getModelObjectSources<MaterialPropertyMoisturePenetrationDepthSettings>(MaterialPropertyMoisturePenetrationDepthSettings::iddObjectType())) {
+      for (const auto& existing : newParent.getModelObjectSources<MaterialPropertyMoisturePenetrationDepthSettings>(
+             MaterialPropertyMoisturePenetrationDepthSettings::iddObjectType())) {
         if (existing.handle() != this->handle()) {
           return false;
         }

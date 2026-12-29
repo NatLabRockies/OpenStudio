@@ -140,7 +140,8 @@ TEST_F(ModelFixture, MaterialPropertyPhaseChangeHysteresis_Clone) {
   EXPECT_EQ(1, model2.getConcreteModelObjects<MaterialPropertyPhaseChangeHysteresis>().size());
   ASSERT_TRUE(materialClone2.materialPropertyPhaseChangeHysteresis());
   EXPECT_EQ(materialClone2.handle(), materialClone2.materialPropertyPhaseChangeHysteresis()->material().handle());
-  EXPECT_EQ(property_->latentHeatduringtheEntirePhaseChangeProcess(), materialClone2.materialPropertyPhaseChangeHysteresis()->latentHeatduringtheEntirePhaseChangeProcess());
+  EXPECT_EQ(property_->latentHeatduringtheEntirePhaseChangeProcess(),
+            materialClone2.materialPropertyPhaseChangeHysteresis()->latentHeatduringtheEntirePhaseChangeProcess());
 
   // A material can only have one: setParent refuses a material that already has one
   ParentObject parent = materialClone;

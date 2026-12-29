@@ -62,7 +62,8 @@ namespace model {
         return false;
       }
       // A material can have at most one MaterialPropertyPhaseChangeHysteresis
-      for (const auto& existing : newParent.getModelObjectSources<MaterialPropertyPhaseChangeHysteresis>(MaterialPropertyPhaseChangeHysteresis::iddObjectType())) {
+      for (const auto& existing :
+           newParent.getModelObjectSources<MaterialPropertyPhaseChangeHysteresis>(MaterialPropertyPhaseChangeHysteresis::iddObjectType())) {
         if (existing.handle() != this->handle()) {
           return false;
         }
