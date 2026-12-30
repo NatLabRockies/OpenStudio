@@ -316,11 +316,11 @@ jobs:
       - &upload_bcl_results
         name: Upload BCL test results
         if: env.SKIP_TESTS != 'true'
-        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: BCL-${{ matrix.platform }}-${{ github.sha }}
           path: ${{ env.OPENSTUDIO_BUILD }}/BCL-${{ matrix.platform }}.log
+          if-no-files-found: error # BCL Tests can not tell that a log is missing
           overwrite: true # when the job is re-run
 
       - &run_ctest
