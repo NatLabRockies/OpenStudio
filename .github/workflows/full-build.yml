@@ -291,6 +291,38 @@ jobs:
           # .ninja_log is a hidden file, skipped by default
           include-hidden-files: true
 
+      # These tests need the live BCL server. The bcl-tests job reports them, so a BCL outage does not fail this job (#5750).
+      # Runs before the main suite, which overwrites the ctest logs that the later steps read
+      - &run_bcl_tests
+        name: Run BCL tests
+        if: env.SKIP_TESTS != 'true'
+        continue-on-error: true
+        working-directory: ${{ env.OPENSTUDIO_BUILD }}
+        shell: bash
+        run: |
+          export CTEST_OUTPUT_ON_FAILURE=1
+          exclude_pattern="${{ matrix.exclude_regex }}"
+
+          ctest_command=(ctest -C ${{ env.BUILD_TYPE }} -L '^bcl$' --no-tests=error -j 4)
+          if [ -n "$exclude_pattern" ]; then
+            ctest_command+=(-E "^($exclude_pattern)$")
+          fi
+
+          log="BCL-${{ matrix.platform }}.log"
+          "${ctest_command[@]}" 2>&1 | tee "$log" && exit_code=0 || exit_code=$?
+          echo "exit_code=$exit_code" >> "$log"
+          rm -f Testing/Temporary/LastTestsFailed.log
+
+      - &upload_bcl_results
+        name: Upload BCL test results
+        if: env.SKIP_TESTS != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: BCL-${{ matrix.platform }}-${{ github.sha }}
+          path: ${{ env.OPENSTUDIO_BUILD }}/BCL-${{ matrix.platform }}.log
+          if-no-files-found: error # BCL Tests can not tell that a log is missing
+          overwrite: true # when the job is re-run
+
       - &run_ctest
         name: Run CTest suite
         if: env.SKIP_TESTS != 'true'
@@ -306,7 +338,7 @@ jobs:
           export CTEST_OUTPUT_ON_FAILURE=1
           exclude_pattern="${{ matrix.exclude_regex }}"
 
-          ctest_command=(ctest -C ${{ env.BUILD_TYPE }})
+          ctest_command=(ctest -C ${{ env.BUILD_TYPE }} -LE '^bcl$')
           if [ -n "$exclude_pattern" ]; then
             ctest_command+=(-E "^($exclude_pattern)$")
           fi
@@ -567,6 +599,10 @@ jobs:
       if: env.SKIP_TESTS != 'true'
       shell: bash
       run: gem install bundler -v 2.4.10 --conservative --no-document
+
+    - *run_bcl_tests
+
+    - *upload_bcl_results
 
     - *run_ctest
 
@@ -861,6 +897,10 @@ jobs:
 
       - *upload_build_diagnostics
 
+      - *run_bcl_tests
+
+      - *upload_bcl_results
+
       - *run_ctest
 
       - *copy_testing_tree
@@ -1033,6 +1073,41 @@ jobs:
           if-no-files-found: ignore
 
       - *fail_on_test_failures
+
+  bcl-tests:
+    # Not a required check: it fails when the BCL server is down, which says nothing about the change being built
+    name: BCL Tests
+    needs: [linux-build, macos-build, windows-build]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download BCL test results
+        if: env.SKIP_TESTS != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: BCL-*
+          merge-multiple: true
+          path: bcl
+
+      - name: Report BCL test results
+        if: env.SKIP_TESTS != 'true'
+        run: |
+          shopt -s nullglob
+          logs=(bcl/BCL-*.log)
+          if [ ${#logs[@]} -eq 0 ]; then
+            echo "::error::No BCL test results: see the build jobs"
+            exit 1
+          fi
+          result=0
+          for log in "${logs[@]}"; do
+            platform=$(basename "$log" .log)
+            echo "::group::$platform"; cat "$log"; echo "::endgroup::"
+            if [ "$(tail -n 1 "$log")" != "exit_code=0" ]; then
+              echo "::error title=$platform::BCL tests failed. If they failed on every platform, the BCL server is probably down. To retry, re-run a build job: this one only reads their logs"
+              result=1
+            fi
+          done
+          exit $result
 
   linux-publish:
     name: Publish Linux Artifacts
