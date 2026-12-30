@@ -513,6 +513,22 @@ endif()
 
 if(BUILD_TESTING)
   CREATE_TEST_TARGETS(${target_name} "${${target_name}_test_src}" openstudio_utilities openstudio_model_resources openstudio_energyplus_resources fmt::fmt)
+
+  # Label the tests that need the live BCL server, so CI can run them apart from the others (#5750).
+  # They are only discovered when ctest starts (PRE_TEST), so set_tests_properties has to run then too
+  file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/bcl_test_labels.cmake" [[
+set_tests_properties(
+  BCLFixture.LocalBCL_AuthKey
+  BCLFixture.RemoteBCLTest
+  BCLFixture.RemoteBCLTest2
+  BCLFixture.GetComponentByUID
+  BCLFixture.RemoteBCLMetaSearchTest
+  BCLFixture.RemoteBCL_EncodingURI
+  BCLFixture.RemoteBCL_BCLSearchResult
+  PROPERTIES LABELS "network;bcl"
+)
+]])
+  set_property(DIRECTORY APPEND PROPERTY TEST_INCLUDE_FILES "${CMAKE_CURRENT_BINARY_DIR}/bcl_test_labels.cmake")
 endif()
 
 if(BUILD_BENCHMARK)

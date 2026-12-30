@@ -376,15 +376,26 @@ if(BUILD_TESTING)
 
     if (PyRequests_AVAILABLE)
       add_test(NAME OpenStudioCLI.test_measure_manager
-        COMMAND ${Python_EXECUTABLE} -m pytest --verbose --os-cli-path $<TARGET_FILE:openstudio> "${CMAKE_CURRENT_SOURCE_DIR}/test/test_measure_manager.py"
+        COMMAND ${Python_EXECUTABLE} -m pytest --verbose --os-cli-path $<TARGET_FILE:openstudio> "${CMAKE_CURRENT_SOURCE_DIR}/test/test_measure_manager.py" -k "not test_download_bcl_measures"
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}/Testing/"
       )
       add_test(NAME OpenStudioCLI.Classic.test_measure_manager
-        COMMAND ${Python_EXECUTABLE} -m pytest --verbose --use-classic --os-cli-path $<TARGET_FILE:openstudio> "${CMAKE_CURRENT_SOURCE_DIR}/test/test_measure_manager.py"
+        COMMAND ${Python_EXECUTABLE} -m pytest --verbose --use-classic --os-cli-path $<TARGET_FILE:openstudio> "${CMAKE_CURRENT_SOURCE_DIR}/test/test_measure_manager.py" -k "not test_download_bcl_measures"
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}/Testing/"
       )
-      # Both start a measure manager server; their free-port check races when run in parallel
-      set_tests_properties(OpenStudioCLI.test_measure_manager OpenStudioCLI.Classic.test_measure_manager PROPERTIES RESOURCE_LOCK "measure_manager_port")
+      # Needs the live BCL server, so CI runs it apart from the others (#5750)
+      add_test(NAME OpenStudioCLI.BCL.test_measure_manager
+        COMMAND ${Python_EXECUTABLE} -m pytest --verbose --os-cli-path $<TARGET_FILE:openstudio> "${CMAKE_CURRENT_SOURCE_DIR}/test/test_measure_manager.py" -k test_download_bcl_measures
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}/Testing/"
+      )
+      add_test(NAME OpenStudioCLI.Classic.BCL.test_measure_manager
+        COMMAND ${Python_EXECUTABLE} -m pytest --verbose --use-classic --os-cli-path $<TARGET_FILE:openstudio> "${CMAKE_CURRENT_SOURCE_DIR}/test/test_measure_manager.py" -k test_download_bcl_measures
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}/Testing/"
+      )
+      set_tests_properties(OpenStudioCLI.BCL.test_measure_manager OpenStudioCLI.Classic.BCL.test_measure_manager PROPERTIES LABELS "network;bcl")
+      # All start a measure manager server; their free-port check races when run in parallel
+      set_tests_properties(OpenStudioCLI.test_measure_manager OpenStudioCLI.Classic.test_measure_manager
+        OpenStudioCLI.BCL.test_measure_manager OpenStudioCLI.Classic.BCL.test_measure_manager PROPERTIES RESOURCE_LOCK "measure_manager_port")
     endif()
 
   else()
