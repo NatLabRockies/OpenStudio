@@ -47,6 +47,7 @@ jobs:
       OPENSTUDIO_DOCKER_VOLUME: /github/home/Ubuntu
       OPENSTUDIO_SOURCE_NAME: OpenStudio
       OPENSTUDIO_BUILD_NAME: OS-build
+      # The tests labelled bcl are left out too: Full Build runs them, in their own check (#5750)
       EXCLUDED_TESTS: "BCLFixture.RemoteBCL_BCLSearchResult"
 
     container: # Define the Docker container for the job. All subsequent steps run inside it.
@@ -183,21 +184,21 @@ jobs:
 
 
           begin_group "Run 1 - Initial with all tests"
-          ctest -j ${{ env.MAX_SAFE_THREADS }} --no-compress-output --output-junit Testing/run1/results.xml -E "${{ env.EXCLUDED_TESTS }}" 2>&1 | tee /tmp/run1.log
+          ctest -j ${{ env.MAX_SAFE_THREADS }} --no-compress-output --output-junit Testing/run1/results.xml -LE '^bcl$' -E "${{ env.EXCLUDED_TESTS }}" 2>&1 | tee /tmp/run1.log
           RESULT1=${PIPESTATUS[0]}
           echo "::endgroup::"
 
           if [ $RESULT1 -ne 0 ]; then
             begin_group "Run 2 - Retrying failed tests"
             echo "Retrying failed tests..."
-            ctest -j ${{ env.MAX_SAFE_THREADS }} --rerun-failed --no-compress-output --output-junit Testing/run2/results.xml -E "${{ env.EXCLUDED_TESTS }}" 2>&1 | tee /tmp/run2.log
+            ctest -j ${{ env.MAX_SAFE_THREADS }} --rerun-failed --no-compress-output --output-junit Testing/run2/results.xml -LE '^bcl$' -E "${{ env.EXCLUDED_TESTS }}" 2>&1 | tee /tmp/run2.log
             RESULT2=${PIPESTATUS[0]}
             echo "::endgroup::"
 
             if [ $RESULT2 -ne 0 ]; then
               # Final attempt with verbose output for failing tests
               begin_group "Run 3 - Final attempt with verbose output..."
-              ctest -j ${{ env.MAX_SAFE_THREADS }} --rerun-failed --no-compress-output --output-junit Testing/run3/results.xml -E "${{ env.EXCLUDED_TESTS }}" --output-on-failure 2>&1 | tee /tmp/run3.log
+              ctest -j ${{ env.MAX_SAFE_THREADS }} --rerun-failed --no-compress-output --output-junit Testing/run3/results.xml -LE '^bcl$' -E "${{ env.EXCLUDED_TESTS }}" --output-on-failure 2>&1 | tee /tmp/run3.log
               RESULT3=${PIPESTATUS[0]}
               echo "::endgroup::"
             else
